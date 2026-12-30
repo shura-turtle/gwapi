@@ -30,4 +30,17 @@ const values = defineCollection({
   schema: z.object({ title: z.string(), api: z.string(), slug_ref: z.string() }),
 });
 
-export const collections = { api, values };
+
+const apiEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/api-en' }),
+  schema: api.schema,
+});
+const valuesEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/values-en' }),
+  schema: values.schema,
+});
+const guidesEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides-en' }),
+  schema: z.object({ title: z.string(), description: z.string().default('') }),
+});
+export const collections = { api, values, apiEn, valuesEn, guidesEn };

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { categories, catalog } from '../../../data/catalog';
+import { lurl } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return categories.map((cat) => ({ params: { slug: cat.slug }, props: { cat } }));
+}
+
+const { cat } = Astro.props;
+const entries = catalog.filter((e) => e.category === cat.slug);
+const written = new Set((await getCollection('apiEn')).map((e) => e.id));
+const done = entries.filter((e) => written.has(e.slug)).length;
+---
+
+<Base title={cat.title} current="" lang="en">
+  <div class="crumb"><a href={lurl('en','/')}>gwapi</a> / category / {cat.title}</div>
+  <h1 class="plain">{cat.title}</h1>
+  <p>Main DLL: <code>{cat.dll}</code> · Written {done} / {entries.length}</p>
+
+  <table>
+    <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>
+    <tbody>
+      {entries.map((e) => (
+        <tr id={e.slug}>
+          <td>{written.has(e.slug)
+            ? <a href={lurl('en',`/api/${e.slug}/`)}>{e.name}</a>
+            : <span class="status-todo">{e.name}</span>}</td>
+          <td>{e.dll}</td>
+          <td class="plain">{e.status === 'undocumented'
+            ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
+            : e.status}</td>
+          <td class="plain">{written.has(e.slug)
+            ? <span class="status-done">Written</span>
+            : <span class="status-todo">Not written yet</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

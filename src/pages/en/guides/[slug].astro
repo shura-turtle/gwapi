@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { lurl } from '../../../lib/url';
+export async function getStaticPaths() {
+  const guides = await getCollection('guidesEn');
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} current={entry.id} lang="en" description={entry.data.description || undefined}>
+  <div class="crumb"><a href={lurl('en','/')}>gwapi</a> / guides / {entry.id}</div>
+  <h1 class="plain">{entry.data.title}</h1>
+  <Content />
+</Base>

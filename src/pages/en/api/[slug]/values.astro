@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { lurl } from '../../../../lib/url';
+
+export async function getStaticPaths() {
+  const vals = await getCollection('valuesEn');
+  return vals.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} current={entry.id} lang="en">
+  <p class="crumb"><a href={lurl('en',`/api/${entry.id}/`)}>← {entry.data.api}</a></p>
+  <h1 class="plain">{entry.data.api} — Values</h1>
+  <p>All constant values used by this API: name, hex value, and meaning.</p>
+  <Content />
+  <p><a href={lurl('en',`/api/${entry.id}/`)}>← {entry.data.api} page</a></p>
+</Base>

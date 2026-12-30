@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { catalog, catalogBySlug, categoryBySlug } from '../../../../data/catalog';
+import { lurl } from '../../../../lib/url';
+
+export async function getStaticPaths() {
+  const apis = await getCollection('apiEn');
+  return apis.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const cat = categoryBySlug.get(d.category);
+const statusLabel = { documented: 'Documented', semidocumented: 'Semi-documented', undocumented: 'UNDOCUMENTED' }[d.status];
+
+// Related: API names link to their page if written, else to the API list anchor;
+// guide slugs link to the guide.
+const written = new Set((await getCollection('apiEn')).map((e) => e.id));
+function relatedHref(name: string): string {
+  if (name === 'process-access') return lurl('en','/guides/process-access/');
+  if (name === 'what-is-a-handle') return lurl('en','/guides/what-is-a-handle/');
+  const slug = name.toLowerCase();
+  if (written.has(slug)) return lurl('en',`/api/${slug}/`);
+  if (catalogBySlug.has(slug)) return lurl('en',`/api-list/#${slug}`);
+  return lurl('en','/api-list/');
+}
+const sibs = catalog.filter((e) => e.category === d.category && written.has(e.slug));
+const idx = sibs.findIndex((e) => e.slug === entry.id);
+const prev = idx > 0 ? sibs[idx - 1] : null;
+const next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
+const toc = headings.filter((h) => h.depth === 2);
+const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
+function relatedLabel(name: string): string {
+  if (name === 'process-access') return 'Process Access guide';
+  if (name === 'what-is-a-handle') return 'What is a Handle (guide)';
+  return name;
+}
+---
+
+<Base title={d.name} current={entry.id} description={d.summary.replace(/<[^>]+>/g, '')} lang="en">
+  {toc.length > 1 && (
+    <div class="box toc" slot="rail">
+      <h4>On this page</h4>
+      {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+      <a href="#related">Related APIs</a>
+    </div>
+  )}
+  <div class="crumb">
+    <a href={lurl('en','/')}>gwapi</a> / {cat && <a href={lurl('en',`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
+  </div>
+  <h1>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span>
+  </h1>
+  <div class="meta">Header: {d.header} · {d.min_windows} · Updated: {d.last_updated}</div>
+
+  <p><span set:html={codeify(d.summary)} /></p>
+  <div class="begin"><b class="t">Why:</b> <span set:html={codeify(d.why_use)} /></div>
+
+  <Content />
+
+  {d.pitfalls.length > 0 && (
+    <>
+      <h2>Pitfalls</h2>
+      {d.pitfalls.map((p) => <div class="note">{p}</div>)}
+    </>
+  )}
+
+  {d.related.length > 0 && (
+    <p id="related">
+      Related: {d.related.map((r, i) => (
+        <>{i > 0 && ' · '}<a href={relatedHref(r)}>{relatedLabel(r)}</a></>
+      ))}
+    </p>
+  )}
+  <nav class="prevnext" aria-label="Previous / next API">
+    {prev ? <a href={lurl('en',`/api/${prev.slug}/`)}>← {prev.name}</a> : <span></span>}
+    {next && <a href={lurl('en',`/api/${next.slug}/`)}>{next.name} →</a>}
+  </nav>
+</Base>
