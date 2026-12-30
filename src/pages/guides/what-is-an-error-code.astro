@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Error Code ဆိုတာ ဘာလဲ" current="what-is-an-error-code">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-an-error-code</div>
+  <h1 class="plain">Error Code ဆိုတာ ဘာလဲ</h1>
+  <p><b>API တစ်ခု ကျရှုံးရင် Windows က အကြောင်းရင်း နံပါတ် ပေးတယ် — အဲဒါ error code။</b> GetLastError နဲ့ ယူ၊ FormatMessageW နဲ့ စာသားပြောင်းဖတ်လို့ရတယ်။ NT API တွေကတော့ NTSTATUS ဆိုတဲ့ တခြားနံပါတ်စနစ် သုံးတယ်။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>ဆေးရုံက ရောဂါကုဒ် လိုပဲ — နံပါတ်ကြည့်ပြီး ဘာဖြစ်တာလဲ အဘိဓာန်မှာ ရှာရတယ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>ERROR_ACCESS_DENIED (5)</td><td class="plain">အခွင့်မရှိဘူး</td></tr>
+      <tr><td>ERROR_FILE_NOT_FOUND (2)</td><td class="plain">File မတွေ့ဘူး</td></tr>
+      <tr><td>ERROR_INVALID_HANDLE (6)</td><td class="plain">လက်မှတ်နံပါတ် မှားနေတယ်</td></tr>
+      <tr><td>NTSTATUS 0xC0000022</td><td class="plain">NT ဘက်က access denied</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>API ကျရှုံးတိုင်း GetLastError ကို ချက်ချင်း ခေါ် — နောက်� API ခေါ်လိုက်ရင် တန်ဖိုး ပြောင်းသွားနိုင်တယ်။</li>
+    <li>အောင်မြင်ရင် error code က အဓိပ္ပာယ် မရှိဘူး — ကျရှုံးမှ ကြည့်။</li>
+    <li>NTSTATUS က 0 ဆိုရင် အောင်မြင်၊ အနှုတ်ဘက် (0xC...) ဆိုရင် အမှား။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/getlasterror/')}>GetLastError</a> · <a href={url('/api/formatmessagew/')}>FormatMessageW</a></p>
+</Base>

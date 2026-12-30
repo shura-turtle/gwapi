@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Thread ဆိုတာ ဘာလဲ" current="what-is-a-thread">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-thread</div>
+  <h1 class="plain">Thread ဆိုတာ ဘာလဲ</h1>
+  <p><b>Thread ဆိုတာ process အတွင်းက အလုပ်လုပ်နေတဲ့ လိုင်းတစ်ခု။</b> Code ကို တစ်ကြောင်းပြီးတစ်ကြောင်း တကယ် run နေတာက thread။ Process တစ်ခုမှာ thread အနည်းဆုံး တစ်ခု ရှိတယ်၊ အများကြီးလည်း ရှိနိုင်တယ်။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>မီးဖိုချောင်နဲ့ စားဖိုမှူး လိုပဲ — process က မီးဖိုချောင် (နေရာ + ပစ္စည်းတွေ)၊ thread က စားဖိုမှူး (တကယ်လုပ်တဲ့လူ)။ စားဖိုမှူး များရင် ဟင်းအများကြီး တပြိုင်နက် ချက်လို့ရတယ်၊ ဒါပေမဲ့ မီးဖိုတစ်ခုတည်းကို မျှသုံးရလို့ တိုက်မိနိုင်တယ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>Process</td><td class="plain">နေရာ + memory + ပစ္စည်းတွေ</td></tr>
+      <tr><td>Thread</td><td class="plain">တကယ် code run တဲ့လိုင်း</td></tr>
+      <tr><td>TID</td><td class="plain">Thread ရဲ့ နံပါတ်</td></tr>
+      <tr><td>Main thread</td><td class="plain">Process စတဲ့အခါ အရင်ဆုံး ရှိတဲ့ thread</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Thread တွေက process ရဲ့ memory ကို မျှသုံးတယ် — ဒါကြောင့် မြန်တယ်၊ ဒါပေမဲ့ တစ်ပြိုင်နက် ရေးရင် data ပျက်နိုင်တယ် (race condition)။</li>
+    <li>Thread တစ်ခု crash ဖြစ်ရင် process တစ်ခုလုံး ကျတတ်တယ်။</li>
+    <li>UI thread ကို ကြာကြာ block လုပ်ရင် window က Not Responding ဖြစ်တယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/createthread/')}>CreateThread</a> · <a href={url('/api/getcurrentthreadid/')}>GetCurrentThreadId</a> · <a href={url('/api/createprocessw/')}>CreateProcessW</a></p>
+</Base>

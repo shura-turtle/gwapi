@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Callback ဆိုတာ ဘာလဲ" current="what-is-a-callback">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-callback</div>
+  <h1 class="plain">Callback ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>Callback ဆိုတာ “အဖြစ်တစ်ခုဖြစ်ရင် ဒီ function ကို ပြန်ခေါ်ပေးပါ” လို့ ကိုယ့် function လိပ်စာကို သူများကို ပေးထားတာ။</b> ပုံမှန်က ကိုယ်က သူများကို ခေါ်တာ၊ callback က ပြောင်းပြန် — သူများက ကိုယ့်ကို ပြန်ခေါ်တာ။</p>
+  <h2>ဖုန်းနံပါတ် ပေးထားတဲ့ ဥပမာ</h2>
+  <p>ဆိုင်မှာ ပစ္စည်းမှာပြီး “ရောက်ရင် ဒီဖုန်းကို ဆက်ပေးပါ” လို့ နံပါတ်ပေးထားသလိုပဲ။ ကိုယ်က စောင့်မနေဘူး၊ ဆိုင်က အဆင်သင့်ဖြစ်မှ ဆက်တယ်။ Callback လည်း ဒီလိုပဲ — Windows က အဖြစ်ဖြစ်မှ ကိုယ့် function ကို ခေါ်ပေးတယ်။</p>
+  <h2>ဘယ်နေရာတွေမှာ သုံးလဲ</h2>
+  <table><thead><tr><th>နေရာ</th><th>ဘယ်လိုလဲ</th></tr></thead><tbody>
+  <tr><td>Window procedure</td><td class="plain">Click နှိပ်တာ၊ key ရိုက်တာ ဖြစ်ရင် Windows က ကိုယ့် WndProc ကို ခေါ်တယ်</td></tr>
+  <tr><td>EnumWindows</td><td class="plain">Window တစ်ခုတွေ့တိုင်း ကိုယ့် callback ကို ခေါ်ပေးတယ်</td></tr>
+  <tr><td>SetWindowsHookEx</td><td class="plain">Keyboard/mouse အဖြစ်တိုင်း callback ခေါ်တယ်</td></tr>
+  <tr><td>Timer / APC</td><td class="plain">အချိန်ရောက်ရင်၊ ဒါမှမဟုတ် thread အားရင် ခေါ်တယ်</td></tr>
+  </tbody></table>
+  <h2>ပုံစံက ဘယ်လိုလဲ</h2>
+  <pre><code>BOOL CALLBACK MyCallback(HWND hwnd, LPARAM param) {'&#123;'}
+    // window တစ်ခုချင်းစီအတွက် ဒီနေရာ ရောက်လာမယ်
+    return TRUE; // ဆက်ရှာပါ
+&#125;
+EnumWindows(MyCallback, 0); // function နာမည်ပဲ ပေးလိုက်တာ</code></pre>
+  <p><b>CALLBACK</b> ဆိုတာ calling convention — argument တွေကို ဘယ်လိုပို့မလဲ ဆိုတဲ့ သဘောတူညီချက်။ Windows က ခေါ်မှာဖြစ်လို့ ပုံစံ တိတိကျကျ တူရမယ်၊ မတူရင် crash တယ်။</p>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>Callback ထဲမှာ ကြာကြာ အလုပ်မလုပ်နဲ့ — ခေါ်တဲ့သူက စောင့်နေရတယ်၊ window ဆိုရင် ထစ်သွားတယ်။</li>
+  <li>Callback က ဘယ် thread ပေါ်မှာ run မလဲ သိထားရမယ် — တချို့က တခြား thread ကနေ ခေါ်တာ။</li>
+  <li>Function pointer ဆိုတာ function ရဲ့ လိပ်စာကို ကိုင်ထားတဲ့ variable ပဲ။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/enumwindows/')}>EnumWindows</a> · <a href={url('/api/setwindowshookexw/')}>SetWindowsHookExW</a> · <a href={url('/guides/what-is-a-message-queue/')}>Message Queue ဆိုတာ ဘာလဲ</a></p>
+
+</Base>

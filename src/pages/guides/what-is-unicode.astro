@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Unicode / W vs A ဆိုတာ ဘာလဲ" current="what-is-unicode">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-unicode</div>
+  <h1 class="plain">Unicode / W vs A ဆိုတာ ဘာလဲ</h1>
+  <p><b>Unicode ဆိုတာ ကမ္ဘာ့စာလုံးအားလုံးကို နံပါတ်ပေးထားတဲ့ စနစ်။</b> မြန်မာစာလည်း ပါတယ်။ Windows API မှာ W (wide/Unicode) နဲ့ A (ANSI) နှစ်မျိုး ရှိတယ် — W ကို သုံးတာ အမှန်ပဲ။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>စာလုံးတိုင်းမှာ ကိုယ်ပိုင်နံပါတ် ရှိတဲ့ အဘိဓာန် လိုပဲ — A က အင်္ဂလိပ်စာလုံးလောက်ပဲ ပါတဲ့ အဘိဓာန်အဟောင်း၊ W က အကုန်ပါတဲ့ အသစ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>CreateFileW</td><td class="plain">Unicode version — ဒါကို သုံး</td></tr>
+      <tr><td>CreateFileA</td><td class="plain">ANSI version — အဟောင်း၊ မသုံးနဲ့</td></tr>
+      <tr><td>LPWSTR</td><td class="plain">Unicode စာသား လိပ်စာ</td></tr>
+      <tr><td>LPSTR</td><td class="plain">ANSI စာသား လိပ်စာ</td></tr>
+      <tr><td>UTF-16</td><td class="plain">Windows အတွင်း သုံးတဲ့ Unicode ပုံစံ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>မြန်မာစာ ပါရင် A version နဲ့ ပျက်သွားမယ် — W ပဲ သုံး။</li>
+    <li>gwapi မှာ W page ပဲ ရှိတယ်၊ A နဲ့ ရှာရင် W page ကို ရောက်မယ်။</li>
+    <li>စာလုံးတစ်လုံးက W မှာ 2 byte ယူတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/createfilew/')}>CreateFileW</a> · <a href={url('/api/findwindoww/')}>FindWindowW</a></p>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Pointer / Buffer ဆိုတာ ဘာလဲ" current="what-is-a-pointer">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-pointer</div>
+  <h1 class="plain">Pointer / Buffer ဆိုတာ ဘာလဲ</h1>
+  <p><b>Pointer ဆိုတာ memory လိပ်စာ တစ်ခုကို သိမ်းထားတဲ့ တန်ဖိုး။</b> Data ကိုယ်တိုင် မဟုတ်ဘူး — data ရှိတဲ့ နေရာကို ညွှန်ပြတာ။ Buffer ဆိုတာ data ခဏထားဖို့ ကြိုယူထားတဲ့ memory နေရာ။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>အိမ်လိပ်စာ ရေးထားတဲ့ စာရွက် လိုပဲ — စာရွက်က အိမ်မဟုတ်ဘူး၊ လိပ်စာအတိုင်း သွားမှ အိမ်ရောက်မယ်။ Buffer က ပစ္စည်းခဏချထားဖို့ ငှားထားတဲ့ အခန်း။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>LPVOID</td><td class="plain">ဘာအမျိုးအစားမှန်း မသတ်မှတ်ထားတဲ့ လိပ်စာ</td></tr>
+      <tr><td>NULL</td><td class="plain">ဘာကိုမှ မညွှန်ဘူး (0)</td></tr>
+      <tr><td>Buffer size</td><td class="plain">အခန်း အရွယ် — ကျော်ရေးရင် ပျက်မယ်</td></tr>
+      <tr><td>Out parameter</td><td class="plain">API က ပြန်ရေးပေးမယ့် နေရာ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Buffer အရွယ်ထက် ပိုရေးရင် program crash ဖြစ်တယ် (buffer overflow) — အရွယ်ကို အမြဲ ပြောပြရတယ်။</li>
+    <li>NULL pointer ကို ထိရင် crash — သုံးခါနီး စစ်။</li>
+    <li>API အများစုက “buffer နဲ့ အရွယ်” တွဲတောင်းတယ် — ဥပမာ ReadFile။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/readfile/')}>ReadFile</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a></p>
+</Base>

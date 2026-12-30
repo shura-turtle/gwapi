@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="PE File (EXE/DLL) ဆိုတာ ဘာလဲ" current="what-is-pe-file">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-pe-file</div>
+  <h1 class="plain">PE File (EXE/DLL) ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>PE (Portable Executable) ဆိုတာ Windows EXE နဲ့ DLL file တွေရဲ့ ပုံစံ။</b> File ထဲမှာ code ပဲ မဟုတ်ဘူး — ဘယ်လို load လုပ်ရမလဲ၊ ဘာ DLL တွေ လိုလဲ၊ ဘယ်က စရမလဲ ဆိုတဲ့ အချက်အလက်တွေ ပါတယ်။</p>
+  <h2>စာအုပ် ဥပမာ</h2>
+  <p>PE file က စာအုပ်တစ်အုပ်လိုပဲ — အဖုံး (header) မှာ စာအုပ်အကြောင်း၊ မာတိကာ (section table) မှာ အခန်းတွေ ဘယ်မှာရှိလဲ၊ အခန်းတွေထဲမှာ တကယ့် အကြောင်းအရာ။</p>
+  <h2>Section တွေ</h2>
+  <table><thead><tr><th>Section</th><th>ဘာပါလဲ</th></tr></thead><tbody>
+  <tr><td>.text</td><td class="plain">Run မယ့် code (machine instruction တွေ)</td></tr>
+  <tr><td>.data</td><td class="plain">တန်ဖိုးရှိပြီးသား global variable တွေ</td></tr>
+  <tr><td>.rdata</td><td class="plain">မပြောင်းတဲ့ data — စာသားတွေ၊ import table</td></tr>
+  <tr><td>.rsrc</td><td class="plain">Icon, ပုံ၊ dialog ပုံစံတွေ</td></tr>
+  <tr><td>.reloc</td><td class="plain">နေရာပြောင်း load ရင် ပြင်ရမယ့် လိပ်စာစာရင်း</td></tr>
+  </tbody></table>
+  <h2>Import / Export ဆိုတာ</h2>
+  <table><thead><tr><th></th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <tr><td>Import</td><td class="plain">“ငါ့ကို kernel32.dll က CreateFileW လိုတယ်” ဆိုတဲ့ စာရင်း — Windows က load ချိန်မှာ ရှာပြီး ချိတ်ပေးတယ်</td></tr>
+  <tr><td>Export</td><td class="plain">DLL က “ငါ့ဆီမှာ ဒီ function တွေ ရှိတယ်” လို့ ကြေညာထားတာ</td></tr>
+  <tr><td>Entry point</td><td class="plain">Code စ run တဲ့နေရာ — EXE ဆို main ဆီ သွားတဲ့ လမ်းစ</td></tr>
+  </tbody></table>
+  <h2>MZ နဲ့ PE လက်မှတ်</h2>
+  <p>File အစမှာ “MZ” စာလုံးနှစ်လုံး ရှိတယ်။ နောက်မှာ “PE” လက်မှတ်နဲ့ header အစစ်။ Hex editor နဲ့ EXE ဖွင့်ကြည့်ရင် အစမှာ MZ မြင်ရမယ်။</p>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>EXE နဲ့ DLL က ပုံစံတူတူပဲ — DLL က ကိုယ်တိုင် run လို့မရ၊ program က load လုပ်မှ ရတာ။</li>
+  <li>32-bit နဲ့ 64-bit PE က မတူဘူး — 64-bit program က 32-bit DLL load လို့မရဘူး။</li>
+  <li>Import စာရင်းကြည့်ရင် program က ဘာတွေ လုပ်နိုင်လဲ ခန့်မှန်းလို့ရတယ် — reverse engineering ရဲ့ အစ။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/loadlibraryw/')}>LoadLibraryW</a> · <a href={url('/api/getprocaddress/')}>GetProcAddress</a> · <a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> · <a href={url('/guides/what-is-a-dll/')}>DLL ဆိုတာ ဘာလဲ</a></p>
+
+</Base>

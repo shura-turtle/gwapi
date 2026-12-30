@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Service ဆိုတာ ဘာလဲ" current="what-is-a-service">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-service</div>
+  <h1 class="plain">Service ဆိုတာ ဘာလဲ</h1>
+  <p><b>Service ဆိုတာ နောက်ကွယ်မှာ တိတ်တိတ်လေး run နေတဲ့ program။</b> Window မရှိဘူး၊ user login မဝင်ခင်ကတည်းက စနိုင်တယ်။ Antivirus၊ update၊ print spooler တွေက service တွေ။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>ဟိုတယ်က လုံခြုံရေးဝန်ထမ်း လိုပဲ — ဧည့်သည် ရှိရှိ မရှိရှိ အမြဲ duty ရှိတယ်၊ ဧည့်သည်နဲ့ တိုက်ရိုက် မဆက်ဆံဘူး။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>SCM</td><td class="plain">Service တွေကို စီမံတဲ့ Windows အစိတ်အပိုင်း</td></tr>
+      <tr><td>Start type</td><td class="plain">Auto / Manual / Disabled</td></tr>
+      <tr><td>SYSTEM account</td><td class="plain">Service အများစု run တဲ့ အခွင့်အမြင့်ဆုံး account</td></tr>
+      <tr><td>SC_HANDLE</td><td class="plain">Service ရဲ့ လက်မှတ်နံပါတ်</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>OpenSCManagerW နဲ့ SCM ဖွင့်၊ OpenServiceW နဲ့ service တစ်ခုကို ကိုင်တယ်။</li>
+    <li>Service က SYSTEM အခွင့်နဲ့ run တတ်လို့ malware က persistence အတွက် ကြိုက်တယ်။</li>
+    <li>services.msc မှာ စာရင်းအကုန် ကြည့်လို့ရတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/openscmanagerw/')}>OpenSCManagerW</a> · <a href={url('/api/openservicew/')}>OpenServiceW</a></p>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Process ဆိုတာ ဘာလဲ" current="what-is-a-process">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-process</div>
+  <h1 class="plain">Process ဆိုတာ ဘာလဲ</h1>
+  <p><b>Process ဆိုတာ run နေတဲ့ program တစ်ခု။</b> Notepad ဖွင့်ရင် process တစ်ခု ဖြစ်လာတယ်။ နှစ်ခါဖွင့်ရင် process နှစ်ခု — file တစ်ခုတည်းကနေ အသက်ဝင်လာတဲ့ ကိုယ်ပွားတွေ။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>စာအုပ်နဲ့ ဖတ်နေတဲ့လူ လိုပဲ — program file က စာအုပ်၊ process က အဲဒီစာအုပ်ကို ဖွင့်ဖတ်နေတဲ့လူ။ လူနှစ်ယောက် စာအုပ်တစ်အုပ်တည်း ဖတ်လို့ရတယ်၊ တစ်ယောက်ချင်းစီရဲ့ မှတ်စုက သီးသန့်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>Program (.exe)</td><td class="plain">Disk ပေါ်က file၊ မလှုပ်သေးဘူး</td></tr>
+      <tr><td>Process</td><td class="plain">Run နေပြီ၊ memory ကိုယ်ပိုင်ရှိတယ်</td></tr>
+      <tr><td>PID</td><td class="plain">Process ရဲ့ နံပါတ် (ဥပမာ 4820)</td></tr>
+      <tr><td>Handle</td><td class="plain">တခြား process ကို ကိုင်ဖို့ လက်မှတ်</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Process တစ်ခုချင်းစီမှာ ကိုယ်ပိုင် memory ရှိတယ် — တခြား process ရဲ့ memory ကို တိုက်ရိုက် မထိနိုင်ဘူး။ ထိချင်ရင် OpenProcess နဲ့ လက်မှတ်အရင်ယူရတယ်။</li>
+    <li>Process ပိတ်ရင် သူ့ memory၊ handle အကုန် Windows က ရှင်းပေးတယ်။</li>
+    <li>Task Manager မှာ မြင်ရတာတွေက process စာရင်းပဲ။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/createprocessw/')}>CreateProcessW</a> · <a href={url('/api/openprocess/')}>OpenProcess</a> · <a href={url('/api/getcurrentprocessid/')}>GetCurrentProcessId</a> · <a href={url('/api/terminateprocess/')}>TerminateProcess</a></p>
+</Base>

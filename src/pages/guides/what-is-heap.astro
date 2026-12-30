@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Heap ဆိုတာ ဘာလဲ" current="what-is-heap">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-heap</div>
+  <h1 class="plain">Heap ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>Heap ဆိုတာ program က လိုတဲ့အချိန်မှာ လိုသလောက် memory တောင်းသုံးလို့ ရတဲ့ ဂိုဒေါင်ကြီး။</b> Stack လို အလိုအလျောက် မဟုတ်ဘူး — ကိုယ်တောင်း၊ ကိုယ်ပြန်ပေး ရတယ်။</p>
+  <h2>ဂိုဒေါင် ဥပမာ</h2>
+  <p>ဂိုဒေါင်မှာ နေရာငှားသလိုပဲ — “100 byte ပေးပါ” ဆိုရင် နေရာတစ်ခုရဲ့ လိပ်စာ (pointer) ပြန်ပေးတယ်။ သုံးပြီးရင် “ပြန်ပေးပါတယ်” လို့ ပြောရတယ်။ မပြောရင် နေရာက ပိတ်နေတုန်းပဲ။</p>
+  <h2>Stack နဲ့ ဘာကွာလဲ</h2>
+  <table><thead><tr><th></th><th>Stack</th><th>Heap</th></tr></thead><tbody>
+  <tr><td>ဘယ်သူစီမံလဲ</td><td class="plain">အလိုအလျောက် (function ခေါ်/ပြီး)</td><td class="plain">ကိုယ်တိုင် တောင်း/ပြန်ပေး</td></tr>
+  <tr><td>အရွယ်</td><td class="plain">~1 MB၊ သေးတယ်</td><td class="plain">GB ချီ ရနိုင်တယ်</td></tr>
+  <tr><td>အမြန်နှုန်း</td><td class="plain">အရမ်းမြန်တယ်</td><td class="plain">နှေးနည်းရှိတယ်</td></tr>
+  <tr><td>သက်တမ်း</td><td class="plain">Function ပြီးရင် ပျောက်</td><td class="plain">ပြန်မပေးမချင်း ရှိနေတယ်</td></tr>
+  </tbody></table>
+  <h2>ဘယ်လိုတောင်းလဲ</h2>
+  <table><thead><tr><th>နည်း</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <tr><td>malloc / new</td><td class="plain">C/C++ နည်းလမ်း — နောက်ကွယ်မှာ heap ကိုပဲ သုံးတာ</td></tr>
+  <tr><td>HeapAlloc</td><td class="plain">Windows heap ကနေ တိုက်ရိုက်တောင်းတာ</td></tr>
+  <tr><td>VirtualAlloc</td><td class="plain">Heap ကျော်ပြီး Windows ဆီက page လိုက် တောင်းတာ — ကြီးတဲ့နေရာအတွက်</td></tr>
+  </tbody></table>
+  <h2>Memory leak ဆိုတာ</h2>
+  <p>တောင်းထားပြီး ပြန်မပေးတာကို <b>leak</b> လို့ခေါ်တယ်။ နည်းနည်းချင်း leak ဖြစ်နေရင် program ကြာကြာ run လေ memory ကုန်လေ ဖြစ်ပြီး နောက်ဆုံး crash တယ်။</p>
+  <h2>Fragmentation ဆိုတာ</h2>
+  <p>နေရာတွေ တောင်း/ပြန်ပေး များလာရင် ဂိုဒေါင်ထဲမှာ အပေါက်သေးသေးတွေ ပြန့်ကျဲသွားတာ။ စုစုပေါင်း နေရာလွတ် များပေမဲ့ အပိုင်းကြီးတစ်ခု တောင်းရင် မရတော့ဘူး။</p>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>တောင်းတာနဲ့ ပြန်ပေးတာ အတွဲလိုက် ဖြစ်ရမယ် — malloc ဆို free၊ HeapAlloc ဆို HeapFree၊ VirtualAlloc ဆို VirtualFree။</li>
+  <li>ပြန်ပေးပြီးသား နေရာကို ဆက်သုံးရင် (use-after-free) crash ဒါမှမဟုတ် security bug ဖြစ်တယ်။</li>
+  <li>နှစ်ခါ ပြန်ပေးရင် (double free) လည်း crash တယ်။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/heapalloc/')}>HeapAlloc</a> · <a href={url('/api/getprocessheap/')}>GetProcessHeap</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a> · <a href={url('/guides/what-is-stack/')}>Stack ဆိုတာ ဘာလဲ</a></p>
+
+</Base>

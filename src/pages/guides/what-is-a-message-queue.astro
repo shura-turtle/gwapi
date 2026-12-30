@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Message Queue ဆိုတာ ဘာလဲ" current="what-is-a-message-queue">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-message-queue</div>
+  <h1 class="plain">Message Queue ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>Message queue ဆိုတာ window ရှိတဲ့ thread တိုင်းမှာ ရှိတဲ့ စာတိုက်ပုံး။</b> Click နှိပ်တာ၊ key ရိုက်တာ၊ window ရွှေ့တာ — အဖြစ်တိုင်းက message တစ်ခုအဖြစ် ဒီပုံးထဲ ဝင်လာပြီး thread က တစ်ခုချင်း ထုတ်ဖတ်တယ်။</p>
+  <h2>စာတိုက်ပုံး ဥပမာ</h2>
+  <p>စာတွေ ပုံးထဲ တန်းစီဝင်လာတယ်။ ကိုယ်က တစ်စောင်ချင်း ထုတ်၊ ဖတ်၊ လုပ်စရာလုပ်၊ နောက်တစ်စောင် ဆက်ထုတ် — ဒါကို <b>message loop</b> လို့ခေါ်တယ်။ စာမဖတ်ဘဲ ထားရင် ပုံးပြည့်ပြီး program က “Not Responding” ဖြစ်သွားတယ်။</p>
+  <h2>Message loop ပုံစံ</h2>
+  <pre><code>MSG msg;
+while (GetMessageW(&amp;msg, NULL, 0, 0)) {'&#123;'}   // ပုံးက စာထုတ် (မရှိရင် စောင့်)
+    TranslateMessage(&amp;msg);                // key ကို စာလုံးအဖြစ် ပြောင်း
+    DispatchMessageW(&amp;msg);                // သက်ဆိုင်ရာ WndProc ဆီ ပို့
+&#125;</code></pre>
+  <h2>Message ဥပမာတွေ</h2>
+  <table><thead><tr><th>Message</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <tr><td>WM_LBUTTONDOWN</td><td class="plain">Mouse ဘယ်ခလုတ် နှိပ်လိုက်ပြီ</td></tr>
+  <tr><td>WM_KEYDOWN</td><td class="plain">Keyboard ခလုတ် နှိပ်လိုက်ပြီ</td></tr>
+  <tr><td>WM_PAINT</td><td class="plain">Window ကို ပြန်ဆွဲဖို့ လိုပြီ</td></tr>
+  <tr><td>WM_CLOSE</td><td class="plain">Window ပိတ်ဖို့ တောင်းဆိုလာပြီ</td></tr>
+  <tr><td>WM_QUIT</td><td class="plain">Program ရပ်တော့ — loop က ထွက်တယ်</td></tr>
+  <tr><td>WM_TIMER</td><td class="plain">Timer အချိန်ရောက်ပြီ</td></tr>
+  </tbody></table>
+  <h2>PostMessage vs SendMessage</h2>
+  <table><thead><tr><th></th><th>PostMessage</th><th>SendMessage</th></tr></thead><tbody>
+  <tr><td>ဘယ်လိုလဲ</td><td class="plain">ပုံးထဲ ထည့်ပြီး ပြန်လာတယ်</td><td class="plain">တိုက်ရိုက်သွားပြောပြီး အဖြေစောင့်တယ်</td></tr>
+  <tr><td>စောင့်လား</td><td class="plain">မစောင့်ဘူး</td><td class="plain">တစ်ဖက်က လုပ်ပြီးမှ ပြန်လာတယ်</td></tr>
+  </tbody></table>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>Window ဖန်တီးတဲ့ thread ကပဲ အဲ့ window ရဲ့ message တွေ လက်ခံတယ်။</li>
+  <li>Message loop ထဲမှာ ကြာတဲ့ အလုပ်လုပ်ရင် window ထစ်ပြီး Not Responding ဖြစ်တယ် — ကြာတဲ့အလုပ်ကို တခြား thread ပို့ရတယ်။</li>
+  <li>GetMessage က message မရှိရင် စောင့်နေတယ် (CPU မစားဘူး)၊ PeekMessage က မစောင့်ဘဲ ကြည့်ရုံပဲ။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/getmessagew/')}>GetMessageW</a> · <a href={url('/api/dispatchmessagew/')}>DispatchMessageW</a> · <a href={url('/api/postmessagew/')}>PostMessageW</a> · <a href={url('/api/sendmessagew/')}>SendMessageW</a> · <a href={url('/guides/what-is-a-window/')}>Window ဆိုတာ ဘာလဲ</a></p>
+
+</Base>

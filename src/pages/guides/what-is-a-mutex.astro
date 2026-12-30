@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Mutex / Sync ဆိုတာ ဘာလဲ" current="what-is-a-mutex">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-mutex</div>
+  <h1 class="plain">Mutex / Sync ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>Thread တွေ အများကြီး တစ်ပြိုင်တည်း အလုပ်လုပ်ရင် တစ်ယောက်နဲ့တစ်ယောက် ဝင်တိုက်နိုင်တယ်။ Sync ဆိုတာ အလှည့်ကျ လုပ်အောင် စီစဉ်တဲ့ စနစ်။</b></p>
+  <h2>အိမ်သာ သော့ဥပမာ</h2>
+  <p>အိမ်သာတစ်လုံး၊ လူအများကြီး — သော့တစ်ချောင်းပဲ ရှိတယ်။ သော့ရတဲ့သူ ဝင်တယ်၊ ကျန်တဲ့သူ စောင့်တယ်။ ထွက်ရင် သော့ပြန်ပေးတယ်။ <b>Mutex</b> က ဒီသော့ပဲ — တစ်ချိန်မှာ thread တစ်ခုပဲ ကိုင်လို့ရတယ်။</p>
+  <h2>Sync အမျိုးအစားတွေ</h2>
+  <table><thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th><th>ဘယ်မှာသုံးလဲ</th></tr></thead><tbody>
+  <tr><td>Mutex</td><td class="plain">သော့တစ်ချောင်း၊ တစ်ယောက်ပဲ ဝင်</td><td class="plain">Process အချင်းချင်းပါ ရတယ်၊ နာမည်ပေးလို့ရတယ်</td></tr>
+  <tr><td>Critical Section</td><td class="plain">Mutex လိုပဲ ဒါပေမဲ့ process တစ်ခုထဲမှာပဲ</td><td class="plain">မြန်တယ်၊ process တစ်ခုထဲ thread တွေအတွက်</td></tr>
+  <tr><td>Event</td><td class="plain">အလံထောင်ပြတာ — “ပြီးပြီ” လို့ အချက်ပေးတာ</td><td class="plain">တစ်ယောက်က စောင့်၊ တစ်ယောက်က အချက်ပေး</td></tr>
+  <tr><td>Semaphore</td><td class="plain">ထိုင်ခုံ အရေအတွက်နဲ့ — ဥပမာ ၃ ယောက်ထိ ဝင်လို့ရ</td><td class="plain">အရေအတွက် ကန့်သတ်ဖို့</td></tr>
+  </tbody></table>
+  <h2>Race condition ဆိုတာ</h2>
+  <p>Thread နှစ်ခု data တစ်ခုတည်းကို တစ်ပြိုင်တည်း ပြင်ရင် ရလဒ်က ဘယ်သူ အရင်ပြီးလဲပေါ် မူတည်သွားတာ။ ဥပမာ counter++ ကို thread နှစ်ခုက တစ်ပြိုင်တည်း လုပ်ရင် ၂ တိုးရမယ့်အစား ၁ ပဲ တိုးနိုင်တယ်။ ဒါကြောင့် သော့ခတ်ရတာ။</p>
+  <h2>Deadlock ဆိုတာ</h2>
+  <p>နှစ်ယောက်လုံး တစ်ယောက်ကိုတစ်ယောက် စောင့်နေပြီး ဘယ်သူမှ မရွေ့တော့တာ — လမ်းကျဉ်းထဲ ကားနှစ်စီး မျက်နှာချင်းဆိုင် ပိတ်နေသလိုပဲ။ သော့နှစ်ချောင်း ယူရင် အစဉ်တူတူ ယူမှ မဖြစ်တာ။</p>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>သော့ယူပြီးရင် ပြန်ပေးဖို့ မမေ့နဲ့ — မပေးရင် ကျန်တဲ့သူတွေ ထာဝရ စောင့်နေရမယ်။</li>
+  <li>နာမည်ပေးထားတဲ့ mutex ကို program နှစ်ခါ ဖွင့်တာ တားဖို့ သုံးကြတယ် (single instance)။</li>
+  <li>စောင့်တာကို WaitForSingleObject နဲ့ လုပ်တယ် — timeout ထားလို့ရတယ်။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/createmutexw/')}>CreateMutexW</a> · <a href={url('/api/createeventw/')}>CreateEventW</a> · <a href={url('/api/createsemaphorew/')}>CreateSemaphoreW</a> · <a href={url('/guides/what-is-a-thread/')}>Thread ဆိုတာ ဘာလဲ</a></p>
+
+</Base>

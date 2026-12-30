@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Socket ဆိုတာ ဘာလဲ" current="what-is-a-socket">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-socket</div>
+  <h1 class="plain">Socket ဆိုတာ ဘာလဲ</h1>
+  <p><b>Socket ဆိုတာ network ဆက်သွယ်ဖို့ ဖွင့်တဲ့ အပေါက်။</b> တခြား computer နဲ့ data ပို့/လက်ခံဖို့ socket ဖွင့်၊ ချိတ် (connect)၊ ပို့ (send)၊ လက်ခံ (recv) လုပ်ရတယ်။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>ဖုန်းလိုင်း လိုပဲ — socket ဖွင့်တာက ဖုန်းကိုင်တာ၊ connect က နံပါတ်နှိပ်တာ၊ send/recv က စကားပြောတာ၊ closesocket က ချတာ။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>IP address</td><td class="plain">Computer ရဲ့ လိပ်စာ</td></tr>
+      <tr><td>Port</td><td class="plain">ဘယ် program ဆီ သွားမလဲ ဆိုတဲ့ နံပါတ်</td></tr>
+      <tr><td>TCP</td><td class="plain">သေချာရောက်အောင် ပို့တဲ့ နည်းလမ်း</td></tr>
+      <tr><td>UDP</td><td class="plain">မြန်မြန်ပစ်ပို့တဲ့ နည်းလမ်း၊ ရောက်ချင်မှ ရောက်မယ်</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Socket က handle မဟုတ်ဘူး — closesocket နဲ့ ပိတ်ရတယ်။</li>
+    <li>WSAStartup အရင် ခေါ်ရတယ် (Winsock စတင်ဖို့)။</li>
+    <li>Server ဘက်က listen လုပ်ပြီး accept နဲ့ လာချိတ်တာကို လက်ခံတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/socket/')}>socket</a> · <a href={url('/api/connect/')}>connect</a> · <a href={url('/api/send/')}>send</a> · <a href={url('/api/recv/')}>recv</a></p>
+</Base>

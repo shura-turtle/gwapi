@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Token / Privilege ဆိုတာ ဘာလဲ" current="what-is-a-token">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-token</div>
+  <h1 class="plain">Token / Privilege ဆိုတာ ဘာလဲ</h1>
+  <p><b>Token ဆိုတာ process တစ်ခုရဲ့ အထောက်အထား လက်မှတ်။</b> “ဒီ process က ဘယ် user အနေနဲ့ run နေလဲ၊ ဘာအခွင့်တွေ ရှိလဲ” ဆိုတာ token မှာ ပါတယ်။ Privilege ဆိုတာ အထူးအခွင့် တစ်ခုချင်းစီ (ဥပမာ debug လုပ်ခွင့်)။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>ဝန်ထမ်းကတ် လိုပဲ — ကတ်မှာ နာမည်၊ ဌာန၊ ဝင်ခွင့်ရတဲ့ အခန်းတွေ ပါတယ်။ Process က တစ်ခုခု လုပ်ချင်တိုင်း Windows က ကတ်ကို စစ်တယ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>User SID</td><td class="plain">User ရဲ့ အမှတ်အသား နံပါတ်</td></tr>
+      <tr><td>Groups</td><td class="plain">ပါဝင်တဲ့ အုပ်စုတွေ (Administrators စသည်)</td></tr>
+      <tr><td>Privilege</td><td class="plain">SeDebugPrivilege လို အထူးအခွင့်</td></tr>
+      <tr><td>Impersonation</td><td class="plain">တခြား user လို ခဏ ဟန်ဆောင်တာ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>OpenProcessToken နဲ့ process ရဲ့ token ကို ကြည့်လို့ရတယ်။</li>
+    <li>Admin အနေနဲ့ run မှ Administrators အခွင့် အပြည့်ရတာ (UAC) — token နှစ်ဆင့် ရှိတယ်။</li>
+    <li>SeDebugPrivilege ရှိရင် တခြား process တွေကို လွယ်လွယ် ဖွင့်လို့ရတယ် — debugger တွေ လိုတာ။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/openprocesstoken/')}>OpenProcessToken</a> · <a href={url('/api/adjusttokenprivileges/')}>AdjustTokenPrivileges</a> · <a href={url('/api/createprocessasuserw/')}>CreateProcessAsUserW</a></p>
+</Base>

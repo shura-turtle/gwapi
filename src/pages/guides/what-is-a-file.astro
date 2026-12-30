@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="File / Path ဆိုတာ ဘာလဲ" current="what-is-a-file">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-file</div>
+  <h1 class="plain">File / Path ဆိုတာ ဘာလဲ</h1>
+  <p><b>File ဆိုတာ disk ပေါ်မှာ သိမ်းထားတဲ့ data အစု။</b> Path ဆိုတာ အဲဒီ file ကို ရောက်အောင် သွားရမယ့် လမ်းကြောင်း စာသား — ဥပမာ <code>C:\Users\bro\note.txt</code>။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>အိမ်လိပ်စာ လိုပဲ — drive (C:) က မြို့၊ folder တွေက လမ်းတွေ၊ file နာမည်က အိမ်နံပါတ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>Absolute path</td><td class="plain">C:\ ကနေ အပြည့်ရေးတာ</td></tr>
+      <tr><td>Relative path</td><td class="plain">လက်ရှိ folder ကနေ စရေးတာ</td></tr>
+      <tr><td>Extension</td><td class="plain">.txt, .exe လို အမျိုးအစား အမှတ်</td></tr>
+      <tr><td>File handle</td><td class="plain">ဖွင့်ထားတဲ့ဖိုင်ရဲ့ လက်မှတ်</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>CreateFileW က file အသစ်ဆောက်တာရော ရှိပြီးသား ဖွင့်တာရော လုပ်တယ် — နာမည်က ရှုပ်စရာ။</li>
+    <li>ဖတ်ရင် ReadFile၊ ရေးရင် WriteFile၊ ပြီးရင် CloseHandle။</li>
+    <li>Path အရှည်က ပုံမှန် 260 လုံး ကန့်သတ်ချက် ရှိတယ် — \\?\ ရှေ့ဆက်ရင် ကျော်လို့ရတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/createfilew/')}>CreateFileW</a> · <a href={url('/api/readfile/')}>ReadFile</a></p>
+</Base>

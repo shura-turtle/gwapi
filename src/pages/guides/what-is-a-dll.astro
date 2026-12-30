@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="DLL ဆိုတာ ဘာလဲ" current="what-is-a-dll">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-dll</div>
+  <h1 class="plain">DLL ဆိုတာ ဘာလဲ</h1>
+  <p><b>DLL ဆိုတာ code တွေ စုထားတဲ့ library file။</b> Program အများကြီးက မျှသုံးလို့ရတယ်။ Windows API အများစုက DLL တွေထဲမှာ ရှိတယ် — kernel32.dll၊ user32.dll၊ ntdll.dll စသဖြင့်။</p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>စာကြည့်တိုက်က စာအုပ် လိုပဲ — program က ကိုယ်တိုင် အကုန်မရေးဘဲ လိုတဲ့စာအုပ်ကို ငှားဖတ်တယ်။ စာအုပ်တစ်အုပ်ကို လူအများကြီး တပြိုင်နက် ဖတ်လို့ရတယ်။</p>
+
+  <h2>အဓိက အချက်တွေ</h2>
+  <table>
+    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>kernel32.dll</td><td class="plain">File, process, memory API တွေ</td></tr>
+      <tr><td>user32.dll</td><td class="plain">Window, message, UI API တွေ</td></tr>
+      <tr><td>ntdll.dll</td><td class="plain">အနိမ့်ဆုံး NT API တွေ</td></tr>
+      <tr><td>Export</td><td class="plain">DLL က အပြင်ကို ထုတ်ပေးထားတဲ့ function</td></tr>
+      <tr><td>Load</td><td class="plain">DLL ကို process ထဲ တင်တာ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Program စရင် လိုတဲ့ DLL တွေကို Windows က အလိုအလျောက် တင်ပေးတယ်။</li>
+    <li>LoadLibraryW နဲ့ ကိုယ်တိုင်လည်း တင်လို့ရတယ်၊ GetProcAddress နဲ့ function လိပ်စာ ရှာတယ်။</li>
+    <li>DLL injection ဆိုတာ တခြား process ထဲ ကိုယ့် DLL အတင်းတင်တာ — cheat/antivirus တွေ သုံးတဲ့ နည်းလမ်းရဲ့ အခြေခံ။</li>
+  </ul>
+
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/loadlibraryw/')}>LoadLibraryW</a> · <a href={url('/api/getprocaddress/')}>GetProcAddress</a> · <a href={url('/api/createprocessw/')}>CreateProcessW</a></p>
+</Base>

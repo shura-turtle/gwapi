@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Driver / Kernel ဆိုတာ ဘာလဲ" current="what-is-a-driver">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-driver</div>
+  <h1 class="plain">Driver / Kernel ဆိုတာ ဘာလဲ</h1>
+
+  <p><b>Windows မှာ အလွှာနှစ်လွှာ ရှိတယ် — program တွေ run တဲ့ user mode (Ring 3) နဲ့ Windows ကိုယ်တိုင် run တဲ့ kernel mode (Ring 0)။ Driver ဆိုတာ kernel ထဲမှာ run တဲ့ code။</b></p>
+  <h2>အဆောက်အအုံ ဥပမာ</h2>
+  <p>User mode က ဧည့်ခန်းထဲက လူတွေ — ကိုယ့်အခန်းထဲမှာပဲ နေရတယ်၊ တခြားအခန်း ဝင်လို့မရဘူး။ Kernel က အဆောက်အအုံ စီမံသူ — သော့အကုန် ကိုင်ထားတယ်၊ အခန်းတိုင်း ဝင်လို့ရတယ်။ Driver က စီမံသူရဲ့ လက်ထောက် — သူ့လည်း သော့အကုန် ရှိတယ်။</p>
+  <h2>Ring 0 vs Ring 3</h2>
+  <table><thead><tr><th></th><th>User mode (Ring 3)</th><th>Kernel mode (Ring 0)</th></tr></thead><tbody>
+  <tr><td>ဘယ်သူ run လဲ</td><td class="plain">Program တွေ (game, browser)</td><td class="plain">Windows kernel + driver တွေ</td></tr>
+  <tr><td>Memory</td><td class="plain">ကိုယ့် process ထဲပဲ</td><td class="plain">အကုန်လုံး မြင်ရတယ်</td></tr>
+  <tr><td>Hardware</td><td class="plain">တိုက်ရိုက် ထိလို့မရ</td><td class="plain">တိုက်ရိုက် ထိနိုင်တယ်</td></tr>
+  <tr><td>Crash ရင်</td><td class="plain">အဲ့ program ပဲ ပိတ်တယ်</td><td class="plain">Blue screen (BSOD) — စက်တစ်ခုလုံး ကျတယ်</td></tr>
+  </tbody></table>
+  <h2>Syscall ဆိုတာ</h2>
+  <p>Program က file ဖွင့်ချင်ရင် ကိုယ်တိုင် မလုပ်နိုင်ဘူး — kernel ကို တောင်းဆိုရတယ်။ ဒီတောင်းဆိုမှုကို <b>syscall</b> လို့ခေါ်တယ်။ CreateFileW → NtCreateFile → kernel ဆိုပြီး ဆင်းသွားတာ။ Kernel က စစ်ဆေးပြီး ခွင့်ပြုမှ လုပ်ပေးတယ်။</p>
+  <h2>Driver တွေ ဘာလို့လိုလဲ</h2>
+  <ul>
+  <li>Hardware ထိန်းဖို့ — GPU, network card, disk driver တွေ။</li>
+  <li>Antivirus တွေ kernel ထဲကနေ စောင့်ကြည့်ဖို့။</li>
+  <li>Anti-cheat တွေ game ကို ကာကွယ်ဖို့။</li>
+  </ul>
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>Driver မှာ bug ရှိရင် blue screen ဖြစ်တယ် — ဒါကြောင့် driver တွေကို Microsoft လက်မှတ် (signed) လိုတယ်။</li>
+  <li>Program က driver နဲ့ စကားပြောချင်ရင် DeviceIoControl သုံးတယ်။</li>
+  <li>Kernel ထဲ ဝင်နိုင်တဲ့ bug က အန္တရာယ်အကြီးဆုံးပဲ — စက်တစ်ခုလုံး ထိန်းနိုင်သွားတယ်။</li>
+  </ul>
+  <h2>ဆက်စပ် API တွေ</h2>
+  <p><a href={url('/api/deviceiocontrol/')}>DeviceIoControl</a> · <a href={url('/guides/what-is-a-process/')}>Process ဆိုတာ ဘာလဲ</a> · <a href={url('/guides/process-access/')}>Process Access အသေးစိတ်</a></p>
+
+</Base>

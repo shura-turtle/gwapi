@@ -66,6 +66,195 @@ export async function GET() {
     href: url('/guides/aes-encryption/'),
     search: 'aes encrypt decrypt cbc gcm bcrypt key iv nonce tag padding guide',
   });
+  items.push({
+    name: 'Process ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-process/'),
+    search: 'process pid program run beginner guide',
+  });
+  items.push({
+    name: 'Thread ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-thread/'),
+    search: 'thread tid main thread beginner guide',
+  });
+  items.push({
+    name: 'Memory ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-memory/'),
+    search: 'memory virtual ram page address beginner guide',
+  });
+  items.push({
+    name: 'DLL ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-dll/'),
+    search: 'dll library kernel32 user32 ntdll export beginner guide',
+  });
+  items.push({
+    name: 'Window / HWND ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-window/'),
+    search: 'window hwnd message ui beginner guide',
+  });
+  items.push({
+    name: 'Registry ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-registry/'),
+    search: 'registry key value hklm hkcu beginner guide',
+  });
+  items.push({
+    name: 'Service ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-service/'),
+    search: 'service scm system background beginner guide',
+  });
+  items.push({
+    name: 'Token / Privilege ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-token/'),
+    search: 'token privilege sid admin uac beginner guide',
+  });
+  items.push({
+    name: 'Socket ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-socket/'),
+    search: 'socket network tcp udp port winsock beginner guide',
+  });
+  items.push({
+    name: 'File / Path ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-file/'),
+    search: 'file path folder drive beginner guide',
+  });
+  items.push({
+    name: 'Unicode / W vs A ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-unicode/'),
+    search: 'unicode ansi wide utf-16 lpwstr beginner guide',
+  });
+  items.push({
+    name: 'Error Code ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-an-error-code/'),
+    search: 'error code getlasterror ntstatus access denied beginner guide',
+  });
+  items.push({
+    name: 'Pointer / Buffer ဆိုတာ ဘာလဲ (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-pointer/'),
+    search: 'pointer buffer null address lpvoid beginner guide',
+  });
+  items.push({
+    name: 'Stack ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-stack/'),
+    search: 'stack call stack frame return address overflow local variable rsp beginner guide',
+  });
+  items.push({
+    name: 'Heap ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-heap/'),
+    search: 'heap malloc free heapalloc virtualalloc leak fragmentation beginner guide',
+  });
+  items.push({
+    name: 'Callback ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-callback/'),
+    search: 'callback function pointer wndproc enumwindows hook beginner guide',
+  });
+  items.push({
+    name: 'Message Queue ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-message-queue/'),
+    search: 'message queue wm_ getmessage dispatch postmessage sendmessage beginner guide',
+  });
+  items.push({
+    name: 'Mutex / Sync ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-mutex/'),
+    search: 'mutex event semaphore critical section sync deadlock race condition beginner guide',
+  });
+  items.push({
+    name: 'Driver / Kernel ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-a-driver/'),
+    search: 'driver kernel ring0 ring3 syscall user mode bsod beginner guide',
+  });
+  items.push({
+    name: 'PE File ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-pe-file/'),
+    search: 'pe file exe dll section text data import export entry point mz beginner guide',
+  });
+  items.push({
+    name: 'Address / ASLR ဆိုတာ ဘာလဲ',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: [],
+    written: true,
+    href: url('/guides/what-is-an-address/'),
+    search: 'address va rva base aslr offset pointer beginner guide',
+  });
   return new Response(JSON.stringify(items), {
     headers: { 'Content-Type': 'application/json' },
   });
