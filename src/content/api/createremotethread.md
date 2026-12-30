@@ -1,0 +1,72 @@
+---
+name: CreateRemoteThread
+dll: kernel32.dll
+header: processthreadsapi.h
+category: process-thread
+status: documented
+min_windows: Windows XP+
+summary: >-
+  တခြား process ထဲမှာ thread အသစ်တစ်ခု စဖွင့်ပေးတာ။ အဲဒီ thread က ကိုယ်ညွှန်တဲ့
+  address က code ကို run တယ်။ Classic DLL injection ရဲ့ နောက်ဆုံးအဆင့်။
+why_use: >-
+  Target ထဲ ရေးထားတဲ့ code / LoadLibraryW ကို run ဖို့။
+  လိုတဲ့ access: <code>PROCESS_CREATE_THREAD | PROCESS_VM_OPERATION | PROCESS_VM_WRITE</code>။
+related: [OpenProcess, VirtualAllocEx, process-access]
+pitfalls:
+  - "Chain အပြည့်အစုံ: OpenProcess → VirtualAllocEx (နေရာယူ) → WriteProcessMemory (DLL path ရေး) → CreateRemoteThread (LoadLibraryW run) → CloseHandle တွေ။ ဒါက classic DLL injection ပဲ။"
+keywords: [thread, injection, remote thread, dll injection]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+HANDLE CreateRemoteThread(
+  HANDLE                 hProcess,
+  LPSECURITY_ATTRIBUTES  lpThreadAttributes,
+  SIZE_T                 dwStackSize,
+  LPTHREAD_START_ROUTINE lpStartAddress,
+  LPVOID                 lpParameter,
+  DWORD                  dwCreationFlags,
+  LPDWORD                lpThreadId
+);
+```
+
+## Parameter များ
+
+| Parameter | အဓိပ္ပာယ် |
+|---|---|
+| hProcess | ပစ်မှတ် process ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenProcess ကရတာ |
+| lpThreadAttributes | ပုံမှန် NULL |
+| dwStackSize | 0 ဆိုရင် default |
+| lpStartAddress | Thread စမယ့် address — target process ထဲက address ဖြစ်ရတယ်။ DLL injection မှာ LoadLibraryW address |
+| lpParameter | Thread function ကို ပေးမယ့် argument — ဥပမာ DLL path ရေးထားတဲ့ memory address |
+| dwCreationFlags | 0 = ချက်ချင်း run၊ CREATE_SUSPENDED = ရပ်ထားပြီး နောက်မှ ResumeThread |
+| lpThreadId | Thread ID ပြန်ပြောတယ်။ မလိုရင် NULL |
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### dwCreationFlags — thread ဖန်တီးတဲ့ flag များ
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `0` | `0x00000000` | ချက်ချင်း run တယ် |
+| `CREATE_SUSPENDED` | `0x00000004` | ရပ်ထားပြီး စတယ် — ResumeThread မှ run |
+| `STACK_SIZE_PARAM_IS_A_RESERVATION` | `0x00010000` | dwStackSize က reserve အရွယ် (commit မဟုတ်) |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
+| `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
+| `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit — buffer အရွယ်တွေ ဒါနဲ့ပေးတယ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+
+## Return value
+
+အောင်မြင်ရင် thread handle — WaitForSingleObject နဲ့ ပြီးတဲ့ထိ စောင့်လို့ရတယ်။ ကျရင် NULL + GetLastError()။

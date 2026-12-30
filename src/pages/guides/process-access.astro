@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Process Access အသေးစိတ်" current="process-access">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / process-access</div>
+  <h1 class="plain">Process Access အသေးစိတ်</h1>
+  <p>
+    ဒီ guide က <a href={url('/api/openprocess/')}>OpenProcess</a> မှာ တောင်းတဲ့ access rights တွေကို
+    တစ်ခုချင်း ရှင်းပြထားတယ်။ Beginner ဆိုရင် API page တွေမဖတ်ခင် ဒါကိုအရင်ဖတ်။
+  </p>
+
+  <h2>အရင်ဆုံး အခြေခံသုံးခု</h2>
+  <ul>
+    <li><b>Process</b> — run နေတဲ့ program တစ်ခု။ တစ်ခုချင်းစီမှာ PID နံပါတ်ရှိတယ်။</li>
+    <li><b>Handle</b> — process ကို ကိုင်တွယ်ဖို့ Windows ကပေးတဲ့ လက်မှတ်လိုဟာ။ Handle မရှိရင် တခြား process ကို ဘာမှလုပ်လို့မရဘူး။</li>
+    <li><b>Access rights</b> — handle ယူတဲ့အချိန်မှာ “ဘာလုပ်ခွင့်ပေးပါ” လို့ တောင်းရတယ်။ တောင်းထားတဲ့ အခွင့်ထက် ပိုလုပ်လို့မရဘူး။</li>
+  </ul>
+
+  <h2>Access rights တစ်ခုချင်း</h2>
+  <table>
+    <thead><tr><th>Access</th><th>တန်ဖိုး</th><th>ဘာလုပ်ခွင့်ရလဲ</th><th>တွဲသုံးတဲ့ API</th></tr></thead>
+    <tbody>
+      <tr><td>PROCESS_QUERY_INFORMATION</td><td>0x0400</td><td class="plain">Process အချက်အလက် မေးခွင့်</td><td>NtQueryInformationProcess</td></tr>
+      <tr><td>PROCESS_QUERY_LIMITED_INFORMATION</td><td>0x1000</td><td class="plain">အချက်အလက် နည်းနည်းပဲ မေးခွင့်။ Protected process တွေမှာတောင် ရတတ်တယ်</td><td>QueryFullProcessImageNameW</td></tr>
+      <tr><td>PROCESS_VM_READ</td><td>0x0010</td><td class="plain">Memory ဖတ်ခွင့်</td><td>ReadProcessMemory</td></tr>
+      <tr><td>PROCESS_VM_WRITE</td><td>0x0020</td><td class="plain">Memory ရေးခွင့်</td><td>WriteProcessMemory</td></tr>
+      <tr><td>PROCESS_VM_OPERATION</td><td>0x0008</td><td class="plain">Memory နေရာယူ/ပြောင်းခွင့်</td><td>VirtualAllocEx</td></tr>
+      <tr><td>PROCESS_CREATE_THREAD</td><td>0x0002</td><td class="plain">တခြား process ထဲမှာ thread အသစ်ဖွင့်ခွင့် — injection ရဲ့ အဓိက</td><td>CreateRemoteThread</td></tr>
+      <tr><td>PROCESS_TERMINATE</td><td>0x0001</td><td class="plain">Process ကို အတင်းပိတ်ခွင့်</td><td>TerminateProcess</td></tr>
+      <tr><td>PROCESS_DUP_HANDLE</td><td>0x0040</td><td class="plain">တခြား process ရဲ့ handle တွေ ကူးယူခွင့်</td><td>DuplicateHandle</td></tr>
+      <tr><td>PROCESS_ALL_ACCESS</td><td>0x1FFFFF</td><td class="plain">အကုန်တောင်း။ ကျဖို့အများဆုံး၊ မလိုရင် မတောင်းနဲ့</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>ဘာလို့ access denied ဖြစ်လဲ</h2>
+  <ul>
+    <li>ကိုယ့် program ကို admin အနေနဲ့ run မထားဘူး၊ target က admin / SYSTEM process ဖြစ်နေတယ်</li>
+    <li>Target က <b>protected process</b> (ဥပမာ antivirus, lsass) — admin ဖြစ်နေရင်တောင် အပြည့်မရဘူး</li>
+    <li>လိုတာထက် access အများကြီး တောင်းလိုက်တယ်</li>
+  </ul>
+  <div class="note">
+    <b>စည်းကမ်း:</b> လိုတဲ့ access ပဲတောင်း။ ဖတ်ဖို့ပဲလိုရင်
+    <code>PROCESS_VM_READ | PROCESS_QUERY_INFORMATION</code> လောက်ပဲ။ ဒါဆို အောင်မြင်ဖို့ ပိုများတယ်။
+  </div>
+
+  <h2>Chain အစဉ်လိုက် ဖတ်ရန်</h2>
+  <p>
+    <a href={url('/api/openprocess/')}>OpenProcess</a> →
+    <a href={url('/api/ntqueryinformationprocess/')}>NtQueryInformationProcess</a> →
+    <a href={url('/api/readprocessmemory/')}>ReadProcessMemory</a> /
+    <a href={url('/api/writeprocessmemory/')}>WriteProcessMemory</a> →
+    <a href={url('/api/virtualallocex/')}>VirtualAllocEx</a> →
+    <a href={url('/api/createremotethread/')}>CreateRemoteThread</a>
+  </p>
+</Base>

@@ -1,0 +1,75 @@
+---
+name: StartServiceW
+dll: advapi32.dll
+header: winsvc.h
+category: services
+status: documented
+min_windows: Windows XP+
+summary: >-
+  ရပ်နေတဲ့ service တစ်ခုကို စတင်ခိုင်းတာ။ SCM က service program ကို
+  လွှတ်ပေးလိုက်ပြီး ကိုယ့် program က စောင့်မနေဘဲ ဆက်သွားတယ်။
+why_use: >-
+  <b>net start</b> / <b>sc start</b> command တွေရဲ့ နောက်ကွယ်က API။
+  Service ကို program ထဲကနေ စချင်ရင် ဒါသုံးတယ်။
+related: [OpenServiceW, ControlService, QueryServiceStatusEx]
+pitfalls:
+  - "ဒီ API က asynchronous — TRUE ပြန်လာတာနဲ့ service run နေပြီလို့ မဆိုလိုဘူး။ QueryServiceStatusEx နဲ့ SERVICE_RUNNING ဖြစ်တဲ့အထိ စောင့်စစ်ရတယ်။"
+  - "Service အများစုကို စဖို့ admin လိုတယ်။ OpenServiceW မှာ SERVICE_START access တောင်းထားရမယ်။"
+keywords: [service, start service, StartServiceA, service စတင်, net start]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL StartServiceW(
+  SC_HANDLE hService,
+  DWORD     dwNumServiceArgs,
+  LPCWSTR  *lpServiceArgVectors
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hService | SC_HANDLE | OpenServiceW / CreateServiceW က ရတဲ့ လက်မှတ်နံပါတ် (handle) (SERVICE_START ပါရမယ်) |
+| dwNumServiceArgs | DWORD | ServiceMain ကို ပေးမယ့် argument အရေအတွက် |
+| lpServiceArgVectors | LPCWSTR* | အဲဒီ argument တွေရဲ့ array — မပေးရင် `NULL` နဲ့ အရေအတွက် 0 |
+
+## တန်ဖိုးများ
+
+**[Service စဖို့ လိုတဲ့ access, dwStartType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/startservicew/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+
+- **`hService`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateServiceW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
+- **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
+- သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် `TRUE` (စခိုင်းလိုက်ပြီ ဆိုတဲ့အဓိပ္ပာယ်ပဲ၊ run နေပြီလို့ မဟုတ်)၊ ကျရင် `FALSE`။ Run နေပြီးသားဆိုရင် `ERROR_SERVICE_ALREADY_RUNNING` (1056)၊ disabled ဖြစ်နေရင် `ERROR_SERVICE_DISABLED` (1058)။
+
+## Example
+
+```c
+if (!StartServiceW(hSvc, 0, NULL)) {
+    printf("fail: %lu\n", GetLastError());
+    return 1;
+}
+/* ပြီးပြီလို့ မထင်နဲ့ — QueryServiceStatusEx နဲ့
+   SERVICE_RUNNING ဖြစ်တဲ့အထိ စောင့်စစ်ပါ */
+```

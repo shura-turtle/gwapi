@@ -1,0 +1,78 @@
+---
+name: WSAConnect
+dll: ws2_32.dll
+header: winsock2.h
+category: network
+status: documented
+min_windows: Windows XP+
+summary: >-
+  `connect()` ရဲ့ အစွမ်းပိုပါတဲ့ version။ Server ဆီ ချိတ်တဲ့အပြင် ချိတ်နေတုန်း data အနည်းငယ် ပို့/လက်ခံ တာနဲ့ QOS သတ်မှတ်တာပါ လုပ်လို့ရတယ်။
+why_use: >-
+  Caller/callee data ဒါမှမဟုတ် QOS လိုမှ သုံးတယ်။ ပုံမှန် TCP ချိတ်ရုံဆိုရင် `connect()` က ပိုရိုးရှင်းတယ်။
+related: [connect, socket, WSASocketW, WSAGetLastError]
+pitfalls:
+  - "Nonblocking socket မှာ SOCKET_ERROR + WSAEWOULDBLOCK ပြန်တာ ကျတာ မဟုတ်ဘူး — ချိတ်နေဆဲပဲ။ FD_CONNECT ဒါမှမဟုတ် select() နဲ့ ပြီးမပြီး စောင့်။"
+  - "Caller/callee data နဲ့ QOS ကို protocol တော်တော်များများ မပံ့ပိုးဘူး — မလိုရင် NULL ထား။"
+keywords: [wsaconnect, connect, ချိတ်, qos, caller data]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+int WSAAPI WSAConnect(
+  SOCKET                s,
+  const struct sockaddr *name,
+  int                   namelen,
+  LPWSABUF              lpCallerData,
+  LPWSABUF              lpCalleeData,
+  LPQOS                 lpSQOS,
+  LPQOS                 lpGQOS
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| s | SOCKET | မချိတ်ရသေးတဲ့ socket |
+| name | const sockaddr* | ချိတ်မယ့် server ရဲ့ address နဲ့ port |
+| namelen | int | `name` ရဲ့ အရွယ်အစား (byte) |
+| lpCallerData | LPWSABUF | ချိတ်နေတုန်း ပို့ချင်တဲ့ data။ မလိုရင် `NULL` |
+| lpCalleeData | LPWSABUF | တစ်ဖက်က ပြန်ပို့တဲ့ data လက်ခံဖို့။ မလိုရင် `NULL` |
+| lpSQOS | LPQOS | ဒီ connection အတွက် QOS။ မလိုရင် `NULL` |
+| lpGQOS | LPQOS | Socket group အတွက် QOS။ မလိုရင် `NULL` |
+
+## တန်ဖိုးများ
+
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaconnect/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `SOCKET` | Network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle နဲ့ ဆင်ပေမဲ့ handle မဟုတ် — ပိတ်ရင် closesocket သုံးရတယ် |
+| `sockaddr` | Network လိပ်စာ struct — IP + port စုထားတာ |
+| `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
+| `LPWSABUF` | Winsock buffer struct (အရွယ် + လိပ်စာ) ရဲ့ လိပ်စာ — အပိုင်းလိုက် data ပို့/လက်ခံဖို့ |
+| **Struct** | ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ ဥပမာ PROCESS_INFORMATION ထဲမှာ handle နဲ့ PID ပါတယ်။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ် |
+| **Socket** | network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle မဟုတ်၊ closesocket နဲ့ ပိတ်ရတယ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် `0`၊ ကျရင် `SOCKET_ERROR`။ အကြောင်းရင်း `WSAGetLastError()` နဲ့ စစ်။ Nonblocking မှာ `WSAEWOULDBLOCK` ဆိုရင် ချိတ်နေဆဲလို့ မှတ်။
+
+## Example
+
+```c
+struct sockaddr_in addr = {0};
+addr.sin_family = AF_INET;
+addr.sin_port = htons(80);
+inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
+
+if (WSAConnect(s, (struct sockaddr*)&addr, sizeof(addr),
+               NULL, NULL, NULL, NULL) == SOCKET_ERROR) {
+    printf("fail: %d\n", WSAGetLastError());
+}
+```

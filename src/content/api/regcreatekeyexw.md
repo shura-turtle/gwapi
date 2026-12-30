@@ -1,0 +1,74 @@
+---
+name: RegCreateKeyExW
+dll: advapi32.dll
+header: winreg.h
+category: registry
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Registry key အသစ်ဆောက်တာ။ ရှိပြီးသားဆိုရင် ဖွင့်ပေးတယ် — ဆောက်တာရော ဖွင့်တာရော တစ်ခုတည်းနဲ့ ရတယ်။
+why_use: >-
+  Setting သိမ်းဖို့ key ရှိမရှိ မသေချာရင် ဒါကိုသုံး — ရှိရင် ဖွင့်၊ မရှိရင် ဆောက်ပေးတယ်။
+related: [RegOpenKeyExW, RegSetValueExW]
+pitfalls:
+  - "dwDisposition ကို စစ်ရင် အသစ်ဆောက်တာလား (REG_CREATED_NEW_KEY) ရှိပြီးသားလား (REG_OPENED_EXISTING_KEY) သိရတယ်။"
+keywords: [registry, key ဆောက်, create]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+LSTATUS RegCreateKeyExW(
+  HKEY                        hKey,
+  LPCWSTR                     lpSubKey,
+  DWORD                       Reserved,
+  LPWSTR                      lpClass,
+  DWORD                       dwOptions,
+  REGSAM                      samDesired,
+  const LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+  PHKEY                       phkResult,
+  LPDWORD                     lpdwDisposition
+);
+```
+
+## Parameter များ
+
+| Parameter | အဓိပ္ပာယ် |
+|---|---|
+| hKey | အစ key |
+| lpSubKey | ဆောက်မယ့် လမ်းကြောင်း |
+| Reserved | 0 ပဲပေး |
+| lpClass | ပုံမှန် NULL |
+| dwOptions | ပုံမှန် `REG_OPTION_NON_VOLATILE` (restart လုပ်လည်း ကျန်မယ်) |
+| samDesired | `KEY_WRITE` စတဲ့ access |
+| lpSecurityAttributes | ပုံမှန် NULL |
+| phkResult | လက်မှတ်နံပါတ် (handle) ပြန်ထည့်ပေးတယ် |
+| lpdwDisposition | အသစ်လား ရှိပြီးသားလား ပြန်ပြောတယ်။ မလိုရင် NULL |
+
+## တန်ဖိုးများ
+
+**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regcreatekeyexw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `LPWSTR` | Unicode စာသား ထည့်မယ့် buffer ရဲ့ လိပ်စာ။ API က ဒီနေရာမှာ စာသား ရေးပေးတယ် — buffer အရွယ် လောက်အောင် ကြိုပေးရတယ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+
+## Return value
+
+`ERROR_SUCCESS` ဒါမှမဟုတ် error code တိုက်ရိုက်။
+
+## Example
+
+```c
+HKEY h; DWORD disp;
+RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\MyApp", 0, NULL,
+    REG_OPTION_NON_VOLATILE, KEY_WRITE, NULL, &h, &disp);
+```

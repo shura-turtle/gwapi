@@ -1,0 +1,87 @@
+---
+name: CreateFileW
+dll: kernel32.dll
+header: fileapi.h
+category: file-io
+status: documented
+min_windows: Windows XP+
+summary: >-
+  နာမည်က CreateFile ဆိုပေမယ့် ဖိုင်အသစ်လုပ်တာတစ်ခုတည်း မဟုတ်ဘူး။
+  ရှိပြီးသားဖိုင်ဖွင့်တာ၊ folder၊ pipe၊ device တွေကိုပါ “ကိုင်တွယ်ဖို့ လက်မှတ်” လိုမျိုး
+  <b>handle</b> တစ်ခု ယူပေးတဲ့ API ပါ။ Handle ရပြီးမှ ReadFile / WriteFile တို့နဲ့ ဆက်လုပ်လို့ရတယ်။
+why_use: >-
+  Windows မှာ ဖိုင်တစ်ခု ဖတ်ချင်/ရေးချင်ရင် အရင်ဆုံး ဒီ API နဲ့ handle ယူရတယ်။
+  Handle မရှိဘဲ ဖိုင်ကို တိုက်ရိုက်ထိလို့ မရဘူး။
+related: [ReadFile, WriteFile, CloseHandle, NtCreateFile]
+pitfalls:
+  - "ကျရင် NULL မပြန်ဘူး — INVALID_HANDLE_VALUE ပြန်တယ်။ Beginner တွေ အမှားအများဆုံးနေရာ။"
+  - "Handle သုံးပြီးရင် CloseHandle နဲ့ ပိတ်ရတယ်။ မပိတ်ရင် handle leak ဖြစ်ပြီး ဖိုင်ကို တခြား program က ဖွင့်မရတာ ဖြစ်နိုင်တယ်။"
+keywords: [file, ဖိုင်, handle, CreateFileA, open file, ဖိုင်ဖွင့်]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+HANDLE CreateFileW(
+  LPCWSTR               lpFileName,
+  DWORD                 dwDesiredAccess,
+  DWORD                 dwShareMode,
+  LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+  DWORD                 dwCreationDisposition,
+  DWORD                 dwFlagsAndAttributes,
+  HANDLE                hTemplateFile
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| lpFileName | LPCWSTR | ဖွင့်မယ့် ဖိုင်လမ်းကြောင်း။ Unicode စာလုံးနဲ့ ပေးရတယ်။ ဥပမာ `L"C:\\test.txt"` |
+| dwDesiredAccess | DWORD | ဘာလုပ်ချင်လဲ — `GENERIC_READ` ဖတ်မယ်၊ `GENERIC_WRITE` ရေးမယ်၊ နှစ်ခုလုံးဆို `\|` နဲ့တွဲ |
+| dwShareMode | DWORD | ကိုယ်ဖွင့်ထားတုန်း တခြား program ကို ဖွင့်ခွင့်ပေးမလား။ `FILE_SHARE_READ` ဆိုရင် တခြားသူ ဖတ်လို့ရတယ် |
+| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` ပဲပေး။ Security အထူးလိုမှ သုံးတယ် |
+| dwCreationDisposition | DWORD | ဖိုင်ရှိပြီးသားဆို ဘာလုပ်မလဲ — `OPEN_EXISTING` ရှိမှဖွင့်၊ `CREATE_ALWAYS` အသစ်ပြန်လုပ် |
+| dwFlagsAndAttributes | DWORD | ပုံမှန်ဆို `FILE_ATTRIBUTE_NORMAL`။ Async I/O လိုရင် `FILE_FLAG_OVERLAPPED` |
+| hTemplateFile | HANDLE | ပုံမှန်ဆို `NULL` ပဲ |
+
+## တန်ဖိုးများ
+
+**[dwDesiredAccess, dwShareMode, dwCreationDisposition, dwFlagsAndAttributes တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createfilew/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+
+- **`hTemplateFile`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
+- သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် handle ပြန်ရတယ်။ ကျရင် `INVALID_HANDLE_VALUE` ပြန်ရပြီး `GetLastError()` နဲ့ အကြောင်းရင်း စစ်ရတယ်။
+
+## Example
+
+```c
+HANDLE h = CreateFileW(L"C:\\test.txt", GENERIC_READ,
+    FILE_SHARE_READ, NULL, OPEN_EXISTING,
+    FILE_ATTRIBUTE_NORMAL, NULL);
+if (h == INVALID_HANDLE_VALUE) {
+    printf("fail: %lu\n", GetLastError());
+    return 1;
+}
+/* ... ReadFile(h, ...) ... */
+CloseHandle(h);   /* သုံးပြီးရင် ပိတ်ဖို့ မမေ့နဲ့ */
+```

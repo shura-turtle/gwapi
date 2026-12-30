@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const vals = await getCollection('values');
+  return vals.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} current={entry.id}>
+  <p class="crumb"><a href={url(`/api/${entry.id}/`)}>← {entry.data.api}</a></p>
+  <h1 class="plain">{entry.data.api} — တန်ဖိုးများ</h1>
+  <p>ဒီ API မှာ သုံးရတဲ့ constant တန်ဖိုးအကုန်။ နာမည်၊ hex တန်ဖိုး၊ မြန်မာလို အဓိပ္ပာယ်။</p>
+  <Content />
+  <p><a href={url(`/api/${entry.id}/`)}>← {entry.data.api} page ပြန်သွားရန်</a></p>
+</Base>

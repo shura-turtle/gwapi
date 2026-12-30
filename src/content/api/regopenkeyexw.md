@@ -1,0 +1,67 @@
+---
+name: RegOpenKeyExW
+dll: advapi32.dll
+header: winreg.h
+category: registry
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Registry key တစ်ခုကို ဖွင့်ပြီး handle ယူတာ။ Registry ဆိုတာ Windows ရဲ့ setting သိမ်းတဲ့ database ကြီး။
+why_use: >-
+  Program setting တွေ ဖတ်ဖို့/ရေးဖို့ အရင်ဆုံး key ဖွင့်ရတယ်။ ဥပမာ Run key မှာ startup program တွေ စစ်တာ။
+related: [RegQueryValueExW, RegCreateKeyExW, RegCloseKey]
+pitfalls:
+  - "32-bit program က 64-bit registry ကြည့်ချင်ရင် KEY_WOW64_64KEY ထည့်ရတယ် — မထည့်ရင် WOW6432Node အောက်ကို လွှဲခံရတယ်။"
+keywords: [registry, key ဖွင့်, reg]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+LSTATUS RegOpenKeyExW(
+  HKEY    hKey,
+  LPCWSTR lpSubKey,
+  DWORD   ulOptions,
+  REGSAM  samDesired,
+  PHKEY   phkResult
+);
+```
+
+## Parameter များ
+
+| Parameter | အဓိပ္ပာယ် |
+|---|---|
+| hKey | အစ key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER` စသည်၊ ဒါမှမဟုတ် ဖွင့်ထားပြီးသား လက်မှတ်နံပါတ် (handle) |
+| lpSubKey | အောက်က လမ်းကြောင်း — ဥပမာ `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
+| ulOptions | ပုံမှန် 0 |
+| samDesired | ဘာလုပ်ခွင့်တောင်းလဲ — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
+| phkResult | ဖွင့်ရတဲ့ လက်မှတ်နံပါတ် (handle) ကို ဒီထဲ ထည့်ပေးတယ် |
+
+## တန်ဖိုးများ
+
+**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regopenkeyexw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| **Access rights** | လက်မှတ် (handle) ယူတဲ့အချိန်မှာ တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်းရင် အောင်မြင်ဖို့ ပိုများတယ် |
+
+## Return value
+
+အောင်မြင်ရင် `ERROR_SUCCESS` (0)။ ကျရင် error code တိုက်ရိုက်ပြန်တယ် — GetLastError() မဟုတ်ဘူး။ Key မရှိရင် `ERROR_FILE_NOT_FOUND` (2)။
+
+## Example
+
+```c
+HKEY h;
+LSTATUS s = RegOpenKeyExW(HKEY_CURRENT_USER,
+    L"Software\\MyApp", 0, KEY_READ, &h);
+if (s != ERROR_SUCCESS) { printf("fail: %ld\n", s); return 1; }
+/* ... RegQueryValueExW ... */
+RegCloseKey(h);
+```

@@ -1,0 +1,78 @@
+---
+name: CreateFileMappingW
+dll: kernel32.dll
+header: memoryapi.h
+category: file-io
+status: documented
+min_windows: Windows XP+
+summary: >-
+  ဖိုင်ကို memory လို သုံးလို့ရအောင် mapping object ဆောက်တာ။
+  ဒီ object ကို MapViewOfFile နဲ့ တွဲမှ တကယ် data ထိလို့ရတယ်။
+why_use: >-
+  ဖိုင်ကြီးတွေကို ReadFile နဲ့ တစ်ပိုင်းချင်း မဖတ်ဘဲ memory လို
+  တိုက်ရိုက်ထိချင်တဲ့အခါ။ Process အချင်းချင်း data မျှဖို့လည်း သုံးတယ်။
+related: [MapViewOfFile, UnmapViewOfFile, CreateFileW, CloseHandle]
+pitfalls:
+  - "hFile ကို INVALID_HANDLE_VALUE ပေးရင် ဖိုင်မရှိဘဲ RAM ထဲက shared memory ဖြစ်သွားတယ် — process မျှဖို့ အဲလိုသုံးတယ်။"
+  - "နာမည်ပေးထားတဲ့ mapping က နောက်တစ်ခါ ခေါ်ရင် အသစ်မဆောက်ဘဲ ရှိပြီးသား ပြန်ရတယ် — GetLastError() က ERROR_ALREADY_EXISTS (183) ပြန်တတ်တယ်၊ ဒါက ကျတာ မဟုတ်ဘူး။"
+  - "Mapping handle ပိတ်ရုံနဲ့ view မပျောက်ဘူး — UnmapViewOfFile သီးသန့် လုပ်ရတယ်။"
+keywords: [file mapping, mmap, shared memory, CreateFileMappingA]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+HANDLE CreateFileMappingW(
+  HANDLE                hFile,
+  LPSECURITY_ATTRIBUTES lpFileMappingAttributes,
+  DWORD                 flProtect,
+  DWORD                 dwMaximumSizeHigh,
+  DWORD                 dwMaximumSizeLow,
+  LPCWSTR               lpName
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hFile | HANDLE | Map လုပ်မယ့် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ လက်မှတ်နံပါတ် (handle) — CreateFileW ကရတာ။ Shared memory ဆိုရင် `INVALID_HANDLE_VALUE` |
+| lpFileMappingAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် NULL |
+| flProtect | DWORD | `PAGE_READONLY` / `PAGE_READWRITE` — ဖိုင်ကို ဘယ်လို access နဲ့ ဖွင့်ထားလဲနဲ့ ကိုက်ရမယ် |
+| dwMaximumSizeHigh / Low | DWORD | Mapping အရွယ်အစား။ ဖိုင်အရွယ်အတိုင်းဆိုရင် 0 / 0 |
+| lpName | LPCWSTR | နာမည်။ တခြား process က ဒီနာမည်နဲ့ ဖွင့်လို့ရတယ်။ မလိုရင် NULL |
+
+## တန်ဖိုးများ
+
+**[flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createfilemappingw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+
+- **`hFile`** — ဖိုင် ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateFileW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ GENERIC_READ/GENERIC_WRITE အတွင်းပဲ။
+- **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
+- သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် mapping handle၊ ကျရင် `NULL` + `GetLastError()`။
+
+## Example
+
+```c
+HANDLE map = CreateFileMappingW(hFile, NULL,
+    PAGE_READONLY, 0, 0, NULL);
+if (!map) printf("fail: %lu\n", GetLastError());
+```

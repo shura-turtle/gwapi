@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { catalog, catalogBySlug, categoryBySlug } from '../../../data/catalog';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const apis = await getCollection('api');
+  return apis.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const cat = categoryBySlug.get(d.category);
+const statusLabel = { documented: 'Documented', semidocumented: 'Semi-documented', undocumented: 'UNDOCUMENTED' }[d.status];
+
+// Related: API names link to their page if written, else to the API list anchor;
+// guide slugs link to the guide.
+const written = new Set((await getCollection('api')).map((e) => e.id));
+function relatedHref(name: string): string {
+  if (name === 'process-access') return url('/guides/process-access/');
+  if (name === 'what-is-a-handle') return url('/guides/what-is-a-handle/');
+  const slug = name.toLowerCase();
+  if (written.has(slug)) return url(`/api/${slug}/`);
+  if (catalogBySlug.has(slug)) return url(`/api-list/#${slug}`);
+  return url('/api-list/');
+}
+const sibs = catalog.filter((e) => e.category === d.category && written.has(e.slug));
+const idx = sibs.findIndex((e) => e.slug === entry.id);
+const prev = idx > 0 ? sibs[idx - 1] : null;
+const next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
+const toc = headings.filter((h) => h.depth === 2);
+function relatedLabel(name: string): string {
+  if (name === 'process-access') return 'Process Access guide';
+  if (name === 'what-is-a-handle') return 'Handle ဆိုတာ ဘာလဲ (guide)';
+  return name;
+}
+---
+
+<Base title={d.name} current={entry.id} description={d.summary.replace(/<[^>]+>/g, '')}>
+  {toc.length > 1 && (
+    <div class="box toc" slot="rail">
+      <h4>ဒီ page မှာ</h4>
+      {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+      <a href="#related">ဆက်စပ် API</a>
+    </div>
+  )}
+  <div class="crumb">
+    <a href={url('/')}>gwapi</a> / {cat && <a href={url(`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
+  </div>
+  <h1>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span>
+  </h1>
+  <div class="meta">Header: {d.header} · {d.min_windows} · နောက်ဆုံးပြင်: {d.last_updated}</div>
+
+  <p><span set:html={d.summary} /></p>
+  <div class="begin"><b class="t">ဘာလို့သုံးလဲ:</b> <span set:html={d.why_use} /></div>
+  <p class="meta">Handle (လက်မှတ်နံပါတ်) ဆိုတာ ဘာလဲ မသိသေးရင် <a href={url('/guides/what-is-a-handle/')}>ဒီ guide</a> အရင်ဖတ်။</p>
+
+  <Content />
+
+  {d.pitfalls.length > 0 && (
+    <>
+      <h2>မှတ်ချက် / အမှားများတဲ့နေရာ</h2>
+      {d.pitfalls.map((p) => <div class="note">{p}</div>)}
+    </>
+  )}
+
+  {d.related.length > 0 && (
+    <p id="related">
+      ဆက်စပ်: {d.related.map((r, i) => (
+        <>{i > 0 && ' · '}<a href={relatedHref(r)}>{relatedLabel(r)}</a></>
+      ))}
+    </p>
+  )}
+  <nav class="prevnext" aria-label="အရင်/နောက် API">
+    {prev ? <a href={url(`/api/${prev.slug}/`)}>← {prev.name}</a> : <span></span>}
+    {next && <a href={url(`/api/${next.slug}/`)}>{next.name} →</a>}
+  </nav>
+</Base>

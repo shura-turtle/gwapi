@@ -1,0 +1,432 @@
+---
+import { getCollection } from 'astro:content';
+import { categories, catalog } from '../data/catalog';
+import { url } from '../lib/url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  current?: string; // api slug or page key for sidebar highlight
+  description?: string;
+}
+const { title, current = '', description = 'Windows API ကို မြန်မာလို လူလိုရှင်းပြတဲ့ reference — documented + undocumented.' } = Astro.props;
+
+const written = new Set((await getCollection('api')).map((e) => e.id));
+const byCategory = categories.map((cat) => ({
+  cat,
+  entries: catalog.filter((e) => e.category === cat.slug),
+  done: catalog.filter((e) => e.category === cat.slug && written.has(e.slug)).length,
+}));
+const currentCat = catalog.find((e) => e.slug === current)?.category;
+---
+
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — gwapi</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="gwapi" />
+    <meta property="og:title" content={`${title} — gwapi`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(url('/logo.png'), Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">အကြောင်းအရာဆီ ကျော်ရန်</a>
+    {/* Original decoration: segmented canvas dragon (script at end of body)
+        swimming in the background + embers/energy lines in the empty
+        margins beyond the 1440px layout. */}
+    <canvas id="dragon-canvas" aria-hidden="true"></canvas>
+    {['left', 'right'].map((side) => (
+      <div class={`side-decor ${side}`} aria-hidden="true">
+        <span class="energy-line a"></span>
+        <span class="energy-line b"></span>
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span class="ember" style={`--x:${(i * 37 + (side === 'left' ? 11 : 53)) % 90 + 5}%;--d:${7 + (i % 5) * 2.3}s;--delay:${-(i * 1.37)}s;--s:${2 + (i % 3)}px;--drift:${(i % 2 ? 1 : -1) * (8 + (i % 4) * 6)}px`}></span>
+        ))}
+      </div>
+    ))}
+    <header class="top">
+      <svg class="roof" viewBox="0 0 560 54" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <!-- original geometric shrine-roof silhouette, drawn for gwapi -->
+        <circle cx="505" cy="15" r="9" fill="none" stroke="#4cc3ff" stroke-width="1" opacity=".55"/>
+        <g fill="#050508" stroke="#3a3a48" stroke-width="1">
+          <path d="M330 30 L400 12 L470 30 L458 30 L400 18 L342 30 Z"/>
+          <path d="M368 22 L400 14 L432 22 L424 22 L400 17 L376 22 Z"/>
+          <path d="M285 42 L400 20 L515 42 L500 42 L400 27 L300 42 Z"/>
+          <rect x="352" y="42" width="5" height="12"/><rect x="397" y="42" width="6" height="12"/><rect x="443" y="42" width="5" height="12"/>
+          <rect x="345" y="40" width="110" height="3"/>
+        </g>
+        <g stroke="#e5484d" stroke-width="1" opacity=".65">
+          <path d="M330 30 L400 12 L470 30" fill="none"/>
+          <path d="M285 42 L400 20 L515 42" fill="none" opacity=".5"/>
+        </g>
+        <g fill="#4cc3ff" opacity=".7"><circle cx="318" cy="24" r="1.4"/><circle cx="486" cy="34" r="1.2"/><circle cx="452" cy="10" r="1"/></g>
+        <g fill="#e5484d" opacity=".7"><circle cx="352" cy="8" r="1.2"/><circle cx="520" cy="26" r="1.3"/></g>
+      </svg>
+      <button class="navtoggle" id="navtoggle" aria-label="စာရင်း ဖွင့်/ပိတ်" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a href={url('/')}><img src={url('/logo.png')} alt="gwapi logo" /></a>
+      <a class="brand" href={url('/')}>gwapi</a>
+      <div class="searchwrap">
+        <input class="search" id="q" type="search" autocomplete="off"
+          placeholder="" aria-label="API ရှာရန်" />
+        <div class="results" id="results" role="listbox" aria-label="ရှာတွေ့တာ"></div>
+      </div>
+      <nav>
+        <a href={url('/category/process-thread/')}>Win32</a>
+        <a href={url('/category/nt-process-thread/')}>NT</a>
+        <a href={url('/api-list/')}>API စာရင်း</a>
+        <a href={url('/guides/process-access/')}>Guides</a>
+      </nav>
+    </header>
+    <div class="wrap">
+      <aside class="side" id="sidebar" aria-label="API စာရင်း">
+        {byCategory.map(({ cat, entries, done }) => (
+          <details open={cat.slug === currentCat}>
+            <summary>{cat.title} ({done}/{entries.length})</summary>
+            {entries.map((e) => written.has(e.slug) ? (
+              <a href={url(`/api/${e.slug}/`)} class={e.slug === current ? 'on' : ''}>{e.name}</a>
+            ) : (
+              <a href={url(`/category/${cat.slug}/#${e.slug}`)} class="todo">{e.name}</a>
+            ))}
+          </details>
+        ))}
+        <details open>
+          <summary>Guide</summary>
+          <a href={url('/guides/glossary/')} class:list={['guide', { on: current === 'glossary' }]}>စကားလုံးရှင်းပြချက်</a>
+          <a href={url('/guides/what-is-a-handle/')} class:list={['guide', { on: current === 'what-is-a-handle' }]}>Handle ဆိုတာ ဘာလဲ</a>
+          <a href={url('/guides/process-access/')} class:list={['guide', { on: current === 'process-access' }]}>Process Access အသေးစိတ်</a>
+          <a href={url('/guides/aes-encryption/')} class:list={['guide', { on: current === 'aes-encryption' }]}>AES Encrypt လုပ်နည်း</a>
+          <a href={url('/api-list/')} class:list={['guide', { on: current === 'api-list' }]}>API အကုန်စာရင်း</a>
+        </details>
+      </aside>
+      <main id="main" data-pagefind-body>
+        <slot />
+      </main>
+      <aside class="rail">
+        <slot name="rail" />
+        <div class="box">
+          <h4>အခြေအနေ</h4>
+          Catalog: {catalog.length} API<br />
+          ရေးပြီးသား: {written.size}<br />
+          Guide: 3<br />
+          Theme: gwapi original
+        </div>
+      </aside>
+    </div>
+    <footer class="foot">
+      <span>gwapi</span>
+      <span>{written.size}/{catalog.length} written</span>
+    </footer>
+    <script define:vars={{ indexUrl: url('/search-index.json') }}>
+      const input = document.getElementById('q');
+      const box = document.getElementById('results');
+      let index = null, sel = -1;
+      async function load() {
+        if (!index) index = await (await fetch(indexUrl)).json();
+        return index;
+      }
+      function render(items) {
+        sel = items.length ? 0 : -1;
+        box.innerHTML = items.length
+          ? items.map((it, i) =>
+              `<a href="${it.href}" class="${i === sel ? 'sel' : ''}"><span class="rname">${it.name}</span> ` +
+              `<span class="rmeta">${it.dll} · ${it.category}${it.written ? '' : ' · မရေးရသေး'}</span></a>`).join('')
+          : '<div class="none">မတွေ့ဘူး — API နာမည်၊ DLL၊ မြန်မာစကားလုံးနဲ့ ရှာကြည့်</div>';
+        box.classList.add('open');
+      }
+      input.addEventListener('input', async () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { box.classList.remove('open'); return; }
+        const data = await load();
+        const terms = q.split(/\s+/);
+        const hits = data
+          .map((it) => {
+            const hay = it.search;
+            let score = 0;
+            for (const t of terms) {
+              if (it.name.toLowerCase() === t || (it.aliases||[]).some(a=>a.toLowerCase()===t)) score += 100;
+              else if (it.name.toLowerCase().startsWith(t)) score += 50;
+              else if (hay.includes(t)) score += 10;
+              else return null;
+            }
+            return { it, score: score + (it.written ? 5 : 0) };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((x) => x.it);
+        render(hits);
+      });
+      input.addEventListener('keydown', (e) => {
+        const links = [...box.querySelectorAll('a')];
+        if (e.key === 'Enter' && links.length) location.href = links[Math.max(sel, 0)].href;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          sel = Math.min(Math.max(sel + (e.key === 'ArrowDown' ? 1 : -1), 0), links.length - 1);
+          links.forEach((a, i) => a.classList.toggle('sel', i === sel));
+        }
+        if (e.key === 'Escape') box.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select(); }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.searchwrap')) box.classList.remove('open');
+      });
+      // mobile sidebar drawer
+      const tog = document.getElementById('navtoggle');
+      tog.addEventListener('click', () => {
+        const open = document.body.classList.toggle('nav-open');
+        tog.setAttribute('aria-expanded', String(open));
+      });
+      document.getElementById('sidebar').addEventListener('click', (e) => {
+        if (e.target.closest('a')) document.body.classList.remove('nav-open');
+      });
+      // copy button on code blocks
+      document.querySelectorAll('pre').forEach((pre) => {
+        const b = document.createElement('button');
+        b.className = 'copybtn'; b.type = 'button'; b.textContent = 'Copy';
+        b.setAttribute('aria-label', 'code ကူးရန်');
+        b.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(pre.innerText); b.textContent = 'ကူးပြီ'; }
+          catch { b.textContent = 'မရဘူး'; }
+          setTimeout(() => (b.textContent = 'Copy'), 1500);
+        });
+        pre.appendChild(b);
+      });
+    </script>
+    <script>
+      // gwapi original segmented dragons, margin-only.
+      // Technique (learned from the segmented-SVG dragon genre, all art and
+      // code here is our own): ~42 body segments, head follows a vertical
+      // sine path inside one empty side margin, every following segment is
+      // pulled to a fixed distance behind the previous one, tapering to the
+      // tail. One dragon per margin, opposite phases. They never follow
+      // the pointer and never cross the content: the canvas itself is
+      // masked in CSS so anything reaching the inner margin edge fades
+      // out, as if diving behind the page, and reappears in empty space.
+      (() => {
+        const canvas = document.getElementById('dragon-canvas');
+        if (!canvas) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          canvas.remove();
+          return;
+        }
+        const ctx = canvas.getContext('2d');
+        const SEGMENTS = 42;
+        const LAYOUT = 1440; // content column width, matches .wrap max-width
+        let W = 0, H = 0, raf = 0, running = false, last = 0;
+
+        function resize() {
+          const dpr = Math.min(devicePixelRatio || 1, 1.25); // perf cap
+          W = innerWidth; H = innerHeight;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        addEventListener('resize', resize, { passive: true });
+
+        const margin = () => Math.max(0, (W - LAYOUT) / 2);
+        // Shrink the dragon when the margin is narrow.
+        const scaleFor = () => Math.min(1, Math.max(0.34, margin() / 250));
+
+        function makeDragon(side, phase, dir) {
+          return {
+            side, phase, dir,
+            segs: Array.from({ length: SEGMENTS }, () => ({ x: 0, y: 0, a: Math.PI / 2 })),
+            placed: false,
+          };
+        }
+        const dragons = [makeDragon('left', 0, 1), makeDragon('right', Math.PI, -1)];
+
+        const radius = (i) => {
+          const t = i / (SEGMENTS - 1);
+          return 15 * Math.pow(1 - t, 0.62) * (0.72 + 0.28 * Math.sin(Math.min(t * 3, 1) * Math.PI / 2)) + 1.6;
+        };
+
+        function step(d, now, dt) {
+          const m = margin(), s = scaleFor();
+          const cx = d.side === 'left' ? m / 2 : W - m / 2;
+          d.phase += dt * 0.32 * d.dir; // slow vertical swim, ~20s per cycle
+          const ampY = Math.max(60, H / 2 - 110);
+          const ampX = Math.max(0, m / 2 - 62 * s);
+          const head = d.segs[0];
+          const px = head.x, py = head.y;
+          head.x = cx + Math.sin(d.phase * 2.3) * ampX;
+          head.y = H / 2 + Math.sin(d.phase) * ampY;
+          if (!d.placed) {
+            // Start coiled along the path so it does not streak in.
+            for (let i = 1; i < SEGMENTS; i++) {
+              d.segs[i].x = head.x;
+              d.segs[i].y = head.y + i * 13 * s;
+            }
+            d.placed = true;
+          } else if (head.x !== px || head.y !== py) {
+            head.a = Math.atan2(head.y - py, head.x - px);
+          }
+          const spacing = 13 * s;
+          for (let i = 1; i < SEGMENTS; i++) {
+            const p = d.segs[i - 1], seg = d.segs[i];
+            const a = Math.atan2(seg.y - p.y, seg.x - p.x);
+            seg.x = p.x + Math.cos(a) * spacing;
+            seg.y = p.y + Math.sin(a) * spacing;
+            seg.a = a + Math.PI; // facing toward the head
+          }
+        }
+
+        function fin(x, y, a, len, flap, color) {
+          for (const side of [-1, 1]) {
+            const base = a + side * (1.85 + flap * 0.35);
+            const tipX = x + Math.cos(base) * len;
+            const tipY = y + Math.sin(base) * len;
+            const midX = x + Math.cos(a + side * 1.25) * len * 0.55;
+            const midY = y + Math.sin(a + side * 1.25) * len * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(midX, midY, tipX, tipY);
+            ctx.quadraticCurveTo(
+              x + Math.cos(a + Math.PI) * len * 0.42 + Math.cos(a + side * Math.PI / 2) * len * 0.18,
+              y + Math.sin(a + Math.PI) * len * 0.42 + Math.sin(a + side * Math.PI / 2) * len * 0.18,
+              x, y);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(76,195,255,.5)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        function drawDragon(d, now) {
+          const s = scaleFor();
+          const flap = Math.sin(now / 240 + (d.side === 'right' ? 2 : 0));
+          const segs = d.segs;
+          const tail = segs[SEGMENTS - 1];
+          const flick = 1 + Math.sin(now / 90) * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(tail.x, tail.y);
+          ctx.quadraticCurveTo(
+            tail.x - Math.cos(tail.a) * 16 * s,
+            tail.y - Math.sin(tail.a) * 16 * s - 7 * s * flick,
+            tail.x - Math.cos(tail.a) * 34 * s * flick,
+            tail.y - Math.sin(tail.a) * 34 * s * flick);
+          ctx.quadraticCurveTo(
+            tail.x - Math.cos(tail.a) * 16 * s,
+            tail.y - Math.sin(tail.a) * 16 * s + 7 * s * flick,
+            tail.x, tail.y);
+          ctx.fillStyle = 'rgba(229,72,77,.5)';
+          ctx.fill();
+
+          for (let i = SEGMENTS - 1; i >= 1; i--) {
+            const seg = segs[i], r = radius(i) * s, t = i / (SEGMENTS - 1);
+            if (i === 7 || i === 15 || i === 27) {
+              fin(seg.x, seg.y, seg.a, (i === 7 ? 58 : 42) * (1 - t * 0.4) * s, flap,
+                'rgba(38,90,140,.34)');
+            }
+            const back = seg.a - Math.PI / 2 + Math.sin(now / 300 + i * 0.55) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(seg.x + Math.cos(seg.a) * r * 0.7, seg.y + Math.sin(seg.a) * r * 0.7);
+            ctx.lineTo(seg.x + Math.cos(back) * (r + 9 * s * (1 - t)), seg.y + Math.sin(back) * (r + 9 * s * (1 - t)));
+            ctx.lineTo(seg.x - Math.cos(seg.a) * r * 0.7, seg.y - Math.sin(seg.a) * r * 0.7);
+            ctx.closePath();
+            ctx.fillStyle = i % 2 ? 'rgba(229,72,77,.55)' : 'rgba(76,195,255,.45)';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(seg.x, seg.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#16121e';
+            ctx.fill();
+            ctx.strokeStyle = `rgba(${Math.round(229 - 153 * t)},${Math.round(72 + 123 * t)},${Math.round(77 + 178 * t)},.75)`;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(seg.x, seg.y, r * 0.62, seg.a + 0.5, seg.a + Math.PI - 0.5);
+            ctx.strokeStyle = 'rgba(224,170,62,.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          // Head: original angular snout, horns, whiskers, glowing eye.
+          const head = segs[0];
+          ctx.save();
+          ctx.translate(head.x, head.y);
+          ctx.rotate(head.a);
+          ctx.scale(s, s);
+          ctx.shadowColor = 'rgba(229,72,77,.8)';
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.moveTo(30, 0); ctx.lineTo(12, -8); ctx.lineTo(-4, -13);
+          ctx.lineTo(-15, -6); ctx.lineTo(-13, 5); ctx.lineTo(2, 11);
+          ctx.lineTo(16, 7); ctx.closePath();
+          ctx.fillStyle = '#1d1426';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,107,111,.9)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.moveTo(26, 3); ctx.lineTo(8, 10); ctx.lineTo(-8, 9);
+          ctx.strokeStyle = 'rgba(76,195,255,.75)';
+          ctx.stroke();
+          for (const side of [-1, 1]) {
+            ctx.beginPath();
+            ctx.moveTo(-6, side * 8);
+            ctx.quadraticCurveTo(-20, side * 17, -34, side * 13 + flap * 2);
+            ctx.strokeStyle = 'rgba(224,170,62,.9)';
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(24, side * 3);
+            ctx.quadraticCurveTo(38, side * 12, 30, side * 22 + Math.sin(now / 200) * 3);
+            ctx.strokeStyle = 'rgba(76,195,255,.55)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(7, -5, 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = '#8fe3ff';
+          ctx.shadowColor = '#4cc3ff'; ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(24, -2, 1.5 + Math.sin(now / 130) * 0.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ff6b6f';
+          ctx.shadowColor = '#e5484d';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function frame(now) {
+          if (!running) return;
+          const dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+          ctx.clearRect(0, 0, W, H);
+          // No empty margin -> nothing drawn (CSS also hides the canvas).
+          if (margin() >= 56) {
+            for (const d of dragons) { step(d, now, dt); drawDragon(d, now); }
+          }
+          raf = requestAnimationFrame(frame);
+        }
+        function start() {
+          if (running) return;
+          running = true; last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+        function stop() {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop(); else start();
+        });
+        if (!document.hidden) start();
+      })();
+    </script>
+  </body>
+</html>

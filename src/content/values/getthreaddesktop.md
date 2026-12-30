@@ -1,0 +1,21 @@
+---
+title: "GetThreadDesktop တန်ဖိုးများ"
+api: "GetThreadDesktop"
+slug_ref: "getthreaddesktop"
+---
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+## ဆက်စပ် DESKTOP_* access rights (ပြန်ရတဲ့ လက်မှတ်နံပါတ် အကြောင်း နားလည်ဖို့)
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `DESKTOP_READOBJECTS` | `0x0001` | Desktop ပေါ်က object တွေ ဖတ်ခွင့် |
+| `DESKTOP_CREATEWINDOW` | `0x0002` | Window ဖန်တီးခွင့် |
+| `DESKTOP_CREATEMENU` | `0x0004` | Menu ဖန်တီးခွင့် |
+| `DESKTOP_HOOKCONTROL` | `0x0008` | Hook တပ်ခွင့် |
+| `DESKTOP_JOURNALRECORD` | `0x0010` | Journal record hook ခွင့် |
+| `DESKTOP_JOURNALPLAYBACK` | `0x0020` | Journal playback hook ခွင့် |
+| `DESKTOP_ENUMERATE` | `0x0040` | Window တွေ စာရင်းကောက်ခွင့် |
+| `DESKTOP_WRITEOBJECTS` | `0x0080` | Object တွေ ရေးခွင့် |
+| `DESKTOP_SWITCHDESKTOP` | `0x0100` | SwitchDesktop နဲ့ မြင်ရအောင် ပြောင်းခွင့် |

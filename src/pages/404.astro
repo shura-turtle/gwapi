@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="404 မတွေ့ဘူး">
+  <h1 class="plain">404 — ဒီ page မရှိဘူး</h1>
+  <p>API နာမည် မှားနေတာ ဖြစ်နိုင်တယ်။ Ctrl+K နဲ့ ရှာကြည့်၊ ဒါမှမဟုတ် <a href={url('/api-list/')}>API အကုန်စာရင်း</a> ကြည့်။</p>
+  <p><a href={url('/')}>← gwapi home</a></p>
+</Base>

@@ -1,0 +1,87 @@
+---
+name: DeviceIoControl
+dll: kernel32.dll
+header: ioapiset.h
+category: file-io
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Device driver ဆီကို တိုက်ရိုက် အမိန့်ပို့တာ။ ဖိုင်ဖတ်/ရေးနဲ့ မရတဲ့
+  အထူးလုပ်ဆောင်ချက်တွေကို control code နံပါတ်နဲ့ တောင်းရတယ်။
+why_use: >-
+  Disk အချက်အလက်မေးတာ၊ driver နဲ့ စကားပြောတာ၊ volume lock ချတာ။
+  Driver ရေးတဲ့သူနဲ့ သုံးတဲ့သူကြား အဓိက တံခါးပဲ။
+related: [CreateFileW, CloseHandle]
+pitfalls:
+  - "Control code က driver တစ်ခုနဲ့တစ်ခု မတူဘူး — မှားပို့ရင် ERROR_INVALID_FUNCTION (1) ကျတတ်တယ်။"
+  - "Buffer အရွယ်အစား မှားပေးရင် driver က data ဖြတ်ပစ်နိုင်တယ် — bytesReturned ကို စစ်။"
+  - "Admin လိုတဲ့ code တွေ များတယ် — access denied ကျရင် အရင်စစ်။"
+keywords: [ioctl, driver, device, control code]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL DeviceIoControl(
+  HANDLE       hDevice,
+  DWORD        dwIoControlCode,
+  LPVOID       lpInBuffer,
+  DWORD        nInBufferSize,
+  LPVOID       lpOutBuffer,
+  DWORD        nOutBufferSize,
+  LPDWORD      lpBytesReturned,
+  LPOVERLAPPED lpOverlapped
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hDevice | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ device ရဲ့ လက်မှတ်နံပါတ် (handle)။ ဥပမာ `L"\\\\.\\C:"` |
+| dwIoControlCode | DWORD | ဘာလုပ်ခိုင်းမလဲ ဆိုတဲ့ နံပါတ်။ ဥပမာ `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
+| lpInBuffer / nInBufferSize | LPVOID / DWORD | Driver ဆီ ပို့မယ့် data နဲ့ အရွယ်အစား။ မလိုရင် NULL / 0 |
+| lpOutBuffer / nOutBufferSize | LPVOID / DWORD | အဖြေ လက်ခံမယ့် buffer နဲ့ အရွယ်အစား |
+| lpBytesReturned | LPDWORD | တကယ်ပြန်ရတဲ့ byte အရေအတွက် |
+| lpOverlapped | LPOVERLAPPED | Async အတွက်။ ပုံမှန် NULL |
+
+## တန်ဖိုးများ
+
+**[dwIoControlCode ကို ဘယ်လို တည်ဆောက်ထားလဲ, Method, Access, DeviceType, အသုံးများတဲ့ IOCTL / FSCTL code များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/deviceiocontrol/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+
+- **`hDevice`** — device ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateFileW (device လမ်းကြောင်းနဲ့)။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ access အတွင်းပဲ။
+- **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
+- သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
+| `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
+| `LPOVERLAPPED` | Async I/O အတွက် struct ရဲ့ လိပ်စာ — အလုပ်မပြီးသေးဘဲ ပြန်လာပြီး နောက်မှ အကြောင်းကြားတဲ့ ပုံစံ။ ပုံမှန်ဆို `NULL` |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
+| **Buffer** | data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်အစား ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် data ပြတ်တယ်/overflow ဖြစ်တယ် |
+
+## Return value
+
+အောင်မြင်ရင် `TRUE`၊ ကျရင် `FALSE` + `GetLastError()`။
+
+## Example
+
+```c
+HANDLE h = CreateFileW(L"\\\\.\\C:", 0,
+    FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+    OPEN_EXISTING, 0, NULL);
+DISK_GEOMETRY geo; DWORD got = 0;
+BOOL ok = DeviceIoControl(h, IOCTL_DISK_GET_DRIVE_GEOMETRY,
+    NULL, 0, &geo, sizeof(geo), &got, NULL);
+CloseHandle(h);
+```

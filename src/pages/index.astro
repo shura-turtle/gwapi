@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { categories, catalog } from '../data/catalog';
+import { url } from '../lib/url';
+
+const written = new Set((await getCollection('api')).map((e) => e.id));
+---
+
+<Base title="gwapi" current="home">
+  {categories.map((cat) => {
+    const entries = catalog.filter((e) => e.category === cat.slug);
+    const done = entries.filter((e) => written.has(e.slug)).length;
+    return (
+      <>
+        <h2><a href={url(`/category/${cat.slug}/`)}>{cat.title}</a> ({done}/{entries.length})</h2>
+        <table>
+          <thead><tr><th>API</th><th>DLL</th><th>အမျိုးအစား</th><th>အခြေအနေ</th></tr></thead>
+          <tbody>
+            {entries.map((e) => (
+              <tr id={e.slug}>
+                <td>{written.has(e.slug)
+                  ? <a href={url(`/api/${e.slug}/`)}>{e.name}</a>
+                  : <span class="status-todo">{e.name}</span>}</td>
+                <td>{e.dll}</td>
+                <td class="plain">{e.status === 'undocumented'
+                  ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
+                  : e.status}</td>
+                <td class="plain">{written.has(e.slug)
+                  ? <span class="status-done">ရေးပြီးသား</span>
+                  : <span class="status-todo">မရေးရသေး</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+  })}
+
+</Base>

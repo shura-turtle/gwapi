@@ -1,0 +1,73 @@
+---
+name: CheckRemoteDebuggerPresent
+dll: kernel32.dll
+header: debugapi.h
+category: debug
+status: documented
+min_windows: Windows XP+
+summary: >-
+  တခြား process တစ်ခုကို debugger တွဲထားလား စစ်ပေးတာ။
+  IsDebuggerPresent က ကိုယ့်အတွက်ပဲ ရတယ်၊ ဒါက handle ပေးပြီး
+  သူများအတွက်ပါ စစ်လို့ရတယ်။
+why_use: >-
+  ကိုယ် စောင့်ကြည့်နေတဲ့ program ကို တစ်ယောက်ယောက်က debug လုပ်နေလား
+  သိချင်တဲ့အခါ သုံးတယ်။ Anti-debug စစ်ဆေးချက်တွေထဲမှာလည်း ပါတယ်။
+related: [IsDebuggerPresent, OpenProcess, DebugActiveProcess]
+pitfalls:
+  - "အဖြေက return value မဟုတ်ဘူး — pbDebuggerPresent ညွှန်တဲ့ BOOL ထဲမှာ ရတယ်။ Return က API အောင်မြင်/ကျရှုံးပဲ ပြောတာ။ နှစ်ခု ရောမသွားနဲ့။"
+  - "Handle မှာ PROCESS_QUERY_INFORMATION (ဒါမှမဟုတ် PROCESS_QUERY_LIMITED_INFORMATION) အခွင့် လိုတယ်။"
+keywords: [anti-debug, remote debugger, debugger စစ်]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL CheckRemoteDebuggerPresent(
+  HANDLE hProcess,
+  PBOOL  pbDebuggerPresent
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hProcess | HANDLE | စစ်မယ့် process ရဲ့ handle။ ကိုယ့်အတွက်ဆို `GetCurrentProcess()` ပေး |
+| pbDebuggerPresent | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ Debugger ရှိရင် `TRUE` ဖြစ်လာမယ် |
+
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### တန်ဖိုးများ
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `TRUE` | `0x1` | Debugger ရှိနေတယ် |
+| `FALSE` | `0x0` | Debugger မရှိ |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `PBOOL` | `BOOL` တန်ဖိုး ထည့်မယ့်နေရာရဲ့ လိပ်စာ (pointer)။ API က ဒီနေရာမှာ အဖြေ ရေးပေးတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး |
+
+## Return value
+
+API အောင်မြင်ရင် `TRUE` ပြန်ပြီး အဖြေအစစ်က `*pbDebuggerPresent` ထဲမှာ ရတယ်။ ကျရင် `FALSE` + `GetLastError()`။
+
+## Example
+
+```c
+HANDLE h = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, pid);
+if (h) {
+    BOOL debugged = FALSE;
+    if (CheckRemoteDebuggerPresent(h, &debugged))
+        printf("debugger %s\n", debugged ? "ရှိတယ်" : "မရှိဘူး");
+    CloseHandle(h);
+}
+```

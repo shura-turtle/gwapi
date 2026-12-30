@@ -1,0 +1,75 @@
+---
+name: NtQueryInformationProcess
+dll: ntdll.dll
+header: winternl.h (တစ်စိတ်တစ်ပိုင်း)
+category: nt-process-thread
+status: undocumented
+min_windows: NT 3.1+
+summary: >-
+  Process တစ်ခုရဲ့ အတွင်းအချက်အလက်တွေကို မေးတဲ့ API။ Win32 မှာ ဒီလိုတိုက်ရိုက်မေးတဲ့ API
+  မရှိလို့ လူတွေ ဒါကိုသုံးကြတယ်။ ဥပမာ process ရဲ့ PEB address၊ debug လုပ်ခံနေရလား၊
+  image path ဘာလဲ ဆိုတာတွေ သိရတယ်။
+why_use: >-
+  Reverse engineering, malware analysis, anti-debug စစ်တာတွေမှာ အဓိကသုံးတယ်။
+  “ငါ့ကို debugger ချိတ်ထားလား” ဆိုတာ <code>ProcessDebugPort</code> နဲ့ စစ်ကြတယ်။
+related: [OpenProcess, NtQuerySystemInformation]
+pitfalls:
+  - "Undocumented: Microsoft တရားဝင် အာမခံထားတာ မဟုတ်ဘူး။ Info class နံပါတ်နဲ့ struct ပုံစံတွေ Windows version အလိုက် ပြောင်းနိုင်တယ်။ သုံးမယ်ဆိုရင် version စစ်ပြီး သုံးသင့်တယ်။"
+keywords: [undocumented, ntdll, peb, debug, process information, anti-debug]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+NTSTATUS NtQueryInformationProcess(
+  HANDLE           ProcessHandle,
+  PROCESSINFOCLASS ProcessInformationClass,
+  PVOID            ProcessInformation,
+  ULONG            ProcessInformationLength,
+  PULONG           ReturnLength
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| ProcessHandle | HANDLE | မေးချင်တဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `OpenProcess` ကရတာ၊ ဒါမှမဟုတ် ကိုယ့်ကိုယ်ကို ဆိုရင် `(HANDLE)-1` |
+| ProcessInformationClass | PROCESSINFOCLASS | ဘာမေးချင်လဲ ဆိုတဲ့ နံပါတ်။ `0` = basic info, `7` = debug port, `0x1B` = image file name |
+| ProcessInformation | PVOID | အဖြေထည့်ပေးမယ့် buffer။ ကိုယ်က နေရာပေးရတယ် |
+| ProcessInformationLength | ULONG | Buffer အရွယ်အစား (bytes) |
+| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ပြောပေးတယ်။ မလိုရင် `NULL` ပေး |
+
+## တန်ဖိုးများ
+
+**[ProcessInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationprocess/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+
+- **`ProcessHandle`** — process ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenProcess / CreateProcessW (NT ဆို NtOpenProcess)။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ PROCESS_* access အတွင်းပဲ — ဥပမာ ဖတ်ဖို့ PROCESS_VM_READ။
+- **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
+- သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
+| `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
+| `PULONG` | ULONG variable ရဲ့ လိပ်စာ — အဖြေရေးပေးဖို့ |
+| `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ Win32 error code နဲ့ မတူဘူး |
+| **Buffer** | data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်အစား ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် data ပြတ်တယ်/overflow ဖြစ်တယ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value — NTSTATUS
+
+| NTSTATUS | အဓိပ္ပာယ် |
+|---|---|
+| 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ်၊ buffer ထဲမှာ အဖြေရှိတယ် |
+| 0xC0000004 STATUS_INFO_LENGTH_MISMATCH | Buffer သေးတယ်။ ReturnLength ကြည့်ပြီး အကြီးနဲ့ ပြန်ခေါ် |
+| 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
+| 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process ဖြစ်နိုင်တယ် |

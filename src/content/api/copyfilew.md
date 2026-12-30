@@ -1,0 +1,68 @@
+---
+name: CopyFileW
+dll: kernel32.dll
+header: winbase.h
+category: file-io
+status: documented
+min_windows: Windows XP+
+summary: >-
+  ဖိုင်တစ်ဖိုင်ကို နောက်တစ်နေရာမှာ အတိအကျ မိတ္တူကူးတာ။ မူရင်းဖိုင် ဒီအတိုင်းကျန်တယ်။
+why_use: >-
+  Backup လုပ်တာ၊ ဖိုင်ပွားတာ။ MoveFileExW က ရွှေ့တာ၊ ဒါက ကူးတာ — အဲဒါကွာတယ်။
+related: [MoveFileExW, DeleteFileW, CreateFileW]
+pitfalls:
+  - "bFailIfExists ကို TRUE ပေးထားပြီး ဖိုင်ရှိပြီးသားဆို ERROR_FILE_EXISTS (80) နဲ့ ကျတယ်။ အစားထိုးချင်ရင် FALSE ပေး။"
+  - "Folder ကူးလို့မရဘူး — ဖိုင်တစ်ခုချင်းပဲ။ Folder ဆိုရင် အထဲကဖိုင်တွေ တစ်ခုချင်း ကူးရတယ်။"
+  - "ဖိုင်ကြီးရင် ပြီးတဲ့ထိ စောင့်နေရတယ် — progress ပြချင်ရင် CopyFileExW သုံး။"
+keywords: [copy, ကူး, backup, CopyFileA]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL CopyFileW(
+  LPCWSTR lpExistingFileName,
+  LPCWSTR lpNewFileName,
+  BOOL    bFailIfExists
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| lpExistingFileName | LPCWSTR | မူရင်းဖိုင် လမ်းကြောင်း |
+| lpNewFileName | LPCWSTR | မိတ္တူသွားမယ့် လမ်းကြောင်း |
+| bFailIfExists | BOOL | `TRUE` ဆိုရင် ဖိုင်ရှိပြီးသားမှာ မကူးဘူး (ကျမယ်)။ `FALSE` ဆိုရင် အစားထိုးကူးတယ် |
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### Parameter တန်ဖိုးများ
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `bFailIfExists = TRUE` | `0x1` | ရှိပြီးသားဆို ကျ |
+| `bFailIfExists = FALSE` | `0x0` | ရှိပြီးသားကို အစားထိုး |
+| `ERROR_FILE_EXISTS` | `0x50 (80)` | bFailIfExists TRUE နဲ့ ဖိုင်ရှိရင် ဒီ error |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
+
+## Return value
+
+အောင်မြင်ရင် `TRUE`၊ ကျရင် `FALSE` + `GetLastError()`။
+
+## Example
+
+```c
+if (!CopyFileW(L"C:\\data\\save.dat", L"C:\\data\\save.bak", FALSE)) {
+    printf("fail: %lu\n", GetLastError());
+}
+```

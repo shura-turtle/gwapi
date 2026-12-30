@@ -1,0 +1,59 @@
+---
+name: AddDllDirectory
+dll: kernel32.dll
+header: libloaderapi.h
+category: dll-loader
+status: documented
+min_windows: Windows 8+
+summary: >-
+  DLL ရှာဖို့ folder တစ်ခုကို စာရင်းထဲ ထပ်ထည့်ပေးတာ။ Folder အများကြီး ထည့်လို့ရပြီး တစ်ခုချင်း ပြန်ဖယ်လို့လည်း ရတယ်။
+why_use: >-
+  ကိုယ့် DLL တွေကို subfolder ထဲ ခွဲထားတဲ့အခါ (ဥပမာ plugins\\၊ libs\\) LoadLibraryW က အဲဒီ folder ထဲမှာပါ ရှာအောင် လုပ်ဖို့။ SetDllDirectoryW ထက် လုံခြုံပြီး ထိန်းရလွယ်တယ်။
+related: [SetDllDirectoryW, LoadLibraryExW, LoadLibraryW, FreeLibrary]
+pitfalls:
+  - "ဒီ folder တွေကို တကယ်ရှာဖို့ LoadLibraryExW မှာ LOAD_LIBRARY_SEARCH_USER_DIRS (သို့) DEFAULT_DIRS flag ပေးရတယ်၊ ဒါမှမဟုတ် SetDefaultDllDirectories နဲ့ အရင် သတ်မှတ်ရတယ်။ ဒါချည်း ခေါ်ထားရုံနဲ့ ပုံမှန် LoadLibraryW က ရှာချင်မှ ရှာမယ်။"
+  - "ပြန်ရတဲ့ cookie ကို သိမ်းထား — RemoveDllDirectory(cookie) နဲ့ ဖယ်ဖို့ လိုတယ်။ Cookie က handle မဟုတ်ဘူး၊ CloseHandle မခေါ်နဲ့။"
+  - "Relative path မပေးနဲ့၊ full path ပေး။ လက်ရှိ folder ပြောင်းသွားရင် လမ်းကြောင်း လွဲသွားမယ်။"
+keywords: [DLL directory, plugin folder, RemoveDllDirectory, SetDefaultDllDirectories]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+DLL_DIRECTORY_COOKIE AddDllDirectory(
+  PCWSTR NewDirectory
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| NewDirectory | PCWSTR | ထပ်ထည့်မယ့် folder ရဲ့ full path |
+
+## တန်ဖိုးများ
+
+**[DLL ရှာတဲ့နေရာ flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adddlldirectory/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `DLL_DIRECTORY_COOKIE` | ထည့်လိုက်တဲ့ folder ကို ပြန်ဖယ်ဖို့ သုံးတဲ့ မှတ်သားနံပါတ်။ Handle မဟုတ် |
+| `PCWSTR` | Unicode စာသားရဲ့ လိပ်စာ (LPCWSTR နဲ့ အတူတူပဲ) |
+
+## Return value
+
+အောင်မြင်ရင် cookie ပြန်ရတယ်။ ကျရင် `NULL` + `GetLastError()`။
+
+## Example
+
+```c
+DLL_DIRECTORY_COOKIE c = AddDllDirectory(L"C:\\MyApp\\libs");
+if (!c) { printf("fail: %lu\n", GetLastError()); return 1; }
+HMODULE h = LoadLibraryExW(L"mylib.dll", NULL,
+    LOAD_LIBRARY_SEARCH_USER_DIRS | LOAD_LIBRARY_SEARCH_SYSTEM32);
+/* သုံးပြီး RemoveDllDirectory(c); */
+```

@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const groups: [string, [string, string][]][] = [
+  ['အခြေခံ အယူအဆတွေ', [
+    ['Handle (လက်မှတ်နံပါတ်)', 'Windows ကပေးတဲ့ နံပါတ်လက်မှတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစား ရောသုံးလို့ မရဘူး။ အသေးစိတ် Handle guide ဖတ်'],
+    ['Pointer (လိပ်စာ)', 'Memory ထဲက နေရာလိပ်စာ။ Data ကိုယ်တိုင်မဟုတ်၊ data ရှိတဲ့နေရာ။ အိမ်လိပ်စာစာရွက်လိုပဲ'],
+    ['Buffer', 'Data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် ပြတ်တယ်/overflow ဖြစ်တယ်'],
+    ['Struct', 'ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ်'],
+    ['Callback', 'ကိုယ်ရေးထားတဲ့ function ကို Windows က အချိန်တန်ရင် ပြန်ခေါ်ပေးတာ'],
+    ['Flags', 'ရွေးချယ်စရာတွေကို bit တစ်ခုချင်းနဲ့ ဖွင့်/ပိတ် သတ်မှတ်တာ။ | (OR) နဲ့ ပေါင်းပေးရတယ်'],
+    ['Access rights', 'Handle ယူတဲ့အချိန် တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်း'],
+    ['NULL', 'ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0'],
+    ['PID / TID', 'Process ID / Thread ID — program/thread တစ်ခုချင်းစီရဲ့ နံပါတ်'],
+    ['Socket', 'Network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle မဟုတ်၊ closesocket နဲ့ ပိတ်ရတယ်'],
+    ['Token', 'User ရဲ့ အထောက်အထား + အခွင့်အရေး စုထားတဲ့ဟာ'],
+    ['Registry key', 'Registry (Windows ဆက်တင်သိုလှောင်ရာ) ထဲက folder လိုဟာ၊ အထဲမှာ value တွေ ရှိတယ်'],
+    ['Section', 'Memory အပိုင်း မျှသုံးဖို့ ပစ္စည်း — ဖိုင်ကို memory လို map လုပ်တာ ဒါနဲ့'],
+    ['APC', 'Thread ရဲ့ အလုပ်တန်းစီထဲ function ထည့်ပေးတာ။ Alertable wait ရောက်မှ run တယ်'],
+    ['Context', 'Thread ရဲ့ CPU register တန်ဖိုးတွေ အကုန်စုထားတာ'],
+    ['Process / Thread', 'Process = run နေတဲ့ program တစ်ခု။ Thread = program အတွင်းက အလုပ်လိုင်း — process တစ်ခုမှာ thread အများကြီး ရှိနိုင်တယ်'],
+    ['DLL', 'Dynamic Link Library — program အများကြီး မျှသုံးတဲ့ code စုထားတဲ့ ဖိုင် (kernel32.dll စသည်)'],
+    ['Unicode / ANSI (W / A)', 'W = Unicode စာသား (တစ်လုံး 2 byte)၊ A = ASCII (1 byte)။ အသစ်ရေးရင် W ပဲ သုံး'],
+  ]],
+  ['ကိန်းအမျိုးအစားတွေ', [
+    ['DWORD / ULONG / UINT', '32-bit အပေါင်းကိန်း (0 – 4,294,967,295)'],
+    ['BOOL', 'TRUE (0 မဟုတ်) = အောင်မြင်၊ FALSE (0) = ကျရှုံး'],
+    ['SIZE_T', 'Memory အရွယ်ကိန်း — 64-bit Windows မှာ 64-bit'],
+    ['LARGE_INTEGER', '64-bit ကိန်း — ဖိုင်အရွယ်၊ အချိန် စသည်'],
+    ['NTSTATUS', 'NT API အခြေအနေကုဒ်။ 0 = အောင်မြင်၊ အနှုတ် = error'],
+    ['ACCESS_MASK', 'တောင်းတဲ့ လုပ်ခွင့် bit တွေ စုထားတဲ့ ကိန်း'],
+  ]],
+  ['စာသားနဲ့ လိပ်စာအမျိုးအစားတွေ', [
+    ['LPCWSTR', 'Unicode စာသား လိပ်စာ၊ API က ဖတ်ပဲဖတ်တယ်။ အဆုံး \\0 နဲ့ ပိတ်ထားရတယ်'],
+    ['LPWSTR', 'Unicode စာသား ထည့်မယ့် buffer လိပ်စာ — အရွယ်လောက်အောင် ကြိုပေး'],
+    ['LPCSTR / LPSTR', 'ASCII စာသား လိပ်စာ (ဖတ်ဖို့ / ရေးဖို့)'],
+    ['LPVOID / PVOID', 'ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ — data buffer ပေးတဲ့နေရာ'],
+    ['LPDWORD / PULONG / PSIZE_T', 'ကိန်း variable ရဲ့ လိပ်စာ — API က အဖြေ ရေးပေးဖို့'],
+    ['PHANDLE', 'Handle နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (OUT)'],
+  ]],
+  ['Handle အမျိုးအစားတွေ — ရောသုံးလို့ မရဘူး', [
+    ['HANDLE', 'အထွေထွေ လက်မှတ်နံပါတ် — ဖိုင်/process/thread/mutex/event စသည်။ ဘယ်အမျိုးအစားလဲ ဆိုတာ page တိုင်းမှာ ရေးထားတယ်'],
+    ['HWND', 'Window ရဲ့ လက်မှတ်နံပါတ်'],
+    ['HMODULE / HINSTANCE', 'Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ်'],
+    ['HKEY', 'Registry key ရဲ့ လက်မှတ်နံပါတ် — RegCloseKey နဲ့ ပိတ်'],
+    ['SC_HANDLE', 'Service ရဲ့ လက်မှတ်နံပါတ် — CloseServiceHandle နဲ့ ပိတ်'],
+    ['HINTERNET', 'WinINet/WinHTTP session/connection/request လက်မှတ်နံပါတ်'],
+    ['SOCKET', 'Network နံပါတ် — handle မဟုတ်၊ closesocket နဲ့ ပိတ်'],
+    ['BCRYPT_*_HANDLE', 'BCrypt algorithm/key/hash လက်မှတ်နံပါတ်'],
+  ]],
+  ['Struct လိပ်စာတွေ', [
+    ['LPSECURITY_ATTRIBUTES', 'Security + handle ဆက်ပေးမလား သတ်မှတ်ချက်။ ပုံမှန် NULL'],
+    ['LPOVERLAPPED', 'Async I/O struct — အလုပ်မပြီးသေးဘဲ ပြန်လာတဲ့ ပုံစံ။ ပုံမှန် NULL'],
+    ['POBJECT_ATTRIBUTES', 'NT API မှာ နာမည်နဲ့ attribute စုပေးတဲ့ struct'],
+    ['PIO_STATUS_BLOCK', 'NT I/O အခြေအနေနဲ့ byte အရေအတွက် ပြန်ရေးပေးတဲ့ struct'],
+    ['LPFILETIME', 'အချိန် struct — 1601 ကနေ 100-nanosecond အရေအတွက်'],
+  ]],
+];
+---
+
+<Base title="စကားလုံးရှင်းပြချက် (Glossary)" current="glossary"
+  description="Windows API စကားလုံးတွေ — handle, pointer, buffer, DWORD, LPWSTR စတာတွေကို မြန်မာလို ရှင်းပြချက်။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / glossary</div>
+  <h1 class="plain">စကားလုံးရှင်းပြချက်</h1>
+  <p>
+    API page ဖတ်ရင်း မသိတဲ့ စကားလုံး တွေ့ရင် ဒီမှာ လာကြည့်။
+    Page တိုင်းမှာလည်း အဲဒီ page မှာ သုံးထားတဲ့ စကားလုံးတွေကို အောက်မှာ ရှင်းပြထားတယ်။
+  </p>
+  {groups.map(([title, terms]) => (
+    <>
+      <h2>{title}</h2>
+      <table>
+        <thead><tr><th>စကားလုံး</th><th>မြန်မာလို ရှင်းပြချက်</th></tr></thead>
+        <tbody>
+          {terms.map(([term, expl]) => (
+            <tr><td>{term}</td><td class="plain">{expl}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+  <p>
+    Handle ကို အသေးစိတ် သိချင်ရင် <a href={url('/guides/what-is-a-handle/')}>Handle ဆိုတာ ဘာလဲ</a> guide ဖတ်။
+  </p>
+</Base>

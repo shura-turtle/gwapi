@@ -1,0 +1,66 @@
+---
+name: ConnectNamedPipe
+dll: kernel32.dll
+header: namedpipeapi.h
+category: pipe-ipc
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Server ဘက်က client လာချိတ်တဲ့အထိ စောင့်ပေးတာ။ Client ချိတ်ပြီးမှ
+  pipe ပေါ်မှာ ReadFile / WriteFile လုပ်လို့ရတယ်။
+why_use: >-
+  CreateNamedPipeW က pipe ဆောက်ရုံပဲ။ တကယ် စကားစပြောဖို့ client
+  ရောက်လာတဲ့အထိ ဒီ API နဲ့ စောင့်ရတယ်။ Client တစ်ယောက် ပြီးသွားရင်
+  DisconnectNamedPipe လုပ်ပြီး နောက်တစ်ယောက် ပြန်စောင့်တယ်။
+related: [CreateNamedPipeW, DisconnectNamedPipe, ReadFile, WriteFile]
+pitfalls:
+  - "Client က ကိုယ်မစောင့်ခင် အရင် ချိတ်ပြီးသားဆိုရင် FALSE ပြန်ပြီး GetLastError က ERROR_PIPE_CONNECTED (535) ဖြစ်တယ် — ဒါက ကျရှုံးတာ မဟုတ်ဘူး၊ ချိတ်ပြီးသားလို့ ဆိုလိုတာ။ ဒီကိစ္စကို success လို သဘောထားရတယ်။"
+  - "lpOverlapped NULL ပေးရင် client မလာမချင်း ဒီနေရာမှာ ရပ်စောင့်နေတယ်။ တခြားအလုပ် လုပ်ချင်ရင် overlapped (async) သုံး။"
+keywords: [named pipe, client စောင့်, ERROR_PIPE_CONNECTED]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL ConnectNamedPipe(
+  HANDLE       hNamedPipe,
+  LPOVERLAPPED lpOverlapped
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
+| lpOverlapped | LPOVERLAPPED | Async စောင့်ချင်ရင် `OVERLAPPED` struct လိပ်စာ၊ ရပ်စောင့်ချင်ရင် `NULL` |
+
+
+## တန်ဖိုးများ
+
+**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/connectnamedpipe/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `LPOVERLAPPED` | Async I/O အတွက် struct ရဲ့ လိပ်စာ။ “မစောင့်ဘဲ နောက်မှ အကြောင်းကြား” လို့ ပြောတဲ့ နည်း |
+| **Async** | အလုပ် စထားပြီး မပြီးသေးခင် တခြားအလုပ် ဆက်လုပ်တာ |
+| `BOOL` | မှန်/မှား တန်ဖိုး |
+
+## Return value
+
+ချိတ်ပြီးရင် `TRUE`။ `FALSE` ဆိုရင် `GetLastError()` စစ် — `ERROR_PIPE_CONNECTED` (535) ဆိုရင် client အရင် ချိတ်ပြီးသား၊ ဆက်လုပ်လို့ရတယ်။
+
+## Example
+
+```c
+BOOL ok = ConnectNamedPipe(hPipe, NULL);
+if (!ok && GetLastError() != ERROR_PIPE_CONNECTED) {
+    printf("connect fail: %lu\n", GetLastError());
+    return 1;
+}
+/* client ချိတ်ပြီးပြီ — ReadFile(hPipe, ...) စလို့ရပြီ */
+```

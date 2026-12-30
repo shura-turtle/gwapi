@@ -1,0 +1,71 @@
+---
+name: CreateToolhelp32Snapshot
+dll: kernel32.dll
+header: tlhelp32.h
+category: system-info
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Process/thread/module စာရင်းရဲ့ ဓာတ်ပုံ (snapshot) တစ်ပုံ ရိုက်ပေးတာ။
+  အဲဒီ snapshot ကို Process32FirstW/NextW၊ Module32FirstW/NextW တို့နဲ့
+  တစ်ခုချင်း လျှောက်ဖတ်ရတယ်။
+why_use: >-
+  Run နေတဲ့ process အားလုံး စာရင်းယူဖို့ အလွယ်ဆုံးနည်း။
+  နာမည်နဲ့ PID ရှာတဲ့ tool တွေ ဒါကို သုံးတယ်။
+related: [Process32FirstW, Process32NextW, Module32FirstW, Module32NextW, EnumProcesses]
+pitfalls:
+  - "Snapshot က ရိုက်တဲ့အချိန် တစ်ချက်စာပဲ။ ဖတ်နေတုန်း process အသစ်ပေါ်တာ၊ သေတာတွေ snapshot ထဲ မပါဘူး/ပါနေနိုင်တယ်။"
+  - "ကျရင် NULL မဟုတ်ဘဲ INVALID_HANDLE_VALUE ပြန်တယ်။ စစ်တဲ့အခါ မမှားနဲ့။"
+  - "Module snapshot (TH32CS_SNAPMODULE) က process တစ်ခုတည်းအတွက်ပဲ၊ th32ProcessID မှာ အဲဒီ PID ထည့်ရတယ်။ 64-bit ကနေ 32-bit process ကြည့်ရင် TH32CS_SNAPMODULE32 ပါ တွဲထည့်။ ERROR_BAD_LENGTH (24) ကျရင် ထပ်ခေါ်ကြည့်။"
+  - "သုံးပြီးရင် CloseHandle() နဲ့ ပိတ်။"
+keywords: [toolhelp, snapshot, process စာရင်း, th32cs]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+HANDLE CreateToolhelp32Snapshot(
+  DWORD dwFlags,
+  DWORD th32ProcessID
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| dwFlags | DWORD | ဘာစာရင်း ရိုက်မလဲ။ `TH32CS_SNAPPROCESS` = process အားလုံး၊ `TH32CS_SNAPMODULE` = module တွေ၊ `TH32CS_SNAPTHREAD` = thread တွေ။ `\|` နဲ့ တွဲလို့ရတယ် |
+| th32ProcessID | DWORD | Module/heap snapshot အတွက် target PID။ Process snapshot ဆိုရင် `0` ထည့် (လျစ်လျူရှုတယ်)၊ module မှာ `0` ဆိုရင် ကိုယ့် process |
+
+## တန်ဖိုးများ
+
+**[dwFlags (TH32CS_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createtoolhelp32snapshot/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| **PID** | Process ID၊ run နေတဲ့ program တစ်ခုချင်းစီရဲ့ နံပါတ်။ Task Manager မှာ မြင်ရတယ် |
+
+## Return value
+
+အောင်မြင်ရင် snapshot handle။ ကျရင် `INVALID_HANDLE_VALUE` + `GetLastError()`။
+
+## Example
+
+```c
+HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+if (snap == INVALID_HANDLE_VALUE) return 1;
+
+PROCESSENTRY32W pe;
+pe.dwSize = sizeof(pe);
+if (Process32FirstW(snap, &pe)) {
+    do {
+        wprintf(L"%5lu  %s\n", pe.th32ProcessID, pe.szExeFile);
+    } while (Process32NextW(snap, &pe));
+}
+CloseHandle(snap);
+```

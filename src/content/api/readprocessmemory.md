@@ -1,0 +1,83 @@
+---
+name: ReadProcessMemory
+dll: kernel32.dll
+header: memoryapi.h
+category: memory
+status: documented
+min_windows: Windows XP+
+summary: >-
+  တခြား process ရဲ့ memory ထဲက data ကို ကိုယ့် buffer ထဲ ကူးဖတ်တာ။
+  Pointer ကို တိုက်ရိုက်ဖတ်လို့မရဘူး — တခြား process ရဲ့ address က ကိုယ့် process ထဲမှာ
+  အဓိပ္ပာယ်မရှိလို့ ဒီ API ကြားခံနဲ့ ဖတ်ရတယ်။
+why_use: >-
+  Debugger, cheat, memory scanner တွေ target process ထဲက တန်ဖိုးတွေ ဖတ်ဖို့။
+  လိုတဲ့ access: <code>PROCESS_VM_READ</code> (+ ပုံမှန် <code>PROCESS_QUERY_INFORMATION</code>)။
+related: [WriteProcessMemory, OpenProcess, process-access]
+pitfalls:
+  - "Address က target process ရဲ့ virtual address ဖြစ်ရတယ်။ Module base + offset ပုံစံနဲ့ တွက်ကြတာ များတယ်။"
+  - "တစ်စိတ်တစ်ပိုင်းပဲ ဖတ်ရရင်လည်း FALSE ပြန်တတ်လို့ bytesRead ကို စစ်သင့်တယ်။"
+keywords: [memory, ဖတ်, read memory, scanner]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL ReadProcessMemory(
+  HANDLE  hProcess,
+  LPCVOID lpBaseAddress,
+  LPVOID  lpBuffer,
+  SIZE_T  nSize,
+  SIZE_T  *lpNumberOfBytesRead
+);
+```
+
+## Parameter များ
+
+| Parameter | အဓိပ္ပာယ် |
+|---|---|
+| hProcess | OpenProcess ကရတဲ့ လက်မှတ်နံပါတ် (handle) |
+| lpBaseAddress | ပစ်မှတ် process ရဲ့ လက်မှတ်နံပါတ် (handle) — NtOpenProcess / OpenProcess ကရတာ ထဲက ဖတ်ချင်တဲ့ address |
+| lpBuffer | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
+| nSize | ဘယ်နှစ် byte ဖတ်မလဲ |
+| lpNumberOfBytesRead | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ မလိုရင် NULL |
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### လိုတဲ့ access / ဆက်စပ် တန်ဖိုးများ
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `PROCESS_VM_READ` | `0x0010` | ReadProcessMemory အတွက် လိုတဲ့ access |
+| `PROCESS_VM_WRITE` | `0x0020` | WriteProcessMemory အတွက် လိုတဲ့ access |
+| `PROCESS_VM_OPERATION` | `0x0008` | Memory ပြင်ဆင်ခွင့် |
+| `ERROR_PARTIAL_COPY` | `0x12B (299)` | တစ်စိတ်တစ်ပိုင်းပဲ ကူးရတယ် |
+| `ERROR_IO_PENDING` | `0x3E5 (997)` | Async I/O လုပ်နေတုန်း (overlapped) |
+| `ERROR_HANDLE_EOF` | `0x26 (38)` | ဖိုင်အဆုံး ရောက်ပြီ |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
+| `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
+| `LPCVOID` | ဖတ်ဖို့ပဲ ပေးတဲ့ data buffer ရဲ့ လိပ်စာ။ API က မပြောင်းဘူး |
+| `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit — buffer အရွယ်တွေ ဒါနဲ့ပေးတယ် |
+| `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
+| **Buffer** | data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်အစား ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် data ပြတ်တယ်/overflow ဖြစ်တယ် |
+
+## Return value
+
+အောင်မြင်ရင် TRUE။ ကျရင် FALSE + GetLastError()။ အများဆုံးကျ: address မှားတာ (ERROR_INVALID_ADDRESS 487)၊ access မလောက်တာ (5)။
+
+## Example
+
+```c
+int value = 0; SIZE_T got = 0;
+BOOL ok = ReadProcessMemory(h, (LPCVOID)0x00400000,
+    &value, sizeof(value), &got);
+if (!ok) printf("fail: %lu\n", GetLastError());
+```

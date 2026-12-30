@@ -1,0 +1,93 @@
+---
+name: DuplicateToken
+dll: advapi32.dll
+header: securitybaseapi.h
+category: security-token
+status: documented
+min_windows: Windows XP+
+summary: >-
+  ရှိပြီးသား token ကို ပွားပြီး impersonation token အသစ် တစ်ခုလုပ်တာ။
+  ပွားတဲ့အခါ impersonation အဆင့် (ဘယ်လောက် ယုံကြည်ခွင့်ပေးမလဲ) ကို
+  ရွေးပေးရတယ်။
+why_use: >-
+  Thread ကို တခြား user အဖြစ် ခဏ run စေချင်တဲ့အခါ (ImpersonateLoggedOnUser /
+  SetThreadToken) သုံးဖို့ token ပွားယူတာ။ Primary token လိုချင်ရင်တော့
+  DuplicateTokenEx သုံးရတယ် — ဒီ API က impersonation token ပဲ ထုတ်ပေးတယ်။
+related: [DuplicateTokenEx, ImpersonateLoggedOnUser, SetThreadToken]
+pitfalls:
+  - "ဒီ API က impersonation token ပဲ ထုတ်တယ်။ CreateProcessAsUserW အတွက် primary token လိုရင် DuplicateTokenEx သုံး။"
+  - "မူလ token handle မှာ TOKEN_DUPLICATE access ပါရမယ်။"
+  - "ပွားရလာတဲ့ token handle ကို သုံးပြီးရင် CloseHandle လုပ်ရတယ်။"
+  - "SecurityIdentification အဆင့်နဲ့ ပွားထားတဲ့ token ကို impersonate လုပ်လို့ မရဘူး — ဘယ်သူလဲ သိရုံပဲ ရတယ်။"
+keywords: [duplicate token, impersonation level, token ပွား, DuplicateToken]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL DuplicateToken(
+  HANDLE                       ExistingTokenHandle,
+  SECURITY_IMPERSONATION_LEVEL ImpersonationLevel,
+  PHANDLE                      DuplicateTokenHandle
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| ExistingTokenHandle | HANDLE | ပွားမယ့် မူလ token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_DUPLICATE` access လိုတယ် |
+| ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | ပွားလာမယ့် token ရဲ့ ယုံကြည်ခွင့် အဆင့် — အောက်က enum table ကြည့် |
+| DuplicateTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ လက်မှတ်နံပါတ် ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### SECURITY_IMPERSONATION_LEVEL enum အကုန်
+
+Impersonation ဆိုတာ တခြား user အဖြစ် ခဏ ဟန်ဆောင်ပြီး run တာ။ အဆင့်မြင့်လေ ဟန်ဆောင်သူက ပိုလုပ်ခွင့်ရလေ။
+
+| တန်ဖိုးနာမည် | နံပါတ် | မြန်မာလိုအဓိပ္ပာယ် |
+|---|---|---|
+| `SecurityAnonymous` | 0 | ဘယ်သူလဲတောင် မသိရ။ အနိမ့်ဆုံး အဆင့် |
+| `SecurityIdentification` | 1 | ဘယ်သူလဲ သိခွင့်ရတယ် (နာမည်/group စစ်လို့ရတယ်) ဒါပေမယ့် သူ့အဖြစ် run လို့ မရဘူး |
+| `SecurityImpersonation` | 2 | ဒီစက်ပေါ်မှာပဲ သူ့အဖြစ် run လို့ရတယ်။ ပုံမှန် သုံးတဲ့အဆင့် |
+| `SecurityDelegation` | 3 | တခြားစက် (network) အထိပါ သူ့အဖြစ် ဆက်သွားလို့ရတယ်။ အမြင့်ဆုံး၊ အန္တရာယ်အများဆုံး အဆင့် |
+
+မူလ token ရဲ့ အဆင့်ထက် ပိုမြင့်အောင် ပွားလို့ မရဘူး — နိမ့်အောင်ပဲ လျှော့လို့ရတယ်။
+
+### မူလ token မှာ လိုတဲ့ access
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+|---|---|---|
+| `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားယူခွင့် |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ ရတဲ့နေရာ: OpenProcessToken / OpenThreadToken / LogonUserW။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `PHANDLE` | Handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ။ `HANDLE hNew;` ကြေညာပြီး `&hNew` ပေးရတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
+| **Impersonation token** | Thread က ခဏယူဝတ်တဲ့ တခြားသူရဲ့ အထောက်အထား။ Process ရဲ့ ကိုယ်ပိုင် primary token နဲ့ မတူဘူး |
+| **Enum** | နာမည်ပေးထားတဲ့ နံပါတ်စာရင်း။ နံပါတ်အစား နာမည်နဲ့ ရေးလို့ရအောင် လုပ်ထားတာ |
+
+## Return value
+
+အောင်မြင်ရင် `TRUE` နဲ့ DuplicateTokenHandle မှာ token အသစ် ရတယ်။ ကျရင် `FALSE` — အများဆုံးက `TOKEN_DUPLICATE` access မပါတာ (`ERROR_ACCESS_DENIED` 5)။
+
+## Example
+
+```c
+HANDLE hImp = NULL;
+if (!DuplicateToken(hToken, SecurityImpersonation, &hImp)) {
+    printf("fail: %lu\n", GetLastError());
+    return 1;
+}
+ImpersonateLoggedOnUser(hImp);
+/* ... အဲဒီ user အဖြစ် အလုပ်လုပ် ... */
+RevertToSelf();
+CloseHandle(hImp);
+```

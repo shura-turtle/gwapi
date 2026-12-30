@@ -1,0 +1,73 @@
+---
+name: CreateMutexW
+dll: kernel32.dll
+header: synchapi.h
+category: synchronization
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Mutex ဆိုတာ သော့တစ်လုံးလိုပဲ — thread တစ်ခု (ဒါမှမဟုတ် process တစ်ခု) က
+  ကိုင်ထားရင် ကျန်တဲ့သူတွေ စောင့်ရတယ်။ ဒီ API က အဲဒီ mutex object ကို
+  အသစ်ဖန်တီးတာ။ နာမည်ပေးထားရင် တခြား process တွေနဲ့ပါ သော့ကို မျှသုံးလို့ရတယ်။
+why_use: >-
+  Program ကို နှစ်ခု တစ်ပြိုင်တည်း မ run စေချင်တဲ့အခါ (single-instance app)
+  အသုံးအများဆုံးပဲ။ နာမည်တူ mutex ရှိပြီးသားဆိုရင် ကိုယ့်အရင် တစ်ယောက်
+  run နေပြီလို့ သိနိုင်တယ်။ Shared file / shared data ကို process အချင်းချင်း
+  မတိုက်မိအောင် ကာကွယ်ဖို့လည်း သုံးတယ်။
+related: [OpenMutexW, ReleaseMutex, WaitForSingleObject, CreateEventW]
+pitfalls:
+  - "နာမည်တူ mutex ရှိပြီးသားဆိုရင် handle ပြန်ရပေမယ့် GetLastError() က ERROR_ALREADY_EXISTS (183) ပြတယ်။ Handle ရတိုင်း အသစ်ဖန်တီးလိုက်တာ မဟုတ်ဘူး။"
+  - "bInitialOwner = TRUE ဆိုရင် ဖန်တီးတဲ့ thread က သော့ကို တန်းပိုင်သွားတယ်။ ReleaseMutex နဲ့ ပြန်လွှတ်ဖို့ မမေ့နဲ့။"
+  - "Mutex ကိုင်ထားတဲ့ thread က မလွှတ်ဘဲ သေသွားရင် စောင့်နေတဲ့သူက WAIT_ABANDONED ရတယ်။ Data က ပျက်နေနိုင်လို့ သတိထားစစ်ရတယ်။"
+keywords: [mutex, synchronization, single instance, lock, သော့, ERROR_ALREADY_EXISTS]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+HANDLE CreateMutexW(
+  LPSECURITY_ATTRIBUTES lpMutexAttributes,
+  BOOL                  bInitialOwner,
+  LPCWSTR               lpName
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| lpMutexAttributes | LPSECURITY_ATTRIBUTES | Security နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးတာ သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
+| bInitialOwner | BOOL | `TRUE` ဆိုရင် ဖန်တီးတဲ့ thread က mutex ကို တန်းပိုင်တယ်။ `FALSE` ဆိုရင် ဘယ်သူမှ မပိုင်သေးဘူး |
+| lpName | LPCWSTR | Mutex နာမည်။ Process အချင်းချင်း မျှသုံးချင်ရင် နာမည်ပေးရတယ်၊ ကိုယ့် process ထဲပဲဆိုရင် `NULL`။ `Global\` ရှေ့ဆက်ရင် session အားလုံးက မြင်ရတယ် |
+
+## တန်ဖိုးများ
+
+**[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createmutexw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် handle၊ ကျရင် `NULL` (GetLastError() စစ်)။ အထူးသတိထားရမှာက နာမည်တူ mutex ရှိပြီးသားဆိုရင်လည်း handle ပြန်ရတယ်၊ ဒါပေမယ့် GetLastError() က `ERROR_ALREADY_EXISTS` (183) ပြတယ်။ ဒါကြောင့် handle ရပြီးရင် GetLastError() ကိုပါ ချက်ချင်း စစ်ရတယ်။
+
+## Example
+
+```c
+HANDLE h = CreateMutexW(NULL, FALSE, L"MyApp_SingleInstance");
+if (!h) { printf("fail: %lu\n", GetLastError()); return 1; }
+if (GetLastError() == ERROR_ALREADY_EXISTS) {
+    printf("program က run နေပြီးသား\n");
+    return 0;
+}
+/* ... အဓိက အလုပ် ... */
+CloseHandle(h);
+```

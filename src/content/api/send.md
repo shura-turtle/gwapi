@@ -1,0 +1,67 @@
+---
+name: send
+dll: ws2_32.dll
+header: winsock2.h
+category: network
+status: documented
+min_windows: Windows XP+
+summary: >-
+  ချိတ်ထားတဲ့ socket ကနေ data ပို့တာ။ TCP မှာ data က stream အနေနဲ့ သွားတယ် — ပို့လိုက်တဲ့ အပိုင်းအတိုင်း တစ်ဖက်က ပြန်ရမယ်လို့ အာမမခံဘူး။
+why_use: >-
+  Client/server နှစ်ဖက်လုံး data ပို့ဖို့ သုံးတယ်။
+related: [recv, connect, accept]
+pitfalls:
+  - "Send က တောင်းသလောက် အကုန်ပို့မယ်လို့ အာမမခံဘူး — partial send ဖြစ်တတ်တယ်။ Return တန်ဖိုးကြည့်ပြီး ကျန်တာ loop နဲ့ ပြန်ပို့ရတယ်။"
+  - "တစ်ဖက်က ပိတ်သွားရင် WSAECONNRESET (10054) ကျတတ်တယ်။"
+keywords: [send, ပို့, tcp, partial send]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+int send(
+  SOCKET     s,
+  const char *buf,
+  int        len,
+  int        flags
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| s | SOCKET | ချိတ်ထားတဲ့ socket |
+| buf | const char* | ပို့မယ့် data |
+| len | int | Byte အရေအတွက် |
+| flags | int | ပုံမှန် `0` |
+
+## တန်ဖိုးများ
+
+**[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/send/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `SOCKET` | Network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle နဲ့ ဆင်ပေမဲ့ handle မဟုတ် — ပိတ်ရင် closesocket သုံးရတယ် |
+| `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
+| **Flags** | ရွေးချယ်စရာတွေကို bit တစ်ခုချင်းနဲ့ ဖွင့်/ပိတ် သတ်မှတ်တာ။ `|` (OR) နဲ့ ပေါင်းပေးရတယ်၊ ဥပမာ `GENERIC_READ | GENERIC_WRITE` |
+| **Socket** | network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle မဟုတ်၊ closesocket နဲ့ ပိတ်ရတယ် |
+
+## Return value
+
+တကယ်ပို့ရတဲ့ byte အရေအတွက်။ ကျရင် `SOCKET_ERROR` + `WSAGetLastError()`။ **အရေးကြီး:** တောင်းတာထက် နည်းပြီး ပြန်လာတတ်တယ် (partial send)။
+
+## Example — အကုန်ပို့အောင် loop လုပ်
+
+```c
+int sent = 0;
+while (sent < len) {
+    int n = send(s, buf + sent, len - sent, 0);
+    if (n == SOCKET_ERROR) { /* WSAGetLastError စစ် */ break; }
+    sent += n;
+}
+```
+

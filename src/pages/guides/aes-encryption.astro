@@ -1,0 +1,260 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const cbcCode = `#include <windows.h>
+#include <bcrypt.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(lib, "bcrypt.lib")
+
+int main(void) {
+    BCRYPT_ALG_HANDLE hAlg = NULL;
+    BCRYPT_KEY_HANDLE hKey = NULL;
+    BYTE key[32];                 /* AES-256 key — တကယ်ဆို လျှို့ဝှက်သိမ်း */
+    BYTE iv[16];                  /* IV — ကျပန်းထုတ်၊ ciphertext နဲ့ တွဲသိမ်း */
+    BYTE ivWork[16];
+    const char *msg = "hello gwapi, this is secret";
+    DWORD cbObj = 0, cbData = 0, cbCipher = 0, cbDone = 0, cbPlain = 0;
+    PUCHAR pbObj = NULL, pbCipher = NULL, pbPlain = NULL;
+    NTSTATUS st;
+
+    /* key နဲ့ IV ကို ကျပန်းထုတ် (ကိုယ်တိုင် မှန်းမထည့်နဲ့) */
+    BCryptGenRandom(NULL, key, sizeof(key), BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+    BCryptGenRandom(NULL, iv, sizeof(iv), BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+
+    /* 1) AES ဖွင့် + CBC mode သတ်မှတ် (key မဆောက်ခင်) */
+    BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0);
+    BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE,
+        (PUCHAR)BCRYPT_CHAIN_MODE_CBC, sizeof(BCRYPT_CHAIN_MODE_CBC), 0);
+
+    /* 2) key object buffer အရွယ်မေးပြီး key ဆောက် */
+    BCryptGetProperty(hAlg, BCRYPT_OBJECT_LENGTH,
+        (PUCHAR)&cbObj, sizeof(cbObj), &cbData, 0);
+    pbObj = (PUCHAR)malloc(cbObj);
+    st = BCryptGenerateSymmetricKey(hAlg, &hKey, pbObj, cbObj,
+                                    key, sizeof(key), 0);
+    if (!BCRYPT_SUCCESS(st)) return 1;
+
+    /* 3) encrypt — IV ကို copy ပေးရတယ် (API က ပြင်ပစ်လို့) */
+    memcpy(ivWork, iv, sizeof(iv));
+    BCryptEncrypt(hKey, (PUCHAR)msg, (ULONG)strlen(msg), NULL,
+                  ivWork, sizeof(ivWork), NULL, 0, &cbCipher,
+                  BCRYPT_BLOCK_PADDING);
+    pbCipher = (PUCHAR)malloc(cbCipher);
+    memcpy(ivWork, iv, sizeof(iv));
+    st = BCryptEncrypt(hKey, (PUCHAR)msg, (ULONG)strlen(msg), NULL,
+                       ivWork, sizeof(ivWork), pbCipher, cbCipher,
+                       &cbDone, BCRYPT_BLOCK_PADDING);
+    printf("cipher %lu bytes (plain %zu + padding)\\n", cbDone, strlen(msg));
+
+    /* 4) decrypt — မူရင်း IV နဲ့ပဲ ပြန်ဖော်ရတယ် */
+    memcpy(ivWork, iv, sizeof(iv));
+    BCryptDecrypt(hKey, pbCipher, cbDone, NULL,
+                  ivWork, sizeof(ivWork), NULL, 0, &cbPlain,
+                  BCRYPT_BLOCK_PADDING);
+    pbPlain = (PUCHAR)malloc(cbPlain + 1);
+    memcpy(ivWork, iv, sizeof(iv));
+    st = BCryptDecrypt(hKey, pbCipher, cbDone, NULL,
+                       ivWork, sizeof(ivWork), pbPlain, cbPlain,
+                       &cbDone, BCRYPT_BLOCK_PADDING);
+    if (BCRYPT_SUCCESS(st)) {
+        pbPlain[cbDone] = 0;
+        printf("plain: %s\\n", pbPlain);
+    }
+
+    free(pbPlain); free(pbCipher);
+    BCryptDestroyKey(hKey);
+    free(pbObj);
+    BCryptCloseAlgorithmProvider(hAlg, 0);
+    return 0;
+}`;
+
+const gcmCode = `#include <windows.h>
+#include <bcrypt.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(lib, "bcrypt.lib")
+
+int main(void) {
+    BCRYPT_ALG_HANDLE hAlg = NULL;
+    BCRYPT_KEY_HANDLE hKey = NULL;
+    BYTE key[32];                 /* AES-256 key */
+    BYTE nonce[12];               /* GCM nonce — 12 bytes အကြံပြု၊ တစ်ခါသုံး */
+    BYTE tag[16];                 /* auth tag — ciphertext နဲ့ တွဲသိမ်း */
+    const char *msg = "hello gwapi, this is secret";
+    const char *aad = "header-v1";  /* encrypt မလုပ်ဘဲ ကာကွယ်ချင်တဲ့ data */
+    DWORD cbObj = 0, cbData = 0, cbDone = 0;
+    PUCHAR pbObj = NULL, pbCipher = NULL, pbPlain = NULL;
+    ULONG cbMsg = (ULONG)strlen(msg);
+    BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO info;
+    NTSTATUS st;
+
+    BCryptGenRandom(NULL, key, sizeof(key), BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+    BCryptGenRandom(NULL, nonce, sizeof(nonce),
+                    BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+
+    /* 1) AES ဖွင့် + GCM mode သတ်မှတ် */
+    BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0);
+    BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE,
+        (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0);
+    BCryptGetProperty(hAlg, BCRYPT_OBJECT_LENGTH,
+        (PUCHAR)&cbObj, sizeof(cbObj), &cbData, 0);
+    pbObj = (PUCHAR)malloc(cbObj);
+    BCryptGenerateSymmetricKey(hAlg, &hKey, pbObj, cbObj,
+                               key, sizeof(key), 0);
+
+    /* 2) encrypt — GCM မှာ padding မလိုဘူး၊ ciphertext = plaintext အရွယ် */
+    pbCipher = (PUCHAR)malloc(cbMsg);
+    BCRYPT_INIT_AUTH_MODE_INFO(info);
+    info.pbNonce = nonce;  info.cbNonce = sizeof(nonce);
+    info.pbTag = tag;      info.cbTag = sizeof(tag);
+    info.pbAuthData = (PUCHAR)aad;
+    info.cbAuthData = (ULONG)strlen(aad);
+    st = BCryptEncrypt(hKey, (PUCHAR)msg, cbMsg, &info,
+                       NULL, 0, pbCipher, cbMsg, &cbDone, 0);
+    printf("encrypt st=0x%08lx cipher %lu bytes\\n", st, cbDone);
+
+    /* 3) decrypt — nonce/tag/AAD အတိအကျ တူမှ ရမယ် */
+    pbPlain = (PUCHAR)malloc(cbMsg + 1);
+    BCRYPT_INIT_AUTH_MODE_INFO(info);
+    info.pbNonce = nonce;  info.cbNonce = sizeof(nonce);
+    info.pbTag = tag;      info.cbTag = sizeof(tag);
+    info.pbAuthData = (PUCHAR)aad;
+    info.cbAuthData = (ULONG)strlen(aad);
+    st = BCryptDecrypt(hKey, pbCipher, cbMsg, &info,
+                       NULL, 0, pbPlain, cbMsg, &cbDone, 0);
+    if (BCRYPT_SUCCESS(st)) {
+        pbPlain[cbDone] = 0;
+        printf("plain: %s\\n", pbPlain);
+    } else {
+        /* tag မကိုက်ရင် 0xC000A002 STATUS_AUTH_TAG_MISMATCH —
+           data ကို ပြင်ထားတယ် / key မှားတယ် ဆိုတဲ့ အဓိပ္ပာယ် */
+        printf("decrypt fail 0x%08lx\\n", st);
+    }
+
+    free(pbPlain); free(pbCipher);
+    BCryptDestroyKey(hKey);
+    free(pbObj);
+    BCryptCloseAlgorithmProvider(hAlg, 0);
+    return 0;
+}`;
+---
+
+<Base title="AES Encryption အသေးစိတ် (CBC နဲ့ GCM)" current="aes-encryption"
+  description="BCrypt နဲ့ AES-CBC နဲ့ AES-GCM encrypt/decrypt လုပ်နည်း — key, IV, nonce, tag, padding ကို မြန်မာလို ရှင်းပြပြီး အလုပ်လုပ်တဲ့ C code အပြည့်အစုံ။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / aes-encryption</div>
+  <h1 class="plain">AES Encryption အသေးစိတ် (CBC နဲ့ GCM)</h1>
+  <p>
+    AES ဆိုတာ data ကို <b>key တစ်ခုတည်း</b>နဲ့ ဝှက်ပြီး အဲဒီ key နဲ့ပဲ ပြန်ဖော်တဲ့
+    နည်းလမ်း (symmetric encryption)။ Windows မှာ
+    <a href={url('/api/bcryptencrypt/')}>BCryptEncrypt</a> /
+    <a href={url('/api/bcryptdecrypt/')}>BCryptDecrypt</a> နဲ့ လုပ်တယ်။
+    ဒီ guide မှာ CBC နဲ့ GCM နှစ်မျိုးလုံးရဲ့ အလုပ်လုပ်တဲ့ code အပြည့်အစုံ ပါတယ်။
+  </p>
+
+  <h2>အရင်ဆုံး စကားလုံးတွေ နားလည်ထား</h2>
+  <table>
+    <thead><tr><th>စကားလုံး</th><th class="plain">မြန်မာလို</th></tr></thead>
+    <tbody>
+      <tr><td>Plaintext</td><td class="plain">မူရင်းစာ — encrypt မလုပ်ခင် ဖတ်လို့ရတဲ့ data</td></tr>
+      <tr><td>Ciphertext</td><td class="plain">ဝှက်ပြီးသား စာ — key မရှိရင် ဖတ်မရဘူး</td></tr>
+      <tr><td>Key</td><td class="plain">သော့။ AES မှာ 16 bytes (AES-128)၊ 24 bytes (AES-192)၊ 32 bytes (AES-256) တစ်ခုခု။ <b>လျှို့ဝှက်ထားရမယ့် တစ်ခုတည်းသော အရာ</b> — ဒါရသူက အကုန်ဖော်လို့ရတယ်</td></tr>
+      <tr><td>IV (Initialization Vector)</td><td class="plain">CBC မှာ သုံးတဲ့ ကျပန်း 16 bytes။ Key တူ၊ စာတူရင်တောင် IV မတူရင် ciphertext မတူအောင် လုပ်ပေးတာ။ လျှို့ဝှက်စရာ မလိုဘူး၊ ဒါပေမဲ့ encrypt လုပ်တိုင်း <b>အသစ်ထုတ်ရမယ်</b>၊ ciphertext နဲ့ တွဲသိမ်းရမယ်</td></tr>
+      <tr><td>Nonce</td><td class="plain">GCM မှာ IV နေရာ သုံးတဲ့ ကျပန်း တန်ဖိုး (12 bytes အကြံပြု)။ “တစ်ခါသုံး နံပါတ်” လို့ အဓိပ္ပာယ်ရတယ် — <b>key တစ်ခုတည်းနဲ့ nonce တူတာ နှစ်ခါ လုံးဝ မသုံးရ</b></td></tr>
+      <tr><td>Tag (Auth Tag)</td><td class="plain">GCM က ထုတ်ပေးတဲ့ 16 bytes လက်မှတ်လို တန်ဖိုး။ Decrypt လုပ်တဲ့အခါ ဒါကိုက်မှ data ကို ပြန်ပေးတယ် — ကြားမှာ တစ်လုံးပြင်ထားရင်တောင် သိတယ်</td></tr>
+      <tr><td>AAD</td><td class="plain">Additional Authenticated Data — encrypt မလုပ်ဘူး၊ ဒါပေမဲ့ ပြင်ရင် tag မကိုက်အောင် ကာကွယ်ထားတဲ့ data (ဥပမာ header၊ user ID)</td></tr>
+      <tr><td>Padding</td><td class="plain">AES က 16 bytes block လိုက်ပဲ လုပ်နိုင်လို့ နောက်ဆုံး block မပြည့်ရင် ဖြည့်ထည့်တဲ့ byte တွေ (PKCS#7)။ CBC မှာ လိုတယ်၊ GCM မှာ မလိုဘူး</td></tr>
+      <tr><td>Mode</td><td class="plain">Block တွေကို ဘယ်လို ဆက်စပ်မလဲ ဆိုတဲ့ နည်းလမ်း — CBC၊ GCM၊ ECB စသဖြင့်။ <a href={url('/api/bcryptsetproperty/')}>BCryptSetProperty</a> နဲ့ ရွေးရတယ်</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>ECB mode ကို လုံးဝ မသုံးနဲ့။</b> Default က ECB ဖြစ်နေတတ်တယ်။ ECB မှာ စာတူရင်
+    ciphertext လည်း တူနေလို့ ပုံစံတွေ ပေါ်လွင်တယ် (ပုံကို ECB နဲ့ encrypt လုပ်ရင်
+    ပုံအကြမ်းဖျင်း မြင်ရတယ်)။ CBC ဒါမှမဟုတ် GCM ကို အမြဲ ကိုယ်တိုင် သတ်မှတ်။
+  </div>
+
+  <h2>AES-CBC — အလုပ်လုပ်တဲ့ code</h2>
+  <p>
+    အဆင့်တွေက — algorithm ဖွင့် → CBC mode သတ်မှတ် →
+    <a href={url('/api/bcryptgeneratesymmetrickey/')}>BCryptGenerateSymmetricKey</a> နဲ့
+    key ဆောက် → <a href={url('/api/bcryptencrypt/')}>BCryptEncrypt</a> (padding flag နဲ့)။
+    IV ကို <a href={url('/api/bcryptgenrandom/')}>BCryptGenRandom</a> နဲ့ ကျပန်းထုတ်ထားတာ သတိထား။
+  </p>
+  <pre><code>{cbcCode}</code></pre>
+  <ul>
+    <li><b>IV buffer ကို API က နေရာမှာတင် ပြင်ပစ်တယ်</b> — ဒါကြောင့် copy (<code>ivWork</code>) ပေးပြီး မူရင်း IV ကို သိမ်းထားရတယ်။ မဟုတ်ရင် decrypt လုပ်တဲ့အခါ IV ပျက်နေမယ်။</li>
+    <li><code>BCRYPT_BLOCK_PADDING</code> flag ထည့်မှ နောက်ဆုံး block မပြည့်လည်း ရတယ်။ Ciphertext က plaintext ထက် 16 bytes အထိ ပိုကြီးနိုင်တယ်။</li>
+    <li>CBC က <b>လျှို့ဝှက်ရုံပဲ</b> ပေးတယ် — data ကို ကြားမှာ ပြင်ထားလား မသိနိုင်ဘူး။ ပြင်ထားတဲ့ ciphertext ကို decrypt လုပ်ရင် အမှိုက်စာ ထွက်လာမယ်၊ error တောင် မကျတတ်ဘူး (padding ကိုက်သွားရင်)။</li>
+  </ul>
+
+  <h2>AES-GCM — အလုပ်လုပ်တဲ့ code</h2>
+  <p>
+    GCM က လျှို့ဝှက်တာရော၊ <b>မပြင်ထားကြောင်း အာမခံတာ</b>ပါ တစ်ခါတည်း ပေးတယ်
+    (authenticated encryption)။ IV အစား nonce၊ ပြီးတော့ tag တစ်ခု ပိုပါတယ်။
+    Padding info နေရာမှာ <code>BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO</code> struct ပေးရတယ်။
+  </p>
+  <pre><code>{gcmCode}</code></pre>
+  <ul>
+    <li><code>BCRYPT_INIT_AUTH_MODE_INFO(info)</code> ကို အရင်ခေါ်ရတယ် — struct ရဲ့ size/version field တွေ ဖြည့်ပေးတာ။ မေ့ရင် error ကျတယ်။</li>
+    <li>GCM မှာ padding မလိုဘူး — ciphertext အရွယ်က plaintext အရွယ်နဲ့ အတိအကျ တူတယ်။ <code>BCRYPT_BLOCK_PADDING</code> flag မထည့်နဲ့။</li>
+    <li>Tag ကို ciphertext နဲ့ တွဲသိမ်းရမယ်။ Decrypt မှာ tag မကိုက်ရင် <code>STATUS_AUTH_TAG_MISMATCH</code> (0xC000A002) ကျပြီး plaintext မရဘူး — အဲဒါက ကောင်းတဲ့အချက်ပဲ။</li>
+    <li><b>Nonce ပြန်သုံးမိရင် GCM လုံးဝ ပျက်တယ်</b> — key တူ + nonce တူနဲ့ နှစ်ခါ encrypt လုပ်မိရင် တိုက်ခိုက်သူက key stream ကို ပြန်တွက်နိုင်ပြီး tag ကိုပါ အတုလုပ်နိုင်သွားတယ်။ Nonce ကို ကျပန်းထုတ်၊ ဒါမှမဟုတ် counter နဲ့ တိုးသွား။</li>
+  </ul>
+
+  <h2>CBC vs GCM — ဘယ်ဟာ ရွေးမလဲ</h2>
+  <table>
+    <thead><tr><th></th><th>AES-CBC</th><th>AES-GCM</th></tr></thead>
+    <tbody>
+      <tr><td class="plain">လျှို့ဝှက်မှု</td><td class="plain">ရှိတယ်</td><td class="plain">ရှိတယ်</td></tr>
+      <tr><td class="plain">ပြင်ထားလား သိနိုင်မှု</td><td class="plain"><b>မရှိဘူး</b> — သီးသန့် HMAC ထပ်ထည့်ရတယ်</td><td class="plain"><b>ရှိတယ်</b> — tag က စစ်ပေးတယ်</td></tr>
+      <tr><td class="plain">တွဲသိမ်းရမှာ</td><td class="plain">IV (16 bytes)</td><td class="plain">Nonce (12 bytes) + tag (16 bytes)</td></tr>
+      <tr><td class="plain">Padding</td><td class="plain">လိုတယ် (ciphertext ပိုကြီး)</td><td class="plain">မလိုဘူး (အရွယ်တူ)</td></tr>
+      <tr><td class="plain">အကြီးဆုံး အန္တရာယ်</td><td class="plain">Padding oracle တိုက်ခိုက်မှု၊ IV ပြန်သုံးမိတာ</td><td class="plain">Nonce ပြန်သုံးမိတာ (တစ်ခါမှားရင် အကုန်ပျက်)</td></tr>
+      <tr><td class="plain">ဘယ်အခါ သုံး</td><td class="plain">အဟောင်း စနစ်တွေနဲ့ တွဲဖို့ လိုမှ</td><td class="plain"><b>အသစ် code ဆို ဒါကို ရွေး</b></td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>အကြံပြုချက်:</b> အသစ်ရေးရင် AES-256-GCM သုံး။ CBC သုံးရမယ်ဆိုရင်
+    encrypt-then-MAC ပုံစံနဲ့ HMAC-SHA256 ကို သီးသန့် ထပ်ထည့်ပြီး decrypt မလုပ်ခင်
+    HMAC ကို အရင်စစ်။
+  </div>
+
+  <h2>သိမ်းတဲ့ ပုံစံ</h2>
+  <p>
+    Key ကလွဲလို့ ကျန်တာ အကုန် ciphertext နဲ့ တွဲသိမ်းလို့ ရတယ်။ ပုံမှန် ပုံစံက —
+  </p>
+  <pre><code>{`GCM:  nonce (12) | tag (16) | ciphertext
+CBC:  IV (16)    | ciphertext
+Password နဲ့ဆို:  salt (16) | nonce (12) | tag (16) | ciphertext`}</code></pre>
+  <p>
+    Password ကနေ key ထုတ်ချင်ရင် password ကို တိုက်ရိုက် key မလုပ်နဲ့ —
+    <a href={url('/api/bcryptderivekeypbkdf2/')}>BCryptDeriveKeyPBKDF2</a> နဲ့
+    salt + iteration များများ သုံးပြီး ထုတ်။ Salt ကိုလည်း အပေါ်ကအတိုင်း တွဲသိမ်း။
+  </p>
+
+  <h2>အဖြစ်များတဲ့ အမှားတွေ</h2>
+  <ul>
+    <li><b>Key ကို code ထဲမှာ ဒီအတိုင်း ရေးထည့်တာ</b> — program ဖိုင်ရသူက key ကို strings နဲ့ ရှာတွေ့သွားမယ်။ Key ကို user password ကနေ ထုတ်၊ ဒါမှမဟုတ် NCrypt/DPAPI နဲ့ ကာကွယ်သိမ်း။</li>
+    <li><b>IV/nonce ကို သုည (0) ထားတာ / အမြဲတူ သုံးတာ</b> — စာတူရင် ciphertext တူသွားပြီး ပုံစံ ပေါ်လွင်တယ်။ GCM ဆို လုံးဝ ပျက်တယ်။</li>
+    <li><b>Mode မသတ်မှတ်ဘဲ default ECB နဲ့ သွားတာ</b> — အပေါ်မှာ ပြောခဲ့တဲ့အတိုင်း။</li>
+    <li><b>IV buffer ကို copy မကူးဘဲ ပေးတာ</b> — API က ပြင်ပစ်လို့ decrypt အတွက် မူရင်း IV ပျောက်သွားတယ် (CBC)။</li>
+    <li><b>Tag ကို မသိမ်းတာ / စစ်မကြည့်တာ</b> — GCM ရဲ့ အဓိက အကျိုးက tag ပဲ။ Decrypt error ကို လျစ်လျူရှုပြီး plaintext ကို သုံးရင် အဓိပ္ပာယ်မရှိတော့ဘူး။</li>
+    <li><b>Password ကို hash တစ်ခါလုပ်ပြီး key လုပ်တာ</b> — brute-force အရမ်းမြန်တယ်။ PBKDF2 iteration များများ သုံး။</li>
+    <li><b>Return တန်ဖိုး မစစ်တာ</b> — BCrypt က NTSTATUS ပြန်တယ်၊ <code>BCRYPT_SUCCESS(st)</code> နဲ့ အမြဲစစ်။ <code>GetLastError()</code> မဟုတ်ဘူး။</li>
+    <li><b>Key ကို memory ထဲ ဒီအတိုင်း ထားခဲ့တာ</b> — သုံးပြီးရင် <code>SecureZeroMemory</code> နဲ့ ရှင်း၊ key handle ကို <a href={url('/api/bcryptdestroykey/')}>BCryptDestroyKey</a> နဲ့ ပိတ်။</li>
+  </ul>
+
+  <h2>ဆက်ဖတ်ရန်</h2>
+  <p>
+    <a href={url('/api/bcryptopenalgorithmprovider/')}>BCryptOpenAlgorithmProvider</a> →
+    <a href={url('/api/bcryptsetproperty/')}>BCryptSetProperty</a> →
+    <a href={url('/api/bcryptgeneratesymmetrickey/')}>BCryptGenerateSymmetricKey</a> →
+    <a href={url('/api/bcryptencrypt/')}>BCryptEncrypt</a> /
+    <a href={url('/api/bcryptdecrypt/')}>BCryptDecrypt</a> →
+    <a href={url('/api/bcryptgenrandom/')}>BCryptGenRandom</a> →
+    <a href={url('/api/bcryptderivekeypbkdf2/')}>BCryptDeriveKeyPBKDF2</a>
+  </p>
+</Base>

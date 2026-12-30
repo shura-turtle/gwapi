@@ -1,0 +1,314 @@
+/* gwapi original theme — near-black, dual red/cyan energy accents.
+   Inspired-by mood only: all artwork is original geometric CSS/SVG.
+   Readability palette: body is soft off-white (never pure white);
+   pure white is reserved for headings. Semantic colors:
+   API names + types + links = cyan, parameters = gold/amber,
+   constants/values = green, DLL/meta = muted gray, hover = red. */
+:root {
+  --bg:#0b0b0f; --panel:#121218; --panel2:#17171f; --line:#26262f; --line2:#32323e;
+  --text:#d8d8e0; --muted:#9696a3; --faint:#7d7d89;
+  --red:#e5484d; --red-bright:#ff6b6f; --cyan:#4cc3ff; --cyan-soft:#8fcbe8;
+  --gold:#e0aa3e; --green:#8fd694; --green-soft:#a9d69a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.65 "Noto Sans Myanmar", Padauk, system-ui, sans-serif;
+}
+::selection { background: rgba(229,72,77,.38); color: #f5f5f8; }
+a { color: #6fd0ff; text-decoration: none; }
+a:hover { color: var(--red-bright); text-decoration: underline; text-shadow: 0 0 8px rgba(229,72,77,.45); }
+b, strong { color: #ececf2; }
+.mono, code, pre { font-family: ui-monospace, Consolas, monospace; }
+/* Inline code in prose is mostly constants/values -> green-ish, subtle chip */
+code {
+  font-size: 13px; color: var(--green-soft);
+  background: rgba(143,214,148,.07); padding: 0 3px; border-radius: 2px;
+}
+pre code { background: none; padding: 0; color: inherit; }
+
+/* top bar */
+.top {
+  height: 54px; border-bottom: 1px solid var(--line); display: flex;
+  align-items: center; gap: 14px; padding: 0 16px;
+  position: sticky; top: 0; background: rgba(11,11,15,.96); z-index: 20;
+}
+.top > *:not(.roof) { position: relative; z-index: 1; }
+.top::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:linear-gradient(90deg,var(--red),transparent 45%,transparent 55%,var(--cyan)); opacity:.75; }
+.roof { position:absolute; right:0; top:0; height:54px; width:min(560px,60vw); opacity:.55; pointer-events:none; }
+.top img { width: 32px; height: 32px; object-fit: cover; border: 1px solid var(--line2); }
+.brand { font-family: ui-monospace, monospace; font-size: 18px; color: #f2f2f5; text-shadow: 0 0 10px rgba(229,72,77,.45), 0 0 18px rgba(76,195,255,.25); }
+.brand:hover { color: #f2f2f5; text-decoration: none; }
+.tagline { color: var(--muted); font-size: 12px; }
+.top nav { margin-left: auto; display: flex; gap: 16px; font-size: 13px; white-space: nowrap; }
+.searchwrap { position: relative; margin-left: 16px; }
+.search {
+  background: var(--panel); border: 1px solid var(--line2); color: var(--text);
+  padding: 6px 10px; width: 280px; font-size: 13px; outline: none;
+}
+.search::placeholder, .home-search::placeholder { color: var(--faint); }
+.search:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(76,195,255,.35), 0 0 12px rgba(76,195,255,.18); }
+.results {
+  position: absolute; top: 34px; right: 0; width: 380px; max-height: 70vh;
+  overflow: auto; background: var(--panel); border: 1px solid var(--line2); display: none;
+}
+.results.open { display: block; }
+.results a {
+  display: block; padding: 7px 10px; border-bottom: 1px solid #262626; color: var(--text);
+}
+.results a:hover, .results a.sel { background: #1d1d27; color: var(--text); text-decoration: none; box-shadow: inset 2px 0 0 var(--red); }
+.results .rname, .home-results .rname { font-family: ui-monospace, monospace; color: var(--cyan); font-size: 13px; }
+.results a:hover .rname, .results a.sel .rname,
+.home-results a:hover .rname, .home-results a.sel .rname { color: var(--red-bright); }
+.results .rmeta, .home-results .rmeta { color: var(--muted); font-size: 12px; }
+.results .none { padding: 9px 10px; color: var(--muted); font-size: 13px; }
+
+/* layout */
+.wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr) 240px; max-width: 1440px; margin: 0 auto; }
+.side { border-right: 1px solid var(--line); background: linear-gradient(180deg, rgba(229,72,77,.035), transparent 220px); padding: 14px 12px; font-size: 13px; }
+.side details { margin-bottom: 2px; border-bottom: 1px solid #1e1e26; padding-bottom: 4px; }
+.side summary {
+  color: #c9c9d4; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; padding: 9px 14px 7px 22px; list-style: none; position: relative; user-select: none;
+}
+.side summary::after {
+  /* original talisman-like strip: plain geometric ticks, no copied art */
+  content:""; position:absolute; right:4px; top:5px; bottom:5px; width:4px;
+  background: repeating-linear-gradient(180deg, var(--red) 0 5px, transparent 5px 8px, var(--cyan) 8px 10px, transparent 10px 14px);
+  opacity:.65;
+}
+.side summary::before {
+  content: '▸'; position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+  color: var(--faint); font-size: 12px; transition: transform .15s;
+}
+.side details[open] > summary::before { transform: translateY(-50%) rotate(90deg); color: var(--red); text-shadow:0 0 7px rgba(229,72,77,.7); }
+.side summary::-webkit-details-marker { display: none; }
+.side summary:hover { color: var(--cyan); background: #17171f; text-shadow:0 0 8px rgba(76,195,255,.45); }
+/* Sidebar entries are API names -> soft cyan (dimmer than in-page links) */
+.side a { display: block; padding: 3.5px 8px 3.5px 24px; color: var(--cyan-soft); font-family: ui-monospace, monospace; font-size: 12.5px; border-left: 2px solid transparent; }
+.side a:hover { color: var(--red-bright); background: #17171f; text-decoration: none; }
+.side a.on { background: #1d1d27; color: var(--cyan); border-left: 2px solid var(--red); box-shadow: inset 6px 0 12px -8px rgba(229,72,77,.8); }
+.side a.todo { color: var(--faint); }
+.side a.todo:hover { color: var(--red-bright); }
+.side a.guide { font-family: inherit; font-size: 13px; color: var(--text); }
+.side a.guide:hover { color: var(--red-bright); }
+main { padding: 22px 30px; min-width: 0; }
+.rail { border-left: 1px solid var(--line); padding: 22px 16px; font-size: 12.5px; color: var(--muted); }
+.rail .box { border: 1px solid var(--line); border-top: 2px solid rgba(229,72,77,.55); background: var(--panel); padding: 10px 12px; margin-bottom: 14px; }
+.rail h4 { margin: 0 0 8px; color: #ececf2; font-size: 12px; }
+
+/* Headings: white. API-page H1 (not .plain) is an API name -> cyan. */
+h1 { font-family: ui-monospace, monospace; font-size: 23px; font-weight: 600; color: var(--cyan); margin: 4px 0 8px; text-shadow: 0 0 14px rgba(76,195,255,.35), 0 0 22px rgba(229,72,77,.18); }
+h1.plain { font-family: inherit; color: #fff; text-shadow: 0 0 14px rgba(76,195,255,.22), 0 0 22px rgba(229,72,77,.16); }
+h2 { font-size: 16px; color: #fff; margin: 28px 0 8px; border-bottom: 1px solid rgba(229,72,77,.35); padding-bottom: 5px; text-shadow: 0 0 10px rgba(229,72,77,.22); }
+h2 a { color: inherit; }
+h2 a:hover { color: var(--red-bright); }
+h3 { font-size: 14px; color: #f4f4f8; margin: 20px 0 6px; }
+.crumb { color: var(--muted); font-size: 12px; }
+.crumb a { color: var(--muted); }
+.crumb a:hover { color: var(--red-bright); }
+
+/* Badges: DLL = muted gray, documented/status = cyan tint,
+   undocumented = amber tint — three distinct colors. */
+.badge {
+  display: inline-block; border: 1px solid rgba(76,195,255,.45); color: var(--cyan);
+  background: rgba(76,195,255,.08);
+  font-size: 11px; padding: 1px 7px; margin-left: 8px; vertical-align: middle;
+  font-family: ui-monospace, monospace; text-shadow: none;
+}
+h1 .badge:first-of-type { /* DLL badge */
+  border-color: var(--line2); color: var(--muted); background: var(--panel2);
+}
+.badge.undoc { border-color: rgba(224,170,62,.6); color: var(--gold); background: rgba(224,170,62,.09); }
+.meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.meta a { color: var(--cyan-soft); }
+.meta a:hover { color: var(--red-bright); }
+
+/* Summary (paragraph right after the meta line on API pages): cyan tint.
+   Why-use (.begin): red tint. Pitfalls (.note): amber tint. */
+main > .meta + p {
+  background: rgba(76,195,255,.06); border: 1px solid rgba(76,195,255,.22);
+  border-left: 3px solid var(--cyan); padding: 10px 14px; margin: 14px 0;
+}
+.begin {
+  border: 1px solid rgba(229,72,77,.28); border-left: 3px solid var(--red);
+  background: rgba(229,72,77,.07); padding: 11px 14px; margin: 14px 0;
+}
+.begin b.t { color: var(--red-bright); }
+.note {
+  border: 1px solid rgba(224,170,62,.25); border-left: 3px solid var(--gold);
+  background: rgba(224,170,62,.07); padding: 9px 13px; margin: 14px 0;
+}
+
+pre {
+  background: #101017; border: 1px solid var(--line); border-left: 2px solid rgba(76,195,255,.45); padding: 12px 14px;
+  overflow: auto; font-size: 13px; line-height: 1.55; color: var(--text);
+}
+/* Shiki (github-dark-dimmed in astro.config): token colors already fit the
+   red/cyan theme and pass contrast; only pull its blue-gray background and
+   dimmed base text onto our palette so untokenized params stay readable. */
+pre.astro-code { background: #101017 !important; color: var(--text) !important; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+/* Table headers: red-tinted dark with pale rose text */
+th {
+  background: linear-gradient(180deg, #33161b, #2a1418); color: #f2c9cb;
+  font-weight: 600; border-bottom: 2px solid rgba(229,72,77,.55);
+}
+tbody tr:nth-child(even) { background: rgba(216,216,224,.025); }
+tbody tr:hover { background: rgba(76,195,255,.045); }
+td { color: var(--text); }
+td:first-child { font-family: ui-monospace, monospace; }
+td.plain { font-family: inherit; }
+
+/* --- Semantic table colors (CSS-only, keyed on existing markup) ---
+   Markdown tables have no .plain cells; catalog/guide tables do. */
+/* Parameter / field names: plain-text first column of a markdown table */
+main table:not(:has(td.plain)) td:first-child:not(:has(code, strong, a)) { color: var(--gold); }
+/* Glossary-style bold terms */
+main table:not(:has(td.plain)) td:first-child strong { color: var(--gold); }
+/* Constant names: code in first column */
+td:first-child > code { color: var(--green); background: rgba(143,214,148,.08); }
+/* Types: plain-text 2nd column of a 3+ column markdown table
+   (Parameter | Type | meaning). 2-column glossary meanings excluded. */
+main table:not(:has(td.plain)):has(td:nth-child(3)) td:nth-child(2):not(:has(code)) {
+  color: var(--cyan); font-family: ui-monospace, monospace;
+}
+/* Constant values: code in 2nd column (hex values etc.) */
+main table:not(:has(td.plain)) td:nth-child(2) > code { color: var(--green); }
+/* Catalog tables: API name links cyan, DLL muted gray
+   (catalog rows end in a .plain status cell; guide rows do not) */
+td:first-child > a { color: var(--cyan); font-family: ui-monospace, monospace; }
+td:first-child > a:hover { color: var(--red-bright); }
+main table:has(td:last-child.plain) td:nth-child(2):not(.plain) {
+  color: var(--muted); font-family: ui-monospace, monospace;
+}
+/* Guide tables: constant names + hex values green */
+main table:has(td.plain) td:first-child:not(.plain):not(:has(a)) { color: var(--green); }
+main table:has(td.plain):not(:has(td:last-child.plain)) td:nth-child(2):not(.plain) {
+  color: var(--green); font-family: ui-monospace, monospace;
+}
+/* Guide tables: trailing plain-text API-name column */
+main table:has(td.plain) td:last-child:not(.plain) {
+  color: var(--cyan-soft); font-family: ui-monospace, monospace;
+}
+
+ul { padding-left: 20px; } li { margin: 3px 0; }
+.status-done { color: var(--green); }
+.status-todo { color: var(--faint); font-family: ui-monospace, monospace; }
+.foot {
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+  padding: 14px 30px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+@media (max-width: 1000px) { .wrap { grid-template-columns: 210px minmax(0, 1fr); } .rail { display: none; } }
+@media (max-width: 720px) {
+  .wrap { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .search { width: 140px; } .tagline { display: none; }
+  main { padding: 18px 16px; }
+  .results { width: 300px; }
+}
+
+/* Homepage: prominent search + full list, no intro */
+.home-searchwrap { position: relative; margin: 10px 0 8px; }
+.home-search {
+  width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--line2);
+  color: var(--text); font-size: 15px; padding: 11px 14px; outline: none;
+}
+.home-search:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(76,195,255,.18); }
+.home-results {
+  display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
+  background: var(--panel); border: 1px solid var(--line2); border-top: 0;
+}
+.home-results.open { display: block; }
+.home-results a {
+  display: block; padding: 8px 14px; color: var(--text); border-bottom: 1px solid #262626;
+}
+.home-results a:last-child { border-bottom: 0; }
+.home-results a:hover, .home-results a.sel { background: #1d1d27; color: var(--text); box-shadow: inset 2px 0 0 var(--red); text-decoration: none; }
+.home-results .rname { font-size: 13.5px; }
+.home-results .none { padding: 10px 14px; color: var(--muted); font-size: 13px; }
+.beginner-line { color: var(--muted); font-size: 12.5px; margin: 0 0 4px; }
+.beginner-line .sep { margin: 0 6px; color: var(--faint); }
+
+/* audit fixes: mobile drawer, copy, toc, prev/next, a11y */
+.skip { position:absolute; left:-9999px; } .skip:focus { left:8px; top:8px; z-index:50; background:#242424; padding:6px 10px; }
+.navtoggle { display:none; background:none; border:1px solid #333; color:var(--text); font-size:16px; padding:3px 9px; cursor:pointer; }
+:focus-visible { outline:2px solid var(--cyan); outline-offset:1px; }
+pre { position:relative; }
+.copybtn { position:absolute; top:6px; right:6px; background:#242424; border:1px solid #3a3a3a; color:#bbb; font-size:11px; padding:2px 8px; cursor:pointer; }
+.copybtn:hover { color:var(--cyan); border-color:rgba(76,195,255,.5); }
+.toc a { display:block; padding:2px 0; color:var(--muted); font-size:12.5px; }
+.toc a:hover { color:var(--red-bright); }
+.prevnext { display:flex; justify-content:space-between; gap:16px; border-top:1px solid var(--line); margin-top:32px; padding-top:14px; font-family:ui-monospace,monospace; font-size:13px; }
+.prevnext a { color: var(--cyan); }
+.prevnext a:hover { color: var(--red-bright); }
+@media (max-width:720px) {
+  .navtoggle { display:block; }
+  .side { display:block; position:fixed; top:50px; left:0; bottom:0; width:260px; max-width:85vw;
+    background:#101017; z-index:30; top:54px; overflow:auto; transform:translateX(-100%); transition:transform .18s; }
+  body.nav-open .side { transform:none; box-shadow:4px 0 18px rgba(0,0,0,.5); }
+  .top nav { display:none; }
+  .searchwrap { flex:1; margin-left:4px; } .search { width:100%; }
+  .results { width:min(92vw,380px); }
+}
+/* --- side-margin animation (original, decorative only) ---
+   Lives in the empty space beyond the 1440px layout; hidden when
+   there is no margin, never intercepts clicks, no layout shift. */
+.side-decor {
+  display:none; position:fixed; top:54px; bottom:0; z-index:0;
+  width:calc((100vw - 1440px) / 2); pointer-events:none; overflow:hidden;
+}
+.side-decor.left { left:0; }
+.side-decor.right { right:0; }
+@media (min-width:1560px) { .side-decor { display:block; } }
+.wrap, .foot { position:relative; z-index:1; }
+.energy-line {
+  position:absolute; top:0; bottom:0; width:1px; opacity:.5;
+  background:repeating-linear-gradient(180deg, transparent 0 46px, var(--red) 46px 92px, transparent 92px 150px, var(--cyan) 150px 196px, transparent 196px 260px);
+  background-size:100% 260px; animation:energy-flow 5.5s linear infinite;
+  filter:drop-shadow(0 0 5px rgba(229,72,77,.65));
+}
+.energy-line.a { left:34%; }
+.energy-line.b { left:68%; animation-duration:8s; animation-direction:reverse; opacity:.32; }
+.side-decor.right .energy-line.a { left:66%; }
+.side-decor.right .energy-line.b { left:32%; }
+@keyframes energy-flow { from { background-position:0 -260px; } to { background-position:0 260px; } }
+/* Segmented canvas dragons: fixed background layer behind the content
+   (wrap/foot are z-index:1, header z-index:20), never clickable.
+   They swim only in the empty margins beyond the 1440px layout; the
+   mask fades them out at each inner margin edge so a dragon reaching
+   the text area disappears behind the page and reappears in empty
+   space — never visible over text. Hidden when there is no margin. */
+#dragon-canvas {
+  display:none;
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:0; pointer-events:none; opacity:.55;
+  --m:calc((100vw - 1440px) / 2);
+  -webkit-mask-image:linear-gradient(90deg,
+    #000 0, #000 calc(var(--m) - 44px), transparent var(--m),
+    transparent calc(100vw - var(--m)), #000 calc(100vw - var(--m) + 44px), #000 100%);
+  mask-image:linear-gradient(90deg,
+    #000 0, #000 calc(var(--m) - 44px), transparent var(--m),
+    transparent calc(100vw - var(--m)), #000 calc(100vw - var(--m) + 44px), #000 100%);
+}
+@media (min-width:1560px) { #dragon-canvas { display:block; } }
+.ember {
+  position:absolute; left:var(--x); bottom:-8px; width:var(--s); height:var(--s);
+  border-radius:50%; background:var(--red-bright);
+  box-shadow:0 0 6px 1px rgba(229,72,77,.8);
+  opacity:0; animation:ember-rise var(--d) linear infinite; animation-delay:var(--delay);
+}
+.ember:nth-child(odd) { background:var(--cyan); box-shadow:0 0 6px 1px rgba(76,195,255,.8); }
+@keyframes ember-rise {
+  0% { transform:translate(0,0); opacity:0; }
+  12% { opacity:.85; }
+  100% { transform:translate(var(--drift),-92vh); opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dragon-canvas { display:none; }
+  .energy-line, .ember { animation:none; }
+  .ember { display:none; }
+}
+@media print { #dragon-canvas, .side-decor { display:none !important; } }

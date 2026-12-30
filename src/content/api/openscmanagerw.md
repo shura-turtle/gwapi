@@ -1,0 +1,66 @@
+---
+name: OpenSCManagerW
+dll: advapi32.dll
+header: winsvc.h
+category: services
+status: documented
+min_windows: Windows XP+
+summary: >-
+  Service Control Manager (SCM) နဲ့ ဆက်သွယ်ဖို့ handle ယူတာ။ SCM ဆိုတာ Windows service တွေကို
+  စတင်၊ ရပ်၊ မှတ်ပုံတင်ပေးတဲ့ Windows ရဲ့ အစိတ်အပိုင်း။ Service တစ်ခုခုလုပ်ချင်ရင်
+  ဒီကနေပဲ စရတယ်။
+why_use: >-
+  Service ဖွင့်ဖို့၊ အသစ်ဖန်တီးဖို့၊ စာရင်းကြည့်ဖို့ အားလုံးရဲ့ ပထမအဆင့်။
+  ဘာလုပ်ခွင့်လိုလဲဆိုတာကိုလည်း <b>access rights</b> အနေနဲ့ တစ်ခါတည်း တောင်းရတယ်။
+related: [OpenServiceW, CreateServiceW, EnumServicesStatusExW, CloseServiceHandle]
+pitfalls:
+  - "Service အသစ်ဖန်တီးချင်ရင် SC_MANAGER_CREATE_SERVICE တောင်းရပြီး admin အနေနဲ့ run ထားဖို့လည်း လိုတယ်။ စာရင်းကြည့်ရုံဆို SC_MANAGER_ENUMERATE_SERVICE လောက်ပဲ တောင်းတာ ပိုကောင်းတယ်။"
+  - "ရတဲ့ handle က SC_HANDLE အမျိုးအစား — CloseHandle နဲ့ မပိတ်ရဘူး၊ CloseServiceHandle နဲ့ပဲ ပိတ်ရတယ်။"
+keywords: [service, scm, service control manager, OpenSCManagerA, service စီမံ, handle]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+SC_HANDLE OpenSCManagerW(
+  LPCWSTR lpMachineName,
+  LPCWSTR lpDatabaseName,
+  DWORD   dwDesiredAccess
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| lpMachineName | LPCWSTR | ဘယ် computer က SCM လဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
+| lpDatabaseName | LPCWSTR | ပုံမှန် `NULL` (active database ကိုပဲ သုံးတာ) |
+| dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
+
+## တန်ဖိုးများ
+
+**[dwDesiredAccess တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openscmanagerw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
+| `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| **Access rights** | လက်မှတ် (handle) ယူတဲ့အချိန်မှာ တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်းရင် အောင်မြင်ဖို့ ပိုများတယ် |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
+
+## Return value
+
+အောင်မြင်ရင် SC_HANDLE၊ ကျရင် `NULL`။ အများဆုံးကျတဲ့အကြောင်း — access မလုံလောက်တာ (`ERROR_ACCESS_DENIED` 5)။ လိုတဲ့ access ပဲတောင်းပြီး admin လိုရင် admin အနေနဲ့ run ပါ။
+
+## Example
+
+```c
+SC_HANDLE hScm = OpenSCManagerW(NULL, NULL, SC_MANAGER_CONNECT);
+if (!hScm) { printf("fail: %lu\n", GetLastError()); return 1; }
+/* ... OpenServiceW(hScm, ...) ... */
+CloseServiceHandle(hScm);
+```

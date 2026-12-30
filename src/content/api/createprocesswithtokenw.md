@@ -1,0 +1,96 @@
+---
+name: CreateProcessWithTokenW
+dll: advapi32.dll
+header: winbase.h
+category: security-token
+status: documented
+min_windows: Windows Vista+
+summary: >-
+  လက်ထဲမှာရှိတဲ့ token ကိုသုံးပြီး အဲဒီ token ပိုင်ရှင် user အဖြစ်
+  process စတာ။ CreateProcessAsUserW နဲ့ ဆင်ပေမယ့် ဒါက Secondary Logon
+  service ကနေသွားပြီး profile load လုပ်ပေးတဲ့ option ပါတယ်။
+why_use: >-
+  Admin tool / service က တခြား user ရဲ့ token ရထားပြီးသားအခါ
+  အဲဒီအဖြစ်နဲ့ program ဖွင့်ဖို့ သုံးတယ်။ Password မလိုဘူး။
+related: [CreateProcessWithLogonW, CreateProcessAsUserW, DuplicateTokenEx]
+pitfalls:
+  - "Token က primary token ဖြစ်ရမယ်။ Impersonation token ပဲရှိရင် DuplicateTokenEx နဲ့ အရင် primary အဖြစ် ပြောင်းရတယ်။"
+  - "ခေါ်တဲ့သူမှာ SeImpersonatePrivilege လိုတယ် (admin နဲ့ SYSTEM မှာ ပုံမှန်ရှိတယ်)။ မရှိရင် ERROR_PRIVILEGE_NOT_HELD (1314) ကျတယ်။"
+  - "Token handle မှာ TOKEN_QUERY, TOKEN_DUPLICATE, TOKEN_ASSIGN_PRIMARY access ပါရမယ်။"
+  - "lpCommandLine က ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ်။"
+keywords: [create process with token, primary token, SeImpersonate, token နဲ့ process စ, CreateProcessWithToken]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+BOOL CreateProcessWithTokenW(
+  HANDLE                hToken,
+  DWORD                 dwLogonFlags,
+  LPCWSTR               lpApplicationName,
+  LPWSTR                lpCommandLine,
+  DWORD                 dwCreationFlags,
+  LPVOID                lpEnvironment,
+  LPCWSTR               lpCurrentDirectory,
+  LPSTARTUPINFOW        lpStartupInfo,
+  LPPROCESS_INFORMATION lpProcessInformation
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| hToken | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token လက်မှတ်နံပါတ် (handle)။ `TOKEN_QUERY \| TOKEN_DUPLICATE \| TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
+| dwLogonFlags | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
+| lpApplicationName | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
+| lpCommandLine | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
+| dwCreationFlags | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT` စသည် — အောက်က table ကြည့် |
+| lpEnvironment | LPVOID | Environment block။ `NULL` ဆိုရင် token ပိုင်ရှင်ရဲ့ environment ရမယ် |
+| lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
+| lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
+| lpProcessInformation | LPPROCESS_INFORMATION | process/thread လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
+
+## တန်ဖိုးများ
+
+**[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*), hToken မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocesswithtokenw/values/)**
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+### Handle အသေးစိတ်
+
+- **`hToken`** — token ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken ပြီးရင် DuplicateTokenEx နဲ့ primary ပြောင်းတာ။ လိုတဲ့အခွင့် အပေါ်က table မှာ ကြည့်။
+- **Primary token** — process တစ်ခုရဲ့ ကိုယ်ပိုင် အထောက်အထား။ **Impersonation token** — thread က ခဏယူဝတ်ထားတဲ့ တခြားသူရဲ့ အထောက်အထား။ ဒီ API က primary ပဲ လက်ခံတယ်။
+- သုံးပြီးရင် `pi.hProcess` / `pi.hThread` ကို CloseHandle လုပ်ရတယ်။
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `LPCWSTR` / `LPWSTR` | Unicode စာသား လိပ်စာ။ C ပါရင် ဖတ်ပဲဖတ်တယ်၊ မပါရင် ပြင်ရေးလို့ရတဲ့ buffer |
+| `DWORD` | 32-bit အပေါင်းကိန်း။ Flag တွေမှာ သုံးတယ် |
+| `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
+| **SeImpersonatePrivilege** | တခြား user အဖြစ် ဟန်ဆောင်ခွင့်။ Admin/SYSTEM မှာ ပုံမှန်ပါတယ်၊ သာမန် user မှာ မရှိဘူး |
+| **Token** | user တစ်ယောက်ရဲ့ အထောက်အထား + အခွင့်အရေး စုထားတဲ့ဟာ |
+| **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0 |
+
+## Return value
+
+အောင်မြင်ရင် `TRUE`။ အများဆုံးကျတဲ့ အကြောင်း — SeImpersonatePrivilege မရှိတာ (`ERROR_PRIVILEGE_NOT_HELD` 1314), token က primary မဟုတ်တာ / access မလုံလောက်တာ (`ERROR_ACCESS_DENIED` 5)။
+
+## Example
+
+```c
+/* hPrimary = DuplicateTokenEx နဲ့ ပြောင်းထားတဲ့ primary token */
+STARTUPINFOW si = { sizeof(si) };
+PROCESS_INFORMATION pi;
+WCHAR cmd[] = L"C:\\Windows\\System32\\notepad.exe";
+
+if (!CreateProcessWithTokenW(hPrimary, LOGON_WITH_PROFILE, NULL, cmd,
+                             CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi)) {
+    printf("fail: %lu\n", GetLastError());
+    return 1;
+}
+CloseHandle(pi.hProcess);
+CloseHandle(pi.hThread);
+```

@@ -1,0 +1,95 @@
+---
+name: RtlCreateUserThread
+dll: ntdll.dll
+header: phnt / winternl.h (တစ်စိတ်တစ်ပိုင်း)
+category: nt-process-thread
+status: undocumented
+min_windows: NT 3.1+
+summary: "Thread အသစ် ဆောက်တယ် — ကိုယ့် process ထဲမှာရော တခြား process ထဲမှာပါ။ CreateThread/CreateRemoteThread အောက်မှာ ntdll က သုံးတဲ့ helper။"
+why_use: "CreateRemoteThread က session မတူရင် ကျတတ်တဲ့ ကိစ္စမျိုးမှာ ဒါက ရတတ်လို့ injection/tool တွေမှာ မြင်ရတယ်။ ပုံမှန် program ဆို CreateThread ပဲ။"
+related: [NtCreateThreadEx, RtlExitUserThread, NtOpenProcess]
+pitfalls:
+  - "Documented alternative: CreateThread (ကိုယ့် process) / CreateRemoteThread (တခြား process) — documented၊ ပုံမှန်ဆို အဲဒါပဲ။"
+  - "StartAddress က target process ထဲက လိပ်စာ ဖြစ်ရမယ် — ကိုယ့် process က function လိပ်စာ ပေးမိရင် crash တယ် (DLL base တူမှ ကံကောင်းတာ)။"
+  - "MaximumStackSize/CommittedStackSize က phnt မှာ SIZE_T တန်ဖိုး တိုက်ရိုက် (pointer မဟုတ်ဘူး) — အဟောင်း prototype တွေမှာ PULONG လို့ မှားရေးထားတာ ရှိတယ်။ 0 ပေးရင် default။"
+  - "ရတဲ့ thread handle ကို ပိတ်ရတယ်။ CreateSuspended=TRUE ဆို NtResumeThread နဲ့ ပြန်စရတယ်။"
+  - "Undocumented: Microsoft တရားဝင် အာမခံထားတာ မဟုတ်ဘူး (အချို့ Rtl* က winternl.h မှာ တစ်စိတ်တစ်ပိုင်း ပါတယ်)။ Zw* အတွဲ မရှိဘူး — ဒါက syscall မဟုတ်ဘဲ ntdll ထဲက user-mode helper ပဲ။ Signature/struct ကို phnt နဲ့ တိုက်စစ်ပါ။"
+keywords: [undocumented, ntdll, rtl, create user thread, remote thread]
+last_updated: "2026-12-30"
+---
+
+## Prototype
+
+```c
+NTSTATUS RtlCreateUserThread(
+  HANDLE                      ProcessHandle,
+  PSECURITY_DESCRIPTOR        ThreadSecurityDescriptor,
+  BOOLEAN                     CreateSuspended,
+  ULONG                       ZeroBits,
+  SIZE_T                      MaximumStackSize,
+  SIZE_T                      CommittedStackSize,
+  PUSER_THREAD_START_ROUTINE  StartAddress,
+  PVOID                       Parameter,
+  PHANDLE                     ThreadHandle,
+  PCLIENT_ID                  ClientId
+);
+```
+
+## Parameter များ
+
+| Parameter | Type | အဓိပ္ပာယ် |
+|---|---|---|
+| ProcessHandle | HANDLE | Thread ဆောက်မယ့် process ရဲ့ လက်မှတ်နံပါတ် (PROCESS_CREATE_THREAD စတဲ့ access လို) |
+| ThreadSecurityDescriptor | PSECURITY_DESCRIPTOR | Security descriptor၊ ပုံမှန် NULL |
+| CreateSuspended | BOOLEAN | TRUE ဆို ရပ်ထားတဲ့ အခြေအနေနဲ့ ဆောက် |
+| ZeroBits | ULONG | Stack လိပ်စာ ကန့်သတ်ချက်၊ ပုံမှန် 0 |
+| MaximumStackSize | SIZE_T | Stack အများဆုံး အရွယ်၊ 0 = default |
+| CommittedStackSize | SIZE_T | Stack အစ commit အရွယ်၊ 0 = default |
+| StartAddress | PUSER_THREAD_START_ROUTINE | Thread စမယ့် function လိပ်စာ (target process ထဲက) |
+| Parameter | PVOID | Start function ကို ပေးမယ့် parameter |
+| ThreadHandle | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
+| ClientId | PCLIENT_ID | Process/thread ID ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+
+## တန်ဖိုးများ
+
+ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
+
+### CreateSuspended
+
+| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+|---|---|---|
+| `FALSE` | `0` | ချက်ချင်း စတယ် |
+| `TRUE` | `1` | ရပ်ထားတယ် — NtResumeThread နဲ့ စရတယ် |
+
+## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+
+| စကားလုံး | မြန်မာလို ရှင်းပြချက် |
+|---|---|
+| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `BOOLEAN` | 1-byte ဟုတ်/မဟုတ်။ Win32 BOOL (4-byte) နဲ့ မတူဘူး — TRUE=1, FALSE=0 |
+| `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
+| `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit |
+| `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
+| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
+| `Struct` | ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ် |
+
+## Return value — NTSTATUS
+
+| တန်ဖိုး | အဓိပ္ပာယ် |
+|---|---|
+| 0x00000000 STATUS_SUCCESS | Thread ဆောက်ပြီးပြီ |
+| 0xC0000022 STATUS_ACCESS_DENIED | Process access မလောက်ဘူး / protected process |
+| 0xC000000D STATUS_INVALID_PARAMETER | Parameter မမှန်ဘူး |
+
+## Example
+
+```c
+HANDLE hThread;
+NTSTATUS st = RtlCreateUserThread(NtCurrentProcess(), NULL,
+    FALSE, 0, 0, 0, MyThreadProc, myParam, &hThread, NULL);
+if (NT_SUCCESS(st)) {
+    NtWaitForSingleObject(hThread, FALSE, NULL);
+    NtClose(hThread);
+}
+```
