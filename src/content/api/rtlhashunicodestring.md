@@ -29,7 +29,7 @@ NTSTATUS RtlHashUnicodeString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,7 +38,7 @@ NTSTATUS RtlHashUnicodeString(
 | HashAlgorithm | ULONG | 0 = default၊ 1 = X65599 — အောက်က တန်ဖိုးများ ကြည့် |
 | HashValue | PULONG | Hash တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -50,7 +50,7 @@ NTSTATUS RtlHashUnicodeString(
 | `HASH_STRING_ALGORITHM_X65599` | `1` | X65599 algorithm |
 | `HASH_STRING_ALGORITHM_INVALID` | `0xFFFFFFFF` | မမှန်တဲ့ တန်ဖိုး (သုံးလို့မရ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

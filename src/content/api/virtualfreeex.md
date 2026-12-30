@@ -27,7 +27,7 @@ BOOL VirtualFreeEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -36,7 +36,7 @@ BOOL VirtualFreeEx(
 | dwSize | `MEM_RELEASE` ဆိုရင် 0 |
 | dwFreeType | `MEM_RELEASE` အကုန်လွှတ်၊ `MEM_DECOMMIT` commit ပဲဖြုတ် |
 
-## တန်ဖိုးများ
+## Values
 
 
 ### dwFreeType — MEM_* တန်ဖိုးများ
@@ -48,7 +48,7 @@ BOOL VirtualFreeEx(
 | `MEM_COALESCE_PLACEHOLDERS` | `0x00000001` | Placeholder တွေကို ပြန်ပေါင်းပေး (MEM_RELEASE နဲ့ တွဲ) |
 | `MEM_PRESERVE_PLACEHOLDER` | `0x00000002` | Placeholder ကို ဆက်ထားခဲ့ (MEM_RELEASE နဲ့ တွဲ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -29,7 +29,7 @@ BOOL GetOverlappedResult(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,7 +38,7 @@ BOOL GetOverlappedResult(
 | lpNumberOfBytesTransferred | LPDWORD | တကယ် ဖတ်/ရေးရတဲ့ byte |
 | bWait | BOOL | `TRUE` = ပြီးတဲ့အထိ စောင့်၊ `FALSE` = ချက်ချင်း စစ်ပြန် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -52,7 +52,7 @@ BOOL GetOverlappedResult(
 | `ERROR_IO_INCOMPLETE` | `0x3E4 (996)` | Overlapped I/O မပြီးသေးဘူး |
 | `FILE_FLAG_OVERLAPPED` | `0x40000000` | CreateFileW မှာ async ဖွင့်ဖို့ flag |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

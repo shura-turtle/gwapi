@@ -28,7 +28,7 @@ NTSTATUS NtWaitForSingleObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ NTSTATUS NtWaitForSingleObject(
 | Alertable | BOOLEAN | TRUE ဆိုရင် APC ဝင်လာရင် wait ကနေ ထွက်တယ် |
 | Timeout | PLARGE_INTEGER | NULL = အဆုံးမရှိ စောင့်၊ negative = relative (100ns unit), positive = absolute time |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -52,7 +52,7 @@ NTSTATUS NtWaitForSingleObject(
 
 Timeout က `PLARGE_INTEGER` နဲ့ 100-nanosecond unit နဲ့ ပေးရတယ်။ အနုတ် ဆိုရင် အခုကနေ ဘယ်လောက်ကြာ၊ အပေါင်း ဆိုရင် အချိန်အတိအကျ။ `NULL` ဆိုရင် မပြီးမချင်း စောင့်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

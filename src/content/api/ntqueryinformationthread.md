@@ -29,7 +29,7 @@ NTSTATUS NtQueryInformationThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtQueryInformationThread(
 | ThreadInformationLength | ULONG | Buffer အရွယ်အစား |
 | ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[ThreadInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

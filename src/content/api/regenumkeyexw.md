@@ -32,7 +32,7 @@ LSTATUS RegEnumKeyExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -44,11 +44,11 @@ LSTATUS RegEnumKeyExW(
 | lpClass / lpcchClass | ပုံမှန် NULL |
 | lpftLastWriteTime | နောက်ဆုံးပြင်ချိန်။ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regenumkeyexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

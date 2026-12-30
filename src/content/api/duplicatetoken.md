@@ -33,7 +33,7 @@ BOOL DuplicateToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,7 +41,7 @@ BOOL DuplicateToken(
 | ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | ပွားလာမယ့် token ရဲ့ ယုံကြည်ခွင့် အဆင့် — အောက်က enum table ကြည့် |
 | DuplicateTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ လက်မှတ်နံပါတ် ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -64,7 +64,7 @@ Impersonation ဆိုတာ တခြား user အဖြစ် ခဏ ဟန
 |---|---|---|
 | `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားယူခွင့် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

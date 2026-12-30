@@ -33,7 +33,7 @@ BOOL LookupPrivilegeNameW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ BOOL LookupPrivilegeNameW(
 | lpName | LPWSTR | [out] နာမည် ရေးပေးမယ့် buffer |
 | cchName | LPDWORD | [in/out] ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်)၊ ထွက်တဲ့အခါ နာမည်အရှည် (null မပါ) |
 
-## တန်ဖိုးများ
+## Values
 
 **[LUID struct, အသုံးများတဲ့ Se* privilege နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupprivilegenamew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

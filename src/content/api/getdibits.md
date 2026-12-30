@@ -32,7 +32,7 @@ int GetDIBits(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,7 +44,7 @@ int GetDIBits(
 | lpbmi | LPBITMAPINFO | လိုချင်တဲ့ format (in) + ပြည့်စုံတဲ့ အချက် (out) |
 | usage | UINT | DIB_RGB_COLORS |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -55,7 +55,7 @@ int GetDIBits(
 | `BI_RGB` | `0x0 (0)` | မချုံ့ဘူး |
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,18 +28,18 @@ BOOL CreateDirectoryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpPathName | LPCWSTR | ဆောက်မယ့် folder လမ်းကြောင်း |
 | lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createdirectoryw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -30,7 +30,7 @@ PCCERT_CONTEXT CertFindCertificateInStore(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -52,11 +52,11 @@ PCCERT_CONTEXT CertFindCertificateInStore(
 | `CERT_FIND_KEY_IDENTIFIER` | CRYPT_HASH_BLOB* | Subject key identifier အတိအကျ |
 | `CERT_FIND_EXISTING` | PCCERT_CONTEXT | ဒီ certificate ရှိမရှိ စစ်တာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFindType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/certfindcertificateinstore/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

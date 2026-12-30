@@ -28,7 +28,7 @@ BOOL GlobalMemoryStatusEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL GlobalMemoryStatusEx(
 
 အရေးကြီးတဲ့ field တွေ — `dwMemoryLoad` (RAM သုံးနှုန်း ရာခိုင်နှုန်း 0–100), `ullTotalPhys` (RAM စုစုပေါင်း byte), `ullAvailPhys` (လွတ်နေတဲ့ RAM), `ullTotalPageFile` / `ullAvailPageFile`, `ullTotalVirtual` / `ullAvailVirtual` (ကိုယ့် process ရဲ့ address space)။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ BOOL GlobalMemoryStatusEx(
 |---|---|---|
 | `0 – 100` | `0x0 – 0x64` | Memory သုံးစွဲမှု ရာခိုင်နှုန်း |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -33,7 +33,7 @@ BOOL GetUserProfileDirectoryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ BOOL GetUserProfileDirectoryW(
 | lpProfileDir | LPWSTR | လမ်းကြောင်း စာသား ပြန်ရေးပေးမယ့် buffer။ အရွယ် မသိသေးရင် `NULL` ပေးပြီး အရွယ်အရင် မေးလို့ရတယ် |
 | lpcchSize | LPDWORD | ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်ဘူး)။ ပြန်ထွက်တဲ့အခါ တကယ် ရေးလိုက်တဲ့ အရွယ်၊ buffer မလောက်ရင် လိုတဲ့ အရွယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[hToken မှာ လိုတဲ့ token access, ကျတတ်တဲ့ error များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getuserprofiledirectoryw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

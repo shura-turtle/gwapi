@@ -31,18 +31,18 @@ HANDLE CreateToolhelp32Snapshot(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | dwFlags | DWORD | ဘာစာရင်း ရိုက်မလဲ။ `TH32CS_SNAPPROCESS` = process အားလုံး၊ `TH32CS_SNAPMODULE` = module တွေ၊ `TH32CS_SNAPTHREAD` = thread တွေ။ `\|` နဲ့ တွဲလို့ရတယ် |
 | th32ProcessID | DWORD | Module/heap snapshot အတွက် target PID။ Process snapshot ဆိုရင် `0` ထည့် (လျစ်လျူရှုတယ်)၊ module မှာ `0` ဆိုရင် ကိုယ့် process |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (TH32CS_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createtoolhelp32snapshot/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

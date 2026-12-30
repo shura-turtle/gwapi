@@ -28,7 +28,7 @@ HPEN CreatePen(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ HPEN CreatePen(
 | cWidth | int | အထူ pixel — 0 ဆို 1px |
 | color | COLORREF | pen အရောင် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Pen ပုံစံ, Geometric pen flag, COLORREF တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createpen/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -25,7 +25,7 @@ DWORD GetWindowThreadProcessId(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ DWORD GetWindowThreadProcessId(
 
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

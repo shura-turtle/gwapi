@@ -32,7 +32,7 @@ BOOL OpenThreadToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ BOOL OpenThreadToken(
 | OpenAsSelf | BOOL | `TRUE` = process ရဲ့ အခွင့်နဲ့ ဖွင့်၊ `FALSE` = thread impersonate လုပ်ထားတဲ့ user ရဲ့ အခွင့်နဲ့ ဖွင့်။ ပုံမှန် `TRUE` ထားတာ ပိုစိတ်ချရတယ် |
 | TokenHandle | PHANDLE | token ရဲ့ လက်မှတ်နံပါတ် (handle) ပြန်ရမယ့် variable ရဲ့ address |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (TOKEN_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openthreadtoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

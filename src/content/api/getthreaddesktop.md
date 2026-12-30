@@ -29,17 +29,17 @@ HDESK GetThreadDesktop(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | dwThreadId | DWORD | Desktop မေးချင်တဲ့ thread ရဲ့ နံပါတ် (TID)။ ကိုယ့် thread ဆိုရင် `GetCurrentThreadId()` |
 
-## တန်ဖိုးများ
+## Values
 
 **[DESKTOP_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getthreaddesktop/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

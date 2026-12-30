@@ -26,7 +26,7 @@ HANDLE HeapCreate(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -34,11 +34,11 @@ HANDLE HeapCreate(
 | dwInitialSize | အစ commit အရွယ်အစား။ 0 ဆိုရင် page တစ်ခု |
 | dwMaximumSize | အကြီးဆုံး အရွယ်အစား။ 0 ဆိုရင် လိုသလောက် ကြီးလို့ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (HEAP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/heapcreate/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

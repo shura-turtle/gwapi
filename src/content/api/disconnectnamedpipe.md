@@ -28,17 +28,17 @@ BOOL DisconnectNamedPipe(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/disconnectnamedpipe/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

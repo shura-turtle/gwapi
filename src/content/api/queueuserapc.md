@@ -30,7 +30,7 @@ DWORD QueueUserAPC(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,7 +38,7 @@ DWORD QueueUserAPC(
 | hThread | HANDLE | ပစ်မှတ် thread ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenThread / CreateThread ကရတာ |
 | dwData | ULONG_PTR | Function ကို ပေးမယ့် argument တစ်ခု |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ DWORD QueueUserAPC(
 |---|---|---|
 | `THREAD_SET_CONTEXT` | `0x0010` | OpenThread မှာ ဒီ access လိုတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

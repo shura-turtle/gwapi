@@ -39,7 +39,7 @@ HANDLE CreateNamedPipeW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -52,11 +52,11 @@ HANDLE CreateNamedPipeW(
 | nDefaultTimeOut | DWORD | WaitNamedPipeW က စောင့်တဲ့ ပုံမှန်အချိန် (millisecond) |
 | lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL`။ ဘယ်သူ ချိတ်ခွင့်ရှိလဲ သတ်မှတ်ချင်မှ သုံး |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createnamedpipew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

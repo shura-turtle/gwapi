@@ -33,7 +33,7 @@ NTSTATUS LdrLoadDll(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ NTSTATUS LdrLoadDll(
 | DllName | PUNICODE_STRING | Load ချင်တဲ့ DLL နာမည် / path။ `UNICODE_STRING` ပုံစံနဲ့ ပေးရတယ် |
 | BaseAddress | PVOID* | အောင်မြင်ရင် DLL ရဲ့ base address ထည့်ပေးမယ့် နေရာ။ ဒါက `HMODULE` နဲ့ တူတူပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[Flags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrloaddll/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

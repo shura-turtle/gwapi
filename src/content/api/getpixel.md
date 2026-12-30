@@ -27,14 +27,14 @@ COLORREF GetPixel(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | ဖတ်မယ့် DC |
 | x, y | int | pixel နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ COLORREF GetPixel(
 | `CLR_INVALID` | `0xFFFFFFFF` | ကျတယ် / နေရာ မမှန်ဘူး |
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

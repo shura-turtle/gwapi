@@ -35,18 +35,18 @@ BOOL WTSQueryUserToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | SessionId | ULONG | Token ယူချင်တဲ့ session ရဲ့ နံပါတ်။ ရှာတဲ့နည်း: `WTSGetActiveConsoleSessionId()` (လက်ရှိ console user) ဒါမှမဟုတ် `WTSEnumerateSessionsW` (session အကုန် စာရင်း) |
 | phToken | PHANDLE | Token လက်မှတ်နံပါတ် ပြန်ရေးပေးမယ့် HANDLE variable ရဲ့ လိပ်စာ။ အောင်မြင်ရင် primary token ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Session အထူးတန်ဖိုးများ, လိုတဲ့ privilege နဲ့ ကျတတ်တဲ့ error များ, ပြန်ရတဲ့ token မှာ ပါတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wtsqueryusertoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

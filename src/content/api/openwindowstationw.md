@@ -33,7 +33,7 @@ HWINSTA OpenWindowStationW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ HWINSTA OpenWindowStationW(
 | fInherit | BOOL | Child process ကို ဒီ လက်မှတ်နံပါတ် ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (WINSTA_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openwindowstationw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

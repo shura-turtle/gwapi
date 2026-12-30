@@ -30,7 +30,7 @@ NTSTATUS NtQueryInformationToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ NTSTATUS NtQueryInformationToken(
 | TokenInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
 | ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ရေးပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[TokenInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationtoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -29,7 +29,7 @@ BOOL Rectangle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL Rectangle(
 | left, top | int | အပေါ်ဘယ် ထောင့် |
 | right, bottom | int | အောက်ညာ ထောင့် (မပါ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

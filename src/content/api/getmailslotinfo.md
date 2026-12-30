@@ -30,7 +30,7 @@ BOOL GetMailslotInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ BOOL GetMailslotInfo(
 | lpMessageCount | LPDWORD | စောင့်နေတဲ့ message အရေအတွက် |
 | lpReadTimeout | LPDWORD | လက်ရှိ read timeout (ms) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -57,7 +57,7 @@ BOOL GetMailslotInfo(
 
 နာမည်ပုံစံ: `\\.\mailslot\နာမည်` (local)၊ `\\*\mailslot\နာမည်` ဆို domain အတွင်း broadcast။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

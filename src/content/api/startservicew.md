@@ -29,7 +29,7 @@ BOOL StartServiceW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ BOOL StartServiceW(
 | dwNumServiceArgs | DWORD | ServiceMain ကို ပေးမယ့် argument အရေအတွက် |
 | lpServiceArgVectors | LPCWSTR* | အဲဒီ argument တွေရဲ့ array — မပေးရင် `NULL` နဲ့ အရေအတွက် 0 |
 
-## တန်ဖိုးများ
+## Values
 
 **[Service စဖို့ လိုတဲ့ access, dwStartType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/startservicew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

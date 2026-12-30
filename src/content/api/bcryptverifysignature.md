@@ -31,7 +31,7 @@ NTSTATUS BCryptVerifySignature(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ NTSTATUS BCryptVerifySignature(
 | cbSignature | ULONG | Signature အရွယ် |
 | dwFlags | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / ECDSA ဆို `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptverifysignature/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

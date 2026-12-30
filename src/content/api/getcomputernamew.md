@@ -28,7 +28,7 @@ BOOL GetComputerNameW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL GetComputerNameW(
 
 Buffer အရွယ်အစားက `MAX_COMPUTERNAME_LENGTH + 1` (16) ဆိုရင် လုံလောက်တယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ Buffer အရွယ်အစားက `MAX_COMPUTERNAME_LENGTH + 1` (16) ဆိ�
 |---|---|---|
 | `MAX_COMPUTERNAME_LENGTH` | `0xF (15)` | Computer နာမည် အရှည်ဆုံး (NetBIOS) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

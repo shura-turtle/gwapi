@@ -27,14 +27,14 @@ VOID RtlInitUnicodeString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | DestinationString | PUNICODE_STRING | ပြင်ဆင်ပေးမယ့် UNICODE_STRING struct ရဲ့ လိပ်စာ (OUT) |
 | SourceString | PCWSTR | မူရင်း WCHAR စာသား (null နဲ့ ဆုံးတာ)၊ NULL ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ VOID RtlInitUnicodeString(
 | `MaximumLength` | `USHORT` | Buffer ဆန့်တဲ့ byte အရှည် (Length + 2) |
 | `Buffer` | `PWSTR` | စာသား လိပ်စာ — မူရင်းကိုပဲ ညွှန်တယ်၊ ကူးမထားဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

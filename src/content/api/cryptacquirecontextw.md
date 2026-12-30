@@ -36,7 +36,7 @@ BOOL CryptAcquireContextW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL CryptAcquireContextW(
 | dwProvType | DWORD | Provider အမျိုးအစား — AES လိုချင်ရင် `PROV_RSA_AES` |
 | dwFlags | DWORD | `CRYPT_VERIFYCONTEXT` (သိမ်းစရာမလို)၊ `CRYPT_NEWKEYSET` (container အသစ်ဆောက်) စသဖြင့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwProvType (PROV_*), dwFlags (CRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptacquirecontextw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

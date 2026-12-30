@@ -34,7 +34,7 @@ HANDLE CreateFileW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ HANDLE CreateFileW(
 | dwFlagsAndAttributes | DWORD | ပုံမှန်ဆို `FILE_ATTRIBUTE_NORMAL`။ Async I/O လိုရင် `FILE_FLAG_OVERLAPPED` |
 | hTemplateFile | HANDLE | ပုံမှန်ဆို `NULL` ပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess, dwShareMode, dwCreationDisposition, dwFlagsAndAttributes တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createfilew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

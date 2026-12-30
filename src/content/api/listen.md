@@ -25,14 +25,14 @@ int listen(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | s | SOCKET | Bind လုပ်ပြီးသား socket |
 | backlog | int | Accept မလုပ်ရသေးဘဲ queue ထဲ စောင့်နေနိုင်တဲ့ connection အရေအတွက်။ ပုံမှန် `SOMAXCONN` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -43,7 +43,7 @@ int listen(
 | `SOMAXCONN` | `0x7FFFFFFF` | စောင့်နေတဲ့ connection အများဆုံး (system က သတ်မှတ်ပေး) |
 | `SOMAXCONN_HINT(n)` | `-(n)` | Backlog ကို n လို့ အကြံပေး (အနုတ်ကိန်း ပေးရတယ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

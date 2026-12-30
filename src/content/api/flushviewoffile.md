@@ -28,14 +28,14 @@ BOOL FlushViewOfFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpBaseAddress | LPCVOID | Flush လုပ်ချင်တဲ့ view ထဲက address |
 | dwNumberOfBytesToFlush | SIZE_T | Byte အရေအတွက်။ 0 ဆိုရင် view တစ်ခုလုံး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ BOOL FlushViewOfFile(
 | `FALSE` | `0x0` | ကျတယ် |
 | `ERROR_INVALID_ADDRESS` | `0x1E7 (487)` | Address မမှန်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

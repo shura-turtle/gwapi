@@ -27,7 +27,7 @@ NTSTATUS NtCallbackReturn(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,7 +35,7 @@ NTSTATUS NtCallbackReturn(
 | ResultLength | ULONG | အဖြေ data အရွယ်အစား (byte) |
 | Status | NTSTATUS | Callback ရလဒ် အခြေအနေကုဒ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ NTSTATUS NtCallbackReturn(
 | `STATUS_SUCCESS` | `0x00000000` | Callback အောင်မြင်တယ် |
 | `STATUS_UNSUCCESSFUL` | `0xC0000001` | Callback ကျတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

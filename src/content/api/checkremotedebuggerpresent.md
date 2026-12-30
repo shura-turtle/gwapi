@@ -29,7 +29,7 @@ BOOL CheckRemoteDebuggerPresent(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL CheckRemoteDebuggerPresent(
 | pbDebuggerPresent | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ Debugger ရှိရင် `TRUE` ဖြစ်လာမယ် |
 
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ BOOL CheckRemoteDebuggerPresent(
 | `TRUE` | `0x1` | Debugger ရှိနေတယ် |
 | `FALSE` | `0x0` | Debugger မရှိ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

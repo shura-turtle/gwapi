@@ -31,7 +31,7 @@ NTSTATUS BCryptKeyDerivation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -65,11 +65,11 @@ typedef struct _BCryptBufferDesc {
 } BCryptBufferDesc;
 ```
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptkeyderivation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

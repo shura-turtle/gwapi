@@ -29,7 +29,7 @@ BOOL GetVersionExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ BOOL GetVersionExW(
 
 အရေးကြီးတဲ့ field တွေ — `dwMajorVersion`, `dwMinorVersion`, `dwBuildNumber`, `dwPlatformId`, `szCSDVersion` (service pack စာသား)။ ပိုအသေးစိတ် လိုရင် `OSVERSIONINFOEXW` သုံးလို့ရတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 **[dwPlatformId, wProductType, wSuiteMask တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getversionexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -27,7 +27,7 @@ LRESULT CallNextHookEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ LRESULT CallNextHookEx(
 | nCode | int | Callback ကို ရလာတဲ့ nCode အတိုင်း ဆက်ပို့ |
 | wParam / lParam | WPARAM / LPARAM | Callback ကို ရလာတဲ့အတိုင်း ဆက်ပို့ |
 
-## တန်ဖိုးများ
+## Values
 
 **[idHook (WH_*), Callback ရဲ့ nCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/callnexthookex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

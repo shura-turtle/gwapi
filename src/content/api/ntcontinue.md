@@ -27,14 +27,14 @@ NTSTATUS NtContinue(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | Context | PCONTEXT | ပြန်တင်မယ့် register အခြေအနေ (CONTEXT struct) |
 | TestAlert | BOOLEAN | TRUE ဆို pending APC/alert အရင် လုပ်ဆောင်ပြီးမှ ဆက်သွား |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ NTSTATUS NtContinue(
 | `Rsp` | `DWORD64` | Stack pointer |
 | `Rax..R15` | `DWORD64` | ယေဘုယျ register တွေ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

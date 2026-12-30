@@ -29,7 +29,7 @@ NTSTATUS NtProtectVirtualMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtProtectVirtualMemory(
 | NewProtect | ULONG | PAGE_EXECUTE_READ စသဖြင့် |
 | OldProtect | PULONG | အရင် protection ပြန်ပြောတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[flNewProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntprotectvirtualmemory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

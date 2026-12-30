@@ -31,7 +31,7 @@ BOOL QueryInformationJobObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ BOOL QueryInformationJobObject(
 | cbJobObjectInformationLength | DWORD | Buffer ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 | lpReturnLength | LPDWORD | တကယ် ရေးထည့်လိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် variable ရဲ့ လိပ်စာ။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[JOBOBJECTINFOCLASS enum, JOBOBJECT_BASIC_ACCOUNTING_INFORMATION field များ, JOBOBJECT_BASIC_PROCESS_ID_LIST field များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/queryinformationjobobject/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

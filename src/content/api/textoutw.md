@@ -30,7 +30,7 @@ BOOL TextOutW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL TextOutW(
 | lpString | LPCWSTR | စာသား |
 | cch | int | စာလုံး အရေအတွက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[စာဆွဲ ချိန်ညှိမှု တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/textoutw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

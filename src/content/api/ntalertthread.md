@@ -25,13 +25,13 @@ NTSTATUS NtAlertThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ThreadHandle | HANDLE | Alert ပို့မယ့် thread ရဲ့ လက်မှတ်နံပါတ် (THREAD_ALERT access ပါရမယ်) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -41,7 +41,7 @@ NTSTATUS NtAlertThread(
 |---|---|---|
 | `STATUS_ALERTED` | `0x00000101` | Alert ကြောင့် wait ကနေ နိုးလာတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

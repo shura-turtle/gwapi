@@ -35,7 +35,7 @@ HINSTANCE ShellExecuteW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ HINSTANCE ShellExecuteW(
 | lpDirectory | LPCWSTR | Working directory။ မလိုရင် `NULL` |
 | nShowCmd | INT | Window ပြပုံ — ပုံမှန် `SW_SHOWNORMAL` (1) |
 
-## တန်ဖိုးများ
+## Values
 
 **[lpOperation, nShowCmd (SW_*), Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shellexecutew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

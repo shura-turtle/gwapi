@@ -27,7 +27,7 @@ int FrameRect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,7 +35,7 @@ int FrameRect(
 | lprc | const RECT* | ဘောင်ခတ်မယ့် ကွက် |
 | hbr | HBRUSH | ဘောင်အရောင် brush |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

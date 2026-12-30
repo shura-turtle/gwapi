@@ -31,7 +31,7 @@ NTSTATUS BCryptExportKey(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -54,11 +54,11 @@ NTSTATUS BCryptExportKey(
 | `BCRYPT_KEY_DATA_BLOB` | L"KeyDataBlob" | Symmetric key ရဲ့ raw byte တွေ |
 | `BCRYPT_OPAQUE_KEY_BLOB` | L"OpaqueKeyBlob" | ဒီ provider မှာပဲ ပြန်သုံးလို့ရတဲ့ ပုံစံ |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszBlobType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptexportkey/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -22,15 +22,15 @@ last_updated: "2026-12-30"
 HANDLE GetProcessHeap();
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး။
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (HEAP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getprocessheap/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

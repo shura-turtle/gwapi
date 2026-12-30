@@ -31,7 +31,7 @@ int DrawTextW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ int DrawTextW(
 | lprc | LPRECT | ဆွဲမယ့် ကွက် |
 | format | UINT | DT_* flag တွေ | နဲ့ တွဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[format (DT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/drawtextw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

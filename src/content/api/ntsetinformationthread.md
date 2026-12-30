@@ -29,7 +29,7 @@ NTSTATUS NtSetInformationThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ NTSTATUS NtSetInformationThread(
 | ThreadInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ buffer/struct |
 | ThreadInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
 
-## တန်ဖိုးများ
+## Values
 
 **[ThreadInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsetinformationthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

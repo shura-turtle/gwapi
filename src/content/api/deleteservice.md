@@ -27,13 +27,13 @@ BOOL DeleteService(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hService | SC_HANDLE | OpenServiceW က ရတဲ့ လက်မှတ်နံပါတ် (handle) (DELETE access ပါရမယ်) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -43,7 +43,7 @@ BOOL DeleteService(
 |---|---|---|
 | `DELETE` | `0x00010000` | OpenServiceW မှာ DELETE access တောင်းထားရမယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

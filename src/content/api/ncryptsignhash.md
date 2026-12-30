@@ -32,7 +32,7 @@ SECURITY_STATUS NCryptSignHash(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -45,11 +45,11 @@ SECURITY_STATUS NCryptSignHash(
 | pcbResult | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
 | dwFlags | DWORD | `NCRYPT_PAD_PSS_FLAG` (0x8) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / ECDSA ဆို `0`၊ `NCRYPT_SILENT_FLAG` (0x40) တွဲထည့်လို့ရ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptsignhash/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

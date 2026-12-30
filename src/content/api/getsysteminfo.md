@@ -27,7 +27,7 @@ VOID GetSystemInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ VOID GetSystemInfo(
 
 အရေးကြီးတဲ့ field တွေ — `wProcessorArchitecture` (CPU အမျိုးအစား၊ ဥပမာ `PROCESSOR_ARCHITECTURE_AMD64` = 9), `dwPageSize` (ပုံမှန် 4096), `dwAllocationGranularity` (ပုံမှန် 65536), `dwNumberOfProcessors` (logical core အရေအတွက်), `lpMinimumApplicationAddress` / `lpMaximumApplicationAddress` (သုံးလို့ရတဲ့ address အပိုင်းအခြား)။
 
-## တန်ဖိုးများ
+## Values
 
 **[wProcessorArchitecture တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsysteminfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

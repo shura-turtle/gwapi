@@ -33,7 +33,7 @@ HANDLE CreateThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,7 +44,7 @@ HANDLE CreateThread(
 | dwCreationFlags | DWORD | `0` = ချက်ချင်း run။ `CREATE_SUSPENDED` = ရပ်ထားပြီး စတယ် |
 | lpThreadId | LPDWORD | Thread ID ပြန်ပြောတယ်။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -56,7 +56,7 @@ HANDLE CreateThread(
 | `CREATE_SUSPENDED` | `0x00000004` | ရပ်ထားပြီး စတယ် — ResumeThread မှ run |
 | `STACK_SIZE_PARAM_IS_A_RESERVATION` | `0x00010000` | dwStackSize က reserve အရွယ် (commit မဟုတ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

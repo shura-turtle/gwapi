@@ -30,7 +30,7 @@ HCERTSTORE CertOpenStore(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -52,11 +52,11 @@ HCERTSTORE CertOpenStore(
 | `CERT_STORE_READONLY_FLAG` | 0x00008000 — ဖတ်ဖို့ပဲ ဖွင့် |
 | `CERT_STORE_OPEN_EXISTING_FLAG` | 0x00004000 — ရှိပြီးသား store ပဲ ဖွင့်၊ မရှိရင် error |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags, lpszStoreProvider တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/certopenstore/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

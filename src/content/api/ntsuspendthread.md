@@ -27,18 +27,18 @@ NTSTATUS NtSuspendThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ThreadHandle | HANDLE | ပစ်မှတ် thread ရဲ့ လက်မှတ်နံပါတ် (handle) — NtOpenThread / OpenThread ကရတာ |
 | PreviousSuspendCount | PULONG | အရင် suspend count၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsuspendthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

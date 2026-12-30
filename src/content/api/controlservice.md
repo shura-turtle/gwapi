@@ -30,7 +30,7 @@ BOOL ControlService(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ BOOL ControlService(
 | dwControl | DWORD | အမိန့် — `SERVICE_CONTROL_STOP`, `SERVICE_CONTROL_PAUSE`, `SERVICE_CONTROL_CONTINUE`, `SERVICE_CONTROL_INTERROGATE`။ 128–255 က ကိုယ်ပိုင် အမိန့်တွေအတွက် |
 | lpServiceStatus | LPSERVICE_STATUS | Service ရဲ့ နောက်ဆုံးအခြေအနေကို ဒီထဲ ထည့်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwControl, အဖြေ SERVICE_STATUS.dwCurrentState တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/controlservice/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

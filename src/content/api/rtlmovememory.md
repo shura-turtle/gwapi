@@ -26,7 +26,7 @@ VOID RtlMoveMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -37,7 +37,7 @@ VOID RtlMoveMemory(
 
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -27,13 +27,13 @@ BOOL UnmapViewOfFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpBaseAddress | LPCVOID | MapViewOfFile ပြန်ပေးခဲ့တဲ့ pointer အတိအကျ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ BOOL UnmapViewOfFile(
 | `FALSE` | `0x0` | ကျတယ် |
 | `ERROR_INVALID_ADDRESS` | `0x1E7 (487)` | Address မမှန်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

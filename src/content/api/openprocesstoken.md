@@ -31,7 +31,7 @@ BOOL OpenProcessToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL OpenProcessToken(
 | DesiredAccess | DWORD | Token ပေါ်မှာ ဘာလုပ်ခွင့်လိုလဲ။ `TOKEN_QUERY` = အချက်အလက်ဖတ်ရုံ၊ `TOKEN_ADJUST_PRIVILEGES` = privilege enable/disable လုပ်ဖို့၊ `TOKEN_DUPLICATE` = duplicate လုပ်ဖို့ |
 | TokenHandle | PHANDLE | အောင်မြင်ရင် token ရဲ့ လက်မှတ်နံပါတ် (handle) ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (TOKEN_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openprocesstoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

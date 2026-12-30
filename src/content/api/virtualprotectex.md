@@ -28,7 +28,7 @@ BOOL VirtualProtectEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -38,11 +38,11 @@ BOOL VirtualProtectEx(
 | flNewProtect | အသစ် protection |
 | lpflOldProtect | အရင် protection ပြန်ထည့်ပေးတယ်။ NULL မရဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 **[flNewProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualprotectex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

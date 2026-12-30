@@ -32,7 +32,7 @@ NTSTATUS NtCreateSection(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ NTSTATUS NtCreateSection(
 | AllocationAttributes | ULONG | SEC_COMMIT / SEC_IMAGE စသဖြင့် |
 | FileHandle | HANDLE | File-backed ဆိုရင် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ လက်မှတ်နံပါတ် (handle) — CreateFileW ကရတာ၊ anonymous ဆို NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[SectionPageProtection (PAGE_*), DesiredAccess (SECTION_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatesection/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

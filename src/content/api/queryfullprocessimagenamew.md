@@ -31,7 +31,7 @@ BOOL QueryFullProcessImageNameW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ BOOL QueryFullProcessImageNameW(
 | lpExeName | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
 | lpdwSize | PDWORD | ဝင်တုန်း — buffer အရွယ်အစား (စာလုံးအရေအတွက်)။ ထွက်လာတော့ — ရေးထည့်လိုက်တဲ့ စာလုံးအရေအတွက် (နောက်ဆုံး null စာလုံး မပါ) |
 
-## တန်ဖိုးများ
+## Values
 
 ### dwFlags — လမ်းကြောင်း ပုံစံ
 
@@ -59,7 +59,7 @@ BOOL QueryFullProcessImageNameW(
 နှစ်ခုထဲက တစ်ခုပါရင် ရပြီ။ `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)`
 နဲ့ handle ယူတာက အကောင်းဆုံးအကျင့်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

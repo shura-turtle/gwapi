@@ -26,14 +26,14 @@ BOOL GetWindowRect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hWnd | HWND | window |
 | lpRect | LPRECT | screen ကိုဩဒိနိတ် RECT ထည့်ပေးမယ့်နေရာ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

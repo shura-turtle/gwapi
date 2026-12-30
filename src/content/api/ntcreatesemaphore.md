@@ -29,7 +29,7 @@ NTSTATUS NtCreateSemaphore(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtCreateSemaphore(
 | InitialCount | LONG | အစ လက်မှတ် အရေအတွက် — wait လုပ်လို့ရတဲ့ အကြိမ်ရေ |
 | MaximumCount | LONG | အများဆုံး လက်မှတ် အရေအတွက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (SEMAPHORE_*), ObjectAttributes.Attributes (OBJ_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatesemaphore/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

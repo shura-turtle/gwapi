@@ -31,7 +31,7 @@ BOOL EnumProcesses(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ BOOL EnumProcesses(
 | cb | DWORD | Array အရွယ်အစား (byte) |
 | lpcbNeeded | LPDWORD | တကယ်ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ BOOL EnumProcesses(
 |---|---|---|
 | `lpidProcess array` | `DWORD[]` | PID စာရင်း ပြန်ရတယ် — cb က byte အရွယ်၊ lpcbNeeded က တကယ်ရေးလိုက်တဲ့ byte |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

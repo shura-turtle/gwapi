@@ -30,7 +30,7 @@ HMODULE LoadLibraryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,7 +47,7 @@ HMODULE LoadLibraryW(
 
 အဲဒီမတိုင်ခင် DLL က process ထဲ load ပြီးသားလား၊ KnownDLLs စာရင်းထဲပါလား အရင်စစ်တယ်။ Load ပြီးသားဆိုရင် ထပ်မload တော့ဘဲ ရှိပြီးသား handle ကိုပဲ ပြန်ပေးပြီး reference count ပဲ တိုးပေးတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -64,7 +64,7 @@ HMODULE LoadLibraryW(
 
 SafeDllSearchMode ဖွင့်ထားရင် (ပုံမှန်) current directory က System32/Windows နောက်မှ ရှာတယ်။ လုံခြုံချင်ရင် LoadLibraryExW ရဲ့ `LOAD_LIBRARY_SEARCH_SYSTEM32` (`0x800`) လို flag သုံးပါ။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

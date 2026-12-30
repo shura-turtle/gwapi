@@ -33,7 +33,7 @@ NTSTATUS LdrGetProcedureAddress(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ NTSTATUS LdrGetProcedureAddress(
 
 Export က တခြား DLL ဆီ forward လုပ်ထားတာဆိုရင် loader က အဆုံးထိ လိုက်ပေးပြီး တကယ့် address ကို ပြန်ပေးတယ် — `GetProcAddress` နဲ့ အတူတူပဲ။
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrgetprocedureaddress/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

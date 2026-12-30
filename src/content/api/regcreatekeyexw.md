@@ -32,7 +32,7 @@ LSTATUS RegCreateKeyExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -46,11 +46,11 @@ LSTATUS RegCreateKeyExW(
 | phkResult | လက်မှတ်နံပါတ် (handle) ပြန်ထည့်ပေးတယ် |
 | lpdwDisposition | အသစ်လား ရှိပြီးသားလား ပြန်ပြောတယ်။ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regcreatekeyexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

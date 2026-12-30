@@ -28,7 +28,7 @@ NTSTATUS RtlUnicodeStringToAnsiString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ NTSTATUS RtlUnicodeStringToAnsiString(
 | SourceString | PCUNICODE_STRING | ပြောင်းမယ့် UNICODE_STRING |
 | AllocateDestinationString | BOOLEAN | TRUE ဆို buffer သူ ခွဲပေး (RtlFreeAnsiString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer သုံး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ NTSTATUS RtlUnicodeStringToAnsiString(
 | `TRUE` | `1` | Buffer ခွဲပေးတယ် — ပြီးရင် RtlFreeAnsiString ခေါ်ရမယ် |
 | `FALSE` | `0` | ကိုယ့် buffer သုံးတယ် — လွှတ်စရာ မလိုဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

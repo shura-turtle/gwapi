@@ -26,7 +26,7 @@ BOOL HeapFree(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -34,11 +34,11 @@ BOOL HeapFree(
 | dwFlags | ပုံမှန် 0 |
 | lpMem | လွှတ်မယ့် block address |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (HEAP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/heapfree/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

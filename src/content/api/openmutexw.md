@@ -30,7 +30,7 @@ HANDLE OpenMutexW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ HANDLE OpenMutexW(
 | bInheritHandle | BOOL | Child process ကို ဒီ လက်မှတ်နံပါတ် (handle) ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | lpName | LPCWSTR | ဖွင့်မယ့် mutex ရဲ့ နာမည်။ CreateMutexW မှာ ပေးထားတဲ့ နာမည်နဲ့ အတိအကျ တူရမယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openmutexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

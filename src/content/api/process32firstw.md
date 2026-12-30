@@ -29,7 +29,7 @@ BOOL Process32FirstW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ BOOL Process32FirstW(
 
 အရေးကြီးတဲ့ field တွေ — `th32ProcessID` (PID), `th32ParentProcessID` (parent PID), `cntThreads` (thread အရေအတွက်), `szExeFile` (exe နာမည်), `pcPriClassBase` (priority)။
 
-## တန်ဖိုးများ
+## Values
 
 **[TH32CS_*, ERROR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/process32firstw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,7 +28,7 @@ NTSTATUS NtSetInformationProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ NTSTATUS NtSetInformationProcess(
 | ProcessInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုးရှိတဲ့ buffer |
 | ProcessInformationLength | ULONG | Buffer အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[ProcessInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsetinformationprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,7 +28,7 @@ BOOL SetHandleInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL SetHandleInformation(
 | dwMask | DWORD | ဘယ် flag တွေ ပြင်မလဲ (bit mask) |
 | dwFlags | DWORD | အဲဒီ flag တွေရဲ့ တန်ဖိုးအသစ် (ဖွင့်/ပိတ်) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ BOOL SetHandleInformation(
 | `HANDLE_FLAG_INHERIT` | `0x00000001` | Child process က ဒီ handle ကို အမွေဆက်ခံ ရတယ် |
 | `HANDLE_FLAG_PROTECT_FROM_CLOSE` | `0x00000002` | CloseHandle ခေါ်ရင် exception တက်တယ် — ပိတ်လို့မရအောင် ကာထားတာ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

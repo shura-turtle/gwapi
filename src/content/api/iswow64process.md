@@ -29,14 +29,14 @@ BOOL IsWow64Process(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hProcess | HANDLE | စစ်ချင်တဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION`) access လိုတယ်။ ကိုယ့်ကိုယ်ကို စစ်ရင် `GetCurrentProcess()` |
 | Wow64Process | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ `TRUE` = WOW64 အောက်မှာ run နေတာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ BOOL IsWow64Process(
 | `TRUE` | `0x1` | WOW64 (64-bit Windows ပေါ်က 32-bit process) |
 | `FALSE` | `0x0` | WOW64 မဟုတ်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

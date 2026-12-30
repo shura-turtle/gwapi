@@ -34,7 +34,7 @@ NTSTATUS NtMapViewOfSection(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -49,11 +49,11 @@ NTSTATUS NtMapViewOfSection(
 | AllocationType | ULONG | ပုံမှန် 0 |
 | Win32Protect | ULONG | PAGE_READWRITE စသဖြင့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[InheritDisposition, AllocationType (MEM_*), Win32Protect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntmapviewofsection/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

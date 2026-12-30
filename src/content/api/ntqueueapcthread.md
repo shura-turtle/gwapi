@@ -30,7 +30,7 @@ NTSTATUS NtQueueApcThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ NTSTATUS NtQueueApcThread(
 | ApcRoutine | PPS_APC_ROUTINE | Run မယ့် function address — target process ထဲက ဖြစ်ရတယ် |
 | ApcArgument1-3 | PVOID | Argument သုံးခု |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueueapcthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -31,7 +31,7 @@ BOOL ReadFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,7 +41,7 @@ BOOL ReadFile(
 | lpNumberOfBytesRead | LPDWORD | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ ဒါကိုကြည့်မှ ဘယ်လောက်ရလဲ သိရတာ |
 | lpOverlapped | LPOVERLAPPED | Async (overlapped) I/O အတွက်။ ပုံမှန်ဖတ်တာဆို `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -56,7 +56,7 @@ BOOL ReadFile(
 | `ERROR_IO_PENDING` | `0x3E5 (997)` | Async I/O လုပ်နေတုန်း (overlapped) |
 | `ERROR_HANDLE_EOF` | `0x26 (38)` | ဖိုင်အဆုံး ရောက်ပြီ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

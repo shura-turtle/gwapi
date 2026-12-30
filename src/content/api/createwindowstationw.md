@@ -38,7 +38,7 @@ HWINSTA CreateWindowStationW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ HWINSTA CreateWindowStationW(
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
 | lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို လက်မှတ်နံပါတ် ဆက်ပေးမလား။ `NULL` ဆိုရင် user အကုန် GENERIC_ALL ရတယ် (သတိထား) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags, dwDesiredAccess (WINSTA_*), Generic rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createwindowstationw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

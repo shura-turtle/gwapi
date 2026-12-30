@@ -33,7 +33,7 @@ HANDLE CreateMutexW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ HANDLE CreateMutexW(
 | bInitialOwner | BOOL | `TRUE` ဆိုရင် ဖန်တီးတဲ့ thread က mutex ကို တန်းပိုင်တယ်။ `FALSE` ဆိုရင် ဘယ်သူမှ မပိုင်သေးဘူး |
 | lpName | LPCWSTR | Mutex နာမည်။ Process အချင်းချင်း မျှသုံးချင်ရင် နာမည်ပေးရတယ်၊ ကိုယ့် process ထဲပဲဆိုရင် `NULL`။ `Global\` ရှေ့ဆက်ရင် session အားလုံးက မြင်ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createmutexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

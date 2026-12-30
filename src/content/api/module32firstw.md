@@ -30,7 +30,7 @@ BOOL Module32FirstW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL Module32FirstW(
 
 အရေးကြီးတဲ့ field တွေ — `szModule` (နာမည်၊ ဥပမာ kernel32.dll), `szExePath` (လမ်းကြောင်း အပြည့်အစုံ), `modBaseAddr` (base address), `modBaseSize` (အရွယ်အစား byte), `hModule`, `th32ProcessID`။
 
-## တန်ဖိုးများ
+## Values
 
 **[TH32CS_*, ERROR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/module32firstw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

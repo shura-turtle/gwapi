@@ -25,14 +25,14 @@ BOOL KillTimer(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hWnd | HWND | Timer ပိုင် window (SetTimer တုန်းက ပေးခဲ့တာ) |
 | uIDEvent | UINT_PTR | ရပ်မယ့် timer ရဲ့ ID |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ BOOL KillTimer(
 | `USER_TIMER_MAXIMUM` | `0x7FFFFFFF` | Timer အများဆုံး ကြာချိန် (ms) |
 | `WM_TIMER` | `0x0113` | Timer ပြည့်ရင် ရမယ့် message |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

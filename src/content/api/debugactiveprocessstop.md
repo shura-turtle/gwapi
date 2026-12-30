@@ -27,17 +27,17 @@ BOOL DebugActiveProcessStop(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | dwProcessId | DWORD | ဖြုတ်မယ့် process ရဲ့ PID။ DebugActiveProcess မှာ ပေးခဲ့တဲ့ နံပါတ်ပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/debugactiveprocessstop/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

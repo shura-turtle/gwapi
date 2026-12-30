@@ -30,7 +30,7 @@ BOOL FreeLibrary(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ
 
 မှတ်ချက် — process စစချင်း link ပါလာတဲ့ DLL တွေ (ဥပမာ kernel32) ကို Free လုပ်ဖို့ မလိုဘူး။ Process ပိတ်ရင် Windows က အကုန် သိမ်းပေးတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -51,7 +51,7 @@ Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ
 | `TRUE` | `0x1` | Reference count လျှော့ပြီးပြီ |
 | `FALSE` | `0x0` | ကျတယ် — GetLastError() စစ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

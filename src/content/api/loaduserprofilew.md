@@ -46,7 +46,7 @@ typedef struct _PROFILEINFOW {
 } PROFILEINFOW;
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -66,11 +66,11 @@ typedef struct _PROFILEINFOW {
 | lpPolicyPath | Policy file လမ်းကြောင်း။ ပုံမှန် `NULL` |
 | hProfile | [out] User hive ရဲ့ root registry key လက်မှတ်နံပါတ် (`KEY_ALL_ACCESS`)။ HKEY_CURRENT_USER အစား ဒါကို သုံးလို့ရတယ်။ ကိုယ်တိုင် မပိတ်နဲ့ — UnloadUserProfile က ပိတ်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[PROFILEINFOW.dwFlags (PI_*), Profile အမျိုးအစား, hToken မှာ လိုတဲ့ token access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/loaduserprofilew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

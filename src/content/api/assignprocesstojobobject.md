@@ -30,7 +30,7 @@ BOOL AssignProcessToJobObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ BOOL AssignProcessToJobObject(
 
 Job ထဲက process တွေ အကုန်လုံးက session တစ်ခုတည်းထဲမှာ ရှိရတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ### လိုတဲ့ access rights
 
@@ -49,7 +49,7 @@ Job ထဲက process တွေ အကုန်လုံးက session တစ်
 | `PROCESS_SET_QUOTA` | `0x0100` | hProcess | Process ရဲ့ quota (ကန့်သတ်ချက်) သတ်မှတ်ခွင့် |
 | `PROCESS_TERMINATE` | `0x0001` | hProcess | Process ကို အတင်းပိတ်ခွင့် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

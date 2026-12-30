@@ -26,14 +26,14 @@ LONG CompareFileTime(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileTime1 | const FILETIME* | ပထမ အချိန် |
 | lpFileTime2 | const FILETIME* | ဒုတိယ အချိန် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ LONG CompareFileTime(
 | `0` | အတူတူပဲ |
 | `1` | ပထမဟာ နောက်ကျတယ် (အသစ်ပိုကျ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

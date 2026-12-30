@@ -27,17 +27,17 @@ BOOL SetDllDirectoryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpPathName | LPCWSTR | ထပ်ထည့်မယ့် folder လမ်းကြောင်း။ `L""` = လက်ရှိ folder ကို ဖယ်၊ `NULL` = ပုံမှန်အတိုင်း ပြန်ထား |
 
-## တန်ဖိုးများ
+## Values
 
 **[DLL ရှာတဲ့နေရာ flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setdlldirectoryw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

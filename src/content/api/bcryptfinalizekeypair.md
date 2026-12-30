@@ -26,18 +26,18 @@ NTSTATUS BCryptFinalizeKeyPair(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hKey | BCRYPT_KEY_HANDLE | BCryptGenerateKeyPair / BCryptImportKeyPair က ရထားတဲ့ key handle |
 | dwFlags | ULONG | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptfinalizekeypair/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

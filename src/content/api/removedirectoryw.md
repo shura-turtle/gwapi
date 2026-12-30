@@ -28,13 +28,13 @@ BOOL RemoveDirectoryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpPathName | LPCWSTR | ဖျက်မယ့် folder လမ်းကြောင်း။ ဥပမာ `L"C:\\data\\temp"` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ BOOL RemoveDirectoryW(
 | `ERROR_ACCESS_DENIED` | `0x5 (5)` | ခွင့်မပြုဘူး |
 | `ERROR_CURRENT_DIRECTORY` | `0x10 (16)` | Current directory ဖြစ်နေတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

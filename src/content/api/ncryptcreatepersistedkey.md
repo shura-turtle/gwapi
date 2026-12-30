@@ -31,7 +31,7 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -51,11 +51,11 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 | `NCRYPT_KEY_USAGE_PROPERTY` | L"Key Usage" | သုံးခွင့် — `NCRYPT_ALLOW_SIGNING_FLAG` (0x2), `NCRYPT_ALLOW_DECRYPT_FLAG` (0x1) |
 | `NCRYPT_UI_POLICY_PROPERTY` | L"UI Policy" | သုံးတိုင်း PIN/ခွင့်ပြုချက် တောင်းမတောင်း |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptcreatepersistedkey/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

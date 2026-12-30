@@ -30,7 +30,7 @@ NTSTATUS NtQueryVirtualMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS NtQueryVirtualMemory(
 | MemoryInformationLength | SIZE_T | Buffer အရွယ်အစား |
 | ReturnLength | PSIZE_T | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[MemoryInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryvirtualmemory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

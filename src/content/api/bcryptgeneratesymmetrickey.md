@@ -38,7 +38,7 @@ NTSTATUS BCryptGenerateSymmetricKey(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -50,11 +50,11 @@ NTSTATUS BCryptGenerateSymmetricKey(
 | cbSecret | ULONG | Key bytes အရွယ် |
 | dwFlags | ULONG | `0` ထားရတယ် (reserved) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgeneratesymmetrickey/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

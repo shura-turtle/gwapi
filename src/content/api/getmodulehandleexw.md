@@ -32,7 +32,7 @@ BOOL GetModuleHandleExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,7 +46,7 @@ BOOL GetModuleHandleExW(
 | `GET_MODULE_HANDLE_EX_FLAG_PIN` (0x1) | DLL ကို pin လုပ်ထား — process မပိတ်မချင်း unload မဖြစ်တော့ဘူး |
 | `GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS` (0x4) | `lpModuleName` ကို address လို့ ယူပြီး အဲဒီ address ပါတဲ့ module ကို ရှာပေး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -58,7 +58,7 @@ BOOL GetModuleHandleExW(
 | `GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT` | `0x00000002` | Reference count မတိုးနဲ့ |
 | `GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS` | `0x00000004` | lpModuleName က နာမည်မဟုတ်၊ address ဖြစ်တယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

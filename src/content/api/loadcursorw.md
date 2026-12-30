@@ -25,18 +25,18 @@ HCURSOR LoadCursorW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hInstance | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး cursor ဆို `NULL` |
 | lpCursorName | LPCWSTR | Cursor နာမည်။ အသင့်သုံးဆို `IDC_ARROW`၊ `IDC_HAND`၊ `IDC_WAIT` |
 
-## တန်ဖိုးများ
+## Values
 
 **[lpCursorName (IDC_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/loadcursorw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

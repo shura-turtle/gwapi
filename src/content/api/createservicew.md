@@ -40,7 +40,7 @@ SC_HANDLE CreateServiceW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -58,11 +58,11 @@ SC_HANDLE CreateServiceW(
 | lpServiceStartName | LPCWSTR | ဘယ် account နဲ့ run မလဲ — `NULL` ဆိုရင် LocalSystem |
 | lpPassword | LPCWSTR | အဲဒီ account ရဲ့ password — LocalSystem ဆိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (SERVICE_*), dwServiceType (SERVICE_*), dwStartType, dwErrorControl တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createservicew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

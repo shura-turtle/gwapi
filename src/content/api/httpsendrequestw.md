@@ -28,7 +28,7 @@ BOOL HttpSendRequestW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ BOOL HttpSendRequestW(
 | lpOptional | LPVOID | POST body data။ GET ဆို `NULL` |
 | dwOptionalLength | DWORD | Body အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[HTTP status code အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/httpsendrequestw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

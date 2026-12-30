@@ -26,17 +26,17 @@ NTSTATUS NtClose(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | Handle | HANDLE | ပိတ်မယ့် လက်မှတ်နံပါတ် (handle) |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntclose/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,7 +28,7 @@ BOOL SetServiceStatus(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL SetServiceStatus(
 | dwCheckPoint | Pending အခြေအနေမှာ တိုးလာတဲ့ အမှတ် — တိုးတက်နေကြောင်း ပြတာ |
 | dwWaitHint | နောက်အဆင့်အတွက် ခန့်မှန်းအချိန် (millisecond) |
 
-## တန်ဖိုးများ
+## Values
 
 **[SERVICE_STATUS.dwCurrentState, dwControlsAccepted, dwServiceType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setservicestatus/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

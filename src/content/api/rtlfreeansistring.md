@@ -25,13 +25,13 @@ VOID RtlFreeAnsiString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | AnsiString | PANSI_STRING | လွှတ်မယ့် ANSI_STRING ရဲ့ လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -42,7 +42,7 @@ VOID RtlFreeAnsiString(
 | `Buffer` | `NULL` | ညွှန်ချက် ရှင်းပေးတယ် |
 | `Length / MaximumLength` | `0` | အရှည်တွေ သုည ဖြစ်သွားတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

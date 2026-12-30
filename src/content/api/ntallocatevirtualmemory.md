@@ -30,7 +30,7 @@ NTSTATUS NtAllocateVirtualMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS NtAllocateVirtualMemory(
 | AllocationType | ULONG | MEM_COMMIT | MEM_RESERVE စသဖြင့် |
 | Protect | ULONG | PAGE_READWRITE စသဖြင့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[flAllocationType (MEM_*), flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntallocatevirtualmemory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

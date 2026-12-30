@@ -32,7 +32,7 @@ LPVOID MapViewOfFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ LPVOID MapViewOfFile(
 | dwFileOffsetHigh / Low | DWORD | ဖိုင်ထဲက စမယ့်နေရာ (64KB အဆဖြစ်ရမယ်) |
 | dwNumberOfBytesToMap | SIZE_T | Map လုပ်မယ့် အရွယ်အစား။ 0 = အဆုံးထိ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/mapviewoffile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

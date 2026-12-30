@@ -26,17 +26,17 @@ DWORD GetTimeZoneInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpTimeZoneInformation | LPTIME_ZONE_INFORMATION | အဖြေ struct ရေးပေးမယ့် နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return, TIME_ZONE_INFORMATION field များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/gettimezoneinformation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

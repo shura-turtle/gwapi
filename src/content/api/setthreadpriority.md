@@ -28,18 +28,18 @@ BOOL SetThreadPriority(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hThread | HANDLE | thread ရဲ့ လက်မှတ်နံပါတ် (handle)။ `THREAD_SET_INFORMATION` access လိုတယ် |
 | nPriority | int | `THREAD_PRIORITY_LOWEST` (-2) ကနေ `THREAD_PRIORITY_TIME_CRITICAL` (15) ထိ။ ပုံမှန် `THREAD_PRIORITY_NORMAL` (0) |
 
-## တန်ဖိုးများ
+## Values
 
 **[nPriority တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setthreadpriority/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

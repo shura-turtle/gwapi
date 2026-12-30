@@ -28,7 +28,7 @@ int getaddrinfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ int getaddrinfo(
 | hints | ADDRINFOA* | လိုချင်တဲ့ ပုံစံ — family, socktype စသည် |
 | res | PADDRINFOA* | ရလဒ် list ပြန်ပေးမယ့်နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getaddrinfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

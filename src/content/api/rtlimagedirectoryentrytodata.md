@@ -28,7 +28,7 @@ PVOID RtlImageDirectoryEntryToData(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ PVOID RtlImageDirectoryEntryToData(
 | DirectoryEntry | USHORT | ဘယ် directory လဲ — အောက်က တန်ဖိုးများ ကြည့် |
 | Size | PULONG | Directory အရွယ်အစား ပြန်ရေးပေးတယ် (OUT) |
 
-## တန်ဖိုးများ
+## Values
 
 **[DirectoryEntry တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/rtlimagedirectoryentrytodata/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

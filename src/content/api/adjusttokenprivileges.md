@@ -34,7 +34,7 @@ BOOL AdjustTokenPrivileges(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -45,11 +45,11 @@ BOOL AdjustTokenPrivileges(
 | PreviousState | PTOKEN_PRIVILEGES | အရင်အခြေအနေ ပြန်သိမ်းချင်ရင် buffer ပေး, မလိုရင် `NULL` |
 | ReturnLength | PDWORD | `PreviousState` မှာ ရေးလိုက်တဲ့ အရွယ်။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[TOKEN_PRIVILEGES ထဲက Attributes, Privilege နာမည်များ, TokenHandle ဖွင့်တုန်းက လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adjusttokenprivileges/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -26,14 +26,14 @@ BOOL GetHandleInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hObject | HANDLE | စစ်မယ့် handle |
 | lpdwFlags | LPDWORD | အဖြေ flag တွေ ရေးပေးမယ့် နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ BOOL GetHandleInformation(
 |---|---|---|
 | `ERROR_INVALID_HANDLE` | `0x6 (6)` | Handle မမှန်ဘူး / ပိတ်ပြီးသား |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

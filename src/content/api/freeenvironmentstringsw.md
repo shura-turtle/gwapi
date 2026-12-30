@@ -27,13 +27,13 @@ BOOL FreeEnvironmentStringsW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpszEnvironmentBlock | LPWCH | GetEnvironmentStringsW က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာက ဘယ် block ကို ဘယ် API နဲ့ လွှတ်ရလဲ ဆိုတာပဲ။
 
@@ -45,7 +45,7 @@ Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာ�
 | `CreateEnvironmentBlock` | `DestroyEnvironmentBlock` |
 | ကိုယ်တိုင် `malloc` / `new` လုပ်ထားတာ | `free` / `delete` |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

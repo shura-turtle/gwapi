@@ -30,7 +30,7 @@ HANDLE OpenProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ HANDLE OpenProcess(
 | bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ လက်မှတ်နံပါတ် (handle) ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwProcessId | DWORD | ဖွင့်ချင်တဲ့ process ရဲ့ PID နံပါတ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (PROCESS_*), Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

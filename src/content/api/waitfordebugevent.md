@@ -30,7 +30,7 @@ BOOL WaitForDebugEvent(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -51,11 +51,11 @@ BOOL WaitForDebugEvent(
 | `EXIT_PROCESS_DEBUG_EVENT` (5) | Process ပြီးသွားပြီ — exit code ပါတယ် |
 | `RIP_EVENT` (9) | Debug လုပ်နေတဲ့ process ကို ဆက်ထိန်းလို့ မရတော့ဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 **[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/waitfordebugevent/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -35,7 +35,7 @@ BOOL CryptDecrypt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL CryptDecrypt(
 | pbData | BYTE* | Ciphertext ရှိတဲ့ buffer — ဒီနေရာမှာပဲ plaintext ဖြစ်သွားတယ် |
 | pdwDataLen | DWORD* | ဝင်မှာ ciphertext အရွယ်၊ ထွက်မှာ plaintext အရွယ် (IN/OUT) |
 
-## တန်ဖိုးများ
+## Values
 
 **[Algorithm ID, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptdecrypt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

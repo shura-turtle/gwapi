@@ -34,7 +34,7 @@ BOOL LogonUserW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -54,11 +54,11 @@ Logon type အဓိကတွေ:
 | `LOGON32_LOGON_BATCH` | Scheduled task လို နောက်ကွယ်မှာ run ဖို့။ Interactive desktop မလို |
 | `LOGON32_LOGON_SERVICE` | Service account အဖြစ် run ဖို့ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwLogonType, dwLogonProvider တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/logonuserw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

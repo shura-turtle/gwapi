@@ -27,15 +27,15 @@ last_updated: "2026-12-30"
 HWINSTA GetProcessWindowStation(void);
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး — ခေါ်တဲ့ process ရဲ့ window station ကိုပဲ ပြန်ပေးတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 **[WINSTA_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getprocesswindowstation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

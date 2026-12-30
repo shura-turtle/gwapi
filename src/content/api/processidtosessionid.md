@@ -29,14 +29,14 @@ BOOL ProcessIdToSessionId(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | dwProcessId | DWORD | မေးချင်တဲ့ process ရဲ့ PID နံပါတ် |
 | pSessionId | DWORD* | အဖြေ session နံပါတ် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&sid`) |
 
-## တန်ဖိုးများ
+## Values
 
 | အဖြေ session နံပါတ် | မြန်မာလိုအဓိပ္ပာယ် |
 |---|---|
@@ -46,7 +46,7 @@ BOOL ProcessIdToSessionId(
 Console session ဟုတ်/မဟုတ် သိချင်ရင် အဖြေကို
 `WTSGetActiveConsoleSessionId()` ရဲ့ အဖြေနဲ့ တိုက်ကြည့်ရတယ်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

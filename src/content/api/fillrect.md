@@ -27,7 +27,7 @@ int FillRect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ int FillRect(
 | lprc | const RECT* | ဖြည့်မယ့် ကွက် |
 | hbr | HBRUSH | brush — stock/system color brush ဖြစ်နိုင် |
 
-## တန်ဖိုးများ
+## Values
 
 **[System color တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/fillrect/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

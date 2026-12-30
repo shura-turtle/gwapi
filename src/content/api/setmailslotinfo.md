@@ -26,18 +26,18 @@ BOOL SetMailslotInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hMailslot | HANDLE | Mailslot handle |
 | lReadTimeout | DWORD | စောင့်မယ့် အချိန် (ms)။ 0 = မစောင့်၊ `MAILSLOT_WAIT_FOREVER` = ထာဝရ |
 
-## တန်ဖိုးများ
+## Values
 
 **[Mailslot တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setmailslotinfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

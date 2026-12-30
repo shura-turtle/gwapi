@@ -29,7 +29,7 @@ NTSTATUS NtQueryObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtQueryObject(
 | ObjectInformationLength | ULONG | Buffer အရွယ်အစား |
 | ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[ObjectInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryobject/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

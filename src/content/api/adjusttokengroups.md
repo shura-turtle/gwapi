@@ -35,7 +35,7 @@ BOOL AdjustTokenGroups(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL AdjustTokenGroups(
 | PreviousState | PTOKEN_GROUPS | [out] မပြင်ခင် အခြေအနေ ပြန်ရမယ့် buffer။ မလိုရင် `NULL` |
 | ReturnLength | PDWORD | [out] PreviousState အတွက် လိုတဲ့/သုံးတဲ့ အရွယ်အစား ပြန်ရမယ့် variable လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[TOKEN_GROUPS struct ပုံစံ, Attributes, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adjusttokengroups/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -33,7 +33,7 @@ BOOL DuplicateHandle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -45,7 +45,7 @@ BOOL DuplicateHandle(
 | bInheritHandle | BOOL | Child ကို အမွေ ပေးမလား |
 | dwOptions | DWORD | DUPLICATE_* flag တွေ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -60,7 +60,7 @@ BOOL DuplicateHandle(
 | `GENERIC_WRITE` | `0x40000000` | ရေးခွင့် |
 | `ERROR_INVALID_HANDLE` | `0x6 (6)` | Handle မမှန်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

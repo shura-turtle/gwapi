@@ -35,7 +35,7 @@ BOOL TransactNamedPipe(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ BOOL TransactNamedPipe(
 | lpBytesRead | LPDWORD | တကယ် ရလိုက်တဲ့ အဖြေ byte အရေအတွက် ပြန်ပေးတယ် |
 | lpOverlapped | LPOVERLAPPED | Async လိုရင် struct လိပ်စာ၊ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/transactnamedpipe/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

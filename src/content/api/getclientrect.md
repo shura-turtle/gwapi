@@ -26,14 +26,14 @@ BOOL GetClientRect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hWnd | HWND | window |
 | lpRect | LPRECT | အရွယ် ထည့်ပေးမယ့် RECT |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

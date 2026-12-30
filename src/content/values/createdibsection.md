@@ -18,7 +18,7 @@ slug_ref: "createdibsection"
 | `biCompression` | BI_RGB (0) = မချုံ့ဘူး |
 | `biSizeImage` | BI_RGB ဆို 0 ထားလို့ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 | တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
 |---|---|---|

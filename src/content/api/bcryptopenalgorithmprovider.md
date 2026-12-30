@@ -33,7 +33,7 @@ NTSTATUS BCryptOpenAlgorithmProvider(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ NTSTATUS BCryptOpenAlgorithmProvider(
 | pszImplementation | LPCWSTR | Provider နာမည်။ ပုံမှန် `NULL` ထားရင် Windows default provider သုံးတယ် |
 | dwFlags | ULONG | ပုံမှန် `0`။ HMAC လိုချင်ရင် hash algorithm ဖွင့်တဲ့အခါ `BCRYPT_ALG_HANDLE_HMAC_FLAG` ထည့်ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszAlgId, dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptopenalgorithmprovider/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

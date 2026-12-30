@@ -27,7 +27,7 @@ BOOL GetMessageW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ BOOL GetMessageW(
 | hWnd | HWND | ဒီ window ရဲ့ message ပဲ ယူမလား။ ပုံမှန် `NULL` = ကိုယ့် thread ရဲ့ message အကုန် |
 | wMsgFilterMin / Max | UINT | Message အမျိုးအစား စစ်ထုတ်ချင်ရင်။ ပုံမှန် 0, 0 = အကုန်ယူ |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value, WM_* message အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getmessagew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -29,7 +29,7 @@ DWORD WSAWaitForMultipleEvents(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ DWORD WSAWaitForMultipleEvents(
 | dwTimeout | DWORD | စောင့်မယ့် အချိန် (millisecond)။ `WSA_INFINITE` ဆိုရင် မဖြစ်မချင်း စောင့် |
 | fAlertable | BOOL | ပုံမှန် `FALSE`။ `TRUE` ဆိုရင် I/O completion routine ကြောင့်လည်း နိုးလာနိုင်တယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -54,7 +54,7 @@ DWORD WSAWaitForMultipleEvents(
 | `WSA_INFINITE` | `0xFFFFFFFF` | မပြီးမချင်း စောင့် |
 | `WSA_MAXIMUM_WAIT_EVENTS` | `0x40 (64)` | တစ်ခါတည်း စောင့်နိုင်တဲ့ event အများဆုံး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

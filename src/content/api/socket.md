@@ -27,7 +27,7 @@ SOCKET socket(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ SOCKET socket(
 | type | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
 | protocol | int | ပုံမှန် `IPPROTO_TCP` / `IPPROTO_UDP`၊ ဒါမှမဟုတ် `0` (type ကနေ မှန်းပေးတယ်) |
 
-## တန်ဖိုးများ
+## Values
 
 **[af (AF_*), type (SOCK_*), protocol (IPPROTO_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/socket/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

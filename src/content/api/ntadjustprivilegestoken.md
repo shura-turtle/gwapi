@@ -31,7 +31,7 @@ NTSTATUS NtAdjustPrivilegesToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ NTSTATUS NtAdjustPrivilegesToken(
 | PreviousState | PTOKEN_PRIVILEGES | အရင် အခြေအနေ ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 | ReturnLength | PULONG | လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[LUID_AND_ATTRIBUTES.Attributes, အသုံးများတဲ့ privilege LUID များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntadjustprivilegestoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

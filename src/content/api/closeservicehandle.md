@@ -28,13 +28,13 @@ BOOL CloseServiceHandle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hSCObject | SC_HANDLE | ပိတ်မယ့် လက်မှတ်နံပါတ် (handle) — SCM ရဲ့ လက်မှတ်နံပါတ် (handle) လည်း ရတယ်၊ service ရဲ့ လက်မှတ်နံပါတ် (handle) လည်း ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ BOOL CloseServiceHandle(
 | `TRUE` | `0x1` | အောင်မြင်တယ် |
 | `FALSE` | `0x0` | ကျတယ် — GetLastError() စစ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

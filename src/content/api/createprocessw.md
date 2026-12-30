@@ -38,7 +38,7 @@ BOOL CreateProcessW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -53,11 +53,11 @@ BOOL CreateProcessW(
 | lpStartupInfo | LPSTARTUPINFOW | Window ပြပုံ စတဲ့ startup အချက်အလက်။ `cb` field ဖြည့်ရမယ် |
 | lpProcessInformation | LPPROCESS_INFORMATION | အဖြေပြန်ပေးတယ် — hProcess, hThread, PID, TID |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwCreationFlags (CREATE_*), STARTUPINFOW.dwFlags (STARTF_*), STARTUPINFOW.wShowWindow (SW_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocessw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

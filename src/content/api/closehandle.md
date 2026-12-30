@@ -28,13 +28,13 @@ BOOL CloseHandle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hObject | HANDLE | ပိတ်မယ့် လက်မှတ်နံပါတ် (handle) — ဖိုင်/process/thread/mutex/event ဘာဖြစ်ဖြစ် ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ BOOL CloseHandle(
 | `GetCurrentThread()` | `(HANDLE)-2` | Pseudo handle — CloseHandle မလုပ်ရဘူး |
 | `ERROR_INVALID_HANDLE` | `0x6 (6)` | Handle မမှန်ရင် / နှစ်ခါ ပိတ်ရင် ဒီ error |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

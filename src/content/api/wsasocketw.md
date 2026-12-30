@@ -31,7 +31,7 @@ SOCKET WSAAPI WSASocketW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ SOCKET WSAAPI WSASocketW(
 | g | GROUP | Socket group အတွက်။ ပုံမှန် `0` |
 | dwFlags | DWORD | Overlapped I/O ဆို `WSA_FLAG_OVERLAPPED`၊ မလိုရင် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[af (AF_*), type (SOCK_*), protocol (IPPROTO_*), dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasocketw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

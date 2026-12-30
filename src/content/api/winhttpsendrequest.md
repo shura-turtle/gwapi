@@ -31,7 +31,7 @@ BOOL WinHttpSendRequest(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ BOOL WinHttpSendRequest(
 | dwTotalLength | DWORD | Body စုစုပေါင်း အရွယ်အစား |
 | dwContext | DWORD_PTR | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[HTTP status code အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/winhttpsendrequest/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

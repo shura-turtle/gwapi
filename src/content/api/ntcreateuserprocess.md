@@ -36,7 +36,7 @@ NTSTATUS NtCreateUserProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ NTSTATUS NtCreateUserProcess(
 | CreateInfo | PPS_CREATE_INFO | ဆောက်ပုံ အဆင့်ဆင့် အချက်အလက် ပြန်ပြောတယ် |
 | AttributeList | PPS_ATTRIBUTE_LIST | Parent process, လက်မှတ်နံပါတ် (handle) list စတဲ့ attribute တွေ |
 
-## တန်ဖိုးများ
+## Values
 
 **[ProcessFlags / ThreadFlags အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreateuserprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

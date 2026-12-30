@@ -30,7 +30,7 @@ BOOL WriteFileEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ BOOL WriteFileEx(
 | lpOverlapped | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED |
 | lpCompletionRoutine | function pointer | ပြီးရင် ခေါ်မယ့် callback |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -54,7 +54,7 @@ BOOL WriteFileEx(
 | `ERROR_IO_INCOMPLETE` | `0x3E4 (996)` | Overlapped I/O မပြီးသေးဘူး |
 | `FILE_FLAG_OVERLAPPED` | `0x40000000` | CreateFileW မှာ async ဖွင့်ဖို့ flag |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

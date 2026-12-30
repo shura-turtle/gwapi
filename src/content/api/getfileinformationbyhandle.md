@@ -27,18 +27,18 @@ BOOL GetFileInformationByHandle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hFile | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
 | lpFileInformation | LPBY_HANDLE_FILE_INFORMATION | အဖြေ struct ရေးပေးမယ့် နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[BY_HANDLE_FILE_INFORMATION field များ, FILE_ATTRIBUTE_* အသုံးများတာများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getfileinformationbyhandle/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

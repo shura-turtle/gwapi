@@ -24,11 +24,11 @@ void freeaddrinfo(
 );
 ```
 
-## တန်ဖိုးများ
+## Values
 
 **[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/freeaddrinfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

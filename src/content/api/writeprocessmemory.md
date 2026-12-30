@@ -30,7 +30,7 @@ BOOL WriteProcessMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -40,7 +40,7 @@ BOOL WriteProcessMemory(
 | nSize | Byte အရေအတွက် |
 | lpNumberOfBytesWritten | တကယ်ရေးရတဲ့ အရေအတွက်။ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -55,7 +55,7 @@ BOOL WriteProcessMemory(
 | `ERROR_IO_PENDING` | `0x3E5 (997)` | Async I/O လုပ်နေတုန်း (overlapped) |
 | `ERROR_HANDLE_EOF` | `0x26 (38)` | ဖိုင်အဆုံး ရောက်ပြီ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

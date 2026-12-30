@@ -28,7 +28,7 @@ HANDLE OpenThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ HANDLE OpenThread(
 | bInheritHandle | BOOL | Child process ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwThreadId | DWORD | ဖွင့်ချင်တဲ့ thread ရဲ့ TID |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (THREAD_*), Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

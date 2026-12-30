@@ -27,7 +27,7 @@ LRESULT SendMessageW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ LRESULT SendMessageW(
 | Msg | UINT | Message အမျိုးအစား။ ဥပမာ `WM_SETTEXT`၊ `BM_CLICK` |
 | wParam / lParam | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
 
-## တန်ဖိုးများ
+## Values
 
 **[Msg (WM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/sendmessagew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -29,18 +29,18 @@ BOOL FindNextFileW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hFindFile | HANDLE | FindFirstFileW ကရတဲ့ ရှာဖွေမှုရဲ့ လက်မှတ်နံပါတ် (handle) |
 | lpFindFileData | LPWIN32_FIND_DATAW | နောက်ဖိုင်ရဲ့ နာမည်၊ အရွယ်အစား၊ attribute တွေ ပြန်ထည့်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/findnextfilew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

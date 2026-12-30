@@ -31,7 +31,7 @@ LSTATUS RegEnumValueW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -42,11 +42,11 @@ LSTATUS RegEnumValueW(
 | lpType | အမျိုးအစား ပြန်ပြောတယ် |
 | lpData / lpcbData | Data buffer နဲ့ အရွယ်အစား။ NULL ဆိုရင် နာမည်ပဲ ယူတာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regenumvaluew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

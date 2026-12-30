@@ -33,7 +33,7 @@ NTSTATUS NtWriteFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ NTSTATUS NtWriteFile(
 | ByteOffset | PLARGE_INTEGER | ရေးမယ့်နေရာ။ NULL = လက်ရှိ position |
 | Key | PULONG | ပုံမှန် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntwritefile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

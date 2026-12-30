@@ -35,7 +35,7 @@ DWORD FormatMessageW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ DWORD FormatMessageW(
 | nSize | DWORD | Buffer အရွယ်အစား (စာလုံး)။ `ALLOCATE_BUFFER` ဆိုရင် အနည်းဆုံး အရွယ်အစား၊ ပုံမှန် `0` |
 | Arguments | va_list* | စာသားထဲ ဖြည့်စရာ တန်ဖိုးတွေ။ `IGNORE_INSERTS` သုံးရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/formatmessagew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

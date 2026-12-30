@@ -30,18 +30,18 @@ NTSTATUS BCryptCloseAlgorithmProvider(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hAlgorithm | BCRYPT_ALG_HANDLE | ပိတ်မယ့် algorithm ရဲ့ လက်မှတ်နံပါတ် (handle) |
 | dwFlags | ULONG | `0` ထားရတယ် (reserved) |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszAlgId, dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptclosealgorithmprovider/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

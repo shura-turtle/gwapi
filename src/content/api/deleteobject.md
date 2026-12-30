@@ -26,13 +26,13 @@ BOOL DeleteObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ho | HGDIOBJ | ဖျက်မယ့် pen/brush/font/bitmap/region/palette |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

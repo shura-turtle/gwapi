@@ -30,7 +30,7 @@ SC_HANDLE OpenSCManagerW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ SC_HANDLE OpenSCManagerW(
 | lpDatabaseName | LPCWSTR | ပုံမှန် `NULL` (active database ကိုပဲ သုံးတာ) |
 | dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openscmanagerw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

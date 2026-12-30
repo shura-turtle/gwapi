@@ -33,7 +33,7 @@ BOOL SetTokenInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ BOOL SetTokenInformation(
 | TokenInformation | LPVOID | တန်ဖိုးအသစ် ထည့်ထားတဲ့ buffer/struct ရဲ့ လိပ်စာ။ ပုံစံက class ပေါ် မူတည်တယ် |
 | TokenInformationLength | DWORD | အဲဒီ buffer ရဲ့ အရွယ်အစား (byte) |
 
-## တန်ဖိုးများ
+## Values
 
 **[TOKEN_INFORMATION_CLASS enum အကုန်, Token handle access, TokenType, TokenElevationType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/settokeninformation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

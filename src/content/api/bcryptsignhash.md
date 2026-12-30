@@ -33,7 +33,7 @@ NTSTATUS BCryptSignHash(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -65,11 +65,11 @@ typedef struct _BCRYPT_PSS_PADDING_INFO {
 | `BCRYPT_PAD_PSS` | 0x00000008 | RSA-PSS (အသစ် code ဆို ဒါ) |
 | `0` | 0 | ECDSA / DSA (padding မရှိ) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptsignhash/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

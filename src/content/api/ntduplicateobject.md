@@ -31,7 +31,7 @@ NTSTATUS NtDuplicateObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,7 +43,7 @@ NTSTATUS NtDuplicateObject(
 | HandleAttributes | ULONG | OBJ_INHERIT စသဖြင့် |
 | Options | ULONG | DUPLICATE_CLOSE_SOURCE (0x1) / DUPLICATE_SAME_ACCESS (0x2) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -62,7 +62,7 @@ NTSTATUS NtDuplicateObject(
 | `OBJ_INHERIT` | `0x00000002` | Child ဆက်ခံခွင့်ရ |
 | `OBJ_PROTECT_CLOSE` | `0x00000001` | ပိတ်ခွင့်မပေး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

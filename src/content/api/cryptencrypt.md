@@ -36,7 +36,7 @@ BOOL CryptEncrypt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -48,11 +48,11 @@ BOOL CryptEncrypt(
 | pdwDataLen | DWORD* | ဝင်မှာ plaintext အရွယ်၊ ထွက်မှာ ciphertext အရွယ် (IN/OUT) |
 | dwBufLen | DWORD | Buffer စုစုပေါင်း အရွယ် (padding နေရာအပါအဝင်) |
 
-## တန်ဖိုးများ
+## Values
 
 **[Algorithm ID, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptencrypt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

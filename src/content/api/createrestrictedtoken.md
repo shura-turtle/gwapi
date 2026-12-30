@@ -39,7 +39,7 @@ BOOL CreateRestrictedToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -53,11 +53,11 @@ BOOL CreateRestrictedToken(
 | SidsToRestrict | PSID_AND_ATTRIBUTES | Restricting SID စာရင်း — access ရဖို့ ဒီ SID တွေပါ ခွင့်ပြုခံရမှ ရမယ် |
 | NewTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ လက်မှတ်နံပါတ် ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[Flags, SID_AND_ATTRIBUTES.Attributes, မူလ token မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createrestrictedtoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

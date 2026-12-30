@@ -29,7 +29,7 @@ DWORD GetModuleFileNameW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ DWORD GetModuleFileNameW(
 | lpFilename | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer |
 | nSize | DWORD | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ DWORD GetModuleFileNameW(
 | `MAX_PATH` | `0x104 (260)` | ပုံမှန် လမ်းကြောင်း အရှည်ဆုံး — ရှည်တဲ့ လမ်းကြောင်းဆို buffer ကြီးကြီး ပေး |
 | `ERROR_INSUFFICIENT_BUFFER` | `0x7A (122)` | Buffer မလုံလောက်ရင် ဒီ error |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

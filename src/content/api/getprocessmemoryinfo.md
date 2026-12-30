@@ -32,7 +32,7 @@ BOOL GetProcessMemoryInfo(
 Link လုပ်ရင် `psapi.lib` လိုတယ်။ `PROCESS_MEMORY_COUNTERS_EX` သုံးချင်ရင်
 struct ကို cast လုပ်ပြီး ပေးရတယ် (အောက်က example ကြည့်)။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ struct ကို cast လုပ်ပြီး ပေးရတယ် (အော�
 | ppsmemCounters | PPROCESS_MEMORY_COUNTERS | အဖြေ ရေးထည့်ပေးမယ့် struct ရဲ့ လိပ်စာ။ `PROCESS_MEMORY_COUNTERS` ဒါမှမဟုတ် ပိုစုံတဲ့ `PROCESS_MEMORY_COUNTERS_EX` |
 | cb | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[PROCESS_MEMORY_COUNTERS_EX struct ရဲ့ field များ, Process handle မှာ လိုတဲ့ access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getprocessmemoryinfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

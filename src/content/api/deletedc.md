@@ -25,13 +25,13 @@ BOOL DeleteDC(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | ဖျက်မယ့် DC — ကိုယ်ဆောက်ထားတာပဲ ဖြစ်ရမယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -37,7 +37,7 @@ NTSTATUS NtCreateFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -52,11 +52,11 @@ NTSTATUS NtCreateFile(
 | CreateOptions | ULONG | FILE_SYNCHRONOUS_IO_NONALERT စသဖြင့် |
 | EaBuffer / EaLength | PVOID / ULONG | Extended attributes — ပုံမှန် NULL / 0 |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (FILE_*), ShareAccess, CreateDisposition (FILE_*), CreateOptions (FILE_*), IoStatusBlock.Information တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatefile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

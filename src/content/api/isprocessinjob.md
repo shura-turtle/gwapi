@@ -28,7 +28,7 @@ BOOL IsProcessInJob(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL IsProcessInJob(
 | JobHandle | HANDLE | စစ်ချင်တဲ့ job ရဲ့ handle (`JOB_OBJECT_QUERY` `0x0004` access လိုတယ်)။ `NULL` ပေးရင် "ဘယ် job ထဲမှာမဆို ရှိနေလား" လို့ မေးတာ ဖြစ်တယ် |
 | Result | PBOOL | အဖြေ ရေးထည့်ပေးမယ့် BOOL variable ရဲ့ လိပ်စာ။ Job ထဲရှိရင် `TRUE`၊ မရှိရင် `FALSE` |
 
-## တန်ဖိုးများ
+## Values
 
 ### JobHandle ပေးပုံ နှစ်မျိုး
 
@@ -52,7 +52,7 @@ BOOL IsProcessInJob(
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် မေးခွင့် (ဒါမှမဟုတ် limited `0x1000`) |
 | `JOB_OBJECT_QUERY` | `0x0004` | Job အချက်အလက် မေးခွင့်။ JobHandle က NULL မဟုတ်ရင် လိုတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

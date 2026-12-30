@@ -27,7 +27,7 @@ NTSTATUS NtReleaseSemaphore(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,7 +35,7 @@ NTSTATUS NtReleaseSemaphore(
 | ReleaseCount | LONG | ပြန်ထည့်မယ့် လက်မှတ် အရေအတွက် (ပုံမှန် 1) |
 | PreviousCount | PLONG | မထည့်ခင် count ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ NTSTATUS NtReleaseSemaphore(
 | `1` | `1` | ပုံမှန် — တစ်ယောက် ပြီးသွားလို့ တစ်နေရာ လွတ်တယ် |
 | `N` | `N` | တစ်ခါတည်း N နေရာ ဖွင့်ပေးတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

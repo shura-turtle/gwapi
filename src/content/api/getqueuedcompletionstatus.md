@@ -30,7 +30,7 @@ BOOL GetQueuedCompletionStatus(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ BOOL GetQueuedCompletionStatus(
 | lpOverlapped | LPOVERLAPPED* | I/O စတုန်းက သုံးခဲ့တဲ့ OVERLAPPED ရဲ့ လိပ်စာ |
 | dwMilliseconds | DWORD | စောင့်မယ့် အချိန် (ms)။ `INFINITE` = ထာဝရ |
 
-## တန်ဖိုးများ
+## Values
 
 **[INVALID_*, ERROR_*, FILE_*, WAIT_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getqueuedcompletionstatus/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -24,13 +24,13 @@ void PostQuitMessage(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | nExitCode | int | Program ရဲ့ exit code။ ပုံမှန် 0။ GetMessageW loop အပြီး `msg.wParam` မှာ ပြန်ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -40,7 +40,7 @@ void PostQuitMessage(
 |---|---|---|
 | `0` | `0x0` | ပုံမှန် ထွက်တယ် (WM_QUIT ရဲ့ wParam ဖြစ်သွားတယ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

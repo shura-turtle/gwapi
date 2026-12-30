@@ -32,7 +32,7 @@ BOOL QueryServiceStatusEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ BOOL QueryServiceStatusEx(
 | cbBufSize | DWORD | Buffer အရွယ် (byte) |
 | pcbBytesNeeded | LPDWORD | Buffer မလုံလောက်ရင် လိုတဲ့အရွယ်ကို ဒီထဲ ထည့်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwCurrentState (SERVICE_*), dwControlsAccepted, dwServiceType (SERVICE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/queryservicestatusex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -29,7 +29,7 @@ BOOL CryptBinaryToStringW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -50,11 +50,11 @@ BOOL CryptBinaryToStringW(
 | `CRYPT_STRING_HEXRAW` | 0x0000000C | Raw hex ဆက်တိုက် (hash ပြဖို့ အသုံးများ) |
 | `CRYPT_STRING_NOCR` | 0x80000000 | CR မထည့်၊ LF ပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptbinarytostringw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

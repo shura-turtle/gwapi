@@ -37,7 +37,7 @@ BOOL ChangeServiceConfigW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -53,11 +53,11 @@ BOOL ChangeServiceConfigW(
 | lpPassword | LPCWSTR | Account password — မပြောင်းရင် `NULL` |
 | lpDisplayName | LPCWSTR | မြင်ရတဲ့ နာမည်အသစ် — မပြောင်းရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwServiceType, dwStartType, dwErrorControl, မပြောင်းချင်ရင် ပေးရတဲ့ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/changeserviceconfigw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

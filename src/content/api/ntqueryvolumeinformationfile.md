@@ -30,7 +30,7 @@ NTSTATUS NtQueryVolumeInformationFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ NTSTATUS NtQueryVolumeInformationFile(
 | Length | ULONG | Buffer အရွယ်အစား (byte) |
 | FsInformationClass | FS_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[FsInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryvolumeinformationfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

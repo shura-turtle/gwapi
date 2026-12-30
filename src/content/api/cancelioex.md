@@ -27,14 +27,14 @@ BOOL CancelIoEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hFile | HANDLE | I/O စထားတဲ့ handle |
 | lpOverlapped | LPOVERLAPPED | ပယ်မယ့် I/O ရဲ့ OVERLAPPED။ `NULL` = ဒီ handle ရဲ့ အကုန်ပယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ BOOL CancelIoEx(
 | `ERROR_NOT_FOUND` | `0x490 (1168)` | ပယ်စရာ pending I/O မရှိဘူး |
 | `ERROR_IO_PENDING` | `0x3E5 (997)` | I/O လုပ်နေတုန်း |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

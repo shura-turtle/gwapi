@@ -36,7 +36,7 @@ HWND CreateWindowExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -51,11 +51,11 @@ HWND CreateWindowExW(
 | hInstance | HINSTANCE | Program ရဲ့ instance လက်မှတ်နံပါတ် (handle) (WinMain က ရတာ) |
 | lpParam | LPVOID | `WM_CREATE` နဲ့အတူ ပို့ချင်တဲ့ data။ ပုံမှန် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwStyle (WS_*), dwExStyle တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createwindowexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

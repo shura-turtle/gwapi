@@ -32,7 +32,7 @@ BOOL EnumProcessModules(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,7 +41,7 @@ BOOL EnumProcessModules(
 | cb | DWORD | Array အရွယ်အစား (byte) |
 | lpcbNeeded | LPDWORD | လိုအပ်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -54,7 +54,7 @@ BOOL EnumProcessModules(
 | `LIST_MODULES_64BIT` | `0x2 (2)` | 64-bit module များ |
 | `LIST_MODULES_ALL` | `0x3 (3)` | အကုန် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,7 +28,7 @@ int WSAPoll(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ int WSAPoll(
 | fds | ULONG | Array ထဲက အရေအတွက် |
 | timeout | INT | Millisecond နဲ့ စောင့်ချိန်။ `-1` ဆို အမြဲစောင့်၊ `0` ဆို ချက်ချင်းပြန် |
 
-## တန်ဖိုးများ
+## Values
 
 **[events / revents တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsapoll/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

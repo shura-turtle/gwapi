@@ -32,7 +32,7 @@ SECURITY_STATUS NCryptDecrypt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -45,11 +45,11 @@ SECURITY_STATUS NCryptDecrypt(
 | pcbResult | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
 | dwFlags | DWORD | `NCRYPT_PAD_OAEP_FLAG` (0x4) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `NCRYPT_SILENT_FLAG` (0x40) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptdecrypt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

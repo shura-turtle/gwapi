@@ -28,7 +28,7 @@ PCSTR inet_ntop(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ PCSTR inet_ntop(
 | pStringBuf | PSTR | စာသား ထည့်ပေးမယ့် buffer |
 | StringBufSize | size_t | Buffer အရွယ်အစား (byte) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -50,7 +50,7 @@ PCSTR inet_ntop(
 | `INET_ADDRSTRLEN` | `0x16 (22)` | IPv4 စာသား အရှည်ဆုံး |
 | `INET6_ADDRSTRLEN` | `0x41 (65)` | IPv6 စာသား အရှည်ဆုံး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

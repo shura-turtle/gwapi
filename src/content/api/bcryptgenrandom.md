@@ -33,7 +33,7 @@ NTSTATUS BCryptGenRandom(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ NTSTATUS BCryptGenRandom(
 | cbBuffer | ULONG | လိုချင်တဲ့ bytes အရေအတွက် |
 | dwFlags | ULONG | လက်မှတ်နံပါတ် (handle) `NULL` ဆို `BCRYPT_USE_SYSTEM_PREFERRED_RNG` မဖြစ်မနေ ထည့်ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgenrandom/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

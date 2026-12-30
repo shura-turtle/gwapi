@@ -31,14 +31,14 @@ DWORD GetGuiResources(
 
 Link လုပ်ရင် `user32.lib` လိုတယ်။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ်။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
 | uiFlags | DWORD | ဘယ်အမျိုးအစား ရေတွက်မလဲ ရွေးတာ။ အောက်က table ကြည့် |
 
-## တန်ဖိုးများ
+## Values
 
 ### uiFlags — ရေတွက်မယ့် အမျိုးအစား
 
@@ -52,7 +52,7 @@ Link လုပ်ရင် `user32.lib` လိုတယ်။
 တစ်ခါခေါ်ရင် တစ်မျိုးပဲ ရတယ် — လေးမျိုးလုံး လိုချင်ရင် လေးခါ ခေါ်ရတယ်။
 Process တစ်ခုအတွက် GDI/USER object ကန့်သတ်ချက်က ပုံမှန် 10,000 စီလောက် ရှိတယ်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

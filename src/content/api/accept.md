@@ -27,7 +27,7 @@ SOCKET accept(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ SOCKET accept(
 | addr | sockaddr* | Client ရဲ့ IP/port ပြန်ထည့်ပေးမယ့်နေရာ။ မလိုရင် `NULL` |
 | addrlen | int* | addr အရွယ်အစား။ NULL ပေးရင် ဒါလည်း NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/accept/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

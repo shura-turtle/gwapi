@@ -28,7 +28,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 | SourceString | PCUNICODE_STRING | ပြောင်းမယ့် မူရင်း |
 | AllocateDestinationString | BOOLEAN | TRUE ဆို buffer ခွဲပေး (RtlFreeUnicodeString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 | `TRUE` | `1` | Buffer ခွဲပေးတယ် — လွှတ်ဖို့ မမေ့နဲ့ |
 | `FALSE` | `0` | ကိုယ့် buffer — MaximumLength ကြိုဖြည့်ထား |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -26,17 +26,17 @@ HGDIOBJ GetStockObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | i | int | လိုချင်တဲ့ stock object အမျိုးအစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[Stock object အမျိုးအစား တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getstockobject/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

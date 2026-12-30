@@ -33,7 +33,7 @@ BOOL LockFileEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,7 +43,7 @@ BOOL LockFileEx(
 | nNumberOfBytesToLockLow / High | DWORD | Lock ချမယ့် byte အရေအတွက် (64-bit ကို နှစ်ပိုင်းခွဲထားတာ) |
 | lpOverlapped | LPOVERLAPPED | Lock စမယ့် offset ကို `Offset` / `OffsetHigh` ထဲ ထည့်ပေးရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -54,7 +54,7 @@ BOOL LockFileEx(
 | `LOCKFILE_FAIL_IMMEDIATELY` | `0x00000001` | မရရင် မစောင့်ဘဲ ချက်ချင်း ကျ |
 | `LOCKFILE_EXCLUSIVE_LOCK` | `0x00000002` | ကိုယ်တစ်ယောက်တည်း lock (exclusive) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

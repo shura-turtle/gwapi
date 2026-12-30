@@ -29,18 +29,18 @@ BOOL SetFileAttributesW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileName | LPCWSTR | ဖိုင်/folder လမ်းကြောင်း |
 | dwFileAttributes | DWORD | ထားချင်တဲ့ attribute flag တွေ။ ဥပမာ `FILE_ATTRIBUTE_READONLY` |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setfileattributesw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

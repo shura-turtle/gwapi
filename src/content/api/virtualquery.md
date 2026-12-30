@@ -26,7 +26,7 @@ SIZE_T VirtualQuery(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -44,11 +44,11 @@ SIZE_T VirtualQuery(
 | Protect | လက်ရှိ protection |
 | Type | `MEM_PRIVATE` / `MEM_IMAGE` (DLL/exe) / `MEM_MAPPED` |
 
-## တန်ဖိုးများ
+## Values
 
 **[MEMORY_BASIC_INFORMATION.State, MEMORY_BASIC_INFORMATION.Type, Protect / AllocationProtect တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualquery/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

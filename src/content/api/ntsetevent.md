@@ -26,14 +26,14 @@ NTSTATUS NtSetEvent(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | EventHandle | HANDLE | Event ရဲ့ လက်မှတ်နံပါတ် |
 | PreviousState | PLONG | အရင်က signal ဖြစ်နေလား (1/0) ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ NTSTATUS NtSetEvent(
 | `0` | `0` | အရင်က signal မဖြစ်သေးဘူး |
 | `1` | `1` | အရင်ကတည်းက signal ဖြစ်နေပြီ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

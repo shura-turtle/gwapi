@@ -31,7 +31,7 @@ BOOL LookupPrivilegeValueW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL LookupPrivilegeValueW(
 | lpName | LPCWSTR | Privilege နာမည်။ ဥပမာ `L"SeDebugPrivilege"` ဒါမှမဟုတ် macro `SE_DEBUG_NAME` |
 | lpLuid | PLUID | LUID ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
 
-## တန်ဖိုးများ
+## Values
 
 **[Privilege နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupprivilegevaluew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

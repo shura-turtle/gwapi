@@ -25,18 +25,18 @@ BOOL ShowWindow(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hWnd | HWND | ပြမယ့် / ဖျောက်မယ့် window |
 | nCmdShow | int | `SW_SHOW` ပြ၊ `SW_HIDE` ဖျောက်၊ `SW_MINIMIZE` အသေးချ၊ `SW_MAXIMIZE` အကြီးချဲ့ |
 
-## တန်ဖိုးများ
+## Values
 
 **[nCmdShow (SW_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/showwindow/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

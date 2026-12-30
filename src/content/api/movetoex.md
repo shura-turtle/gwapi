@@ -28,7 +28,7 @@ BOOL MoveToEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL MoveToEx(
 | x, y | int | နေရာအသစ် |
 | lppt | LPPOINT | အရင်နေရာ ထည့်ပေးမယ့်နေရာ — NULL ဖြစ်နိုင် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

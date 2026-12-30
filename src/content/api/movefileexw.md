@@ -29,7 +29,7 @@ BOOL MoveFileExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL MoveFileExW(
 | lpNewFileName | LPCWSTR | အသစ်သွားမယ့် လမ်းကြောင်း/နာမည် |
 | dwFlags | DWORD | `MOVEFILE_REPLACE_EXISTING` ရှိပြီးသားကို အစားထိုး၊ `MOVEFILE_COPY_ALLOWED` drive မတူလည်း ရွှေ့၊ `MOVEFILE_WRITE_THROUGH` disk ပေါ် သေချာရောက်မှ ပြန် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -52,7 +52,7 @@ BOOL MoveFileExW(
 | `MOVEFILE_CREATE_HARDLINK` | `0x00000010` | Hard link အဖြစ် လုပ် |
 | `MOVEFILE_FAIL_IF_NOT_TRACKABLE` | `0x00000020` | Link tracking မရရင် ကျ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

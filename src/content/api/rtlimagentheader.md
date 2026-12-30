@@ -25,13 +25,13 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | Base | PVOID | PE image ရဲ့ base လိပ်စာ (ဥပမာ HMODULE) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 | `OptionalHeader.ImageBase` | `ULONGLONG` | မူလ load လုပ်ချင်တဲ့ လိပ်စာ |
 | `OptionalHeader.DataDirectory[]` | `16 ခု` | Export/import စတဲ့ directory တွေ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

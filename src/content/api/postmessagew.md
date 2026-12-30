@@ -28,7 +28,7 @@ BOOL PostMessageW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ BOOL PostMessageW(
 | Msg | UINT | Message အမျိုးအစား။ ကိုယ်ပိုင်ဆို `WM_APP` ကနေ စသုံး |
 | wParam / lParam | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
 
-## တန်ဖိုးများ
+## Values
 
 **[Msg (WM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/postmessagew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

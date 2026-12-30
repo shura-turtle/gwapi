@@ -24,17 +24,17 @@ last_updated: "2026-12-30"
 int WSAAPI WSAGetLastError(void);
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | void | Parameter မလိုဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 **[WSA error code အကုန် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsagetlasterror/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

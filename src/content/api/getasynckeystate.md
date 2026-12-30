@@ -25,17 +25,17 @@ SHORT GetAsyncKeyState(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | vKey | int | Virtual-key code။ ဥပမာ `VK_SPACE`၊ `VK_SHIFT`၊ `'A'` |
 
-## တန်ဖိုးများ
+## Values
 
 **[vKey (VK_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getasynckeystate/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

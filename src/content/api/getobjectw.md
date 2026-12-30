@@ -27,7 +27,7 @@ int GetObjectW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ int GetObjectW(
 | c | int | buffer အရွယ် byte |
 | pv | LPVOID | အချက် ထည့်မယ့် struct — NULL ဆို လိုတဲ့ အရွယ် ပြန်ပေး |
 
-## တန်ဖိုးများ
+## Values
 
 **[Object အမျိုးအစားအလိုက် struct, Object type တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getobjectw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -30,7 +30,7 @@ BOOL SetFilePointerEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ BOOL SetFilePointerEx(
 | lpNewFilePointer | PLARGE_INTEGER | ရွှေ့ပြီးတဲ့ နေရာအသစ် ပြန်ပြောတယ်။ မလိုရင် `NULL` |
 | dwMoveMethod | DWORD | ဘယ်ကစရေမလဲ — `FILE_BEGIN` အစက၊ `FILE_CURRENT` လက်ရှိနေရာက၊ `FILE_END` အဆုံးက |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -52,7 +52,7 @@ BOOL SetFilePointerEx(
 | `FILE_END` | `0x2 (2)` | ဖိုင်အဆုံးကနေ (အနုတ် offset နဲ့ နောက်ပြန်) |
 | `INVALID_SET_FILE_POINTER` | `0xFFFFFFFF` | ကျရင် ပြန်တဲ့ တန်ဖိုး (GetLastError စစ်ရမယ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

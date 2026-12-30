@@ -30,7 +30,7 @@ HANDLE OpenJobObjectW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ HANDLE OpenJobObjectW(
 | bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ လက်မှတ်နံပါတ် (handle) ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | lpName | LPCWSTR | ဖွင့်ချင်တဲ့ job ရဲ့ နာမည်။ CreateJobObjectW မှာ ပေးခဲ့တဲ့ နာမည်အတိအကျ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess, Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openjobobjectw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

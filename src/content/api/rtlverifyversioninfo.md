@@ -27,7 +27,7 @@ NTSTATUS RtlVerifyVersionInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ NTSTATUS RtlVerifyVersionInfo(
 | TypeMask | ULONG | ဘယ် field တွေ စစ်မလဲ (VER_MAJORVERSION စသည်) |
 | ConditionMask | ULONGLONG | ဘယ်လို နှိုင်းမလဲ (ကြီးရမယ်/တူရမယ်) — VER_SET_CONDITION နဲ့ ဆောက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[TypeMask (VER_*), Condition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/rtlverifyversioninfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

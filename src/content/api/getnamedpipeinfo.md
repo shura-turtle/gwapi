@@ -30,7 +30,7 @@ BOOL GetNamedPipeInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ BOOL GetNamedPipeInfo(
 | lpInBufferSize | LPDWORD | လက်ခံဖို့ buffer အရွယ် |
 | lpMaxInstances | LPDWORD | Instance အများဆုံး အရေအတွက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Pipe flag တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getnamedpipeinfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

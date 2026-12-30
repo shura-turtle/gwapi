@@ -26,13 +26,13 @@ ULONG NtGetCurrentProcessorNumber(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -42,7 +42,7 @@ ULONG NtGetCurrentProcessorNumber(
 |---|---|---|
 | `0..N-1` | `ULONG` | လက်ရှိ CPU core နံပါတ် (group အတွင်း) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

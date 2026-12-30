@@ -30,7 +30,7 @@ int setsockopt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ int setsockopt(
 | optval | const char* | သတ်မှတ်မယ့် တန်ဖိုးကို ညွှန်တဲ့ pointer။ အဖွင့်/အပိတ် option တွေမှာ `BOOL` ဒါမှမဟုတ် `int` |
 | optlen | int | optval ညွှန်ထားတဲ့ တန်ဖိုးရဲ့ byte အရွယ်အစား။ ဥပမာ `sizeof(int)` |
 
-## တန်ဖိုးများ
+## Values
 
 **[level, optname (SO_*), optname (TCP_*), optname (IP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setsockopt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

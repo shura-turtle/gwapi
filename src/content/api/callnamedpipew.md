@@ -35,7 +35,7 @@ BOOL CallNamedPipeW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -48,11 +48,11 @@ BOOL CallNamedPipeW(
 | nTimeOut | DWORD | Pipe အားတဲ့အထိ စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` ဆိုရင် server သတ်မှတ်ထားတဲ့ ပုံမှန်အချိန် |
 
 
-## တန်ဖိုးများ
+## Values
 
 **[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/callnamedpipew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

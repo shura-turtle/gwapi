@@ -30,7 +30,7 @@ DWORD WaitForMultipleObjects(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ DWORD WaitForMultipleObjects(
 | bWaitAll | BOOL | `TRUE` = အကုန် signaled ဖြစ်မှ ပြန်။ `FALSE` = တစ်ခုဖြစ်ရင် ပြန် |
 | dwMilliseconds | DWORD | Timeout (ms)။ `INFINITE` လည်း ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value, Parameter တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/waitformultipleobjects/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

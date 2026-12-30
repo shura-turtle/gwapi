@@ -32,7 +32,7 @@ BOOL DisableThreadLibraryCalls(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ BOOL DisableThreadLibraryCalls(
 
 ပုံမှန် အသုံးပြုပုံက DLL ရဲ့ `DllMain` ထဲ `DLL_PROCESS_ATTACH` ရတဲ့အချိန်မှာ တစ်ခါခေါ်ထားလိုက်တာပဲ။ အဲဒီနောက်ပိုင်း thread အသစ်တွေအတွက် ဒီ DLL ရဲ့ `DllMain` ကို thread အသိပေးချက်နဲ့ မခေါ်တော့ဘူး။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -51,7 +51,7 @@ BOOL DisableThreadLibraryCalls(
 | `TRUE` | `0x1` | Reference count လျှော့ပြီးပြီ |
 | `FALSE` | `0x0` | ကျတယ် — GetLastError() စစ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -35,7 +35,7 @@ HDESK OpenDesktopW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ HDESK OpenDesktopW(
 | fInherit | BOOL | Child process ကို ဒီ လက်မှတ်နံပါတ် ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags, dwDesiredAccess (DESKTOP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/opendesktopw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

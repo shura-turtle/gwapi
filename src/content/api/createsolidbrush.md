@@ -25,17 +25,17 @@ HBRUSH CreateSolidBrush(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | color | COLORREF | brush အရောင် — RGB(r,g,b) |
 
-## တန်ဖိုးများ
+## Values
 
 **[COLORREF, Brush အမျိုးအစား, Hatch ပုံစံ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createsolidbrush/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

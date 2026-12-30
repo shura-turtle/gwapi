@@ -37,7 +37,7 @@ NTSTATUS BCryptHash(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -49,11 +49,11 @@ NTSTATUS BCryptHash(
 | pbOutput | PUCHAR | Hash ထည့်မယ့် buffer |
 | cbOutput | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ (SHA-256 = 32) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcrypthash/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

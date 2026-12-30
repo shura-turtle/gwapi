@@ -30,7 +30,7 @@ HANDLE CreateIoCompletionPort(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ HANDLE CreateIoCompletionPort(
 | CompletionKey | ULONG_PTR | ဒီ handle အတွက် မှတ်သားကိန်း — ပြီးရင် ပြန်ပါလာမယ် |
 | NumberOfConcurrentThreads | DWORD | တပြိုင်နက် run ခွင့်ရတဲ့ thread အရေအတွက်။ 0 = CPU core အရေအတွက် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -53,7 +53,7 @@ HANDLE CreateIoCompletionPort(
 | `ERROR_IO_INCOMPLETE` | `0x3E4 (996)` | Overlapped I/O မပြီးသေးဘူး |
 | `FILE_FLAG_OVERLAPPED` | `0x40000000` | CreateFileW မှာ async ဖွင့်ဖို့ flag |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

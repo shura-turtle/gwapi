@@ -38,7 +38,7 @@ BOOL CreateProcessWithTokenW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -52,11 +52,11 @@ BOOL CreateProcessWithTokenW(
 | lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
 | lpProcessInformation | LPPROCESS_INFORMATION | process/thread လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*), hToken မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocesswithtokenw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -26,18 +26,18 @@ NTSTATUS NtSetContextThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ThreadHandle | HANDLE | ပစ်မှတ် thread ရဲ့ လက်မှတ်နံပါတ် (handle) — NtOpenThread / OpenThread ကရတာ — suspend လုပ်ထားရမယ် |
 | Context | PCONTEXT | သတ်မှတ်မယ့် register တန်ဖိုးတွေ |
 
-## တန်ဖိုးများ
+## Values
 
 **[CONTEXT.ContextFlags (CONTEXT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsetcontextthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

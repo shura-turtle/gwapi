@@ -40,7 +40,7 @@ BOOL CreateProcessAsUserW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -55,11 +55,11 @@ BOOL CreateProcessAsUserW(
 | lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ်, လိုရင် `lpDesktop` သတ်မှတ် |
 | lpProcessInformation | LPPROCESS_INFORMATION | process/thread ရဲ့ လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwCreationFlags (CREATE_*), STARTUPINFOW.dwFlags (STARTF_*), STARTUPINFOW.wShowWindow (SW_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocessasuserw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

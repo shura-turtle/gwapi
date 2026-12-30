@@ -29,7 +29,7 @@ SC_HANDLE OpenServiceW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ SC_HANDLE OpenServiceW(
 | lpServiceName | LPCWSTR | Service ရဲ့ နာမည် (display name မဟုတ်) — ဥပမာ `L"wuauserv"` |
 | dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SERVICE_START`, `SERVICE_STOP`, `SERVICE_QUERY_STATUS`, `SERVICE_CHANGE_CONFIG`, `DELETE`, `SERVICE_ALL_ACCESS` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (SERVICE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openservicew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

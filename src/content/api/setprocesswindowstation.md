@@ -32,17 +32,17 @@ BOOL SetProcessWindowStation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hWinSta | HWINSTA | Process ကို ချိတ်ပေးမယ့် window station ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
 
-## တန်ဖိုးများ
+## Values
 
 **[hWinSta လက်မှတ်နံပါတ်မှာ ရှိသင့်တဲ့ WINSTA_* access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setprocesswindowstation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

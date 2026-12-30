@@ -29,13 +29,13 @@ DWORD WTSGetActiveConsoleSessionId(void);
 
 Parameter မရှိဘူး။ ခေါ်လိုက်တာနဲ့ အဖြေ တိုက်ရိုက်ပြန်တယ်။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | — | ဘာမှ ပေးစရာမလိုဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 | ပြန်လာတဲ့ တန်ဖိုး | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
 |---|---|---|
@@ -43,7 +43,7 @@ Parameter မရှိဘူး။ ခေါ်လိုက်တာနဲ့ �
 | `0` | `0x00000000` | Session 0 — service တွေ run တဲ့ session။ Vista နောက်ပိုင်းမှာ user desktop က session 0 မဟုတ်တော့ဘူး |
 | Session မရှိဘူး | `0xFFFFFFFF` | Console မှာ ဘယ် session မှ မချိတ်ထားဘူး (ဥပမာ login screen မှာ ဘယ်သူမှ မဝင်ရသေးဘူး) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

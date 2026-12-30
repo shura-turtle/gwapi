@@ -30,7 +30,7 @@ BOOL Process32NextW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL Process32NextW(
 
 Field တွေက `Process32FirstW` နဲ့ အတူတူပဲ — `th32ProcessID`, `th32ParentProcessID`, `cntThreads`, `szExeFile`။
 
-## တန်ဖိုးများ
+## Values
 
 **[TH32CS_*, ERROR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/process32nextw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

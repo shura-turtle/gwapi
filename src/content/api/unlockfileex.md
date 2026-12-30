@@ -30,7 +30,7 @@ BOOL UnlockFileEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ BOOL UnlockFileEx(
 | nNumberOfBytesToUnlockLow / High | DWORD | လွှတ်မယ့် byte အရေအတွက် — lock ချခဲ့တာနဲ့ တူရမယ် |
 | lpOverlapped | LPOVERLAPPED | Lock စခဲ့တဲ့ offset ထည့်ထားတဲ့ struct |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -50,7 +50,7 @@ BOOL UnlockFileEx(
 | `LOCKFILE_FAIL_IMMEDIATELY` | `0x00000001` | LockFileEx မှာ မရရင် ချက်ချင်း ကျ |
 | `LOCKFILE_EXCLUSIVE_LOCK` | `0x00000002` | Exclusive lock |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

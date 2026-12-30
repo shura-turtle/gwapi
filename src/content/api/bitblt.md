@@ -34,7 +34,7 @@ BOOL BitBlt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -45,11 +45,11 @@ BOOL BitBlt(
 | x1, y1 | int | အရင်းအမြစ်ဘက် အပေါ်ဘယ်ထောင့် |
 | rop | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
 
-## တန်ဖိုးများ
+## Values
 
 **[ROP code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bitblt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -27,14 +27,14 @@ NTSTATUS NtSetSystemTime(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | SystemTime | PLARGE_INTEGER | သတ်မှတ်မယ့် UTC အချိန် (1601 ကနေ 100-ns unit)၊ NULL ဆို မပြောင်းဘဲ အရင်အချိန်ပဲ ယူ |
 | PreviousTime | PLARGE_INTEGER | မပြောင်းခင် အချိန် ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ NTSTATUS NtSetSystemTime(
 |---|---|---|
 | `SeSystemtimePrivilege` | `12 (LUID)` | Token ထဲမှာ ရှိပြီး enable လုပ်ထားရမယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -33,7 +33,7 @@ HANDLE CreateSemaphoreW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ HANDLE CreateSemaphoreW(
 | lMaximumCount | LONG | Count အများဆုံး တက်နိုင်တဲ့ အရေအတွက် (0 ထက် များရမယ်) |
 | lpName | LPCWSTR | Semaphore နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createsemaphorew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

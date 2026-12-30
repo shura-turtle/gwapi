@@ -27,14 +27,14 @@ BOOL LineTo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | DC |
 | x, y | int | မျဉ်း အဆုံးမှတ် (ဒီ pixel ကိုယ် မပါ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

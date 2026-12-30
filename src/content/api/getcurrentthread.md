@@ -24,11 +24,11 @@ last_updated: "2026-12-30"
 HANDLE GetCurrentThread(void);
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -38,7 +38,7 @@ Parameter မရှိဘူး။
 |---|---|---|
 | `Pseudo handle` | `(HANDLE)-2` | ကိုယ့် thread ရဲ့ pseudo handle — CloseHandle မလုပ်ရဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

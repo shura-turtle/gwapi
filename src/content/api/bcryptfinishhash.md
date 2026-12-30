@@ -32,7 +32,7 @@ NTSTATUS BCryptFinishHash(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS BCryptFinishHash(
 | cbOutput | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ |
 | dwFlags | ULONG | `0` ထားရတယ် (reserved) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptfinishhash/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

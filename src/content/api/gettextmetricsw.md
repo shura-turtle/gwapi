@@ -26,18 +26,18 @@ BOOL GetTextMetricsW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | font ထည့်ထားတဲ့ DC |
 | lptm | LPTEXTMETRICW | အတိုင်းအတာ ထည့်ပေးမယ့် struct |
 
-## တန်ဖိုးများ
+## Values
 
 **[TEXTMETRICW အရေးကြီး field များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/gettextmetricsw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -25,13 +25,13 @@ NTSTATUS NtYieldExecution(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -42,7 +42,7 @@ NTSTATUS NtYieldExecution(
 | `STATUS_SUCCESS` | `0x00000000` | တခြား thread ကို ပေးလိုက်ပြီ |
 | `STATUS_NO_YIELD_PERFORMED` | `0x40000024` | ပေးစရာ thread မရှိလို့ ဘာမှ မဖြစ်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

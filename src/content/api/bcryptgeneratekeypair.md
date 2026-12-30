@@ -29,7 +29,7 @@ NTSTATUS BCryptGenerateKeyPair(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -50,11 +50,11 @@ NTSTATUS BCryptGenerateKeyPair(
 | `BCRYPT_DSA_ALGORITHM` | L"DSA" | DSA လက်မှတ် (အဟောင်း၊ အသစ်မသုံးသင့်) |
 | `BCRYPT_DH_ALGORITHM` | L"DH" | Diffie-Hellman key အလဲအလှယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgeneratekeypair/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

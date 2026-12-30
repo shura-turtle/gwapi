@@ -28,14 +28,14 @@ NTSTATUS NtDelayExecution(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | Alertable | BOOLEAN | TRUE ဆို APC/alert လာရင် ကြားဖြတ် နိုးတယ်၊ FALSE ဆို အချိန်ပြည့်မှ နိုးတယ် |
 | DelayInterval | PLARGE_INTEGER | အိပ်မယ့် အချိန် (100-ns unit) — အနှုတ် = relative၊ အပေါင်း = absolute |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ NTSTATUS NtDelayExecution(
 | `0` | `0` | ချက်ချင်း ပြန်လာ (yield သဘော) |
 | `အပေါင်းကိန်း` | `—` | 1601-01-01 ကနေ ရေတွက်တဲ့ absolute အချိန် ရောက်မှ နိုး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

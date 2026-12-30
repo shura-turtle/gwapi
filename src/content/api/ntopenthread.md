@@ -28,7 +28,7 @@ NTSTATUS NtOpenThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ NTSTATUS NtOpenThread(
 | ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ လက်မှတ်နံပါတ် (handle), attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ် |
 | ClientId | PCLIENT_ID | UniqueThread = TID |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (THREAD_*), Standard rights, OBJECT_ATTRIBUTES.Attributes တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntopenthread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -25,18 +25,18 @@ HGLOBAL GlobalAlloc(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
 | uFlags | `GMEM_FIXED` = pointer တိုက်ရိုက်ပေး၊ `GMEM_MOVEABLE` = ရွှေ့လို့ရတဲ့ block (lock လုပ်ရတယ်)၊ `GMEM_ZEROINIT` = 0 ဖြည့် |
 | dwBytes | အရွယ်အစား (bytes) |
 
-## တန်ဖိုးများ
+## Values
 
 **[uFlags (GMEM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/globalalloc/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -30,7 +30,7 @@ LPVOID VirtualAllocEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -40,11 +40,11 @@ LPVOID VirtualAllocEx(
 | flAllocationType | ပုံမှန် `MEM_COMMIT \| MEM_RESERVE` |
 | flProtect | Page protection — `PAGE_READWRITE` data အတွက်၊ code run မယ်ဆို `PAGE_EXECUTE_READWRITE` (antivirus သံသယအများဆုံး) |
 
-## တန်ဖိုးများ
+## Values
 
 **[flAllocationType (MEM_*), flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualallocex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

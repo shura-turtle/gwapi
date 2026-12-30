@@ -33,7 +33,7 @@ HANDLE CreateFileMappingW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ HANDLE CreateFileMappingW(
 | dwMaximumSizeHigh / Low | DWORD | Mapping အရွယ်အစား။ ဖိုင်အရွယ်အတိုင်းဆိုရင် 0 / 0 |
 | lpName | LPCWSTR | နာမည်။ တခြား process က ဒီနာမည်နဲ့ ဖွင့်လို့ရတယ်။ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createfilemappingw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

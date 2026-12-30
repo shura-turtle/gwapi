@@ -32,7 +32,7 @@ BOOL PeekNamedPipe(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ BOOL PeekNamedPipe(
 | lpTotalBytesAvail | LPDWORD | Pipe ထဲမှာ စုစုပေါင်း ရှိတဲ့ byte |
 | lpBytesLeftThisMessage | LPDWORD | ဒီ message ထဲ ကျန်တဲ့ byte (message mode) |
 
-## တန်ဖိုးများ
+## Values
 
 **[Pipe flag တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/peeknamedpipe/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

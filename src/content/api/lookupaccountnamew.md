@@ -35,7 +35,7 @@ BOOL LookupAccountNameW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ BOOL LookupAccountNameW(
 | cchReferencedDomainName | LPDWORD | Domain buffer အရွယ် (စာလုံးအရေအတွက်) |
 | peUse | PSID_NAME_USE | Account အမျိုးအစား ပြန်ရမယ် — `SidTypeUser`, `SidTypeGroup`, `SidTypeWellKnownGroup` စသည် |
 
-## တန်ဖိုးများ
+## Values
 
 **[peUse တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupaccountnamew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

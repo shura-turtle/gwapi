@@ -26,14 +26,14 @@ NTSTATUS NtQueryPerformanceCounter(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | PerformanceCounter | PLARGE_INTEGER | လက်ရှိ counter တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
 | PerformanceFrequency | PLARGE_INTEGER | တစ်စက္ကန့်မှာ counter ဘယ်လောက် တက်လဲ၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ NTSTATUS NtQueryPerformanceCounter(
 | `elapsed_seconds` | `(end-start)/frequency` | ကြာချိန် (second) |
 | `elapsed_ms` | `(end-start)*1000/frequency` | ကြာချိန် (millisecond) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

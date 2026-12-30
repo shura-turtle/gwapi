@@ -25,13 +25,13 @@ VOID RtlExitUserThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ExitStatus | NTSTATUS | Thread exit code — GetExitCodeThread နဲ့ ပြန်ဖတ်လို့ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -42,7 +42,7 @@ VOID RtlExitUserThread(
 | `0` | `0` | ပုံမှန် ပြီးတယ် |
 | `တခြားကိန်း` | `—` | ကိုယ်သတ်မှတ်တဲ့ exit code |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

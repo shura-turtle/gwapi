@@ -27,7 +27,7 @@ int connect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ int connect(
 | name | sockaddr* | Server ရဲ့ IP + port |
 | namelen | int | Address struct အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/connect/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -28,7 +28,7 @@ BOOL CopyFileW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL CopyFileW(
 | lpNewFileName | LPCWSTR | မိတ္တူသွားမယ့် လမ်းကြောင်း |
 | bFailIfExists | BOOL | `TRUE` ဆိုရင် ဖိုင်ရှိပြီးသားမှာ မကူးဘူး (ကျမယ်)။ `FALSE` ဆိုရင် အစားထိုးကူးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ BOOL CopyFileW(
 | `bFailIfExists = FALSE` | `0x0` | ရှိပြီးသားကို အစားထိုး |
 | `ERROR_FILE_EXISTS` | `0x50 (80)` | bFailIfExists TRUE နဲ့ ဖိုင်ရှိရင် ဒီ error |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

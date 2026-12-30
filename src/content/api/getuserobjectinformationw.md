@@ -41,7 +41,7 @@ typedef struct _USEROBJECTFLAGS {
 } USEROBJECTFLAGS;
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -51,11 +51,11 @@ typedef struct _USEROBJECTFLAGS {
 | nLength | DWORD | Buffer အရွယ် (byte) |
 | lpnLengthNeeded | LPDWORD | လိုတဲ့/ရေးလိုက်တဲ့ အရွယ် (byte) ပြန်ရေးပေးမယ့်နေရာ။ မလိုရင် `NULL` ပေးလို့ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[nIndex (UOI_*), USEROBJECTFLAGS.dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getuserobjectinformationw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

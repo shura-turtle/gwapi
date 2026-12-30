@@ -28,13 +28,13 @@ BOOL IsTokenRestricted(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_QUERY` access လိုတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာက restricted token ဆိုတာ ဘာလဲ ဆိုတာပဲ။
 
@@ -52,7 +52,7 @@ Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာ�
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

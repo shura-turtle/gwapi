@@ -35,7 +35,7 @@ NTSTATUS RtlCreateUserThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -50,7 +50,7 @@ NTSTATUS RtlCreateUserThread(
 | ThreadHandle | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
 | ClientId | PCLIENT_ID | Process/thread ID ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -61,7 +61,7 @@ NTSTATUS RtlCreateUserThread(
 | `FALSE` | `0` | ချက်ချင်း စတယ် |
 | `TRUE` | `1` | ရပ်ထားတယ် — NtResumeThread နဲ့ စရတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

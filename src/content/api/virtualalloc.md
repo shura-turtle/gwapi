@@ -28,7 +28,7 @@ LPVOID VirtualAlloc(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -41,11 +41,11 @@ LPVOID VirtualAlloc(
 
 Reserve က “ဒီနေရာ ငါ့အတွက် ဖယ်ထား” လို့ မှတ်ထားရုံပဲ၊ RAM တကယ်မပေးသေးဘူး။ Commit လုပ်မှ page ကို ထိလို့ရတယ်။ ကြီးတဲ့နေရာကို အရင် reserve လုပ်ပြီး လိုသလောက် နည်းနည်းချင်း commit လုပ်တဲ့ ပုံစံမှာ ခွဲသုံးကြတယ်။
 
-## တန်ဖိုးများ
+## Values
 
 **[flAllocationType (MEM_*), flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualalloc/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

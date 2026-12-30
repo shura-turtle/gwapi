@@ -29,7 +29,7 @@ NTSTATUS NtCreateMutant(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ NTSTATUS NtCreateMutant(
 | ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
 | InitialOwner | BOOLEAN | TRUE ဆို ဆောက်တဲ့ thread က ချက်ချင်း ပိုင်ရှင် ဖြစ်သွားမယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (MUTANT_*), ObjectAttributes.Attributes (OBJ_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatemutant/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -35,7 +35,7 @@ BOOL DuplicateTokenEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL DuplicateTokenEx(
 | TokenType | TOKEN_TYPE | `TokenPrimary` (process စဖို့) ဒါမှမဟုတ် `TokenImpersonation` (thread ဟန်ဆောင်ဖို့) |
 | phNewToken | PHANDLE | Token အသစ် လက်မှတ်နံပါတ် (handle) ပြန်ရမယ့် variable |
 
-## တန်ဖိုးများ
+## Values
 
 **[TokenType / ImpersonationLevel, dwDesiredAccess (TOKEN_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/duplicatetokenex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

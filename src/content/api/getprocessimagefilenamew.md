@@ -32,7 +32,7 @@ DWORD GetProcessImageFileNameW(
 
 Link လုပ်ရင် `psapi.lib` လိုတယ်။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,7 +40,7 @@ Link လုပ်ရင် `psapi.lib` လိုတယ်။
 | lpImageFileName | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
 | nSize | DWORD | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) |
 
-## တန်ဖိုးများ
+## Values
 
 ### ပြန်လာတဲ့ လမ်းကြောင်း ပုံစံ — device path
 
@@ -59,7 +59,7 @@ Drive စာလုံးနဲ့ လဲချင်ရင် `QueryDosDeviceW(L
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် အပြည့်အစုံ မေးခွင့်။ ဒီ API အတွက် ဒါလိုတယ် |
 | `PROCESS_QUERY_LIMITED_INFORMATION` | `0x1000` | အချက်အလက် အချို့ပဲ မေးခွင့်။ ဒီ API အတွက် မလုံလောက်ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

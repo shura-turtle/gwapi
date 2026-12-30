@@ -28,7 +28,7 @@ HBITMAP CreateCompatibleBitmap(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ HBITMAP CreateCompatibleBitmap(
 | cx | int | အကျယ် pixel |
 | cy | int | အမြင့် pixel |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

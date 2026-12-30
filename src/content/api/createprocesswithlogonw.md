@@ -40,7 +40,7 @@ BOOL CreateProcessWithLogonW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -56,11 +56,11 @@ BOOL CreateProcessWithLogonW(
 | lpStartupInfo | LPSTARTUPINFOW | Window အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
 | lpProcessInformation | LPPROCESS_INFORMATION | process/thread လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocesswithlogonw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

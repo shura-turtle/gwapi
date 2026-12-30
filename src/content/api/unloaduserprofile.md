@@ -32,18 +32,18 @@ BOOL UnloadUserProfile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hToken | HANDLE | Profile load တုန်းက သုံးခဲ့တဲ့ user token လက်မှတ်နံပါတ်။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access ပါရမယ် |
 | hProfile | HANDLE | LoadUserProfileW က `PROFILEINFO.hProfile` ထဲ ပြန်ပေးထားတဲ့ registry hive လက်မှတ်နံပါတ်။ ဒီ API က သူ့ကို ပိတ်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[hToken မှာ လိုတဲ့ token access, Profile အမျိုးအစား တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/unloaduserprofile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

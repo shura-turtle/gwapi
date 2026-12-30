@@ -26,17 +26,17 @@ DLL_DIRECTORY_COOKIE AddDllDirectory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | NewDirectory | PCWSTR | ထပ်ထည့်မယ့် folder ရဲ့ full path |
 
-## တန်ဖိုးများ
+## Values
 
 **[DLL ရှာတဲ့နေရာ flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adddlldirectory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

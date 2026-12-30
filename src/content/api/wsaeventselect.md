@@ -28,7 +28,7 @@ int WSAAPI WSAEventSelect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ int WSAAPI WSAEventSelect(
 | hEventObject | WSAEVENT | အဖြစ်အပျက် ဖြစ်ရင် အချက်ပြမယ့် event (`WSACreateEvent()` နဲ့ ဆောက်) |
 | lNetworkEvents | long | စောင့်ကြည့်မယ့် အဖြစ်အပျက်တွေ။ `FD_READ` (data ရောက်ပြီ)၊ `FD_WRITE` (ပို့လို့ရပြီ)၊ `FD_ACCEPT` (connection လာပြီ)၊ `FD_CONNECT` (ချိတ်ပြီးပြီ)၊ `FD_CLOSE` (တစ်ဖက်က ပိတ်သွားပြီ) ကို `\|` နဲ့ တွဲပေး |
 
-## တန်ဖိုးများ
+## Values
 
 **[lNetworkEvents (FD_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaeventselect/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

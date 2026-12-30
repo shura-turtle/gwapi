@@ -28,7 +28,7 @@ BOOL PostQueuedCompletionStatus(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL PostQueuedCompletionStatus(
 | dwCompletionKey | ULONG_PTR | မှတ်သားကိန်း — ဥပမာ ရပ်ခိုင်းတဲ့ အထူး key |
 | lpOverlapped | LPOVERLAPPED | ပုံမှန်ဆို `NULL` (တကယ့် I/O မဟုတ်ကြောင်း ပြဖို့) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -51,7 +51,7 @@ BOOL PostQueuedCompletionStatus(
 | `ERROR_IO_INCOMPLETE` | `0x3E4 (996)` | Overlapped I/O မပြီးသေးဘူး |
 | `FILE_FLAG_OVERLAPPED` | `0x40000000` | CreateFileW မှာ async ဖွင့်ဖို့ flag |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

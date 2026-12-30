@@ -27,7 +27,7 @@ HINTERNET WinHttpConnect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ HINTERNET WinHttpConnect(
 | nServerPort | INTERNET_PORT | `INTERNET_DEFAULT_HTTPS_PORT` စသည် |
 | dwReserved | DWORD | အမြဲ `0` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ HINTERNET WinHttpConnect(
 | `INTERNET_DEFAULT_HTTPS_PORT` | `0x01BB (443)` | HTTPS |
 | `INTERNET_DEFAULT_PORT` | `0x0 (0)` | Scheme အလိုက် default |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

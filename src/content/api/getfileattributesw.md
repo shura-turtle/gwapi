@@ -27,17 +27,17 @@ DWORD GetFileAttributesW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileName | LPCWSTR | စစ်ချင်တဲ့ ဖိုင်/folder လမ်းကြောင်း |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getfileattributesw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

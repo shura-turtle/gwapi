@@ -27,7 +27,7 @@ LPVOID HeapAlloc(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -35,11 +35,11 @@ LPVOID HeapAlloc(
 | dwFlags | `HEAP_ZERO_MEMORY` = 0 တွေနဲ့ ဖြည့်ပေး။ 0 ဆိုရင် ဒီအတိုင်းပေး |
 | dwBytes | လိုချင်တဲ့ အရွယ်အစား (bytes) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (HEAP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/heapalloc/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -28,7 +28,7 @@ int recv(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ int recv(
 | len | int | Buffer အရွယ်အစား |
 | flags | int | ပုံမှန် `0`။ `MSG_PEEK` ဆိုရင် မဖျက်ဘဲ ကြည့်ရုံ |
 
-## တန်ဖိုးများ
+## Values
 
 **[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/recv/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

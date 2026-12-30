@@ -30,7 +30,7 @@ NTSTATUS BCryptGetProperty(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS BCryptGetProperty(
 | pcbResult | ULONG* | တကယ်ရေးတဲ့ / လိုတဲ့ အရွယ် (OUT) |
 | dwFlags | ULONG | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszProperty, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgetproperty/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

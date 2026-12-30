@@ -26,11 +26,11 @@ last_updated: "2026-12-30"
 BOOL RevertToSelf(void);
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး။ လက်ရှိ thread ရဲ့ impersonation token ကို ဖြုတ်ပစ်တယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -41,7 +41,7 @@ Parameter မရှိဘူး။ လက်ရှိ thread ရဲ့ impersona
 | `TRUE` | `0x1` | အောင်မြင်တယ် — ကိုယ့် token ပြန်သုံးပြီ |
 | `FALSE` | `0x0` | ကျတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

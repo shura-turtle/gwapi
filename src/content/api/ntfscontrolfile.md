@@ -35,7 +35,7 @@ NTSTATUS NtFsControlFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ NTSTATUS NtFsControlFile(
 | InputBuffer / InputBufferLength | PVOID / ULONG | အမိန့်နဲ့အတူ ပို့မယ့် data နဲ့ အရွယ်၊ မလိုရင် NULL / 0 |
 | OutputBuffer / OutputBufferLength | PVOID / ULONG | အဖြေ ထည့်ပေးမယ့် buffer နဲ့ အရွယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[FsControlCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntfscontrolfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

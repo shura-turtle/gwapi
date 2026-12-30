@@ -27,18 +27,18 @@ NTSTATUS NtTerminateProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ProcessHandle | HANDLE | ပိတ်ချင်တဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle) |
 | ExitStatus | NTSTATUS | Exit code အဖြစ် မှတ်မယ့် တန်ဖိုး |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntterminateprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

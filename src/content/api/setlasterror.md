@@ -28,17 +28,17 @@ VOID SetLastError(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | dwErrCode | DWORD | သတ်မှတ်ချင်တဲ့ error code။ ပုံမှန် `ERROR_...` ကိန်းသေတွေ သုံးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[အသုံးများတဲ့ error code များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setlasterror/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

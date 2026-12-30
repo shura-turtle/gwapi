@@ -25,13 +25,13 @@ DWORD GetFileType(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hFile | HANDLE | စစ်မယ့် handle (ဖိုင်/pipe/console) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ DWORD GetFileType(
 | `FILE_TYPE_PIPE` | `0x0003 (3)` | Pipe (named/anonymous) ဒါမှမဟုတ် socket လို |
 | `FILE_TYPE_REMOTE` | `0x8000` | Flag — network ပေါ်က ဟာ (တခြားတန်ဖိုးနဲ့ OR တွဲ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

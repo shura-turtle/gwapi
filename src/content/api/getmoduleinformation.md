@@ -32,7 +32,7 @@ BOOL GetModuleInformation(
 
 Link လုပ်ရင် `psapi.lib` လိုတယ်။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ Link လုပ်ရင် `psapi.lib` လိုတယ်။
 | lpmodinfo | LPMODULEINFO | အဖြေ ရေးထည့်ပေးမယ့် `MODULEINFO` struct ရဲ့ လိပ်စာ |
 | cb | DWORD | `MODULEINFO` struct ရဲ့ အရွယ်အစား — `sizeof(MODULEINFO)` ပဲ ပေးရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[MODULEINFO struct ရဲ့ field များ, hProcess မှာ လိုတဲ့ access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getmoduleinformation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

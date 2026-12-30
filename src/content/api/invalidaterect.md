@@ -28,7 +28,7 @@ BOOL InvalidateRect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL InvalidateRect(
 | lpRect | const RECT* | ပြန်ဆွဲမယ့် ကွက် (client ကိုဩဒိနိတ်) — NULL ဆို တစ်ခုလုံး |
 | bErase | BOOL | နောက်ခံ ရှင်းမလား |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

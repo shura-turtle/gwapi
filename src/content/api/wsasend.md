@@ -32,7 +32,7 @@ int WSAAPI WSASend(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ int WSAAPI WSASend(
 | lpOverlapped | LPWSAOVERLAPPED | Async ပို့ဖို့ overlapped struct။ Blocking ဆို `NULL` |
 | lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပို့ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasend/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

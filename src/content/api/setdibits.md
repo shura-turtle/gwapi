@@ -31,7 +31,7 @@ int SetDIBits(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,7 +43,7 @@ int SetDIBits(
 | lpbmi | BITMAPINFO* | buffer ရဲ့ format ဖော်ပြချက် |
 | ColorUse | UINT | DIB_RGB_COLORS |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -53,7 +53,7 @@ int SetDIBits(
 | `DIB_PAL_COLORS` | `0x1 (1)` | Palette index |
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

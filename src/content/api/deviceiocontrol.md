@@ -35,7 +35,7 @@ BOOL DeviceIoControl(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -46,11 +46,11 @@ BOOL DeviceIoControl(
 | lpBytesReturned | LPDWORD | တကယ်ပြန်ရတဲ့ byte အရေအတွက် |
 | lpOverlapped | LPOVERLAPPED | Async အတွက်။ ပုံမှန် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwIoControlCode ကို ဘယ်လို တည်ဆောက်ထားလဲ, Method, Access, DeviceType, အသုံးများတဲ့ IOCTL / FSCTL code များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/deviceiocontrol/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

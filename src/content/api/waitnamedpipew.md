@@ -29,14 +29,14 @@ BOOL WaitNamedPipeW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpNamedPipeName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
 | nTimeOut | DWORD | အများဆုံး စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` = server ပုံမှန်အချိန်၊ `NMPWAIT_WAIT_FOREVER` = အကန့်အသတ်မရှိ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ BOOL WaitNamedPipeW(
 | `NMPWAIT_USE_DEFAULT_WAIT` | `0x00000000` | Server သတ်မှတ်ထားတဲ့ timeout သုံး |
 | `NMPWAIT_WAIT_FOREVER` | `0xFFFFFFFF` | မရမချင်း စောင့် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -39,7 +39,7 @@ HFONT CreateFontW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -58,11 +58,11 @@ HFONT CreateFontW(
 | iPitchAndFamily | DWORD | Pitch | family — ပုံမှန် DEFAULT_PITCH | FF_DONTCARE |
 | pszFaceName | LPCWSTR | Font နာမည် — ဥပမာ L"Segoe UI"၊ L"Myanmar Text" |
 
-## တန်ဖိုးများ
+## Values
 
 **[အထူ, Charset / Quality / Pitch-Family တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createfontw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

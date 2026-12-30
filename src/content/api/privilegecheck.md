@@ -32,7 +32,7 @@ BOOL PrivilegeCheck(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ BOOL PrivilegeCheck(
 | RequiredPrivileges | PPRIVILEGE_SET | လိုအပ်တဲ့ privilege စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
 | pfResult | LPBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = လိုတာ ရှိတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[PRIVILEGE_SET struct ပုံစံ, Control, Attributes, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/privilegecheck/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

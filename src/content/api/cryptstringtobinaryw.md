@@ -32,7 +32,7 @@ BOOL CryptStringToBinaryW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -55,11 +55,11 @@ BOOL CryptStringToBinaryW(
 | `CRYPT_STRING_BASE64_ANY` | 0x00000006 | Header ပါပါ မပါပါ အလိုလို စမ်းကြည့်ပေးတယ် |
 | `CRYPT_STRING_ANY` | 0x00000007 | Base64 ပုံစံမှန်သမျှ စမ်းကြည့်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptstringtobinaryw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

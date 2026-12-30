@@ -26,13 +26,13 @@ DWORD ResumeThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hThread | HANDLE | ပြန် run မယ့် thread ရဲ့ လက်မှတ်နံပါတ် (handle)။ `THREAD_SUSPEND_RESUME` access လိုတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ DWORD ResumeThread(
 | `Return = အရင် suspend count` | `0, 1, 2, ...` | မခေါ်ခင်က ရပ်ထားတဲ့ အကြိမ်ရေ။ 0 ဆိုရင် run နေခဲ့တယ် |
 | `Return = -1` | `0xFFFFFFFF` | ကျတယ် — GetLastError() စစ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

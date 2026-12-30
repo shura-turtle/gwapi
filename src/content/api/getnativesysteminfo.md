@@ -27,7 +27,7 @@ VOID GetNativeSystemInfo(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,11 +35,11 @@ VOID GetNativeSystemInfo(
 
 Field တွေက `GetSystemInfo` နဲ့ အတူတူပဲ။ ကွာတာက `wProcessorArchitecture` လို field တွေမှာ emulated တန်ဖိုး မဟုတ်ဘဲ native (အစစ်) တန်ဖိုး ရတာ။
 
-## တန်ဖိုးများ
+## Values
 
 **[wProcessorArchitecture တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getnativesysteminfo/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

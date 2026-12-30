@@ -29,7 +29,7 @@ NTSTATUS NtWriteVirtualMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtWriteVirtualMemory(
 | BufferSize | SIZE_T | Byte အရေအတွက် |
 | NumberOfBytesWritten | PSIZE_T | တကယ်ရေးရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntwritevirtualmemory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

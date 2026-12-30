@@ -30,7 +30,7 @@ BOOL ContinueDebugEvent(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL ContinueDebugEvent(
 | dwContinueStatus | DWORD | `DBG_CONTINUE` (0x00010002) = ကိုင်တွယ်ပြီးပြီ ဆက်သွား။ `DBG_EXCEPTION_NOT_HANDLED` (0x80010001) = ငါမကိုင်တွယ်ဘူး၊ target ကိုယ်တိုင် ရှင်းပါစေ |
 
 
-## တန်ဖိုးများ
+## Values
 
 **[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/continuedebugevent/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

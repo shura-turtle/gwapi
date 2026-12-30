@@ -34,7 +34,7 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -48,11 +48,11 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 | cbDerivedKey | ULONG | လိုချင်တဲ့ key အရွယ် (AES-256 ဆို 32) |
 | dwFlags | ULONG | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptderivekeypbkdf2/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

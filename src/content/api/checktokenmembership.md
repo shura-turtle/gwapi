@@ -32,7 +32,7 @@ BOOL CheckTokenMembership(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ BOOL CheckTokenMembership(
 | SidToCheck | PSID | စစ်ချင်တဲ့ group ရဲ့ SID လိပ်စာ။ CreateWellKnownSid နဲ့ ဆောက်လို့ရတယ် |
 | IsMember | PBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = group ဝင်ပြီး ဖွင့်ထားတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[အသုံးများတဲ့ Well-known SID များ, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/checktokenmembership/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

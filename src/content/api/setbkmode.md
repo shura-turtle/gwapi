@@ -26,14 +26,14 @@ int SetBkMode(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | DC |
 | mode | int | TRANSPARENT သို့ OPAQUE |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ int SetBkMode(
 | `OPAQUE` | `0x2 (2)` | နောက်ခံ အရောင် ဖြည့်တယ် (ပုံမှန်) |
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

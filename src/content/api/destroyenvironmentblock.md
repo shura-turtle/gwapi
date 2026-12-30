@@ -27,13 +27,13 @@ BOOL DestroyEnvironmentBlock(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpEnvironment | LPVOID | CreateEnvironmentBlock က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ API မှာ flag တန်ဖိုး မရှိဘူး။ သိထားရမှာက ဘယ် block ကို ဘယ် API နဲ့ ဖျက်ရလဲ ဆိုတာပဲ။
 
@@ -45,7 +45,7 @@ BOOL DestroyEnvironmentBlock(
 | `GetEnvironmentStringsW` | `FreeEnvironmentStringsW` |
 | ကိုယ်တိုင် `malloc` / `new` လုပ်ထားတာ | `free` / `delete` |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

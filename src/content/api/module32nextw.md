@@ -30,7 +30,7 @@ BOOL Module32NextW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL Module32NextW(
 
 Field တွေက `Module32FirstW` နဲ့ အတူတူပဲ — `szModule`, `szExePath`, `modBaseAddr`, `modBaseSize`, `hModule`။
 
-## တန်ဖိုးများ
+## Values
 
 **[TH32CS_*, ERROR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/module32nextw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

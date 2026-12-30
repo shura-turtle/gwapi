@@ -26,18 +26,18 @@ BOOL FileTimeToSystemTime(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileTime | const FILETIME* | ပြောင်းမယ့် FILETIME ရဲ့ လိပ်စာ |
 | lpSystemTime | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[SYSTEMTIME field များ, FILETIME တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/filetimetosystemtime/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

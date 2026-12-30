@@ -26,17 +26,17 @@ void WSAAPI WSASetLastError(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | iError | int | သတ်မှတ်မယ့် error code။ ဥပမာ `WSAEINVAL`၊ `WSAECONNREFUSED` |
 
-## တန်ဖိုးများ
+## Values
 
 **[WSA error code အကုန် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasetlasterror/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

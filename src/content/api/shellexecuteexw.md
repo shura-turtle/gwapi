@@ -30,7 +30,7 @@ BOOL ShellExecuteExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -50,11 +50,11 @@ BOOL ShellExecuteExW(
 | nShow | Window ပြပုံ — ပုံမှန် `SW_SHOWNORMAL` |
 | hProcess | အဖြေ — ဖွင့်လိုက်တဲ့ process ရဲ့ handle (`SEE_MASK_NOCLOSEPROCESS` ပါမှ ရတယ်) |
 
-## တန်ဖိုးများ
+## Values
 
 **[lpOperation, nShowCmd (SW_*), Return value, SHELLEXECUTEINFOW.fMask တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shellexecuteexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

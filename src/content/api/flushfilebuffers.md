@@ -28,13 +28,13 @@ BOOL FlushFileBuffers(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hFile | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ဖိုင်ရဲ့ လက်မှတ်နံပါတ် (handle) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ BOOL FlushFileBuffers(
 |---|---|---|
 | `GENERIC_WRITE` | `0x40000000` | ရေးခွင့်နဲ့ ဖွင့်ထားတဲ့ handle ဖြစ်ရမယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

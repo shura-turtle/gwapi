@@ -26,18 +26,18 @@ NTSTATUS NtTerminateThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ThreadHandle | HANDLE | ရပ်ချင်တဲ့ thread ရဲ့ လက်မှတ်နံပါတ် (handle) |
 | ExitStatus | NTSTATUS | Exit code |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntterminatethread/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -35,7 +35,7 @@ NTSTATUS NtDeviceIoControlFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ NTSTATUS NtDeviceIoControlFile(
 | InputBuffer / InputBufferLength | PVOID / ULONG | ပို့မယ့် data နဲ့ အရွယ် |
 | OutputBuffer / OutputBufferLength | PVOID / ULONG | အဖြေ buffer နဲ့ အရွယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[IoControlCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntdeviceiocontrolfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

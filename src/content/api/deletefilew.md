@@ -27,13 +27,13 @@ BOOL DeleteFileW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileName | LPCWSTR | ဖျက်မယ့် ဖိုင်လမ်းကြောင်း (Unicode) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ BOOL DeleteFileW(
 | `ERROR_ACCESS_DENIED` | `0x5 (5)` | ခွင့်မပြုဘူး (read-only / သုံးနေတုန်း) |
 | `ERROR_SHARING_VIOLATION` | `0x20 (32)` | တခြား program ဖွင့်ထားတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

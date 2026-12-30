@@ -29,7 +29,7 @@ BOOL SetFileInformationByHandle(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ BOOL SetFileInformationByHandle(
 | lpFileInformation | LPVOID | Class နဲ့ ကိုက်တဲ့ struct ရဲ့ လိပ်စာ |
 | dwBufferSize | DWORD | Struct ရဲ့ အရွယ်အစား (byte) |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_INFO_BY_HANDLE_CLASS, လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setfileinformationbyhandle/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

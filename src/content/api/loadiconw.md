@@ -25,18 +25,18 @@ HICON LoadIconW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hInstance | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး icon ဆို `NULL` |
 | lpIconName | LPCWSTR | Icon နာမည်။ အသင့်သုံးဆို `IDI_APPLICATION`၊ `IDI_ERROR`၊ `IDI_WARNING` |
 
-## တန်ဖိုးများ
+## Values
 
 **[lpIconName (IDI_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/loadiconw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

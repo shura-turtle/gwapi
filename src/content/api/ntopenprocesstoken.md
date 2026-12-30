@@ -28,7 +28,7 @@ NTSTATUS NtOpenProcessToken(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ NTSTATUS NtOpenProcessToken(
 | DesiredAccess | ACCESS_MASK | Token မှာ တောင်းတဲ့ အခွင့် — အောက်က တန်ဖိုးများ ကြည့် |
 | TokenHandle | PHANDLE | ဖွင့်ရတဲ့ token ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (TOKEN_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntopenprocesstoken/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

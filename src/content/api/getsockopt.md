@@ -29,7 +29,7 @@ int getsockopt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ int getsockopt(
 | optval | char* | တန်ဖိုး လက်ခံမယ့် buffer ရဲ့ address |
 | optlen | int* | ဝင်တဲ့အခါ buffer အရွယ်အစား၊ ထွက်တဲ့အခါ တကယ်ရတဲ့ တန်ဖိုးရဲ့ အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[level, optname (SO_*), optname (TCP_*), optname (IP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsockopt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

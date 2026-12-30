@@ -28,7 +28,7 @@ HINTERNET WinHttpOpen(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ HINTERNET WinHttpOpen(
 | pszProxyBypassW | LPCWSTR | ပုံမှန် `WINHTTP_NO_PROXY_BYPASS` (NULL) |
 | dwFlags | DWORD | Async လိုရင် `WINHTTP_FLAG_ASYNC`၊ ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwAccessType, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/winhttpopen/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

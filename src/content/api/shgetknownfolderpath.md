@@ -33,7 +33,7 @@ HRESULT SHGetKnownFolderPath(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ HRESULT SHGetKnownFolderPath(
 | hToken | HANDLE | တခြား user အတွက် ယူချင်မှ token handle ပေး။ ပုံမှန် `NULL` |
 | ppszPath | PWSTR* | လမ်းကြောင်း စာသားရဲ့ လိပ်စာ ပြန်ပေးတယ်။ သုံးပြီးရင် `CoTaskMemFree` နဲ့ လွှတ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags, rfid (FOLDERID_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shgetknownfolderpath/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

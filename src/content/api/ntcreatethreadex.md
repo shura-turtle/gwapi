@@ -36,7 +36,7 @@ NTSTATUS NtCreateThreadEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -49,11 +49,11 @@ NTSTATUS NtCreateThreadEx(
 | StackSize / MaximumStackSize | SIZE_T | 0 ဆိုရင် default |
 | AttributeList | PPS_ATTRIBUTE_LIST | ပုံမှန် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwCreationFlags, CreateFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatethreadex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

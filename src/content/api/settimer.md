@@ -28,7 +28,7 @@ UINT_PTR SetTimer(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ UINT_PTR SetTimer(
 | uElapse | UINT | ဘယ်နှစ်မီလီစက္ကန့်တိုင်း ပို့မလဲ။ 1000 = ၁ စက္ကန့် |
 | lpTimerFunc | TIMERPROC | Callback function။ `WM_TIMER` ပဲ လိုချင်ရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ UINT_PTR SetTimer(
 | `USER_TIMER_MAXIMUM` | `0x7FFFFFFF` | Timer အများဆုံး ကြာချိန် (ms) |
 | `WM_TIMER` | `0x0113` | Timer ပြည့်ရင် ရမယ့် message |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

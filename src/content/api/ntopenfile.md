@@ -30,7 +30,7 @@ NTSTATUS NtOpenFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS NtOpenFile(
 | ShareAccess | ULONG | FILE_SHARE_* |
 | OpenOptions | ULONG | FILE_SYNCHRONOUS_IO_NONALERT စသဖြင့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[DesiredAccess (FILE_*), ShareAccess, CreateDisposition (FILE_*), CreateOptions (FILE_*), IoStatusBlock.Information တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntopenfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

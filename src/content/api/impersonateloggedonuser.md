@@ -29,17 +29,17 @@ BOOL ImpersonateLoggedOnUser(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hToken | HANDLE | ဟန်ဆောင်ချင်တဲ့ user ရဲ့ token။ `LogonUserW` က ရတဲ့ primary token ဖြစ်ဖြစ်, impersonation token ဖြစ်ဖြစ် ရတယ်။ `TOKEN_QUERY` နဲ့ `TOKEN_DUPLICATE` access လိုတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[လိုတဲ့ access / အဆင့် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/impersonateloggedonuser/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

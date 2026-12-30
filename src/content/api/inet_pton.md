@@ -28,7 +28,7 @@ INT inet_pton(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ INT inet_pton(
 | pszAddrString | PCSTR | ပြောင်းမယ့် IP စာသား၊ ဥပမာ `"192.168.1.1"` |
 | pAddrBuf | PVOID | Binary ရလဒ် ထည့်မယ့်နေရာ — `in_addr` ဒါမှမဟုတ် `in6_addr` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ INT inet_pton(
 | `INET_ADDRSTRLEN` | `0x16 (22)` | IPv4 စာသား အရှည်ဆုံး |
 | `INET6_ADDRSTRLEN` | `0x41 (65)` | IPv6 စာသား အရှည်ဆုံး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

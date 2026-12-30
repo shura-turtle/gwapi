@@ -36,7 +36,7 @@ BOOL EnumServicesStatusExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -51,11 +51,11 @@ BOOL EnumServicesStatusExW(
 | lpResumeHandle | LPDWORD | ဆက်ခေါ်ဖို့ အမှတ် — ပထမအခေါ်မှာ 0 ထားရတယ် |
 | pszGroupName | LPCWSTR | ပုံမှန် `NULL` (group မခွဲဘူး) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwCurrentState (SERVICE_*), dwControlsAccepted, dwServiceType (SERVICE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/enumservicesstatusexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

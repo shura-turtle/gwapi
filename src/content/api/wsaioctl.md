@@ -34,7 +34,7 @@ int WSAAPI WSAIoctl(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -48,11 +48,11 @@ int WSAAPI WSAIoctl(
 | lpOverlapped | LPWSAOVERLAPPED | Async လုပ်ဖို့ overlapped struct။ Blocking ဆို `NULL` |
 | lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwIoControlCode (SIO_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaioctl/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

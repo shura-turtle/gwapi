@@ -30,7 +30,7 @@ HANDLE CreateMailslotW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ HANDLE CreateMailslotW(
 | lReadTimeout | DWORD | ReadFile စောင့်မယ့် အချိန် (ms)။ `MAILSLOT_WAIT_FOREVER` = ထာဝရ၊ 0 = မစောင့် |
 | lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -56,7 +56,7 @@ HANDLE CreateMailslotW(
 
 နာမည်ပုံစံ: `\\.\mailslot\နာမည်` (local)၊ `\\*\mailslot\နာမည်` ဆို domain အတွင်း broadcast။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -29,7 +29,7 @@ NTSTATUS NtQuerySystemInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ NTSTATUS NtQuerySystemInformation(
 | SystemInformationLength | ULONG | Buffer အရွယ်အစား |
 | ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
 
-## တန်ဖိုးများ
+## Values
 
 **[SystemInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntquerysysteminformation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

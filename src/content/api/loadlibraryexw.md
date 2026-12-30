@@ -32,7 +32,7 @@ HMODULE LoadLibraryExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -56,11 +56,11 @@ HMODULE LoadLibraryExW(
 
 Search flag တစ်ခုခု သုံးလိုက်ရင် current directory နဲ့ PATH ကို မရှာတော့ဘူး — အဲဒါက လုံခြုံရေးရဲ့ အဓိကအချက်ပဲ။ တိုက်ခိုက်သူက current directory ထဲ DLL အတု ထည့်ထားလည်း load မမိတော့ဘူး။
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (LOAD_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/loadlibraryexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

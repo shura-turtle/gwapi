@@ -29,7 +29,7 @@ NTSTATUS BCryptSetProperty(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -53,11 +53,11 @@ NTSTATUS BCryptSetProperty(
 | `BCRYPT_ECC_CURVE_NAME` | L"ECCCurveName" | ECC key (finalize မတိုင်ခင်) | Wide string၊ ဥပမာ BCRYPT_ECC_CURVE_NISTP256 L"nistP256" |
 | `BCRYPT_SIGNATURE_LENGTH` | L"SignatureLength" | key (ဖတ်ဖို့ပဲ) | DWORD — signature အရွယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszProperty, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptsetproperty/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

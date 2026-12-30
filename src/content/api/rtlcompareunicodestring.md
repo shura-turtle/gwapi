@@ -27,7 +27,7 @@ LONG RtlCompareUnicodeString(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -35,7 +35,7 @@ LONG RtlCompareUnicodeString(
 | String2 | PCUNICODE_STRING | ဒုတိယ စာသား |
 | CaseInSensitive | BOOLEAN | TRUE ဆို အကြီး/အသေး မခွဲဘဲ နှိုင်းတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ LONG RtlCompareUnicodeString(
 | `အနှုတ်ကိန်း` | `<0` | String1 က အရင်လာတယ် (ငယ်တယ်) |
 | `အပေါင်းကိန်း` | `>0` | String1 က နောက်မှ လာတယ် (ကြီးတယ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

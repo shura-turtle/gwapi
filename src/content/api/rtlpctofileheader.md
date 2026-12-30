@@ -26,14 +26,14 @@ PVOID RtlPcToFileHeader(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | PcValue | PVOID | စစ်ချင်တဲ့ code/data လိပ်စာ |
 | BaseOfImage | PVOID* | Module base လိပ်စာ ပြန်ရေးပေးတယ် (OUT) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -44,7 +44,7 @@ PVOID RtlPcToFileHeader(
 | `NULL မဟုတ်` | `—` | Module base လိပ်စာ (return နဲ့ BaseOfImage တူတယ်) |
 | `NULL` | `NULL` | ဘယ် module ထဲမှာမှ မရှိဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

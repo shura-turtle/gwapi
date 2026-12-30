@@ -38,7 +38,7 @@ HDESK CreateDesktopW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -49,11 +49,11 @@ HDESK CreateDesktopW(
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
 | lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို လက်မှတ်နံပါတ် ဆက်ပေးမလား။ ပုံမှန် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags, dwDesiredAccess (DESKTOP_*), Generic rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createdesktopw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

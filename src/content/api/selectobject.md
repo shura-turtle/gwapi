@@ -27,14 +27,14 @@ HGDIOBJ SelectObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | ဆွဲမယ့် DC |
 | h | HGDIOBJ | ထည့်မယ့် pen/brush/font/bitmap/region |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ HGDIOBJ SelectObject(
 | `ERROR` | `0x0 (0)` | ကျတယ် (region အတွက်) |
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

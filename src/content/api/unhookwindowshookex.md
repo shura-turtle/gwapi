@@ -24,17 +24,17 @@ BOOL UnhookWindowsHookEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hhk | HHOOK | SetWindowsHookExW က ပြန်ရတဲ့ hook လက်မှတ်နံပါတ် (handle) |
 
-## တန်ဖိုးများ
+## Values
 
 **[idHook (WH_*), Callback ရဲ့ nCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/unhookwindowshookex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

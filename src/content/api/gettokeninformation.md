@@ -32,7 +32,7 @@ BOOL GetTokenInformation(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -42,11 +42,11 @@ BOOL GetTokenInformation(
 | TokenInformationLength | DWORD | Buffer အရွယ် (byte) |
 | ReturnLength | PDWORD | တကယ်လိုတဲ့ / ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ရမယ့် variable |
 
-## တန်ဖိုးများ
+## Values
 
 **[TokenInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/gettokeninformation/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

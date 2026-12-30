@@ -28,7 +28,7 @@ BOOL DosDateTimeToFileTime(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ BOOL DosDateTimeToFileTime(
 | wFatTime | WORD | DOS အချိန် 16-bit |
 | lpFileTime | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် နေရာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[DOS ရက်စွဲ bit ခွဲပုံ, DOS အချိန် bit ခွဲပုံ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/dosdatetimetofiletime/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

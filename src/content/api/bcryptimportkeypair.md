@@ -32,7 +32,7 @@ NTSTATUS BCryptImportKeyPair(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -56,11 +56,11 @@ NTSTATUS BCryptImportKeyPair(
 | `BCRYPT_PUBLIC_KEY_BLOB` | L"PUBLICBLOB" | ယေဘုယျ public key |
 | `BCRYPT_PRIVATE_KEY_BLOB` | L"PRIVATEBLOB" | ယေဘုယျ private key |
 
-## တန်ဖိုးများ
+## Values
 
 **[pszBlobType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptimportkeypair/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

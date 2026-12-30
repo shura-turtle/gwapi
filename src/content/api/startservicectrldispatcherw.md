@@ -28,7 +28,7 @@ BOOL StartServiceCtrlDispatcherW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ BOOL StartServiceCtrlDispatcherW(
 
 ServiceMain ရဲ့ ပုံစံက `VOID WINAPI ServiceMain(DWORD argc, LPWSTR *argv)` ဖြစ်တယ်။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ ServiceMain ရဲ့ ပုံစံက `VOID WINAPI ServiceMain(DWORD argc, LP
 | `lpServiceProc` | `—` | ServiceMain function pointer |
 | `ERROR_FAILED_SERVICE_CONTROLLER_CONNECT` | `0x427 (1063)` | Console ကနေ run ရင် ဒီ error — service အဖြစ် run မှ ရတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

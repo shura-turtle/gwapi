@@ -24,11 +24,11 @@ last_updated: "2026-12-30"
 WSAEVENT WSACreateEvent(void);
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး။ ဆောက်လိုက်တဲ့ event က manual-reset ဖြစ်ပြီး အစမှာ signal မဖြစ်သေးဘူး (nonsignaled)။
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -40,7 +40,7 @@ Parameter မရှိဘူး။ ဆောက်လိုက်တဲ့ event
 | `TRUE (signaled)` | `0x1` | SetEvent လုပ်ထားတယ် / စောင့်တာ ပြီးပြီ |
 | `FALSE (nonsignaled)` | `0x0` | Reset လုပ်ထားတယ် / မပြီးသေးဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

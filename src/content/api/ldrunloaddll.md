@@ -31,7 +31,7 @@ NTSTATUS LdrUnloadDll(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS LdrUnloadDll(
 
 `LdrLoadDll` တစ်ခါခေါ်ရင် count တစ်ခု တိုးပြီး ဒီ API တစ်ခါခေါ်ရင် တစ်ခု လျှော့တယ်။ အတွဲညီအောင် ထိန်းရတယ် — ပိုလျှော့မိရင် သူများသုံးနေတဲ့ DLL ကို ဖြုတ်ချမိသလို ဖြစ်နိုင်တယ်။
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrunloaddll/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

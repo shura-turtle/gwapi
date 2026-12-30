@@ -24,13 +24,13 @@ LSTATUS RegFlushKey(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
 | hKey | Flush လုပ်မယ့် key ရဲ့ လက်မှတ်နံပါတ် (handle) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ LSTATUS RegFlushKey(
 | `ERROR_MORE_DATA` | `0xEA (234)` | Buffer မလုံလောက် |
 | `ERROR_NO_MORE_ITEMS` | `0x103 (259)` | ထပ် မရှိတော့ဘူး |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

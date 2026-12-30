@@ -34,7 +34,7 @@ NTSTATUS NtReadFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ NTSTATUS NtReadFile(
 | ByteOffset | PLARGE_INTEGER | ဘယ်နေရာက စဖတ်မလဲ။ NULL ဆိုရင် လက်ရှိ position |
 | Key | PULONG | ပုံမှန် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntreadfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

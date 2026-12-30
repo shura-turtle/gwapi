@@ -37,7 +37,7 @@ NTSTATUS NtQueryDirectoryFile(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -53,11 +53,11 @@ NTSTATUS NtQueryDirectoryFile(
 | FileName | PUNICODE_STRING | ရှာမယ့် ပုံစံ (ဥပမာ *.txt)၊ အကုန်လိုချင်ရင် NULL |
 | RestartScan | BOOLEAN | TRUE ဆို စာရင်းအစကနေ ပြန်စ၊ FALSE ဆို ရပ်ခဲ့တဲ့နေရာက ဆက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[FileInformationClass, Entry struct အထဲက field အရေးကြီးတာများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntquerydirectoryfile/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

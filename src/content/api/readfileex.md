@@ -30,7 +30,7 @@ BOOL ReadFileEx(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ BOOL ReadFileEx(
 | lpOverlapped | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED struct |
 | lpCompletionRoutine | function pointer | ပြီးရင် ခေါ်မယ့် callback |
 
-## တန်ဖိုးများ
+## Values
 
 **[Callback ပုံစံ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/readfileex/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

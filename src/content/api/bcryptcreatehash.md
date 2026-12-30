@@ -37,7 +37,7 @@ NTSTATUS BCryptCreateHash(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -49,11 +49,11 @@ NTSTATUS BCryptCreateHash(
 | cbSecret | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
 | dwFlags | ULONG | `0`။ hash ရဲ့ လက်မှတ်နံပါတ် (handle) ကို copy ကူးချင်ရင် `BCRYPT_HASH_REUSABLE_FLAG` (Windows 8+) |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptcreatehash/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -32,7 +32,7 @@ HBITMAP CreateDIBSection(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ HBITMAP CreateDIBSection(
 | hSection | HANDLE | File mapping — ပုံမှန် NULL |
 | offset | DWORD | Section အတွင်း offset — ပုံမှန် 0 |
 
-## တန်ဖိုးများ
+## Values
 
 **[BITMAPINFOHEADER အရေးကြီး field တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createdibsection/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

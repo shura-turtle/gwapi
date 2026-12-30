@@ -31,7 +31,7 @@ BOOL CryptGenRandom(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,7 +39,7 @@ BOOL CryptGenRandom(
 | dwLen | DWORD | လိုချင်တဲ့ bytes အရေအတွက် |
 | pbBuffer | BYTE* | Random bytes ထည့်ပေးမယ့် buffer |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ BOOL CryptGenRandom(
 |---|---|---|
 | `0` | `0x0` | Flag မရှိ — ပုံမှန် random byte ထုတ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

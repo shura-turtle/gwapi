@@ -26,14 +26,14 @@ int WSAStartup(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | wVersionRequired | WORD | လိုချင်တဲ့ Winsock version။ ပုံမှန် `MAKEWORD(2,2)` |
 | lpWSAData | LPWSADATA | Version အချက်အလက် ပြန်ထည့်ပေးမယ့် struct။ ပုံမှန် ကြည့်စရာ မလိုဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -48,7 +48,7 @@ int WSAStartup(
 
 အနိမ့် byte က major version၊ အမြင့် byte က minor version။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

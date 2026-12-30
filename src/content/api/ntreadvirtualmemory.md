@@ -29,7 +29,7 @@ NTSTATUS NtReadVirtualMemory(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ NTSTATUS NtReadVirtualMemory(
 | BufferSize | SIZE_T | ဖတ်မယ့် byte အရေအတွက် |
 | NumberOfBytesRead | PSIZE_T | တကယ်ဖတ်ရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntreadvirtualmemory/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

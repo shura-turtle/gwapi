@@ -26,18 +26,18 @@ NTSTATUS NtUnmapViewOfSection(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | ProcessHandle | HANDLE | View ရှိတဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenProcess ကရတာ ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenProcess ကရတာ ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenProcess ကရတာ |
 | BaseAddress | PVOID | Map တုန်းက ရခဲ့တဲ့ address |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntunmapviewofsection/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

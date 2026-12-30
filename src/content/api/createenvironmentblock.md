@@ -33,7 +33,7 @@ BOOL CreateEnvironmentBlock(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,7 +41,7 @@ BOOL CreateEnvironmentBlock(
 | hToken | HANDLE | ဘယ် user ရဲ့ environment ဆောက်မလဲ ဆိုတဲ့ token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `NULL` ဆိုရင် လက်ရှိ user |
 | bInherit | BOOL | `TRUE` ဆိုရင် လက်ရှိ process ရဲ့ environment ကိုပါ အခြေခံပြီး ပေါင်းထည့်တယ်။ ပုံမှန် `FALSE` (user ရဲ့ မူလ environment သီးသန့်) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -72,7 +72,7 @@ USERPROFILE=C:\Users\broo\0
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့်။ hToken ဖွင့်ထားတဲ့အခါ ဒီ access ပါရမယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

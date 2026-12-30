@@ -27,7 +27,7 @@ int MessageBoxW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,11 +36,11 @@ int MessageBoxW(
 | lpCaption | LPCWSTR | Box အပေါ်ဆုံး title စာသား |
 | uType | UINT | ခလုတ်နဲ့ icon အမျိုးအစား။ `MB_OK`၊ `MB_YESNO`၊ `MB_ICONERROR` စသဖြင့် `|` နဲ့တွဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[uType, Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/messageboxw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

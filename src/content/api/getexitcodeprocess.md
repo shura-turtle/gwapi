@@ -28,14 +28,14 @@ BOOL GetExitCodeProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hProcess | HANDLE | စစ်မယ့် process ရဲ့ လက်မှတ်နံပါတ် (handle) |
 | lpExitCode | LPDWORD | Exit code ပြန်ထည့်ပေးတယ်။ မသေသေးရင် `STILL_ACTIVE` (259) |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -47,7 +47,7 @@ BOOL GetExitCodeProcess(
 | `0` | `0x0` | ပုံမှန် ပြီးသွားပြီ |
 | `CONTROL_C_EXIT` | `0xC000013A` | Ctrl+C နဲ့ ထွက်တယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

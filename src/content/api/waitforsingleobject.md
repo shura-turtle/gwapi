@@ -29,18 +29,18 @@ DWORD WaitForSingleObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hHandle | HANDLE | စောင့်မယ့် ပစ္စည်းရဲ့ လက်မှတ်နံပါတ် (handle) — process, thread, event, mutex, semaphore စသဖြင့် |
 | dwMilliseconds | DWORD | အများဆုံး စောင့်မယ့် အချိန် (ms)။ `INFINITE` ဆိုရင် မပြီးမချင်း၊ `0` ဆိုရင် ချက်ချင်းစစ်ပြီး ပြန် |
 
-## တန်ဖိုးများ
+## Values
 
 **[Return value, dwMilliseconds တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/waitforsingleobject/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

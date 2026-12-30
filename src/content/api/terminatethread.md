@@ -28,14 +28,14 @@ BOOL TerminateThread(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hThread | HANDLE | သတ်မယ့် thread ရဲ့ လက်မှတ်နံပါတ် (handle)။ `THREAD_TERMINATE` access လိုတယ် |
 | dwExitCode | DWORD | Exit code အနေနဲ့ မှတ်မယ့် နံပါတ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -45,7 +45,7 @@ BOOL TerminateThread(
 |---|---|---|
 | `THREAD_TERMINATE` | `0x0001` | OpenThread မှာ တောင်းထားရမယ့် access |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

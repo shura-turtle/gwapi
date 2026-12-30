@@ -28,7 +28,7 @@ BOOL VirtualProtect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -37,11 +37,11 @@ BOOL VirtualProtect(
 | flNewProtect | အသစ် protection — `PAGE_READWRITE`, `PAGE_EXECUTE_READ`, `PAGE_EXECUTE_READWRITE` စသည် |
 | lpflOldProtect | အရင် protection ကို ဒီထဲ ပြန်ထည့်ပေးတယ်။ နောက်မှ ပြန်ထားချင်ရင် သိမ်းထား။ NULL ပေးလို့မရဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 **[flNewProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualprotect/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -29,7 +29,7 @@ BOOL ReleaseSemaphore(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL ReleaseSemaphore(
 | lReleaseCount | LONG | Count ဘယ်လောက် တိုးမလဲ။ 0 ထက် များရမယ်၊ ပုံမှန် `1` |
 | lpPreviousCount | LPLONG | မတိုးခင် count အဟောင်းကို ပြန်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -50,7 +50,7 @@ BOOL ReleaseSemaphore(
 | `SEMAPHORE_MODIFY_STATE` | `0x0002` | ReleaseSemaphore အတွက် |
 | `SYNCHRONIZE` | `0x00100000` | စောင့်ဖို့ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

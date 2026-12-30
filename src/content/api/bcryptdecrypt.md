@@ -40,7 +40,7 @@ NTSTATUS BCryptDecrypt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -55,11 +55,11 @@ NTSTATUS BCryptDecrypt(
 | pcbResult | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ output အရွယ် (OUT) |
 | dwFlags | ULONG | Padding ပါခဲ့ရင် `BCRYPT_BLOCK_PADDING` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptdecrypt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

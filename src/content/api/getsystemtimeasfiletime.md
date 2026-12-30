@@ -26,17 +26,17 @@ VOID GetSystemTimeAsFileTime(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpSystemTimeAsFileTime | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် struct ရဲ့ လိပ်စာ |
 
-## တန်ဖိုးများ
+## Values
 
 **[SYSTEMTIME field များ, FILETIME တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsystemtimeasfiletime/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

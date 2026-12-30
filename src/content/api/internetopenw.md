@@ -29,7 +29,7 @@ HINTERNET InternetOpenW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ HINTERNET InternetOpenW(
 | lpszProxyBypass | LPCWSTR | ပုံမှန် `NULL` |
 | dwFlags | DWORD | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwAccessType, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/internetopenw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

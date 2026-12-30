@@ -27,13 +27,13 @@ DWORD GetCurrentProcessorNumber(void);
 
 Parameter မရှိဘူး။
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | — | ဘာမှ ပေးစရာမလိုဘူး |
 
-## တန်ဖိုးများ
+## Values
 
 | ပြန်လာတဲ့ တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
 |---|---|
@@ -44,7 +44,7 @@ Parameter မရှိဘူး။
 Group နံပါတ်ပါ လိုချင်ရင် `GetCurrentProcessorNumberEx` ကို သုံးရတယ် —
 သူက `PROCESSOR_NUMBER` struct ထဲ group နဲ့ နံပါတ် နှစ်ခုလုံး ထည့်ပေးတယ်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

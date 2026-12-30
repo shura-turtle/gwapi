@@ -28,7 +28,7 @@ NTSTATUS NtRaiseException(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -36,7 +36,7 @@ NTSTATUS NtRaiseException(
 | Context | PCONTEXT | Exception ဖြစ်တဲ့နေရာရဲ့ register အခြေအနေ |
 | FirstChance | BOOLEAN | TRUE ဆို debugger ကို အရင် အသိပေး |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ NTSTATUS NtRaiseException(
 | `ExceptionAddress` | `PVOID` | ဖြစ်တဲ့နေရာ လိပ်စာ |
 | `NumberParameters / ExceptionInformation[]` | `ULONG / ULONG_PTR[]` | အပို parameter တွေ (အများဆုံး 15) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

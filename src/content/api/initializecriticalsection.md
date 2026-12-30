@@ -31,13 +31,13 @@ void InitializeCriticalSection(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpCriticalSection | LPCRITICAL_SECTION | ပြင်ဆင်မယ့် `CRITICAL_SECTION` structure ရဲ့ pointer။ ကိုယ့် program က memory ပေးထားရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -49,7 +49,7 @@ void InitializeCriticalSection(
 | `4000 (ပုံမှန် အကြံပြု)` | `0xFA0` | InitializeCriticalSectionAndSpinCount မှာ သုံးတတ်တယ် |
 | `0x80000000 bit` | `0x80000000` | Preallocate event (spin count နဲ့ OR လုပ်) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

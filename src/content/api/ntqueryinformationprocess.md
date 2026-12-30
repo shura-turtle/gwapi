@@ -31,7 +31,7 @@ NTSTATUS NtQueryInformationProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ NTSTATUS NtQueryInformationProcess(
 | ProcessInformationLength | ULONG | Buffer အရွယ်အစား (bytes) |
 | ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ပြောပေးတယ်။ မလိုရင် `NULL` ပေး |
 
-## တန်ဖိုးများ
+## Values
 
 **[ProcessInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

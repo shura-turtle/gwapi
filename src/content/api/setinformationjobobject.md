@@ -32,7 +32,7 @@ BOOL SetInformationJobObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ BOOL SetInformationJobObject(
 | lpJobObjectInformation | LPVOID | သတ်မှတ်ချက်တွေ ဖြည့်ထားတဲ့ struct ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
 | cbJobObjectInformationLength | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[JOBOBJECTINFOCLASS enum, JOB_OBJECT_LIMIT_*, JOB_OBJECT_UILIMIT_*, EndOfJobTimeAction တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setinformationjobobject/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

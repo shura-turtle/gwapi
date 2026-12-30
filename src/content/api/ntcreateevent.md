@@ -30,7 +30,7 @@ NTSTATUS NtCreateEvent(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -40,11 +40,11 @@ NTSTATUS NtCreateEvent(
 | EventType | EVENT_TYPE | Manual-reset လား auto-reset လား — အောက်က တန်ဖိုးများ ကြည့် |
 | InitialState | BOOLEAN | TRUE ဆို အစမှာတင် signal ဖြစ်နေမယ် (စောင့်တဲ့သူ ချက်ချင်း ဖြတ်သွားမယ်) |
 
-## တန်ဖိုးများ
+## Values
 
 **[EventType, DesiredAccess (EVENT_*), ObjectAttributes.Attributes (OBJ_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreateevent/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

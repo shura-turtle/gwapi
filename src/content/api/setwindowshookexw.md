@@ -28,7 +28,7 @@ HHOOK SetWindowsHookExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ HHOOK SetWindowsHookExW(
 | hmod | HINSTANCE | Callback ပါတဲ့ DLL ရဲ့ လက်မှတ်နံပါတ် (handle)။ `WH_KEYBOARD_LL` လို low-level hook ဆိုရင် ကိုယ့် exe လက်မှတ်နံပါတ် (handle) နဲ့ ရတယ် |
 | dwThreadId | DWORD | ဘယ် thread ကို hook မလဲ။ 0 = system အကုန် (global) |
 
-## တန်ဖိုးများ
+## Values
 
 **[idHook (WH_*), Callback ရဲ့ nCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setwindowshookexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

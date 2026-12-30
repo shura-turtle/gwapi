@@ -34,7 +34,7 @@ HRESULT SHGetFolderPathW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ HRESULT SHGetFolderPathW(
 | dwFlags | DWORD | `SHGFP_TYPE_CURRENT` (0) = လက်ရှိ လမ်းကြောင်း၊ `SHGFP_TYPE_DEFAULT` (1) = ပုံမှန် လမ်းကြောင်း |
 | pszPath | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer။ `MAX_PATH` အရွယ် ပေးထား |
 
-## တန်ဖိုးများ
+## Values
 
 **[nFolder (CSIDL_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shgetfolderpathw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

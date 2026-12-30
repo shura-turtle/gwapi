@@ -25,18 +25,18 @@ LSTATUS RegDeleteKeyW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
 | hKey | အစ key ရဲ့ လက်မှတ်နံပါတ် (handle) |
 | lpSubKey | ဖျက်မယ့် subkey လမ်းကြောင်း |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regdeletekeyw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

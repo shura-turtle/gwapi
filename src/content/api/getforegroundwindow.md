@@ -22,7 +22,7 @@ last_updated: "2026-12-30"
 HWND GetForegroundWindow(void);
 ```
 
-## Parameter များ
+## Parameters
 
 Parameter မရှိဘူး။
 
@@ -31,7 +31,7 @@ Parameter မရှိဘူး။
 
 
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

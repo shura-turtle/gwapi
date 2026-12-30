@@ -30,18 +30,18 @@ HANDLE FindFirstFileW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | lpFileName | LPCWSTR | ရှာမယ့် pattern။ ဥပမာ `L"C:\\data\\*.txt"`၊ အကုန်ဆိုရင် `L"C:\\data\\*"` |
 | lpFindFileData | LPWIN32_FIND_DATAW | ပထမဆုံးဖိုင်ရဲ့ အချက်အလက် ပြန်ထည့်ပေးတယ် — နာမည် (`cFileName`)၊ အရွယ်အစား၊ attribute တွေ |
 
-## တန်ဖိုးများ
+## Values
 
 **[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/findfirstfilew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

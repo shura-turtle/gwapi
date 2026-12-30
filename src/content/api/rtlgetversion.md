@@ -25,17 +25,17 @@ NTSTATUS RtlGetVersion(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | VersionInformation | PRTL_OSVERSIONINFOW | Version အချက်အလက် ထည့်ပေးမယ့် struct (dwOSVersionInfoSize ကြိုဖြည့်ထား) |
 
-## တန်ဖိုးများ
+## Values
 
 **[RTL_OSVERSIONINFOW field များ, Version နံပါတ် အဓိပ္ပာယ် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/rtlgetversion/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -28,14 +28,14 @@ BOOL TerminateJobObject(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hJob | HANDLE | Job ရဲ့ လက်မှတ်နံပါတ် (handle)။ `JOB_OBJECT_TERMINATE` (`0x0008`) access ပါရမယ် |
 | uExitCode | UINT | ပိတ်ခံရတဲ့ process တွေရဲ့ exit code အဖြစ် ထားမယ့် တန်ဖိုး။ ကိုယ်ကြိုက်တာ ရွေးလို့ရတယ် (ဥပမာ 1) |
 
-## တန်ဖိုးများ
+## Values
 
 ### လိုတဲ့ access rights
 
@@ -46,7 +46,7 @@ BOOL TerminateJobObject(
 Job ကို ကိုယ်တိုင် ဖန်တီးထားရင် handle မှာ access အကုန် ပါပြီးသား။
 နာမည်နဲ့ ပြန်ဖွင့်ထားရင် (OpenJobObjectW) ဒီ access တောင်းထားဖို့ လိုတယ်။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

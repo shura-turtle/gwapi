@@ -28,14 +28,14 @@ BOOL TerminateProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hProcess | HANDLE | သတ်မယ့် process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_TERMINATE` access လိုတယ် |
 | uExitCode | UINT | Exit code အနေနဲ့ မှတ်ထားမယ့် နံပါတ်။ GetExitCodeProcess နဲ့ ပြန်ကြည့်လို့ရတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -46,7 +46,7 @@ BOOL TerminateProcess(
 | `PROCESS_TERMINATE` | `0x0001` | OpenProcess မှာ တောင်းထားရမယ့် access |
 | `INFINITE` | `0xFFFFFFFF` | WaitForSingleObject နဲ့ သေတဲ့အထိ စောင့်ဖို့ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

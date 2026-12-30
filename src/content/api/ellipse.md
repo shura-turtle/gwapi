@@ -29,7 +29,7 @@ BOOL Ellipse(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,7 +37,7 @@ BOOL Ellipse(
 | left, top | int | ပတ်ထားတဲ့ ကွက် အပေါ်ဘယ် |
 | right, bottom | int | ကွက် အောက်ညာ (မပါ) |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

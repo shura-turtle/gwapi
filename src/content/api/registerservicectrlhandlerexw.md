@@ -31,7 +31,7 @@ SERVICE_STATUS_HANDLE RegisterServiceCtrlHandlerExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ SERVICE_STATUS_HANDLE RegisterServiceCtrlHandlerExW(
 | lpHandlerProc | LPHANDLER_FUNCTION_EX | အမိန့်လာရင် ခေါ်မယ့် function — `DWORD WINAPI Handler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)` ပုံစံ |
 | lpContext | LPVOID | Handler ကို ပြန်ပေးမယ့် ကိုယ်ပိုင် data — မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[Handler ရမယ့် dwControl တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/registerservicectrlhandlerexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

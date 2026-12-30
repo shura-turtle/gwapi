@@ -25,13 +25,13 @@ NTSTATUS NtTestAlert(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး — လက်ရှိ thread ကိုပဲ စစ်တယ် |
 
-## တန်ဖိုးများ
+## Values
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
@@ -42,7 +42,7 @@ NTSTATUS NtTestAlert(
 | `STATUS_SUCCESS` | `0x00000000` | Pending alert မရှိဘူး |
 | `STATUS_ALERTED` | `0x00000101` | Alert ရှိလို့ လုပ်ဆောင်လိုက်ပြီ |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

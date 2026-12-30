@@ -34,7 +34,7 @@ BOOL CryptHashData(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ BOOL CryptHashData(
 | dwDataLen | DWORD | Data အရွယ် |
 | dwFlags | DWORD | `0` ထားရတယ် (reserved) |
 
-## တန်ဖိုးများ
+## Values
 
 **[Algorithm ID, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/crypthashdata/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

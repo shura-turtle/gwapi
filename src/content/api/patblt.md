@@ -30,7 +30,7 @@ BOOL PatBlt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -39,11 +39,11 @@ BOOL PatBlt(
 | w, h | int | အကျယ်/အမြင့် |
 | rop | DWORD | PATCOPY / WHITENESS စသဖြင့် |
 
-## တန်ဖိုးများ
+## Values
 
 **[ROP code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/patblt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

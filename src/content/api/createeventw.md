@@ -32,7 +32,7 @@ HANDLE CreateEventW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -41,11 +41,11 @@ HANDLE CreateEventW(
 | bInitialState | BOOL | `TRUE` ဆိုရင် စစချင်း signaled (အလံထောင်ထား)၊ `FALSE` ဆိုရင် non-signaled |
 | lpName | LPCWSTR | Event နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createeventw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

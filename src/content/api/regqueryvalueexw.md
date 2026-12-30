@@ -30,7 +30,7 @@ LSTATUS RegQueryValueExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -41,11 +41,11 @@ LSTATUS RegQueryValueExW(
 | lpData | Data ထည့်မယ့် buffer။ NULL ဆိုရင် size ပဲ မေးတာ |
 | lpcbData | Buffer အရွယ်အစား ဝင်၊ တကယ်လိုတဲ့/ရေးတဲ့ အရွယ်အစား ထွက် |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regqueryvalueexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

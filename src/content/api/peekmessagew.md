@@ -28,7 +28,7 @@ BOOL PeekMessageW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ BOOL PeekMessageW(
 | wMsgFilterMin / Max | UINT | ပုံမှန် 0, 0 = အကုန် |
 | wRemoveMsg | UINT | `PM_REMOVE` = queue ထဲက ထုတ်ပစ်၊ `PM_NOREMOVE` = ကြည့်ရုံပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[wRemoveMsg (PM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/peekmessagew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,18 +28,18 @@ BOOL SetThreadContext(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hThread | HANDLE | thread ရဲ့ လက်မှတ်နံပါတ် (handle)။ `THREAD_SET_CONTEXT` access လိုတယ် |
 | lpContext | const CONTEXT* | ပြင်မယ့် register တန်ဖိုးတွေ။ GetThreadContext နဲ့ အရင်ဖတ်၊ ပြင်ချင်တာပြင်၊ ပြန်ရေး ပုံစံသုံးကြ |
 
-## တန်ဖိုးများ
+## Values
 
 **[CONTEXT.ContextFlags (CONTEXT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setthreadcontext/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

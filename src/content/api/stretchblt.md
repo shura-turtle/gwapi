@@ -35,7 +35,7 @@ BOOL StretchBlt(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -47,11 +47,11 @@ BOOL StretchBlt(
 | wSrc, hSrc | int | အရင်းအမြစ် အရွယ် — dest နဲ့ မတူရင် ချဲ့/ကျုံ့တယ် |
 | rop | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
 
-## တန်ဖိုးများ
+## Values
 
 **[ROP code, Stretch mode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/stretchblt/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

@@ -28,7 +28,7 @@ int send(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -37,11 +37,11 @@ int send(
 | len | int | Byte အရေအတွက် |
 | flags | int | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/send/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -25,18 +25,18 @@ LSTATUS RegDeleteValueW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
 | hKey | KEY_WRITE နဲ့ ဖွင့်ထားတဲ့ လက်မှတ်နံပါတ် (handle) |
 | lpValueName | ဖျက်မယ့် value နာမည် |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regdeletevaluew/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

@@ -26,13 +26,13 @@ HDC CreateCompatibleDC(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hdc | HDC | ဘယ် device နဲ့ အမျိုးအစားတူချင်လဲ။ Screen ဆို window DC ပေး၊ `NULL` ဆို screen နဲ့ တူတာ ရတယ် |
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

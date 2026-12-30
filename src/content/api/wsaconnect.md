@@ -31,7 +31,7 @@ int WSAAPI WSAConnect(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ int WSAAPI WSAConnect(
 | lpSQOS | LPQOS | ဒီ connection အတွက် QOS။ မလိုရင် `NULL` |
 | lpGQOS | LPQOS | Socket group အတွက် QOS။ မလိုရင် `NULL` |
 
-## တန်ဖိုးများ
+## Values
 
 **[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaconnect/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

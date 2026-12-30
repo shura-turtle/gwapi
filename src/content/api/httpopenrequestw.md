@@ -31,7 +31,7 @@ HINTERNET HttpOpenRequestW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -44,11 +44,11 @@ HINTERNET HttpOpenRequestW(
 | dwFlags | DWORD | HTTPS ဆို `INTERNET_FLAG_SECURE` |
 | dwContext | DWORD_PTR | ပုံမှန် `0` |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/httpopenrequestw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

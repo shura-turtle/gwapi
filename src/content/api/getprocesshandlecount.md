@@ -27,14 +27,14 @@ BOOL GetProcessHandleCount(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
 | pdwHandleCount | PDWORD | အဖြေ အရေအတွက် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&count`) |
 
-## တန်ဖိုးများ
+## Values
 
 ### hProcess မှာ လိုတဲ့ access rights
 
@@ -47,7 +47,7 @@ BOOL GetProcessHandleCount(
 event/mutex handle စတဲ့ အမျိုးအစား အကုန် ပါတယ်။ အမျိုးအစားခွဲပြီး မပြဘူး —
 စုစုပေါင်း တစ်ခုတည်းပဲ။
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

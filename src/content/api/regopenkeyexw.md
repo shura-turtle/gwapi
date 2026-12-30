@@ -28,7 +28,7 @@ LSTATUS RegOpenKeyExW(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | အဓိပ္ပာယ် |
 |---|---|
@@ -38,11 +38,11 @@ LSTATUS RegOpenKeyExW(
 | samDesired | ဘာလုပ်ခွင့်တောင်းလဲ — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
 | phkResult | ဖွင့်ရတဲ့ လက်မှတ်နံပါတ် (handle) ကို ဒီထဲ ထည့်ပေးတယ် |
 
-## တန်ဖိုးများ
+## Values
 
 **[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regopenkeyexw/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|

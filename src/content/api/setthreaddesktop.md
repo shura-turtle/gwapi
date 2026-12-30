@@ -31,17 +31,17 @@ BOOL SetThreadDesktop(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
 | hDesktop | HDESK | Thread ကို သတ်မှတ်ပေးမယ့် desktop ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
 
-## တန်ဖိုးများ
+## Values
 
 **[hDesktop လက်မှတ်နံပါတ်မှာ ရှိသင့်တဲ့ DESKTOP_* access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setthreaddesktop/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

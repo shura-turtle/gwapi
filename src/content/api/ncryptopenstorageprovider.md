@@ -27,7 +27,7 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -43,11 +43,11 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 | `MS_PLATFORM_KEY_STORAGE_PROVIDER` | L"Microsoft Platform Crypto Provider" | TPM chip ထဲမှာ key သိမ်းတယ် — key က စက်ပြင်ပ မထွက်ဘူး |
 | `MS_SMART_CARD_KEY_STORAGE_PROVIDER` | L"Microsoft Smart Card Key Storage Provider" | Smart card ပေါ်က key တွေ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptopenstorageprovider/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 

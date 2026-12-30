@@ -29,7 +29,7 @@ NTSTATUS NtOpenProcess(
 );
 ```
 
-## Parameter များ
+## Parameters
 
 | Parameter | Type | အဓိပ္ပာယ် |
 |---|---|---|
@@ -38,11 +38,11 @@ NTSTATUS NtOpenProcess(
 | ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ လက်မှတ်နံပါတ် (handle), attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ် |
 | ClientId | PCLIENT_ID | UniqueProcess = PID, UniqueThread = 0 ထားရင် process ပဲ |
 
-## တန်ဖိုးများ
+## Values
 
 **[dwDesiredAccess (PROCESS_*), Standard rights, OBJECT_ATTRIBUTES.Attributes တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntopenprocess/values/)**
 
-## ဒီ page က စကားလုံးတွေ ရှင်းပြချက်
+## Terms
 
 ### Handle အသေးစိတ်
 
