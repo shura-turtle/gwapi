@@ -85,3 +85,11 @@ if (NT_SUCCESS(st)) {
     // len.Length.QuadPart = disk byte အရေအတွက်
 }
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+DeviceIoControl ရဲ့ NT ပုံစံဖြစ်လို့ BYOVD တိုက်ခိုက်မှုမှာ Win32 အဆင့် စောင့်ကြည့်မှုကို ကျော်ဖို့ တိုက်ရိုက်ခေါ်သုံးလေ့ရှိတယ် (T1068)။ အားနည်းချက်ရှိတဲ့ driver ကို control code ပို့ပြီး kernel memory ကို ထိခိုက်စေကာ EDR process တွေ ပိတ်ပစ်တဲ့ chain ရဲ့ အဓိက အဆင့်ဖြစ်တယ် (T1562.001)။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 6 (DriverLoaded)၊ driver ဖိုင်အသစ် disk ပေါ် ရောက်လာတာ (Sysmon 11) နဲ့ EDR service ရုတ်တရက် ရပ်သွားတာမျိုးပါ။
+
+ကာကွယ်ရန် — driver blocklist နဲ့ HVCI ကို ဖွင့်ထားပြီး kernel driver တင်ခွင့်ကို admin အတွက်ပဲ ကန့်သတ်ပါ။

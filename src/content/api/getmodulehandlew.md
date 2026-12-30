@@ -58,3 +58,11 @@ HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
 FARPROC fn = GetProcAddress(k32, "LoadLibraryW");
 printf("LoadLibraryW = %p\n", fn);
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Load လုပ်ပြီးသား DLL ရဲ့ လိပ်စာ ယူတဲ့ API ကို dynamic API resolution မှာ သုံးတယ် — import table မှာ နာမည်တွေ မပေါ်အောင် run နေတုန်းမှ လိုတဲ့ function တွေကို ရှာယူတဲ့ သဘောပါ (Native API, T1106)။ ntdll ရဲ့ လိပ်စာ ယူပြီး EDR hook တွေ ဖြုတ်ချတဲ့ unhooking နည်းလမ်းရဲ့ အစလည်း ဖြစ်နိုင်တယ် (Impair Defenses, T1562.001)။
+
+ကာကွယ်သူကြည့်ရမှာ — import နည်းနည်းပဲ ရှိပြီး run မှ API တွေ အများကြီး ရှာယူနေတဲ့ process၊ Sysmon Event 7 (ImageLoaded) မှာ ထူးဆန်းတဲ့ DLL load တွေပါ။
+
+ကာကွယ်ရန် — EDR ရဲ့ behavior detection ကို ဖွင့်ထားပြီး static import စစ်ဆေးမှုတစ်ခုတည်းနဲ့ မဆုံးဖြတ်ပါနဲ့။

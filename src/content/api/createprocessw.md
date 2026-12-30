@@ -91,3 +91,11 @@ WaitForSingleObject(pi.hProcess, INFINITE); /* ပိတ်တဲ့ထိ စ�
 CloseHandle(pi.hThread);
 CloseHandle(pi.hProcess);
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Process ဖန်တီးတာကိုယ်တိုင်က ပုံမှန်ပေမယ့် တိုက်ခိုက်သူတွေက masquerading (T1036) — legit နာမည်/လမ်းကြောင်းနဲ့ process ဖွင့်တာ၊ process hollowing (T1055.012) အတွက် CREATE_SUSPENDED နဲ့ legit process ဖွင့်ပြီး အထဲက code အစားထိုးတာ၊ parent PID spoofing concept — တကယ့် parent မဟုတ်တဲ့ process ကို parent အဖြစ် ပြပြီး process tree ကို လှည့်စားတာမျိုးတွေ လုပ်ကြတယ်။
+
+Sysmon Event 1 (ProcessCreate) က image path၊ command line၊ parent image၊ hashes ကို မှတ်ပေးတယ် — parent-child ဆက်ဆံရေး ပုံမှန်မဟုတ်တာ (ဥပမာ Office က PowerShell မွေးတာ)၊ system နာမည်နဲ့ user folder ကနေ run တာ၊ suspended creation နောက်မှာ cross-process write လိုက်လာတာတွေက signal ပဲ။
+
+ကာကွယ်ရန် — Sysmon 1 နဲ့ parent-child anomaly နဲ့ masquerading path တွေကို rule ရေးပြီး စောင့်ကြည့်ပါ။

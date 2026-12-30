@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+const rows = [
+  ['DLL Injection', 'T1055.001', 'OpenProcess → VirtualAllocEx → WriteProcessMemory → CreateRemoteThread', 'Sysmon 8 (CreateRemoteThread), 10 (ProcessAccess), 7 (ImageLoad)'],
+  ['Process Hollowing', 'T1055.012', 'CreateProcessW (suspended) → NtUnmapViewOfSection → WriteProcessMemory → SetThreadContext → ResumeThread', 'Sysmon 1, 10; memory ထဲက image နဲ့ disk ဖိုင် မတူတာ'],
+  ['APC Injection', 'T1055.004', 'OpenThread → QueueUserAPC / NtQueueApcThread', 'Sysmon 8 မပေါ်တတ်; ETW Threat Intelligence'],
+  ['Thread Execution Hijacking', 'T1055.003', 'SuspendThread → GetThreadContext → SetThreadContext → ResumeThread', 'Sysmon 10; thread start address ထူးဆန်းတာ'],
+  ['Credential Dumping (LSASS)', 'T1003.001', 'OpenProcess (lsass) → ReadProcessMemory / DuplicateHandle', 'Sysmon 10, GrantedAccess 0x1010/0x1410; Credential Guard'],
+  ['Token Impersonation', 'T1134.001', 'OpenProcessToken → DuplicateTokenEx → ImpersonateLoggedOnUser / CreateProcessWithTokenW', 'Event 4624 logon type, 4672; Sysmon 1'],
+  ['Privilege Escalation (SeDebug)', 'T1134 / T1068', 'AdjustTokenPrivileges (SeDebugPrivilege)', 'Event 4673/4674; admin မဟုတ်ဘဲ process အကုန်ဖွင့်နိုင်တာ'],
+  ['DLL Sideloading / Search-Order Hijack', 'T1574.002 / .001', 'LoadLibraryW / LdrLoadDll (relative path)', 'Sysmon 7, DLL က program folder / Temp ကနေ load ဖြစ်တာ'],
+  ['Persistence — Registry Run Key', 'T1547.001', 'RegSetValueExW (HKCU\\...\\Run)', 'Sysmon 12/13; Autoruns စစ်တာ'],
+  ['Persistence — Windows Service', 'T1543.003', 'OpenSCManagerW → CreateServiceW / ChangeServiceConfigW', 'Event 7045, 4697; Sysmon 1 (services.exe child)'],
+  ['Ransomware Encryption', 'T1486', 'FindFirstFileW → ReadFile → BCryptEncrypt → WriteFile → MoveFileExW', 'Sysmon 11 အများကြီး; ဖိုင် extension ပြောင်းတာ; shadow copy ဖျက်တာ T1490'],
+  ['C2 (Command & Control)', 'T1071.001 / .004', 'WSAStartup → socket → connect → send/recv; WinHTTP/WinINet', 'Sysmon 3, 22 (DNS); beacon ပုံမှန် interval; proxy log'],
+  ['Keylogging / Input Capture', 'T1056.001', 'SetWindowsHookExW (WH_KEYBOARD_LL) / GetAsyncKeyState', 'Sysmon 7 (hook DLL); EDR hook detection'],
+  ['Anti-Debugging / Sandbox Evasion', 'T1622 / T1497.003', 'IsDebuggerPresent, CheckRemoteDebuggerPresent, Sleep, GetTickCount64', 'Analysis environment မှာ မလှုပ်တာ; timing စစ်တာ'],
+  ['Named Pipe C2 / Lateral Movement', 'T1071 / T1021.002', 'CreateNamedPipeW / CallNamedPipeW (PsExec ပုံစံ)', 'Sysmon 17/18 (Pipe Created/Connected); Event 5145'],
+  ['BYOVD (အားနည်းတဲ့ driver သုံး)', 'T1068', 'CreateServiceW (driver) → DeviceIoControl', 'Sysmon 6 (DriverLoad), driver hash blocklist; HVCI'],
+  ['Process / System Discovery', 'T1057 / T1082', 'CreateToolhelp32Snapshot, EnumProcesses, NtQuerySystemInformation', 'Sysmon 1; discovery command တွေ စုလာတာ'],
+  ['Timestomping', 'T1070.006', 'SetFileInformationByHandle / SetFileAttributesW', 'Sysmon 2 (FileCreateTime changed)'],
+  ['Section-based Injection', 'T1055', 'NtCreateSection → NtMapViewOfSection (remote)', 'Sysmon 10; ETW-TI MapView signal'],
+  ['Direct NT Syscalls (EDR ရှောင်)', 'T1106', 'NtAllocateVirtualMemory, NtWriteVirtualMemory, NtCreateThreadEx', 'User-mode hook ကျော်တာ; ETW-TI / kernel callback နဲ့ ဖမ်းရတယ်'],
+];
+---
+<Base title="တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ" current="malicious-techniques">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / malicious-techniques</div>
+  <h1 class="plain">တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ (Malicious Techniques)</h1>
+
+  <p><b>API တွေကိုယ်တိုင်က မကောင်းတာ မဟုတ်ဘူး။</b> Debugger, antivirus, Task Manager သုံးတဲ့ API တွေကိုပဲ malware ကလည်း သုံးတယ်။ ကွာတာက <b>ဘယ်သူက၊ ဘယ် process ကို၊ ဘာအစီအစဉ်နဲ့</b> သုံးလဲ ဆိုတာပဲ။ ဒီ guide က technique တွေကို <b>မှတ်မိဖို့နဲ့ ကာကွယ်ဖို့</b> အတွက် ရှင်းပြထားတာ — defender မျက်လုံးနဲ့ ဖတ်ပါ။</p>
+  <p>API page တစ်ခုချင်းစီရဲ့ အောက်ဆုံးမှာ <b>“တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ”</b> ဆိုတဲ့ အပိုင်းရှိတယ် — အဲ့ဒီ API ကို ဘယ် technique မှာ သုံးလဲ၊ ဘယ်လို detect လုပ်လဲ ဆိုတာ အဲ့မှာ အသေးစိတ်ရှိတယ်။</p>
+
+  <h2>Technique → API → Detection ဇယား</h2>
+  <table><thead><tr><th>Technique</th><th>MITRE</th><th>သုံးတဲ့ API chain</th><th>ဘယ်လို detect လုပ်လဲ</th></tr></thead><tbody>
+  {rows.map(([t, m, a, d]) => (
+    <tr><td>{t}</td><td class="plain">{m}</td><td class="plain">{a}</td><td class="plain">{d}</td></tr>
+  ))}
+  </tbody></table>
+
+  <h2>Defender အတွက် အဓိက signal တွေ</h2>
+  <table><thead><tr><th>Signal</th><th>ဘာကို ပြောလဲ</th></tr></thead><tbody>
+  <tr><td>Sysmon 10 (ProcessAccess)</td><td class="plain">တစ်ယောက်ယောက်က တခြား process ကို handle ဖွင့်တယ် — GrantedAccess တန်ဖိုးကြည့်ပါ (0x1F1FFF = အကုန်တောင်း၊ သံသယများ)</td></tr>
+  <tr><td>Sysmon 8 (CreateRemoteThread)</td><td class="plain">တခြား process ထဲမှာ thread အသစ် ဖွင့်တယ် — injection ရဲ့ အရှင်းဆုံး လက္ခဏာ</td></tr>
+  <tr><td>Sysmon 1 (ProcessCreate)</td><td class="plain">Parent-child ဆက်နွယ်မှု ထူးဆန်းရင် (ဥပမာ Word → cmd → powershell) သံသယရှိတယ်</td></tr>
+  <tr><td>Sysmon 7 (ImageLoad)</td><td class="plain">DLL က Temp / AppData / program folder ကနေ load ဖြစ်ရင် sideloading ဖြစ်နိုင်တယ်</td></tr>
+  <tr><td>Sysmon 12/13 (Registry)</td><td class="plain">Run key, service key ပြောင်းရင် persistence ဖြစ်နိုင်တယ်</td></tr>
+  <tr><td>Event 7045</td><td class="plain">Service အသစ် ဆောက်တယ် — နာမည်/ဖိုင်လမ်းကြောင်း ထူးဆန်းလား စစ်ပါ</td></tr>
+  <tr><td>Sysmon 3 + 22 (Network/DNS)</td><td class="plain">ပုံမှန် interval နဲ့ beacon လုပ်တာ၊ DGA domain တွေ — C2 လက္ခဏာ</td></tr>
+  <tr><td>ETW Threat Intelligence</td><td class="plain">EDR တွေ သုံးတဲ့ kernel-level signal — direct syscall သုံးလည်း ဒီက မြင်ရတယ်</td></tr>
+  </tbody></table>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+  <li>API တစ်ခုတည်း သုံးတိုင်း malware မဟုတ်ဘူး — <b>chain</b> ကို ကြည့်ရတယ်။ ဥပမာ OpenProcess + VirtualAllocEx + WriteProcessMemory + CreateRemoteThread လေးခု ဆက်တိုက် = DLL injection ပုံစံ အတိအကျ။</li>
+  <li>ကိုယ့် program ရေးရင် လိုတဲ့ access ပဲ တောင်းပါ — PROCESS_ALL_ACCESS တောင်းတဲ့ program ကို EDR က အရင် သံသယဝင်တယ်။</li>
+  <li>MITRE ATT&amp;CK ID တွေက technique တွေရဲ့ ကမ္ဘာသုံး နာမည်နံပါတ်တွေ — T1055 ဆိုရင် Process Injection မိသားစုလို့ နားလည်ရတယ်။</li>
+  <li>ဒီ knowledge က ကာကွယ်ဖို့နဲ့ ကိုယ့် system ကို စစ်ဖို့ သုံးပါ။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p><a href={url('/guides/process-access/')}>Process Access အသေးစိတ်</a> · <a href={url('/api/openprocess/')}>OpenProcess</a> · <a href={url('/api/createremotethread/')}>CreateRemoteThread</a> · <a href={url('/guides/what-is-a-token/')}>Token / Privilege</a></p>
+</Base>

@@ -70,3 +70,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC0000005 STATUS_ACCESS_VIOLATION | Address မှားတယ် / ရေးခွင့်မရှိဘူး |
 | 0x8000000D STATUS_PARTIAL_COPY | တစ်စိတ်တစ်ပိုင်းပဲ ရေးရတယ် |
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+WriteProcessMemory ရဲ့ NT version — injected code ကို target memory ထဲ ရေးတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001 / T1055.012)။ Direct syscall သုံးတဲ့ loader တွေမှာ အသုံးများတယ်။
+
+Kernel telemetry မှာ မြင်သာတုန်းပဲ — ETW Threat Intelligence ရဲ့ cross-process write event၊ Sysmon 10 မှာ VM_WRITE access။ ရေးပြီးရင် protection flip ဒါမှမဟုတ် remote thread (Sysmon 8) လိုက်လာတတ်တယ်။
+
+ကာကွယ်ရန် — cross-process write ကို ETW-TI / EDR နဲ့ monitor လုပ်ပြီး Sysmon 8+10 chain နဲ့ တွဲ alert လုပ်ပါ။

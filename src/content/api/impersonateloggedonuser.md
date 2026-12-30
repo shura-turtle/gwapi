@@ -74,3 +74,12 @@ if (LogonUserW(L"alice", L".", L"password",
     CloseHandle(hToken);
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Token Impersonation (T1134.001) ကို တိုက်ရိုက် လုပ်ပေးတဲ့ API ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ရထားတဲ့ တခြား user ရဲ့ token ကို ဒီ API နဲ့ ဝတ်ဆင်လိုက်ရင် သူ့ thread က အဲဒီ user အဖြစ် လုပ်ဆောင်နိုင်သွားတယ် — ဖိုင်ဝင်ကြည့်တာ၊ network share ဝင်တာတွေမှာ အဲဒီ user ရဲ့ အခွင့်အရေး ရသွားတယ်။ Web server / service တွေမှာ SeImpersonatePrivilege အလွဲသုံးတဲ့ privilege escalation (ဥပမာ "Potato" မိသားစု နည်းလမ်းတွေ) ရဲ့ နောက်ဆုံးအဆင့်မှာ ဒီ API ပါတတ်တယ်။
+
+စစ်ဆေးရန် — Security 4624 / 4672 နဲ့ Sysmon 1 (ProcessCreate) မှာ service process ကနေ မမျှော်လင့်တဲ့ user အဖြစ် process ထွက်လာတာကို ကြည့်ပါ။ EDR တွေက impersonation ခေါ်မှုတွေကို API telemetry နဲ့ ဖမ်းနိုင်တယ်။
+
+ကာကွယ်ရန် — service တွေကို အခွင့်အရေးအနည်းဆုံး အကောင့်နဲ့ run ပါ၊ SeImpersonatePrivilege ကို မလိုတဲ့ အကောင့်တွေဆီက ဖယ်ပါ၊ web app တွေကို patch အမြဲ တင်ထားပါ။

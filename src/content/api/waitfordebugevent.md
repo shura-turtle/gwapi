@@ -89,3 +89,12 @@ while (WaitForDebugEvent(&ev, INFINITE)) {
     ContinueDebugEvent(ev.dwProcessId, ev.dwThreadId, DBG_CONTINUE);
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Debugger ထိန်းချုပ်မှုနဲ့ process hollowing အထောက်အကူ (MITRE ATT&CK T1055.012 Process Hollowing)။** `WaitForDebugEvent` က debugger က debuggee ရဲ့ event (process စတာ၊ DLL load တာ၊ exception) တွေကို စောင့်ယူတဲ့ function ပါ။ တိုက်ခိုက်သူက ကိုယ်ဖန်တီးထားတဲ့ process ကို debugger အဖြစ် ထိန်းထားပြီး အချိန်ကိုက်မှာ memory ကို ပြင်ရေးတာမျိုး လုပ်နိုင်လို့ process hollowing လို နည်းတွေမှာ အထောက်အကူ ဖြစ်နိုင်တယ်။ ပုံမှန် debugger တွေလည်း ဒါကို သုံးတာမို့ context က အရေးကြီးတယ် — ဘယ် process က ဘယ်သူ့ကို debug လုပ်နေသလဲ ဆိုတာပါ။
+
+**Defender detection:** Sysmon Event ID 1 (ProcessCreate) မှာ parent က ပုံမှန်မဟုတ်ဘဲ child ကို debug flag နဲ့ စထားတာ၊ Event ID 10 (ProcessAccess) မှာ debug အခွင့်အရေးနဲ့ ဝင်တာ။ Child process ရဲ့ disk ပေါ်က image နဲ့ memory ထဲက code မတူရင် hollowing အချက်ပြပါ။
+
+ကာကွယ်ရန် — EDR မှာ parent-child process ဆက်စပ်မှုနဲ့ memory-image မတူညီမှုကို စောင့်ကြည့်ထားပါ။

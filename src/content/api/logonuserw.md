@@ -96,3 +96,12 @@ if (!LogonUserW(L"alice", L".", L"password",
    ဒါမှမဟုတ် CreateProcessAsUserW နဲ့ ဆက်သုံးလို့ရတယ် */
 CloseHandle(hToken);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Credential Access / Valid Accounts (T1078) နဲ့ ဆက်စပ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ခိုးယူထားတဲ့ username/password ကို ဒီ API နဲ့ စမ်းသပ်ပြီး token ရယူကာ အဲဒီ user အဖြစ် ဟန်ဆောင်လုပ်ဆောင်တယ်။ Password spraying / brute force (T1110) လုပ်တဲ့ tool တွေကလည်း credential မှန်မမှန် စစ်ဖို့ ဒီ API ကို သုံးကြတယ်။
+
+စစ်ဆေးရန် — Security Event ID 4624 (Logon အောင်မြင်) နဲ့ 4625 (Logon ကျရှုံး) ကို ကြည့်ပါ — အချိန်တိုအတွင်း 4625 အများကြီး ဆက်ပေါ်ရင် brute force ဖြစ်နိုင်တယ်။ Logon Type 2/8/9 နဲ့ ပုံမှန်မဟုတ်တဲ့ အချိန်မှာ ဝင်တာတွေလည်း သံသယပါ။ 4672 (Special Logon) တွဲပေါ်ရင် admin အကောင့် ဖြစ်နေတယ်။
+
+ကာကွယ်ရန် — password ကို ခက်ခက်ခဲခဲ ထားပြီး MFA ဖွင့်ပါ၊ account lockout policy သတ်မှတ်ပါ၊ 4625 အများကြီး ပေါ်ရင် alert လုပ်ပါ။

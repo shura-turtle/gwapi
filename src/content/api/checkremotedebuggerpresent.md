@@ -71,3 +71,12 @@ if (h) {
     CloseHandle(h);
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Anti-debugging (MITRE ATT&CK T1622)။** `CheckRemoteDebuggerPresent` က သတ်မှတ်ထားတဲ့ process ကို debugger တပ်ထားသလား စစ်နိုင်လို့ malware က ကိုယ့်ကိုယ်ကို စစ်ရုံမက တခြား process တွေကိုပါ စစ်နိုင်တယ်။ `IsDebuggerPresent` ထက် တစ်ဆင့်ပိုပြီး PEB flag ကို တိုက်ရိုက်ပြင်ထားတဲ့ ရှောင်ကွင်းမှုတချို့ကိုပါ ဖမ်းနိုင်လို့ anti-debug အလွှာတစ်ခုအဖြစ် တွဲသုံးတတ်တယ်။ Debugger တွေ့ရင် malware က ရပ်ပစ်၊ အိပ်ပစ် ဒါမှမဟုတ် လမ်းကြောင်းပြောင်းပြီး analyst ကို လှည့်စားတယ်။
+
+**Defender detection:** Event log မရှိလို့ binary analysis မှာသာ အချက်ပြအဖြစ် မြင်ရတယ် — anti-debug function တွေ အများကြီး import လုပ်ထားတဲ့ binary က သံသယပိုရှိတယ်။ Sandbox behavior ကို debugger ပါတာနဲ့ မပါတာ နှိုင်းယှဉ်ကြည့်ပါ။
+
+ကာကွယ်ရန် — analysis environment ကို ပုံမှန် user စက်နဲ့ တူအောင်ထားပြီး anti-analysis ပါတဲ့ sample ကို အချိန်ပိုပေးစစ်ပါ။

@@ -70,3 +70,11 @@ HANDLE CreateRemoteThread(
 ## Return value
 
 အောင်မြင်ရင် thread handle — WaitForSingleObject နဲ့ ပြီးတဲ့ထိ စောင့်လို့ရတယ်။ ကျရင် NULL + GetLastError()။
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Classic DLL injection (T1055.001) ရဲ့ နောက်ဆုံးအဆင့် — target process ထဲမှာ thread အသစ်ဖွင့်ပြီး ရေးထားတဲ့ code / LoadLibrary ကို run စေတယ်။ ဒီ API ကို တခြား process ထဲ thread ဖွင့်ဖို့ ပုံမှန် legit software က သိပ်မသုံးလို့ signal က တော်တော်ရှင်းတယ်။
+
+Sysmon Event ID 8 (CreateRemoteThread) က source process၊ target process၊ StartAddress ကို မှတ်ပေးတယ်။ StartAddress က LoadLibraryA/W ဖြစ်နေတာ၊ ဒါမှမဟုတ် private RWX memory ထဲကို ညွှန်နေတာက injection ရဲ့ လက္ခဏာပဲ။ ETW Threat Intelligence ကလည်း remote thread creation ကို မြင်နိုင်တယ်။
+
+ကာကွယ်ရန် — Sysmon Event 8 ကို default alert ထားပြီး StartAddress က module မဟုတ်တဲ့ private memory ဖြစ်ရင် အထူးသတိထားပါ။

@@ -64,3 +64,11 @@ LPVOID mem = VirtualAllocEx(h, NULL, 4096,
     MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
 if (!mem) printf("fail: %lu\n", GetLastError());
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+တခြား process ထဲမှာ memory နေရာအသစ် တောင်းပေးတဲ့ API ဖြစ်လို့ injection chain ရဲ့ ဒုတိယအဆင့် ပုံမှန်ပဲ — OpenProcess နဲ့ ဖွင့်၊ ဒီကောင်နဲ့ RWX memory တောင်း၊ WriteProcessMemory နဲ့ code ရေး၊ CreateRemoteThread / APC နဲ့ run (T1055.001 / T1055.004)။ Process hollowing (T1055.012) မှာလည်း အစားထိုးမယ့် image အတွက် နေရာတောင်းဖို့ သုံးတယ်။
+
+ကာကွယ်သူတွေ ကြည့်တာ — Sysmon 10 မှာ VM_OPERATION access၊ target process ထဲမှာ private executable (RWX) region အသစ် ပေါ်လာတာ၊ ပြီးရင် Sysmon 8 (CreateRemoteThread) လိုက်လာတာ။ ETW Threat Intelligence က remote allocation ကို kernel ကနေ မြင်နိုင်တယ်။
+
+ကာကွယ်ရန် — တခြား process ထဲ RWX allocation လုပ်တာကို EDR rule နဲ့ စောင့်ကြည့်ပြီး Sysmon 8+10 chain ကို တွဲ alert လုပ်ပါ။

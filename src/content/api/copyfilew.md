@@ -66,3 +66,11 @@ if (!CopyFileW(L"C:\\data\\save.dat", L"C:\\data\\save.bak", FALSE)) {
     printf("fail: %lu\n", GetLastError());
 }
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+ဖိုင်ကူးတဲ့ API ကို payload ကို တခြားစက်ဆီ ပို့ပြီး run စေတဲ့ lateral movement အဆင့်မှာ သုံးတယ် (Lateral Tool Transfer, T1570)။ ကိုယ့်ကိုယ်ကို တခြား folder ထဲ ကူးထည့်ပြီး persistence အတွက် ပြင်ဆင်တာ၊ စုဆောင်းထားတဲ့ data ကို staging folder ထဲ ကူးစုတာမျိုးလည်း ရှိတယ် (T1074.001)။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 (FileCreate) မှာ admin share (C$ စသည်) ကနေ executable ဖိုင်အသစ် ပေါ်လာတာ၊ Security Event 5140/5145 (share access) နဲ့ တွဲကြည့်ရင် ပိုရှင်းပါတယ်။
+
+ကာကွယ်ရန် — admin share ဝင်ခွင့်ကို ကန့်သတ်ထားပြီး share ကနေ ဖိုင်အသစ် ရောက်လာတိုင်း စစ်ဆေးပါ။

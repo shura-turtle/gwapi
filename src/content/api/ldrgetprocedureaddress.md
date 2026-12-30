@@ -88,3 +88,12 @@ NTSTATUS st = pGetProc(hNtdll, &name, 0, &proc);
 if (NT_SUCCESS(st))
     printf("address: %p\n", proc);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+GetProcAddress ရဲ့ native (ntdll) ဗားရှင်းဖြစ်ပြီး Dynamic API Resolution + EDR hook ရှောင်တဲ့ နည်းလမ်းမှာ သုံးတယ် (T1106 Native API၊ T1027)။ သဘောတရားအရ malware က function လိပ်စာတွေကို Win32 layer မဖြတ်ဘဲ ဒီ API နဲ့ ရှာရင် စောင့်ကြည့်တဲ့ hook တွေ မမိဘဲ အရေးကြီး function တွေကို ရသွားတယ်။ Shellcode နဲ့ reflective loader တွေမှာ အများဆုံး တွေ့ရတယ်။
+
+စစ်ဆေးရန် — တိုက်ရိုက် Event Log မရှိဘူး။ EDR တွေက ETW-TI နဲ့ ntdll ထဲက function ခေါ်မှုတွေကို စောင့်ကြည့်ပြီး ပုံမှန်မဟုတ်တဲ့ process က native API တွေ အများကြီး resolve လုပ်နေတာကို ဖမ်းတယ်။ Sysmon 7 (ImageLoad) နဲ့ တွဲကြည့်ပါ။
+
+ကာကွယ်ရန် — ပုံမှန် program က ဒီ API ကို တိုက်ရိုက်ခေါ်စရာ မလိုဘူး။ ကာကွယ်သူ အနေနဲ့ import နည်းပြီး native API တွေပဲ ရှာခေါ်နေတဲ့ ဖိုင်တွေကို sandbox စစ်ဆေးမှုထဲ ပို့ပါ၊ EDR ကို update ထားပါ။

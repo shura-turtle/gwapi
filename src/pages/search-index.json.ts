@@ -255,6 +255,15 @@ export async function GET() {
     href: url('/guides/what-is-an-address/'),
     search: 'address va rva base aslr offset pointer beginner guide',
   });
+  items.push({
+    name: 'တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ (Malicious Techniques)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: ['malicious', 'malware'],
+    written: true,
+    href: url('/guides/malicious-techniques/'),
+    search: 'malicious malware injection hollowing credential dumping lsass persistence ransomware c2 keylogging mitre att&ck sysmon detection တိုက်ခိုက်',
+  });
   return new Response(JSON.stringify(items), {
     headers: { 'Content-Type': 'application/json' },
   });

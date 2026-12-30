@@ -80,3 +80,12 @@ NTSTATUS st = NtAdjustPrivilegesToken(hToken, FALSE, &tp,
     0, NULL, NULL);
 if (st == STATUS_NOT_ALL_ASSIGNED) { /* privilege မရှိဘူး */ }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+AdjustTokenPrivileges ရဲ့ native (ntdll) ဗားရှင်းဖြစ်ပြီး SeDebugPrivilege လို privilege တွေ ဖွင့်ဖို့ Win32 layer ကို ကျော်ပြီး သုံးတယ် (T1106 Native API၊ T1134)။ သဘောတရားအရ တိုက်ခိုက်သူက EDR hook တွေကို ရှောင်ရင်း privilege ဖွင့်လိုက်ရင် LSASS memory ဖတ်ပြီး credential ခိုးတာ (T1003.001)၊ token ခိုးတာတွေ ဆက်လုပ်နိုင်သွားတယ်။
+
+စစ်ဆေးရန် — Security 4672 (Special Logon), 4673/4674 (privileged object/service သုံးတာ) နဲ့ Sysmon 10 (ProcessAccess — LSASS ကို ဖွင့်တဲ့ process) ကို ကြည့်ပါ။ ETW-TI ကလည်း native API အလွဲသုံးမှုကို ဖမ်းနိုင်တယ်။
+
+ကာကွယ်ရန် — LSA Protection (RunAsPPL) နဲ့ Credential Guard ဖွင့်ပါ၊ SeDebugPrivilege ကို admin မှာပဲ ထားပါ၊ EDR ကို update ထားပါ။

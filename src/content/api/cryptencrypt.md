@@ -123,3 +123,12 @@ int main(void) {
     return 0;
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Ransomware encryption (MITRE ATT&CK T1486) နဲ့ data ဖုံးကွယ်ခြင်း (T1027)။** `CryptEncrypt` က အဟောင်း CryptoAPI (CAPI) ရဲ့ encrypt function ဖြစ်ပြီး malware အဟောင်းတွေနဲ့ တချို့ ransomware မျိုးကွဲတွေက ဒါကို ဆက်သုံးနေတုန်းပဲ။ Conceptual chain က BCrypt နဲ့ အတူတူပဲ — key ထုတ်တယ်၊ သားကောင်ရဲ့ ဖိုင်တွေကို ဖတ်၊ encrypt လုပ်၊ မူရင်းကို ဖျက် ဒါမှမဟုတ် overwrite လုပ်ပြီး ransom note ချတယ်။ CAPI ကို သုံးတာက sample အဟောင်းဖြစ်စေ၊ compatibility ကြောင့် ရွေးတာဖြစ်စေ ဖြစ်နိုင်တယ်။
+
+**Defender detection:** Sysmon Event ID 11 (FileCreate) နဲ့ ဖိုင်ပြင်ရေးမှုတွေ ပေါက်ကွဲလာတာ၊ extension အသစ်တွေ၊ entropy မြင့်တဲ့ ဖိုင်တွေ အများကြီး ပေါ်လာတာ၊ shadow copy ဖျက်တာနဲ့ တွဲတွေ့ရတာ။ EDR မှာ CAPI encrypt ကို ဖိုင်အများကြီးအပေါ် ဆက်တိုက်ခေါ်တဲ့ process ကို ကြည့်နိုင်တယ်။
+
+ကာကွယ်ရန် — စမ်းသပ်ပြီးသား offline backup နဲ့ ဖိုင်အများကြီးကို မြန်မြန် ပြင်ရေးတဲ့ process အတွက် alert ထားပါ။

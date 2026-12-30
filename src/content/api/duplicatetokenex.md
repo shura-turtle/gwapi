@@ -88,3 +88,12 @@ if (!DuplicateTokenEx(hImpersonationToken, TOKEN_ALL_ACCESS, NULL,
 /* hPrimary နဲ့ CreateProcessAsUserW ခေါ်လို့ရပြီ */
 CloseHandle(hPrimary);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+DuplicateToken ရဲ့ ပိုစုံတဲ့ ဗားရှင်းဖြစ်ပြီး Token Impersonation/Theft (T1134.001) နဲ့ Token နဲ့ process အသစ်ဖွင့်တဲ့ (T1134.002 Create Process with Token) နည်းလမ်းတွေမှာ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ခိုးယူထားတဲ့ token ကို primary token အဖြစ် ပြောင်းကူးပြီး အဲဒီ user အဆင့်နဲ့ process အသစ် ဖွင့်နိုင်သွားတယ် — SYSTEM အဖြစ် shell ရသွားတာမျိုး ဖြစ်တယ်။
+
+စစ်ဆေးရန် — Security 4624 (Logon Type 9/2), 4672 (Special Logon), 4688 (Process Creation — parent process နဲ့ user မကိုက်တာကို ကြည့်ပါ) တို့ကို စစ်ပါ။ Sysmon Event ID 1 (ProcessCreate) မှာ User field က parent နဲ့ မတူတဲ့ process တွေ သံသယဖြစ်ဖွယ်ပါ။
+
+ကာကွယ်ရန် — SeImpersonatePrivilege / SeAssignPrimaryTokenPrivilege ကို လိုအပ်တဲ့ service အကောင့်တွေမှာပဲ ထားပါ၊ admin အကောင့် အသုံးပြုမှုကို ကန့်သတ်ပြီး LSA Protection ဖွင့်ထားပါ။

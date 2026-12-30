@@ -103,3 +103,12 @@ int main(void) {
     return 0;
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Ransomware key / IV ထုတ်ခြင်း (MITRE ATT&CK T1486 ကို ထောက်ပံ့တဲ့ အဆင့်) နဲ့ C2 session key ထုတ်ခြင်း (T1573)။** `BCryptGenRandom` က အရည်အသွေးကောင်းတဲ့ ကျပန်းနံပါတ် ထုတ်ပေးလို့ တိုက်ခိုက်သူတွေက ransomware ရဲ့ ဖိုင်တစ်ဖိုင်ချင်းစီအတွက် key နဲ့ IV တွေ၊ ဒါမှမဟုတ် C2 ဆက်သွယ်မှုအတွက် session key တွေကို ဒီကနေ ယူတတ်တယ်။ ကိုယ်ပိုင် random generator ရေးတာထက် ဒါက ပိုစိတ်ချရပြီး code လည်း တိုတယ်။ ဒီ API တစ်ခုတည်း ခေါ်တာက မကောင်းတာ မဟုတ်ဘူး — browser၊ password manager တိုင်းလည်း သုံးတယ်။ အန္တရာယ်က နောက်က ဆက်လာတဲ့ encrypt လုပ်ရပ်နဲ့ တွဲမှသာ ပေါ်တာပါ။
+
+**Defender detection:** ဒီ API အတွက် သီးသန့် Windows event log မရှိဘူး။ EDR API telemetry မှာ `BCryptGenRandom` ပြီးနောက် `BCryptEncrypt` ကို ဖိုင်အများကြီးအပေါ် ဆက်တိုက်ခေါ်တဲ့ pattern ကို ကြည့်ရတယ်။ Sysmon Event ID 11 (FileCreate) အများအပြားနဲ့ extension ပြောင်းတာက လက်တွေ့ အချက်ပြပါ။
+
+ကာကွယ်ရန် — ဒီ API ကို ပိတ်ဖို့ မကြိုးစားပါနဲ့၊ အဲဒီအစား ဖိုင်အများကြီး encrypt ဖြစ်တဲ့ behavior ကိုပဲ detect လုပ်ပြီး backup ကို ကာကွယ်ထားပါ။

@@ -69,3 +69,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+VirtualProtectEx ရဲ့ NT version — ရေးထားတဲ့ payload ကို target ထဲမှာ executable ပြောင်းတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001)။ RW→RX flip က loader တွေရဲ့ ပုံမှန် အဆင့်ပဲ။
+
+ETW Threat Intelligence က remote protection change ကို kernel ကနေ မြင်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Private memory executable ဖြစ်သွားပြီး အဲဒီက code run သွားတာနဲ့ တွဲမြင်ရင် အတည်ပြုနိုင်တယ်။
+
+ကာကွယ်ရန် — ETW-TI protection-change event တွေကို စောင့်ကြည့်ပြီး cross-process RW→RX flip ကို alert ထားပါ။

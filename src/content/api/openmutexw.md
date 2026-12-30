@@ -67,3 +67,11 @@ WaitForSingleObject(h, INFINITE);   /* သော့ရတဲ့ထိ စော�
 ReleaseMutex(h);
 CloseHandle(h);
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+ရှိပြီးသား mutex ကို ဖွင့်ကြည့်တဲ့ API ကို malware က "ဒီစက်မှာ ငါ run ပြီးသားလား" စစ်ဆေးတဲ့ နေရာမှာ သုံးတယ် — mutex ရှိပြီးသားဆိုရင် ထပ်မ run တော့ဘဲ ရပ်ပစ်တဲ့ infection marker စစ်ဆေးမှုပါ။ Sandbox ထဲမှာ နှစ်ခါ run မိတာမျိုး ရှောင်ဖို့လည်း သုံးနိုင်တယ် (Native API, T1106 နဲ့ ဆက်စပ်)။
+
+ကာကွယ်သူကြည့်ရမှာ — EDR telemetry မှာ သိထားတဲ့ malware mutex နာမည်ကို ဖွင့်ကြည့်တဲ့ process တွေ၊ run ပြီးချက်ချင်း ရပ်သွားတဲ့ process ပုံစံမျိုးပါ။
+
+ကာကွယ်ရန် — mutex indicator တွေကို စုဆောင်းထားပြီး sandbox analysis မှာ mutex နာမည်တွေ မှတ်တမ်းတင်ပါ။

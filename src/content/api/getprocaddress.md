@@ -90,3 +90,12 @@ if (pMsgBox)
 
 FreeLibrary(h);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Dynamic API Resolution ဆိုတဲ့ နည်းလမ်းရဲ့ အဓိက API ဖြစ်တယ် (T1106 Native API၊ T1027 Obfuscated Files or Information နဲ့ တွဲမြင်ရတတ်တယ်)။ သဘောတရားအရ malware က သူသုံးမယ့် Windows function နာမည်တွေကို ဖိုင်ထဲမှာ တိုက်ရိုက်မရေးဘဲ run တဲ့အချိန်မှ ဒီ API နဲ့ ရှာခေါ်တယ် — ဒါကြောင့် ဖိုင်ကို ကြည့်ရုံနဲ့ (static analysis) သူဘာလုပ်မလဲ မသိနိုင်ဘူး။ Reflective loading နဲ့ shellcode loader တွေမှာလည်း function လိပ်စာတွေကို ဒီနည်းနဲ့ ရှာကြတယ်။
+
+စစ်ဆေးရန် — API တစ်ခုတည်းကို log လုပ်တဲ့ Event မရှိပေမဲ့ EDR တွေက ETW Microsoft-Windows-Threat-Intelligence နဲ့ user-mode hook တွေကနေ သံသယဖြစ်ဖွယ် process တစ်ခုက အရေးကြီး function တွေ အများကြီး ဆက်တိုက် resolve လုပ်နေတာကို ဖမ်းနိုင်တယ်။ Sysmon Event ID 7 နဲ့ တွဲကြည့်ရင် ဘယ် DLL တွေကို ဆွဲသုံးနေလဲ မြင်ရတယ်။
+
+ကာကွယ်ရန် — ဒီ API ကိုယ်တိုင်က အန္တရာယ်မဟုတ်ဘူး၊ ပုံမှန် program တွေလည်း သုံးတယ်။ ကာကွယ်သူ အနေနဲ့ function နာမည်တွေကို ဝှက်ထားတဲ့ ဖိုင်၊ import table နည်းနည်းပဲ ရှိတဲ့ exe တွေကို သံသယအဖြစ် သတ်မှတ်ပြီး sandbox မှာ run ကြည့်စစ်ဆေးပါ။

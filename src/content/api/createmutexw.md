@@ -71,3 +71,11 @@ if (GetLastError() == ERROR_ALREADY_EXISTS) {
 /* ... အဓိက အလုပ် ... */
 CloseHandle(h);
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Mutex ကို malware တွေက infection marker အဖြစ် သုံးတယ် — နာမည်တစ်ခုတည်းနဲ့ mutex ဖန်တီးထားပြီး စက်တစ်လုံးမှာ တစ်ခါပဲ run မိအောင် စစ်ဆေးတဲ့ သဘောပါ၊ ဒါမှ ကိုယ့်ကိုယ်ကို နှစ်ခါ ကူးစက်မိတာ ရှောင်နိုင်တယ်။ Mutex နာမည်က malware မိသားစုကို ခွဲခြားသိနိုင်တဲ့ လက္ခဏာ (indicator) လည်း ဖြစ်တတ်တယ် (Native API, T1106 နဲ့ ဆက်စပ်)။
+
+ကာကွယ်သူကြည့်ရမှာ — သိထားတဲ့ malware mutex နာမည်တွေ ပေါ်လာတာ၊ unsigned process က ထူးဆန်းတဲ့ နာမည်နဲ့ mutex ဖန်တီးနေတာမျိုးပါ။ Sysmon မှာ တိုက်ရိုက် event မရှိလို့ EDR telemetry နဲ့ ကြည့်ရပါတယ်။
+
+ကာကွယ်ရန် — threat intelligence က mutex indicator တွေကို EDR detection rule ထဲ ထည့်ထားပါ။

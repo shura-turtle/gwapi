@@ -70,3 +70,12 @@ while (WaitForDebugEvent(&ev, INFINITE)) {
     ContinueDebugEvent(ev.dwProcessId, ev.dwThreadId, DBG_CONTINUE);
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Debugger အဖြစ် ဟန်ဆောင်ပြီး process ထိန်းချုပ်ခြင်း (MITRE ATT&CK T1055 Process Injection နဲ့ ဆက်စပ်၊ T1622 ကို ပြောင်းပြန်သုံးခြင်း)။** `DebugActiveProcess` က run နေတဲ့ process ကို debugger အဖြစ် တပ်လိုက်တာဖြစ်လို့ တပ်ထားသူက အဲဒီ process ရဲ့ memory ကို ဖတ်/ရေး၊ thread တွေကို ရပ်/ဆက် လုပ်နိုင်တဲ့ အခွင့်အရေး ရသွားတယ်။ တိုက်ခိုက်သူက ဒါကို သုံးပြီး တခြား process ထဲ code ထည့်တာ၊ security tool ကို ရပ်ထားတာ ဒါမှမဟုတ် credential ရှိတဲ့ process ကို ဖတ်တာမျိုး လုပ်နိုင်တယ်။ Debugger အခွင့်အရေးက အလွန်အားကြီးလို့ ဒီ function ကို သုံးခွင့်ရှိတဲ့ process ကို သတိထားရတယ်။
+
+**Defender detection:** Sysmon Event ID 10 (ProcessAccess) မှာ GrantedAccess ထဲ debug အခွင့်အရေး (PROCESS_ALL_ACCESS လိုမျိုး) ပါပြီး target က security tool ဒါမှမဟုတ် LSASS ဖြစ်နေရင် အချက်ပြပြင်းတယ်။ ပုံမှန် debugger မဟုတ်တဲ့ process က တခြား process ကို တပ်နေတာကို EDR မှာ ကြည့်ပါ။
+
+ကာကွယ်ရန် — SeDebugPrivilege ကို admin အကောင့်တွေမှာပဲ ကန့်သတ်ထားပြီး process access event တွေကို စောင့်ကြည့်ပါ။

@@ -86,3 +86,12 @@ if (GetTokenInformation(hToken, TokenUser, user, len, &len)) {
 free(user);
 CloseHandle(hToken);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Token Reconnaissance အတွက် သုံးတယ် — တိုက်ခိုက်သူက token တစ်ခုမှာ ဘယ် user၊ ဘယ် privilege၊ integrity level ဘယ်လောက် ရှိလဲ ဒီ API နဲ့ အရင်စစ်ပြီးမှ ဘယ် token ကို ခိုးမလဲ၊ escalation ရနိုင်မလား ဆုံးဖြတ်တယ် (T1134 Access Token Manipulation၊ T1033 System Owner/User Discovery နဲ့ ဆက်စပ်တယ်)။ Malware တွေက ကိုယ် admin ဖြစ်မဖြစ်၊ sandbox ထဲမှာလား စစ်ဖို့လည်း သုံးကြတယ် (T1497 Virtualization/Sandbox Evasion နဲ့ တွဲမြင်ရတတ်တယ်)။
+
+စစ်ဆေးရန် — ဒီ API တစ်ခုတည်းအတွက် log မရှိဘူး၊ ပုံမှန် program တွေလည်း အများကြီး သုံးတယ်။ တခြား process တွေရဲ့ token တွေကို ဆက်တိုက် စစ်နေတဲ့ process မျိုးကိုတော့ EDR API telemetry နဲ့ Sysmon 10 (ProcessAccess) တွဲကြည့်မှ မြင်ရတယ်။
+
+ကာကွယ်ရန် — ဒီ API ကို ပိတ်ဖို့ မလိုဘူး၊ အရေးကြီးတာက token တွေကိုယ်တိုင် မခိုးနိုင်အောင် admin အကောင့် ကန့်သတ်တာ၊ LSA Protection ဖွင့်တာပါ။

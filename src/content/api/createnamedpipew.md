@@ -89,3 +89,11 @@ if (hPipe == INVALID_HANDLE_VALUE) {
 ConnectNamedPipe(hPipe, NULL);
 /* အခု ReadFile / WriteFile သုံးလို့ရပြီ */
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Named pipe ဆိုတာ process အချင်းချင်း စကားပြောတဲ့ လမ်းကြောင်းဖြစ်လို့ တိုက်ခိုက်သူတွေက C2 (command and control) ဆက်သွယ်မှုနဲ့ lateral movement မှာ သုံးတယ် (Application Layer Protocol, T1071)။ နာမည်ကြီး ပုံစံကတော့ PsExec-style နည်းလမ်းပါ — တခြားစက်မှာ service တစ်ခု တင်ပြီး named pipe ကနေ အမိန့်ပို့/အဖြေယူ လုပ်တာမျိုး (SMB/Windows Admin Shares, T1021.002)။ Pipe နာမည်တွေက ပုံမှန် program နာမည်လိုမျိုး ဟန်ဆောင်ထားတတ်တယ်။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 17 (PipeCreated) မှာ ထူးဆန်းတဲ့ pipe နာမည်တွေ၊ Security Event 7045/4697 (service အသစ် တင်တာ) နဲ့ တွဲဖြစ်နေတာမျိုးပါ။
+
+ကာကွယ်ရန် — Sysmon 17/18 ကို ဖွင့်ထားပြီး pipe နာမည်အသစ်တွေကို baseline နဲ့ တိုက်စစ်ပါ။

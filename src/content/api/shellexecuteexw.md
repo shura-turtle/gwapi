@@ -82,3 +82,11 @@ if (ShellExecuteExW(&sei)) {
     printf("fail: %lu\n", GetLastError());
 }
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+ShellExecuteW ရဲ့ အသေးစိတ်ပုံစံဖြစ်ပြီး run တဲ့ process ရဲ့ handle ကိုပါ ပြန်ရလို့ malware က payload ကို run ပြီး စောင့်ကြည့်တာ၊ admin အခွင့်နဲ့ run ဖို့ တောင်းတာ (runas) မျိုးမှာ သုံးတယ်။ LOLBin တွေကို ကြားခံသုံးတဲ့ ပုံစံနဲ့လည်း တွဲတယ် (System Binary Proxy Execution, T1218)၊ အခွင့်မြှင့်ဖို့ ကြိုးစားတာလည်း ဖြစ်နိုင်တယ်။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 1 (ProcessCreate) ရဲ့ parent/child ဆက်ဆံရေးနဲ့ command line၊ UAC prompt ထူးဆန်းစွာ ပေါ်လာတာမျိုးပါ။
+
+ကာကွယ်ရန် — standard user အခွင့်နဲ့ပဲ အလုပ်လုပ်ပြီး admin prompt တွေကို မစစ်ဘဲ မနှိပ်ပါနဲ့။

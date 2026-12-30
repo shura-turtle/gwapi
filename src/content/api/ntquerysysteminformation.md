@@ -60,3 +60,11 @@ NTSTATUS NtQuerySystemInformation(
 | 0xC0000004 STATUS_INFO_LENGTH_MISMATCH | Buffer အရွယ်အစား မကိုက်ဘူး။ ReturnLength ကြည့်ပြီး ပြန်ခေါ် |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+System တစ်ခုလုံးရဲ့ အချက်အလက် (process စာရင်း၊ handle စာရင်း စသည်) ကို မေးတဲ့ NT API ကို discovery အဆင့်မှာ သုံးတယ် (System Information Discovery, T1082 / Process Discovery, T1057)။ Handle စာရင်းကို ကြည့်ပြီး LSASS ရဲ့ handle ဘယ်သူက ကိုင်ထားလဲ ရှာကာ ပွားယူတဲ့ credential ခိုးနည်းလမ်းမှာလည်း အဓိက အဆင့်ဖြစ်တယ် (T1003.001)။
+
+ကာကွယ်သူကြည့်ရမှာ — process/handle enumeration ကို အကျယ်တဝင့် လုပ်နေတဲ့ unsigned process တွေ၊ နောက်ဆက်တွဲ Sysmon Event 10 (ProcessAccess) မှာ lsass ပစ်မှတ်ထားတာမျိုးပါ။
+
+ကာကွယ်ရန် — Credential Guard ဖွင့်ထားပြီး handle enumeration လုပ်တဲ့ tool တွေကို application control နဲ့ ကန့်သတ်ပါ။

@@ -65,3 +65,12 @@ if (s != ERROR_SUCCESS) { printf("fail: %ld\n", s); return 1; }
 /* ... RegQueryValueExW ... */
 RegCloseKey(h);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Registry Persistence နဲ့ Credential Access chain တွေရဲ့ ပြင်ဆင်အဆင့်ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက Run key / service key ကို ဒီ API နဲ့ အရင်ဖွင့်ပြီးမှ တန်ဖိုး ရေးတာ/ဖတ်တာ ဆက်လုပ်တယ် (T1547.001)။ SAM/SECURITY hive ကနေ credential ခိုးဖို့ ကြိုးပမ်းတာ (T1003.002 Security Account Manager) မှာလည်း registry ဖွင့်တဲ့ အဆင့် ပါတယ်။
+
+စစ်ဆေးရန် — ဒီ API တစ်ခုတည်းက ပုံမှန် program တွေလည်း အများကြီး သုံးတာမို့ သူ့ချည်း သံသယထားလို့ မရဘူး။ Sysmon 12/13 (key create/value set) နဲ့ SAM hive ကို ဖွင့်တဲ့ process တွေကို တွဲကြည့်ပါ။ Security 4663 (Object Access) audit ဖွင့်ထားရင် အရေးကြီး key ဖွင့်တာတွေ မှတ်ပေးတယ်။
+
+ကာကွယ်ရန် — SAM/SECURITY hive ကို SYSTEM ပဲ ဖတ်နိုင်အောင် ထားပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ registry ပြောင်းလဲမှုတွေကို Sysmon နဲ့ စောင့်ကြည့်ပါ။

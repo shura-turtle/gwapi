@@ -73,3 +73,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC0000004 STATUS_INFO_LENGTH_MISMATCH | Buffer သေးတယ်။ ReturnLength ကြည့်ပြီး အကြီးနဲ့ ပြန်ခေါ် |
 | 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process ဖြစ်နိုင်တယ် |
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Process တစ်ခုရဲ့ အချက်အလက် မေးတဲ့ NT API ကို anti-debug စစ်ဆေးမှုမှာ သုံးတယ် — ကိုယ့် process ကို debugger ချိတ်ထားလား စစ်ပြီး ချိတ်ထားရင် မလုပ်ဘဲ ရပ်ပစ်တဲ့ သဘောပါ (Debugger Evasion, T1622)။ တခြား process တွေရဲ့ အချက်အလက် စုဆောင်းတဲ့ discovery မှာလည်း သုံးတယ် (Process Discovery, T1057)။
+
+ကာကွယ်သူကြည့်ရမှာ — debugger စစ်ဆေးမှုတွေ ဆက်တိုက်လုပ်တဲ့ process ပုံစံ၊ analysis ပတ်ဝန်းကျင်မှာ run ရင် ဘာမှမလုပ်ဘဲ ရပ်သွားတာမျိုးပါ။
+
+ကာကွယ်ရန် — analysis မှာ anti-debug ကို ကျော်ပေးတဲ့ tool/setting သုံးပြီး process ရဲ့ behavior ကို အချိန်ကြာကြာ စောင့်ကြည့်ပါ။

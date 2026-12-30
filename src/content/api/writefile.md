@@ -91,3 +91,11 @@ if (!WriteFile(h, msg, (DWORD)strlen(msg), &written, NULL)) {
 }
 CloseHandle(h);
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+ဖိုင်ထဲ data ရေးတဲ့ အလုပ်ကို ဒီ API က လုပ်ပေးလို့ ransomware က မူရင်းဖိုင်အပေါ် encrypt လုပ်ထားတဲ့ data ကို ထပ်ရေးပြီး မူရင်းကို ပျက်စီးစေတဲ့ နေရာမှာ သုံးတယ် (T1486)။ Dropper တွေကလည်း နောက်ထပ် payload ဖိုင်အသစ်ကို disk ပေါ် ချရေးတဲ့ အခါ သုံးတယ်၊ log နဲ့ အထောက်အထားဖိုင်တွေကို အပေါ်ကနေ ထပ်ရေးပြီး ဖုံးကွယ်တာမျိုးလည်း ရှိတယ် (Indicator Removal, T1070)။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 (FileCreate)၊ တိုတောင်းတဲ့ အချိန်အတွင်း ဖိုင်အများကြီး ပြောင်းလဲသွားတာ၊ entropy မြင့်တဲ့ data နဲ့ ထပ်ရေးခံရတဲ့ ဖိုင်တွေ၊ ပြီးတော့ Security Event 4663 (file access audit ဖွင့်ထားရင်) ပါ။
+
+ကာကွယ်ရန် — EDR ရဲ့ ransomware behavior detection ကို ဖွင့်ထားပြီး အရေးကြီးဖိုင်တွေအတွက် versioned backup ထားပါ။

@@ -60,3 +60,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+TerminateProcess ရဲ့ NT version — security tool တွေ ပိတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ ကိုယ့် process ကို ကိုယ်ပိတ်တဲ့ ပုံစံလည်း anti-analysis အဖြစ် သုံးကြတယ်။
+
+Kernel က process termination ကို မြင်တုန်းပဲ — Sysmon 10 ရဲ့ PROCESS_TERMINATE access၊ EDR tamper event တွေ။ API လမ်းကြောင်း ပြောင်းသွားတာက kernel telemetry ကို မရှောင်နိုင်ဘူး။
+
+ကာကွယ်ရန် — kernel-level telemetry ကို အားကိုးပြီး security process ကို terminate access တောင်းတာကို alert ထားပါ။

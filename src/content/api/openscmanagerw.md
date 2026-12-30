@@ -64,3 +64,12 @@ if (!hScm) { printf("fail: %lu\n", GetLastError()); return 1; }
 /* ... OpenServiceW(hScm, ...) ... */
 CloseServiceHandle(hScm);
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+Service Persistence (T1543.003) chain ရဲ့ ပထမအဆင့်ဖြစ်တယ် — Service Control Manager ကို အရင်ဖွင့်ပြီးမှ service ဖန်တီး/ပြောင်းလို့ ရတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ဒီ API နဲ့ SCM ကို ဖွင့်နိုင်သွားရင် service အသစ် ထည့်တာ၊ ရှိပြီးသား service ရဲ့ binary လမ်းကြောင်း ပြောင်းတာ (T1543.003 / T1574.011 Service Registry Permissions Weakness နဲ့ ဆက်စပ်) တွေ ဆက်လုပ်နိုင်တယ်။ တခြား စက်က SCM ကို remote ဖွင့်ပြီး lateral movement (T1021.002 SMB/Windows Admin Shares နဲ့ တွဲ) လုပ်တာလည်း ရှိတယ်။
+
+စစ်ဆေးရန် — နောက်ဆက်တွဲ 7045 / 4697 (Service Installed) event တွေနဲ့ Security 4624 (remote logon, Type 3) ကို ကြည့်ပါ။ Sysmon 12/13 မှာ Services registry ပြောင်းလဲမှုလည်း ပေါ်တယ်။
+
+ကာကွယ်ရန် — SCM ကို admin ပဲ ဖွင့်နိုင်အောင် ထားပါ၊ firewall မှာ SMB/RPC ကို လိုတဲ့နေရာပဲ ဖွင့်ပါ၊ service ဖန်တီးမှုတိုင်းကို alert လုပ်ပါ။

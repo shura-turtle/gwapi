@@ -63,3 +63,11 @@ if (!DeleteFileW(L"C:\\temp\\old.log")) {
     printf("fail: %lu\n", GetLastError());
 }
 ```
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+ဖိုင်ဖျက်တဲ့ API ကို အထောက်အထား ဖျောက်တဲ့ နေရာမှာ သုံးတယ် — ကိုယ့် dropper ဖိုင်ကိုယ်တိုင် ဖျက်တာ၊ log ဖျက်တာ (File Deletion, T1070.004)။ Ransomware တွေကတော့ backup ဖိုင်နဲ့ shadow copy ဆိုင်ရာ ဖိုင်တွေကို ဖျက်ပြီး ပြန်လည်ရယူခွင့် ပိတ်ဆို့တဲ့ အဆင့်မှာ သုံးတယ် (Inhibit System Recovery, T1490)၊ data ကို လုံးဝဖျက်ဆီးပစ်တဲ့ wiper တွေမှာလည်း အဓိကအဆင့် ဖြစ်တယ် (Data Destruction, T1485)။
+
+ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 23 (FileDelete, ဖျက်တဲ့ဖိုင်ကို archive သိမ်းပေးတယ်) နဲ့ 26 (FileDeleteDetected)၊ shadow copy ဖျက်တဲ့ command တွေ Sysmon Event 1 မှာ ပေါ်လာတာမျိုးပါ။
+
+ကာကွယ်ရန် — Sysmon 23/26 ကို ဖွင့်ထားပြီး backup ကို တိုက်ခိုက်သူ ထိလို့မရတဲ့ နေရာ (offline/immutable) မှာ ထားပါ။

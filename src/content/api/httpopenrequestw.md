@@ -78,3 +78,12 @@ HINTERNET req = HttpOpenRequestW(c, L"GET", L"/",
     NULL, NULL, NULL, INTERNET_FLAG_SECURE, 0);
 ```
 
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — C2 request ပြင်ဆင်ခြင်း (MITRE ATT&CK T1071.001)။** `HttpOpenRequestW` က HTTP request ရဲ့ method (GET/POST) နဲ့ path ကို သတ်မှတ်တဲ့ အဆင့်ဖြစ်လို့ malware က beacon ကို GET request လို ဟန်ဆောင်ပြီး ခိုးထားတဲ့ data ကို POST body ထဲ ထည့်ပို့ဖို့ ပြင်ဆင်တဲ့နေရာမှာ သုံးတယ်။ URL path ထဲမှာ စက်ရဲ့ ID လို အချက်အလက်ကို ဖုံးကွယ်ထည့်ထားတတ်လို့ proxy log မှာ URL က ရှည်ပြီး ကျပန်းဆန်နေတတ်တယ်။ Header တွေကိုလည်း browser လို ဟန်ဆောင်အောင် ပြင်နိုင်တယ်။
+
+**Defender detection:** Proxy log မှာ ရှည်လျားပြီး ကျပန်းဆန်တဲ့ URL path တွေ၊ ပုံမှန်မဟုတ်တဲ့ header အစီအစဉ်၊ တူညီတဲ့ path ကို အချိန်ခြားပြီး ထပ်ခါထပ်ခါ တောင်းနေတဲ့ beacon pattern ကို ရှာပါ။ Sysmon Event ID 3 နဲ့ process ကို တွဲကြည့်ပါ။
+
+ကာကွယ်ရန် — TLS inspection ပါတဲ့ proxy နဲ့ URL pattern တွေကို စစ်ဆေးပြီး beacon လို request တွေကို alert ထားပါ။

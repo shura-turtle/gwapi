@@ -145,3 +145,12 @@ int main(void) {
     return 0;
 }
 ```
+
+
+## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+
+**Technique — Ransomware encryption (MITRE ATT&CK T1486: Data Encrypted for Impact) နဲ့ payload / C2 data ကာကွယ်ခြင်း (T1027, T1573)။** `BCryptEncrypt` က Windows ရဲ့ တရားဝင် CNG crypto API ဖြစ်လို့ ransomware တွေက ကိုယ်ပိုင် crypto မရေးဘဲ ဒါနဲ့ ဖိုင်တွေကို encrypt လုပ်တတ်တယ်။ Conceptual chain အနေနဲ့ — ကျပန်း key တစ်ခု ထုတ်တယ်၊ စာရွက်စာတမ်းဖိုင်တွေကို တစ်ခုချင်း ဖတ်ပြီး encrypt လုပ်ကာ extension ပြောင်းသိမ်းတယ်၊ key ကိုတော့ တိုက်ခိုက်သူရဲ့ public key နဲ့ ထုပ်ပိုးထားပြီး ransom note ချထားခဲ့တယ်။ နောက်တစ်မျိုးက malware က သူ့ရဲ့ config ဒါမှမဟုတ် C2 ကို ပို့မယ့် data ကို ဒီ API နဲ့ ဖုံးကွယ်တာပါ။
+
+**Defender detection:** API ကိုယ်တိုင်က log မထွက်ပေမယ့် အကျိုးဆက်က ထင်ရှားတယ် — Sysmon Event ID 11 (FileCreate) မှာ အချိန်တိုအတွင်း ဖိုင်အသစ်တွေ အများကြီး၊ extension ပြောင်းသွားတာတွေ ဆက်တိုက်ပေါ်လာတာ၊ ဖိုင် entropy မြင့်တက်လာတာ၊ ပြီးတော့ shadow copy ဖျက်တဲ့ လုပ်ရပ်တွေ တွဲတွေ့ရတတ်တယ်။ EDR ရှိရင် `BCryptEncrypt` ကို ဖိုင်အများကြီးအပေါ် ဆက်တိုက်ခေါ်တဲ့ process ကို API telemetry နဲ့ ဖမ်းနိုင်တယ်။
+
+ကာကွယ်ရန် — offline / immutable backup ထားပြီး restore ကို စမ်းသပ်ထားပါ၊ ပြီးတော့ ဖိုင်အများကြီးကို အချိန်တိုအတွင်း ပြင်ရေးတဲ့ process ကို alert ထည့်ထားပါ။
