@@ -9,7 +9,7 @@ interface Props {
   current?: string; // api slug or page key for sidebar highlight
   description?: string;
 }
-const { title, current = '', description = 'Windows API ကို မြန်မာလို လူလိုရှင်းပြတဲ့ reference — documented + undocumented.' } = Astro.props;
+const { title, current = '', description = 'Windows API in Burmese Language — documented + undocumented.' } = Astro.props;
 
 const written = new Set((await getCollection('api')).map((e) => e.id));
 const byCategory = categories.map((cat) => ({
