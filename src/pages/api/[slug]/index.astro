@@ -31,6 +31,7 @@ const idx = sibs.findIndex((e) => e.slug === entry.id);
 const prev = idx > 0 ? sibs[idx - 1] : null;
 const next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
 const toc = headings.filter((h) => h.depth === 2);
+const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
 function relatedLabel(name: string): string {
   if (name === 'process-access') return 'Process Access guide';
   if (name === 'what-is-a-handle') return 'Handle ဆိုတာ ဘာလဲ (guide)';
@@ -54,8 +55,8 @@ function relatedLabel(name: string): string {
   </h1>
   <div class="meta">Header: {d.header} · {d.min_windows} · နောက်ဆုံးပြင်: {d.last_updated}</div>
 
-  <p><span set:html={d.summary} /></p>
-  <div class="begin"><b class="t">ဘာလို့သုံးလဲ:</b> <span set:html={d.why_use} /></div>
+  <p><span set:html={codeify(d.summary)} /></p>
+  <div class="begin"><b class="t">ဘာလို့သုံးလဲ:</b> <span set:html={codeify(d.why_use)} /></div>
 
   <Content />
 
