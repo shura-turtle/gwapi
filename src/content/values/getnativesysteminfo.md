@@ -8,7 +8,7 @@ slug_ref: "getnativesysteminfo"
 
 ## wProcessorArchitecture — CPU အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESSOR_ARCHITECTURE_INTEL` | `0x0 (0)` | x86 32-bit |
 | `PROCESSOR_ARCHITECTURE_MIPS` | `0x1 (1)` | MIPS |

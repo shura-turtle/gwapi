@@ -6,7 +6,7 @@ slug_ref: "ntprotectvirtualmemory"
 
 ## flNewProtect — PAGE_* protection အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PAGE_NOACCESS` | `0x01` | ဘာမှ လုပ်ခွင့်မရ — ထိတာနဲ့ access violation ကျတယ် |
 | `PAGE_READONLY` | `0x02` | ဖတ်ပဲရတယ် |

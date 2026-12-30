@@ -30,21 +30,21 @@ BOOL CreateDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpPathName | LPCWSTR | ဆောက်မယ့် folder လမ်းကြောင်း |
 | lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` |
 
 ## Values
 
-**[FILE_ATTRIBUTE_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createdirectoryw/values/)**
+**[FILE_ATTRIBUTE_* Values →](/gwapi/api/createdirectoryw/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 

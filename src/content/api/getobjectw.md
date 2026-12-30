@@ -29,7 +29,7 @@ int GetObjectW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | h | HANDLE | GDI object လက်မှတ် |
 | c | int | buffer အရွယ် byte |
@@ -37,13 +37,13 @@ int GetObjectW(
 
 ## Values
 
-**[Object အမျိုးအစားအလိုက် struct, Object type တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getobjectw/values/)**
+**[Object အမျိုးအစားအလိုက် struct, Object type Values →](/gwapi/api/getobjectw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
 - **`h`** — GDI object လက်မှတ် (pen/brush/font/bitmap)
 - **GDI object တွေ CloseHandle နဲ့ မပိတ်ရဘူး** — ကိုယ်ဆောက်ထားတဲ့ pen/brush/font/bitmap/region ကို DeleteObject၊ ကိုယ်ဆောက်ထားတဲ့ DC ကို DeleteDC၊ GetDC/BeginPaint က ရတဲ့ DC ကို ReleaseDC/EndPaint နဲ့ ပြန်အပ်ရတယ်။ Stock object ကို ဘာမှ မလုပ်ရဘူး။
@@ -52,7 +52,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `HDC` | Device context ရဲ့ လက်မှတ် — ဆွဲတဲ့နေရာ (screen/memory/printer) + လက်ရှိ pen/brush/font/အရောင် setting တွေ စုထားတဲ့ စာရွက်စာတမ်း |
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် |
+| `HWND` | Window တစ်ခုရဲ့ handle |
 | `HGDIOBJ` | GDI object အားလုံး (pen/brush/font/bitmap/region) ကို ကိုယ်စားပြုတဲ့ ယေဘုယျ လက်မှတ် အမျိုးအစား |
 | `COLORREF` | အရောင် တန်ဖိုး `0x00BBGGRR` — `RGB(r,g,b)` နဲ့ ဆောက် |
 | **NULL** | ဘာမှမရှိဘူး ဆိုတဲ့ တန်ဖိုး 0 |

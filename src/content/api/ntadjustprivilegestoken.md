@@ -33,9 +33,9 @@ NTSTATUS NtAdjustPrivilegesToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | Token ရဲ့ လက်မှတ်နံပါတ် (TOKEN_ADJUST_PRIVILEGES ပါရမယ်) |
+| TokenHandle | HANDLE | Token ရဲ့ handle (TOKEN_ADJUST_PRIVILEGES ပါရမယ်) |
 | DisableAllPrivileges | BOOLEAN | TRUE ဆို အကုန် ပိတ်ပြီး NewState ကို လျစ်လျူရှုတယ် |
 | NewState | PTOKEN_PRIVILEGES | ဖွင့်/ပိတ် လုပ်မယ့် privilege စာရင်း (LUID + attribute) |
 | BufferLength | ULONG | PreviousState buffer အရွယ်အစား၊ မလိုရင် 0 |
@@ -44,13 +44,13 @@ NTSTATUS NtAdjustPrivilegesToken(
 
 ## Values
 
-**[LUID_AND_ATTRIBUTES.Attributes, အသုံးများတဲ့ privilege LUID များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntadjustprivilegestoken/values/)**
+**[LUID_AND_ATTRIBUTES.Attributes, အသုံးများတဲ့ privilege LUID များ Values →](/gwapi/api/ntadjustprivilegestoken/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOLEAN` | 1-byte ဟုတ်/မဟုတ်။ Win32 BOOL (4-byte) နဲ့ မတူဘူး — TRUE=1, FALSE=0 |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `PULONG` | ULONG variable ရဲ့ လိပ်စာ — အဖြေရေးပေးဖို့ (OUT) |
@@ -61,7 +61,7 @@ NTSTATUS NtAdjustPrivilegesToken(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အကုန် ပြောင်းပြီးပြီ |
 | 0x00000106 STATUS_NOT_ALL_ASSIGNED | တချို့ privilege မရလိုက်ဘူး — success မဟုတ်ဘူး၊ သတိထား |

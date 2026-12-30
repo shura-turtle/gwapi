@@ -31,7 +31,7 @@ NTSTATUS BCryptSetProperty(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hObject | BCRYPT_HANDLE | Algorithm / key / hash handle တစ်ခုခု |
 | pszProperty | LPCWSTR | Property နာမည် (အောက်ဇယား) |
@@ -55,15 +55,15 @@ NTSTATUS BCryptSetProperty(
 
 ## Values
 
-**[pszProperty, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptsetproperty/values/)**
+**[pszProperty, dwFlags Values →](/gwapi/api/bcryptsetproperty/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hObject`** — property သတ်မှတ်မယ့် object ရဲ့ လက်မှတ်နံပါတ်။ Algorithm handle ဖြစ်ဖြစ်၊ key handle ဖြစ်ဖြစ် ရတယ် (BCRYPT_HANDLE က ယေဘုယျ အမျိုးအစား)။
+- **`hObject`** — property သတ်မှတ်မယ့် object ရဲ့ handle။ Algorithm handle ဖြစ်ဖြစ်၊ key handle ဖြစ်ဖြစ် ရတယ် (BCRYPT_HANDLE က ယေဘုယျ အမျိုးအစား)။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
@@ -81,7 +81,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Property သတ်မှတ်ပြီးပြီ |
 | 0xC000000D STATUS_INVALID_PARAMETER | Property နာမည်/တန်ဖိုး မှားတာ၊ အချိန်မှားပြီး သတ်မှတ်တာ (key ဆောက်ပြီးမှ mode ပြောင်းတာမျိုး) |

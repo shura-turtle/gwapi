@@ -6,7 +6,7 @@ slug_ref: "getfileattributesw"
 
 ## FILE_ATTRIBUTE_* — ဖိုင် attribute အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_ATTRIBUTE_READONLY` | `0x00000001` | ဖတ်ပဲရတယ်၊ ပြင်လို့မရ |
 | `FILE_ATTRIBUTE_HIDDEN` | `0x00000002` | ဖျောက်ထားတယ် (Explorer မှာ ပုံမှန် မမြင်ရ) |

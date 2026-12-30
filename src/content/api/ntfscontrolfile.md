@@ -37,9 +37,9 @@ NTSTATUS NtFsControlFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder/volume ရဲ့ လက်မှတ်နံပါတ် |
+| FileHandle | HANDLE | ဖိုင်/folder/volume ရဲ့ handle |
 | Event | HANDLE | Async ပြီးရင် signal လုပ်မယ့် event၊ ပုံမှန် NULL |
 | ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Callback နဲ့ သူ့အချက်အလက်၊ ပုံမှန် NULL |
 | IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် — Information က output byte အရေအတွက် |
@@ -49,13 +49,13 @@ NTSTATUS NtFsControlFile(
 
 ## Values
 
-**[FsControlCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntfscontrolfile/values/)**
+**[FsControlCode Values →](/gwapi/api/ntfscontrolfile/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေ (Status) နဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် (Information) ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
@@ -65,7 +65,7 @@ NTSTATUS NtFsControlFile(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အမိန့် ပြီးပြီ |
 | 0x00000103 STATUS_PENDING | Async လုပ်နေတုန်း — event/APC စောင့် |

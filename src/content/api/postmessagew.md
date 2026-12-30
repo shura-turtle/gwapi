@@ -30,7 +30,7 @@ BOOL PostMessageW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hWnd | HWND | လက်ခံမယ့် window။ `HWND_BROADCAST` ဆို အကုန်လုံးဆီ |
 | Msg | UINT | Message အမျိုးအစား။ ကိုယ်ပိုင်ဆို `WM_APP` ကနေ စသုံး |
@@ -38,21 +38,21 @@ BOOL PostMessageW(
 
 ## Values
 
-**[Msg (WM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/postmessagew/values/)**
+**[Msg (WM_*) Values →](/gwapi/api/postmessagew/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hWnd`** — window ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hWnd`** — window ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် (handle)။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
+| `HWND` | Window တစ်ခုရဲ့ handle။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
 | `UINT` | 32-bit အပေါင်းကိန်း |
 | `WPARAM` | Window message နဲ့ တွဲပါတဲ့ ပထမ အချက်အလက်ကိန်း။ အဓိပ္ပာယ်က message အမျိုးအစားပေါ် မူတည်တယ် |
 | `LPARAM` | Window message နဲ့ တွဲပါတဲ့ ဒုတိယ အချက်အလက်ကိန်း/လိပ်စာ။ အဓိပ္ပာယ်က message ပေါ် မူတည်တယ် |

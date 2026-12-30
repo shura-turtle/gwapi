@@ -27,7 +27,7 @@ u_short htons(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hostshort | u_short | ပြောင်းမယ့် 16-bit တန်ဖိုး၊ ပုံမှန် port နံပါတ် |
 

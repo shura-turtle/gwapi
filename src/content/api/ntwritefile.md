@@ -35,9 +35,9 @@ NTSTATUS NtWriteFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | HANDLE | ရေးမယ့်ဖိုင်ရဲ့ လက်မှတ်နံပါတ် (handle) — NtCreateFile / NtOpenFile ကရတာ |
+| FileHandle | HANDLE | ရေးမယ့်ဖိုင်ရဲ့ handle — NtCreateFile / NtOpenFile ကရတာ |
 | Event | HANDLE | Async event၊ sync ဆို NULL |
 | ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | ပုံမှန် NULL |
 | IoStatusBlock | PIO_STATUS_BLOCK | Information = တကယ်ရေးရတဲ့ byte အရေအတွက် |
@@ -48,22 +48,22 @@ NTSTATUS NtWriteFile(
 
 ## Values
 
-**[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntwritefile/values/)**
+**[Return value Values →](/gwapi/api/ntwritefile/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`FileHandle`** — ဖိုင် ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: NtOpenFile။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ GENERIC_READ/GENERIC_WRITE အတွင်းပဲ။
-- **`Event`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`FileHandle`** — ဖိုင် ရဲ့ handle။ ရတဲ့နေရာ: NtOpenFile။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ GENERIC_READ/GENERIC_WRITE အတွင်းပဲ။
+- **`Event`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေနဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
@@ -75,9 +75,9 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0x00000103 STATUS_PENDING | Async I/O မပြီးသေးဘူး |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
-| 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
+| 0xC0000008 STATUS_INVALID_HANDLE | handle မှားတယ် / ပိတ်ပြီးသား |

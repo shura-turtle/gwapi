@@ -8,7 +8,7 @@ slug_ref: "getaddrinfo"
 
 ## hints.ai_flags — AI_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `AI_PASSIVE` | `0x00000001` | Bind လုပ်ဖို့ လိပ်စာ (server) |
 | `AI_CANONNAME` | `0x00000002` | Canonical နာမည် ပြန်ပေး |
@@ -26,7 +26,7 @@ slug_ref: "getaddrinfo"
 
 ## hints.ai_family / ai_socktype / ai_protocol
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `AF_UNSPEC` | `0x0 (0)` | Family မသတ်မှတ် |
 | `AF_INET` | `0x2 (2)` | IPv4 |
@@ -38,7 +38,7 @@ slug_ref: "getaddrinfo"
 
 ## အဖြေ error code — EAI_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EAI_AGAIN` | `11002` | ခဏကျတယ် — ပြန်ကြိုးစား |
 | `EAI_BADFLAGS` | `10022` | Flag မမှန်ဘူး |

@@ -35,7 +35,7 @@ BOOL LookupPrivilegeNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemName | LPCWSTR | ဘယ်စက်မှာ ရှာမလဲ။ `NULL` ဆိုရင် လက်ရှိစက် |
 | lpLuid | PLUID | နာမည်ရှာမယ့် privilege ရဲ့ LUID struct လိပ်စာ |
@@ -44,7 +44,7 @@ BOOL LookupPrivilegeNameW(
 
 ## Values
 
-**[LUID struct, အသုံးများတဲ့ Se* privilege နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupprivilegenamew/values/)**
+**[LUID struct, အသုံးများတဲ့ Se* privilege နာမည်များ Values →](/gwapi/api/lookupprivilegenamew/values/)**
 
 ## Terms
 

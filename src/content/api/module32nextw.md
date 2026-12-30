@@ -32,30 +32,30 @@ BOOL Module32NextW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hSnapshot | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` ကရတဲ့ လက်မှတ်နံပါတ် (handle) |
+| hSnapshot | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` ကရတဲ့ handle |
 | lpme | LPMODULEENTRY32W | နောက် module အချက်အလက် လက်ခံမယ့် struct (`dwSize` သတ်မှတ်ပြီး ဖြစ်ရမယ်) |
 
 Field တွေက `Module32FirstW` နဲ့ အတူတူပဲ — `szModule`, `szExePath`, `modBaseAddr`, `modBaseSize`, `hModule`။
 
 ## Values
 
-**[TH32CS_*, ERROR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/module32nextw/values/)**
+**[TH32CS_*, ERROR_* Values →](/gwapi/api/module32nextw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hSnapshot`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hSnapshot`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | **Struct** | ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ ဥပမာ PROCESS_INFORMATION ထဲမှာ handle နဲ့ PID ပါတယ်။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ် |
 | **PID** | Process ID၊ run နေတဲ့ program တစ်ခုချင်းစီရဲ့ နံပါတ်။ Task Manager မှာ မြင်ရတယ် |

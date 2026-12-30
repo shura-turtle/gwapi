@@ -31,20 +31,20 @@ HANDLE CreateJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpJobAttributes | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ။ ပုံမှန် `NULL` (default security၊ ဆက်မပေး) |
 | lpName | LPCWSTR | Job ရဲ့ နာမည်။ `NULL` ဆိုရင် နာမည်မဲ့ job — ကိုယ့် program ထဲမှာပဲ သုံးလို့ရတယ်။ နာမည်ပေးထားရင် တခြား program က OpenJobObjectW နဲ့ ဖွင့်လို့ရတယ် |
 
 ## Values
 
-**[Job handle မှာ ရတဲ့ JOB_OBJECT_* access rights အကုန်, Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createjobobjectw/values/)**
+**[Job handle မှာ ရတဲ့ JOB_OBJECT_* access rights အကုန်, Standard rights Values →](/gwapi/api/createjobobjectw/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `LPCWSTR` | Unicode (wide char) စာသားရဲ့ လိပ်စာ။ ပြောင်းလဲလို့ မရတဲ့ စာသား |
 | `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက် struct ရဲ့ လိပ်စာ။ မလိုရင် NULL |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း။ Sandbox နဲ့ container တွေရဲ့ အခြေခံ |

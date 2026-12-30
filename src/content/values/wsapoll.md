@@ -8,7 +8,7 @@ slug_ref: "wsapoll"
 
 ## events / revents — POLL* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `POLLRDNORM` | `0x0100` | ပုံမှန် data ဖတ်လို့ရပြီ |
 | `POLLRDBAND` | `0x0200` | Priority data ဖတ်လို့ရပြီ |

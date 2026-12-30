@@ -8,14 +8,14 @@ slug_ref: "createwindowstationw"
 
 ## dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | (flag မပါ) | `0x0000` | နာမည် ရှိပြီးသားဆိုရင် ရှိပြီးသားကိုပဲ ဖွင့်ပေး |
 | `CWF_CREATE_ONLY` | `0x0001` | အသစ်ပဲ ဆောက်မယ် — ရှိပြီးသားဆိုရင် ကျမယ် (Windows Vista နောက်ပိုင်းမှာပဲ အလုပ်လုပ်တယ်) |
 
 ## dwDesiredAccess — WINSTA_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WINSTA_ENUMDESKTOPS` | `0x0001` | Window station ထဲက desktop တွေ စာရင်းကောက်ခွင့် (EnumDesktops) |
 | `WINSTA_READATTRIBUTES` | `0x0002` | Window station အချက်အလက် ဖတ်ခွင့် |

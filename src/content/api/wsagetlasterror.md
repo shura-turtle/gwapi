@@ -26,13 +26,13 @@ int WSAAPI WSAGetLastError(void);
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | void | Parameter မလိုဘူး |
 
 ## Values
 
-**[WSA error code အကုန် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsagetlasterror/values/)**
+**[WSA error code အကုန် Values →](/gwapi/api/wsagetlasterror/values/)**
 
 ## Terms
 

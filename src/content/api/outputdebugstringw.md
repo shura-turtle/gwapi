@@ -33,7 +33,7 @@ VOID OutputDebugStringW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpOutputString | LPCWSTR | ပို့မယ့် Unicode စာသား။ ဥပမာ `L"step 1 done\n"` |
 
@@ -43,7 +43,7 @@ VOID OutputDebugStringW(
 
 ### ဆက်စပ်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `OUTPUT_DEBUG_STRING_EVENT` | `0x8 (8)` | Debugger က ရမယ့် event code |
 | `DBG_EXCEPTION_NOT_HANDLED` | `0x80010001` | Exception code အဖြစ် သုံးတယ် |

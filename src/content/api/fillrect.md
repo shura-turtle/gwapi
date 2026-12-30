@@ -29,7 +29,7 @@ int FillRect(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hDC | HDC | DC |
 | lprc | const RECT* | ဖြည့်မယ့် ကွက် |
@@ -37,13 +37,13 @@ int FillRect(
 
 ## Values
 
-**[System color တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/fillrect/values/)**
+**[System color Values →](/gwapi/api/fillrect/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
 - **`hDC`** — device context လက်မှတ်
 - **`hbr`** — brush လက်မှတ်
@@ -53,7 +53,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `HDC` | Device context ရဲ့ လက်မှတ် — ဆွဲတဲ့နေရာ (screen/memory/printer) + လက်ရှိ pen/brush/font/အရောင် setting တွေ စုထားတဲ့ စာရွက်စာတမ်း |
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် |
+| `HWND` | Window တစ်ခုရဲ့ handle |
 | `HGDIOBJ` | GDI object အားလုံး (pen/brush/font/bitmap/region) ကို ကိုယ်စားပြုတဲ့ ယေဘုယျ လက်မှတ် အမျိုးအစား |
 | `COLORREF` | အရောင် တန်ဖိုး `0x00BBGGRR` — `RGB(r,g,b)` နဲ့ ဆောက် |
 | **NULL** | ဘာမှမရှိဘူး ဆိုတဲ့ တန်ဖိုး 0 |

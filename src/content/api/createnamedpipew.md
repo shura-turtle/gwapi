@@ -41,7 +41,7 @@ HANDLE CreateNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
 | dwOpenMode | DWORD | ဖတ်မယ်/ရေးမယ် — `PIPE_ACCESS_DUPLEX` (နှစ်ဖက်လုံး)၊ `PIPE_ACCESS_INBOUND` (လက်ခံပဲ)၊ `PIPE_ACCESS_OUTBOUND` (ပို့ပဲ)။ Async လိုရင် `FILE_FLAG_OVERLAPPED` တွဲ |
@@ -54,7 +54,7 @@ HANDLE CreateNamedPipeW(
 
 ## Values
 
-**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createnamedpipew/values/)**
+**[dwOpenMode, dwPipeMode, nMaxInstances Values →](/gwapi/api/createnamedpipew/values/)**
 
 ## Terms
 
@@ -63,7 +63,7 @@ HANDLE CreateNamedPipeW(
 | **Pipe** | Program နှစ်ခုကြား data စီးသွားတဲ့ လမ်းကြောင်း။ တစ်ဖက်က WriteFile နဲ့ ရေး၊ တစ်ဖက်က ReadFile နဲ့ ဖတ် |
 | **IPC** | Inter-Process Communication — program အချင်းချင်း စကားပြောတာ |
 | **Server / Client** | Pipe ဆောက်ပြီး စောင့်နေသူက server၊ နာမည်နဲ့ လာချိတ်သူက client |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Pipe ကိုယ်တိုင်မဟုတ် — ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Pipe ကိုယ်တိုင်မဟုတ် — ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPCWSTR` | Unicode စာသားရဲ့ လိပ်စာ။ API က ဖတ်ပဲဖတ်တယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ Flag တွေမှာ သုံးတယ် |
 | **Buffer** | Data ခဏထည့်ထားတဲ့ memory နေရာ |

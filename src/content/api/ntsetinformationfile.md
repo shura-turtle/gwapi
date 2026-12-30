@@ -33,9 +33,9 @@ NTSTATUS NtSetInformationFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ လက်မှတ်နံပါတ် — လိုတဲ့ access နဲ့ ဖွင့်ထားရမယ် (ဖျက်မယ်ဆို DELETE၊ ရေးမယ်ဆို FILE_WRITE_DATA စသည်) |
+| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ handle — လိုတဲ့ access နဲ့ ဖွင့်ထားရမယ် (ဖျက်မယ်ဆို DELETE၊ ရေးမယ်ဆို FILE_WRITE_DATA စသည်) |
 | IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် ပြန်ရေးပေးတယ် |
 | FileInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ struct ရဲ့ လိပ်စာ — class အလိုက် ပုံစံကွာတယ် |
 | Length | ULONG | Struct အရွယ်အစား (byte) |
@@ -43,13 +43,13 @@ NTSTATUS NtSetInformationFile(
 
 ## Values
 
-**[FileInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsetinformationfile/values/)**
+**[FileInformationClass Values →](/gwapi/api/ntsetinformationfile/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေ (Status) နဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် (Information) ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
@@ -58,7 +58,7 @@ NTSTATUS NtSetInformationFile(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ပြောင်းပြီးပြီ |
 | 0xC0000022 STATUS_ACCESS_DENIED | လိုတဲ့ access မပါဘူး / ဖိုင်က read-only |

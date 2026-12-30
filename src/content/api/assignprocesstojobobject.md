@@ -32,9 +32,9 @@ BOOL AssignProcessToJobObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hJob | HANDLE | Job ရဲ့ လက်မှတ်နံပါတ် (handle)။ `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access ပါရမယ် |
+| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access ပါရမယ် |
 | hProcess | HANDLE | ထည့်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_SET_QUOTA` (`0x0100`) နဲ့ `PROCESS_TERMINATE` (`0x0001`) နှစ်ခုလုံး ပါရမယ် |
 
 Job ထဲက process တွေ အကုန်လုံးက session တစ်ခုတည်းထဲမှာ ရှိရတယ်။
@@ -53,7 +53,7 @@ Job ထဲက process တွေ အကုန်လုံးက session တစ်
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း |
 | **Nested job** | Job ထဲမှာ job နောက်တစ်ခု ထပ်ရှိတာ (Windows 8+)။ အတွင်း job ရဲ့ ကန့်သတ်ချက်က အပြင် job ထက် ပိုတင်းကျပ်လို့ပဲ ရတယ်၊ လျှော့လို့ မရဘူး |

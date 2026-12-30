@@ -39,9 +39,9 @@ BOOL ChangeServiceConfigW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hService | SC_HANDLE | OpenServiceW က ရတဲ့ လက်မှတ်နံပါတ် (handle) (SERVICE_CHANGE_CONFIG ပါရမယ်) |
+| hService | SC_HANDLE | OpenServiceW က ရတဲ့ handle (SERVICE_CHANGE_CONFIG ပါရမယ်) |
 | dwServiceType | DWORD | Service အမျိုးအစား — မပြောင်းရင် `SERVICE_NO_CHANGE` |
 | dwStartType | DWORD | `SERVICE_AUTO_START`, `SERVICE_DEMAND_START`, `SERVICE_DISABLED` — မပြောင်းရင် `SERVICE_NO_CHANGE` |
 | dwErrorControl | DWORD | Error ထိန်းချုပ်ပုံ — မပြောင်းရင် `SERVICE_NO_CHANGE` |
@@ -55,21 +55,21 @@ BOOL ChangeServiceConfigW(
 
 ## Values
 
-**[dwServiceType, dwStartType, dwErrorControl, မပြောင်းချင်ရင် ပေးရတဲ့ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/changeserviceconfigw/values/)**
+**[dwServiceType, dwStartType, dwErrorControl, မပြောင်းချင်ရင် ပေးရတဲ့ Values →](/gwapi/api/changeserviceconfigw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hService`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenServiceW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
+- **`hService`** — service ရဲ့ handle။ ရတဲ့နေရာ: OpenServiceW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ handle။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |

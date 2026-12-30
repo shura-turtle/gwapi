@@ -30,7 +30,7 @@ BOOL SetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpName | LPCWSTR | Variable နာမည်။ `=` စာလုံး ပါလို့ မရဘူး |
 | lpValue | LPCWSTR | တန်ဖိုးအသစ်။ `NULL` ဆိုရင် variable ကို ဖျက်တယ် |

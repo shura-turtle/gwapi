@@ -8,7 +8,7 @@ slug_ref: "getthreadcontext"
 
 ## CONTEXT.ContextFlags — CONTEXT_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CONTEXT_AMD64` | `0x00100000` | 64-bit AMD64 context (အခြေခံ) |
 | `CONTEXT_CONTROL` | `0x00100001` | RIP/RSP/segment/flags စတဲ့ control register တွေ |

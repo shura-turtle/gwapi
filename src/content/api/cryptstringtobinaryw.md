@@ -34,7 +34,7 @@ BOOL CryptStringToBinaryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | pszString | LPCWSTR | Decode လုပ်မယ့် စာသား (wide) |
 | cchString | DWORD | စာသားအရှည် (စာလုံးရေ)။ `0` ဆို \0 အထိ |
@@ -57,13 +57,13 @@ BOOL CryptStringToBinaryW(
 
 ## Values
 
-**[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptstringtobinaryw/values/)**
+**[dwFlags Values →](/gwapi/api/cryptstringtobinaryw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
 - ဒီ API မှာ handle မပါဘူး — စာသားနဲ့ byte buffer ပဲ ကိုင်တွယ်တယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
@@ -83,7 +83,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 အောင်မြင်ရင် `TRUE`၊ ကျရင် `FALSE` ပြန်တယ်။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ်။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | TRUE | Decode ပြီးပြီ — pcbBinary က byte အရွယ် |
 | FALSE + ERROR_MORE_DATA (234) | Buffer သေးနေတယ် — pcbBinary မှာ လိုတဲ့အရွယ် ပါတယ် |

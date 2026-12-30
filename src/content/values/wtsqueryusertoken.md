@@ -8,14 +8,14 @@ slug_ref: "wtsqueryusertoken"
 
 ## Session အထူးတန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | Session `0` | `0x00000000` | Service တွေရဲ့ session။ User logon မရှိလို့ token မရဘူး |
 | `WTS_CURRENT_SESSION` | `0xFFFFFFFF` (-1) | လက်ရှိ session (WTS API အချို့မှာ သုံးတယ်) |
 
 ## လိုတဲ့ privilege နဲ့ ကျတတ်တဲ့ error များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SE_TCB_NAME` (SeTcbPrivilege) | — | “Act as part of the operating system” အခွင့်။ LocalSystem မှာ ပုံမှန် ပါတယ် |
 | `ERROR_PRIVILEGE_NOT_HELD` | `1314` (`0x522`) | SeTcbPrivilege မရှိဘူး / LocalSystem မဟုတ်ဘူး |
@@ -24,7 +24,7 @@ slug_ref: "wtsqueryusertoken"
 
 ## ပြန်ရတဲ့ token မှာ ပါတဲ့ access (ပုံမှန်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် မေးခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | Token ပွားခွင့် (DuplicateTokenEx အတွက်) |

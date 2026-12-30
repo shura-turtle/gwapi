@@ -8,14 +8,14 @@ slug_ref: "ntcreateevent"
 
 ## EventType — အမျိုးအစား
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `NotificationEvent` | `0` | Manual-reset — set လုပ်ရင် စောင့်နေတဲ့သူ အကုန် နိုးတယ်၊ ကိုယ်တိုင် reset ပြန်လုပ်ရတယ် |
 | `SynchronizationEvent` | `1` | Auto-reset — စောင့်နေတဲ့သူ တစ်ယောက်ပဲ နိုးပြီး အလိုအလျောက် ပြန်ပိတ်တယ် |
 
 ## DesiredAccess — EVENT_* access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EVENT_QUERY_STATE` | `0x0001` | အခြေအနေ မေးခွင့် |
 | `EVENT_MODIFY_STATE` | `0x0002` | Set/reset လုပ်ခွင့် |
@@ -24,7 +24,7 @@ slug_ref: "ntcreateevent"
 
 ## ObjectAttributes.Attributes — OBJ_* flag
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `OBJ_INHERIT` | `0x00000002` | Child process က ဆက်ခံနိုင်တယ် |
 | `OBJ_PERMANENT` | `0x00000010` | Handle အကုန်ပိတ်လည်း object ကျန်တယ် (privilege လို) |

@@ -33,9 +33,9 @@ HINTERNET HttpOpenRequestW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hConnect | HINTERNET | Server ချိတ်ဆက်မှုရဲ့ လက်မှတ်နံပါတ် (handle) — InternetConnectW ကရတာ |
+| hConnect | HINTERNET | Server ချိတ်ဆက်မှုရဲ့ handle — InternetConnectW ကရတာ |
 | lpszVerb | LPCWSTR | `L"GET"` / `L"POST"`။ NULL ဆိုရင် GET |
 | lpszObjectName | LPCWSTR | URL လမ်းကြောင်း။ ဥပမာ `L"/index.html"` |
 | lpszVersion | LPCWSTR | ပုံမှန် `NULL` (HTTP/1.1) |
@@ -46,21 +46,21 @@ HINTERNET HttpOpenRequestW(
 
 ## Values
 
-**[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/httpopenrequestw/values/)**
+**[dwFlags Values →](/gwapi/api/httpopenrequestw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hConnect`** — internet session/connection/request ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: InternetConnectW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hConnect`** — internet session/connection/request ရဲ့ handle။ ရတဲ့နေရာ: InternetConnectW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HINTERNET` | WinINet/WinHTTP session/connection/request ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် InternetCloseHandle / WinHttpCloseHandle |
+| `HINTERNET` | WinINet/WinHTTP session/connection/request ရဲ့ handle။ ပိတ်ရင် InternetCloseHandle / WinHttpCloseHandle |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `DWORD_PTR` | Pointer အရွယ်နဲ့ တူတဲ့ ကိန်း |

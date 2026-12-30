@@ -32,7 +32,7 @@ int setsockopt(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိန်ညှိမယ့် socket |
 | level | int | Option က ဘယ်အလွှာကလဲ။ Socket အဆင့်ဆို `SOL_SOCKET`၊ TCP အဆင့်ဆို `IPPROTO_TCP` |
@@ -42,7 +42,7 @@ int setsockopt(
 
 ## Values
 
-**[level, optname (SO_*), optname (TCP_*), optname (IP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setsockopt/values/)**
+**[level, optname (SO_*), optname (TCP_*), optname (IP_*) Values →](/gwapi/api/setsockopt/values/)**
 
 ## Terms
 

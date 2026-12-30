@@ -8,7 +8,7 @@ slug_ref: "ntqueryobject"
 
 ## ObjectInformationClass — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ObjectBasicInformation` | `0x0 (0)` | Handle အရေအတွက်, access စသည် |
 | `ObjectNameInformation` | `0x1 (1)` | Object နာမည် |

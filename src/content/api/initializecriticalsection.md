@@ -33,7 +33,7 @@ void InitializeCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpCriticalSection | LPCRITICAL_SECTION | ပြင်ဆင်မယ့် `CRITICAL_SECTION` structure ရဲ့ pointer။ ကိုယ့် program က memory ပေးထားရတယ် |
 
@@ -43,7 +43,7 @@ void InitializeCriticalSection(
 
 ### Spin count တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | Spin မလုပ်ဘူး |
 | `4000 (ပုံမှန် အကြံပြု)` | `0xFA0` | InitializeCriticalSectionAndSpinCount မှာ သုံးတတ်တယ် |

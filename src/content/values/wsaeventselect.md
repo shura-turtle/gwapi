@@ -8,7 +8,7 @@ slug_ref: "wsaeventselect"
 
 ## lNetworkEvents — FD_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FD_READ` | `0x00000001` | ဖတ်စရာ data ရှိပြီ |
 | `FD_WRITE` | `0x00000002` | ရေးလို့ရပြီ |

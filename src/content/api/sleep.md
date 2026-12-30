@@ -29,7 +29,7 @@ VOID Sleep(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwMilliseconds | DWORD | ရပ်ထားမယ့် ကြာချိန် (millisecond)။ `0` = CPU လွှဲပေး၊ `INFINITE` = ထာဝရ ရပ် |
 
@@ -39,7 +39,7 @@ VOID Sleep(
 
 ### dwMilliseconds တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | အလှည့် လွှဲပေးပြီး ချက်ချင်း ပြန် |
 | `INFINITE` | `0xFFFFFFFF` | အမြဲ အိပ် (မနိုးဘူး) |

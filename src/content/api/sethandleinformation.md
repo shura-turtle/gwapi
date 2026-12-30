@@ -30,7 +30,7 @@ BOOL SetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hObject | HANDLE | ပြင်မယ့် handle |
 | dwMask | DWORD | ဘယ် flag တွေ ပြင်မလဲ (bit mask) |
@@ -42,7 +42,7 @@ BOOL SetHandleInformation(
 
 ### HANDLE_FLAG_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HANDLE_FLAG_INHERIT` | `0x00000001` | Child process က ဒီ handle ကို အမွေဆက်ခံ ရတယ် |
 | `HANDLE_FLAG_PROTECT_FROM_CLOSE` | `0x00000002` | CloseHandle ခေါ်ရင် exception တက်တယ် — ပိတ်လို့မရအောင် ကာထားတာ |
@@ -51,7 +51,7 @@ BOOL SetHandleInformation(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 – 4,294,967,295)။ Flag၊ အရွယ်အစား၊ error code တွေမှာ သုံးတယ် |
 | **Inherit (အမွေ)** | Child process ဆောက်ရင် parent ရဲ့ handle တချို့ ကူးသွားတာ။ မလိုရင် ဖြုတ်ထား |
 | `BOOL` | `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ် |

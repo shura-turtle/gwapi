@@ -36,7 +36,7 @@ BOOL LookupAccountSidW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemName | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
 | Sid | PSID | နာမည်ရှာချင်တဲ့ SID (ဥပမာ token ထဲက `TokenUser` SID) |
@@ -48,7 +48,7 @@ BOOL LookupAccountSidW(
 
 ## Values
 
-**[peUse တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupaccountsidw/values/)**
+**[peUse Values →](/gwapi/api/lookupaccountsidw/values/)**
 
 ## Terms
 

@@ -30,29 +30,29 @@ NTSTATUS NtOpenProcessToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ProcessHandle | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (PROCESS_QUERY_INFORMATION ပါရမယ်) |
+| ProcessHandle | HANDLE | Process ရဲ့ handle (PROCESS_QUERY_INFORMATION ပါရမယ်) |
 | DesiredAccess | ACCESS_MASK | Token မှာ တောင်းတဲ့ အခွင့် — အောက်က တန်ဖိုးများ ကြည့် |
-| TokenHandle | PHANDLE | ဖွင့်ရတဲ့ token ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| TokenHandle | PHANDLE | ဖွင့်ရတဲ့ token ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
 
 ## Values
 
-**[DesiredAccess (TOKEN_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntopenprocesstoken/values/)**
+**[DesiredAccess (TOKEN_*) Values →](/gwapi/api/ntopenprocesstoken/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `ACCESS_MASK` | ဘာလုပ်ခွင့် တောင်းတယ်ဆိုတဲ့ bit တွေ စုထားတဲ့ ကိန်း။ OR (\\|) နဲ့ ပေါင်းပေးရတယ် |
-| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `PHANDLE` | Handle handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
 | `Token` | Process/thread ရဲ့ လုံခြုံရေး လက်မှတ် — ဘယ်သူ၊ ဘာ privilege ရှိလဲ ဆိုတာ ပါတယ် |
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ဖွင့်ပြီးပြီ |
 | 0xC0000022 STATUS_ACCESS_DENIED | Process access မလောက်ဘူး / protected process |

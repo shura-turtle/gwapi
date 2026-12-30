@@ -6,9 +6,9 @@ slug_ref: "getthreaddesktop"
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
-## ဆက်စပ် DESKTOP_* access rights (ပြန်ရတဲ့ လက်မှတ်နံပါတ် အကြောင်း နားလည်ဖို့)
+## ဆက်စပ် DESKTOP_* access rights (ပြန်ရတဲ့ handle အကြောင်း နားလည်ဖို့)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DESKTOP_READOBJECTS` | `0x0001` | Desktop ပေါ်က object တွေ ဖတ်ခွင့် |
 | `DESKTOP_CREATEWINDOW` | `0x0002` | Window ဖန်တီးခွင့် |

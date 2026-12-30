@@ -17,7 +17,7 @@ CTL_CODE(DeviceType, Function, Method, Access)
 
 ## Method (အောက်ဆုံး 2 bit) — data ဘယ်လို ကူးမလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `METHOD_BUFFERED` | `0x0 (0)` | System buffer ကနေတစ်ဆင့် ကူးတယ် (အလုံခြုံဆုံး၊ အသုံးအများဆုံး) |
 | `METHOD_IN_DIRECT` | `0x1 (1)` | Input ကို buffer ကူး၊ output ကို MDL နဲ့ တိုက်ရိုက် |
@@ -26,7 +26,7 @@ CTL_CODE(DeviceType, Function, Method, Access)
 
 ## Access (bit 14-15) — ဘာလုပ်ခွင့် လိုလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_ANY_ACCESS` | `0x0 (0)` | ဘာလုပ်ခွင့်မှ မလိုဘူး |
 | `FILE_READ_ACCESS` | `0x1 (1)` | ဖတ်ခွင့်နဲ့ ဖွင့်ထားရမယ် |
@@ -35,7 +35,7 @@ CTL_CODE(DeviceType, Function, Method, Access)
 
 ## DeviceType (အပေါ် 16 bit) — FILE_DEVICE_* အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_DEVICE_BEEP` | `0x0001` | Beep device |
 | `FILE_DEVICE_CD_ROM` | `0x0002` | CD-ROM |
@@ -77,7 +77,7 @@ CTL_CODE(DeviceType, Function, Method, Access)
 
 ## အသုံးများတဲ့ IOCTL / FSCTL code များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IOCTL_DISK_GET_DRIVE_GEOMETRY` | `0x00070000` | Disk geometry (cylinder/head/sector) မေး |
 | `IOCTL_DISK_GET_PARTITION_INFO` | `0x00074004` | Partition အချက်အလက် မေး |

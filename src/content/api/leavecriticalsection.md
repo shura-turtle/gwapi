@@ -29,7 +29,7 @@ void LeaveCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpCriticalSection | LPCRITICAL_SECTION | ကိုယ်ပိုင်ထားတဲ့ `CRITICAL_SECTION` ရဲ့ pointer |
 

@@ -29,7 +29,7 @@ VOID RtlInitUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | DestinationString | PUNICODE_STRING | ပြင်ဆင်ပေးမယ့် UNICODE_STRING struct ရဲ့ လိပ်စာ (OUT) |
 | SourceString | PCWSTR | မူရင်း WCHAR စာသား (null နဲ့ ဆုံးတာ)၊ NULL ရတယ် |
@@ -40,7 +40,7 @@ VOID RtlInitUnicodeString(
 
 ### UNICODE_STRING field များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `Length` | `USHORT` | စာသား byte အရှည် (null မပါ) |
 | `MaximumLength` | `USHORT` | Buffer ဆန့်တဲ့ byte အရှည် (Length + 2) |
@@ -56,7 +56,7 @@ VOID RtlInitUnicodeString(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | VOID | ပြန်တန်ဖိုး မရှိဘူး — DestinationString ကို ဖြည့်ပေးတယ် |
 

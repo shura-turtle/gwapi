@@ -32,7 +32,7 @@ BOOL ContinueDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwProcessId | DWORD | Event ဖြစ်တဲ့ process ရဲ့ PID (`DEBUG_EVENT.dwProcessId`) |
 | dwThreadId | DWORD | Event ဖြစ်တဲ့ thread ရဲ့ TID (`DEBUG_EVENT.dwThreadId`) |
@@ -41,7 +41,7 @@ BOOL ContinueDebugEvent(
 
 ## Values
 
-**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/continuedebugevent/values/)**
+**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ Values →](/gwapi/api/continuedebugevent/values/)**
 
 ## Terms
 

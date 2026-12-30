@@ -35,7 +35,7 @@ NTSTATUS LdrGetProcedureAddress(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | BaseAddress | PVOID | DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
 | Name | PANSI_STRING | Function နာမည်။ `ANSI_STRING` ပုံစံနဲ့ ပေးရတယ်။ Ordinal နဲ့ ရှာမယ်ဆိုရင် `NULL` |
@@ -46,7 +46,7 @@ Export က တခြား DLL ဆီ forward လုပ်ထားတာဆိ�
 
 ## Values
 
-**[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrgetprocedureaddress/values/)**
+**[Return value Values →](/gwapi/api/ldrgetprocedureaddress/values/)**
 
 ## Terms
 
@@ -55,12 +55,12 @@ Export က တခြား DLL ဆီ forward လုပ်ထားတာဆိ�
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ Win32 error code နဲ့ မတူဘူး |
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ်၊ ProcedureAddress ထဲမှာ address ရှိတယ် |
 | 0xC000007A STATUS_PROCEDURE_NOT_FOUND | အဲဒီနာမည်နဲ့ export မရှိဘူး |

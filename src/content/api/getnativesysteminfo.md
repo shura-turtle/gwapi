@@ -29,7 +29,7 @@ VOID GetNativeSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemInfo | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
 
@@ -37,7 +37,7 @@ Field တွေက `GetSystemInfo` နဲ့ အတူတူပဲ။ ကွာ�
 
 ## Values
 
-**[wProcessorArchitecture တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getnativesysteminfo/values/)**
+**[wProcessorArchitecture Values →](/gwapi/api/getnativesysteminfo/values/)**
 
 ## Terms
 

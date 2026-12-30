@@ -27,7 +27,7 @@ int listen(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | Bind လုပ်ပြီးသား socket |
 | backlog | int | Accept မလုပ်ရသေးဘဲ queue ထဲ စောင့်နေနိုင်တဲ့ connection အရေအတွက်။ ပုံမှန် `SOMAXCONN` |
@@ -38,7 +38,7 @@ int listen(
 
 ### backlog တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SOMAXCONN` | `0x7FFFFFFF` | စောင့်နေတဲ့ connection အများဆုံး (system က သတ်မှတ်ပေး) |
 | `SOMAXCONN_HINT(n)` | `-(n)` | Backlog ကို n လို့ အကြံပေး (အနုတ်ကိန်း ပေးရတယ်) |

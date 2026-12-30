@@ -32,13 +32,13 @@ BOOL ShellExecuteExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | pExecInfo | SHELLEXECUTEINFOW* | အချက်အလက် ထည့်ပေးရတဲ့ struct ရဲ့ လိပ်စာ။ အဖြေလည်း ဒီထဲပဲ ပြန်ရတယ် |
 
 ## SHELLEXECUTEINFOW ရဲ့ အရေးကြီး field များ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | cbSize | `sizeof(SHELLEXECUTEINFOW)` — မဖြစ်မနေ ထည့်ရမယ် |
 | fMask | အပိုရွေးချယ်စရာတွေ။ `SEE_MASK_NOCLOSEPROCESS` ဆိုရင် process handle ပြန်ပေးတယ် |
@@ -52,7 +52,7 @@ BOOL ShellExecuteExW(
 
 ## Values
 
-**[lpOperation, nShowCmd (SW_*), Return value, SHELLEXECUTEINFOW.fMask တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shellexecuteexw/values/)**
+**[lpOperation, nShowCmd (SW_*), Return value, SHELLEXECUTEINFOW.fMask Values →](/gwapi/api/shellexecuteexw/values/)**
 
 ## Terms
 
@@ -60,7 +60,7 @@ BOOL ShellExecuteExW(
 |---|---|
 | **Struct** | အချက်အလက် အများကြီးကို တစ်ခုတည်း စုထားတဲ့ အထုပ်။ Field တစ်ခုချင်း ဖြည့်ပေးရတယ် |
 | **UAC** | User Account Control — admin အခွင့် တောင်းတဲ့အခါ Windows ပြတဲ့ အတည်ပြု box |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 
 ## Return value

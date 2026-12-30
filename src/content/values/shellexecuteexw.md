@@ -8,7 +8,7 @@ slug_ref: "shellexecuteexw"
 
 ## lpOperation — verb စာသားများ
 
-| တန်ဖိုးနာမည် | စာသား တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Value | Meaning |
 |---|---|---|
 | `open` | `L"open"` | ဖွင့် (ပုံမှန်) |
 | `edit` | `L"edit"` | Editor နဲ့ ဖွင့် |
@@ -20,7 +20,7 @@ slug_ref: "shellexecuteexw"
 
 ## nShowCmd — SW_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SW_HIDE` | `0x0` | ဖျောက် |
 | `SW_SHOWNORMAL` | `0x1` | ပုံမှန်ပြ |
@@ -36,7 +36,7 @@ slug_ref: "shellexecuteexw"
 
 ## Return value — 32 ထက် ကြီးရင် အောင်မြင်၊ သေးရင် error
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | Memory/resource ကုန်သွားပြီ |
 | `SE_ERR_FNF` | `0x2 (2)` | ဖိုင် မတွေ့ဘူး |
@@ -53,7 +53,7 @@ slug_ref: "shellexecuteexw"
 
 ## SHELLEXECUTEINFOW.fMask — SEE_MASK_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SEE_MASK_DEFAULT` | `0x00000000` | Default |
 | `SEE_MASK_CLASSNAME` | `0x00000001` | Class နာမည် သုံး |

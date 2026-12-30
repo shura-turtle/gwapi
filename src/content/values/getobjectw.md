@@ -18,7 +18,7 @@ slug_ref: "getobjectw"
 
 ## Object type (GetObjectType က ပြန်တာ)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `OBJ_PEN` | `0x1 (1)` | Pen |
 | `OBJ_BRUSH` | `0x2 (2)` | Brush |

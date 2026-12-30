@@ -8,7 +8,7 @@ slug_ref: "getstockobject"
 
 ## Stock object အမျိုးအစား
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WHITE_BRUSH` | `0x0 (0)` | အဖြူ brush |
 | `LTGRAY_BRUSH` | `0x1 (1)` | မီးခိုးဖျော့ brush |

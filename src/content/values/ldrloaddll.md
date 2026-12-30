@@ -8,7 +8,7 @@ slug_ref: "ldrloaddll"
 
 ## Flags — LOAD_LIBRARY_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x00000000` | Flag မရှိ |
 | `DONT_RESOLVE_DLL_REFERENCES` | `0x00000001` | မှီခို DLL မခေါ်နဲ့ |

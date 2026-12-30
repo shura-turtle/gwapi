@@ -30,7 +30,7 @@ int getaddrinfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | nodename | const char* | Hostname ဒါမှမဟုတ် IP စာသား။ Server အတွက်ဆို `NULL` + `AI_PASSIVE` |
 | servname | const char* | Port နံပါတ် စာသား (`"8080"`) ဒါမှမဟုတ် service နာမည် (`"http"`) |
@@ -39,7 +39,7 @@ int getaddrinfo(
 
 ## Values
 
-**[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getaddrinfo/values/)**
+**[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code Values →](/gwapi/api/getaddrinfo/values/)**
 
 ## Terms
 

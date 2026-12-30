@@ -30,7 +30,7 @@ BOOL RemoveDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpPathName | LPCWSTR | ဖျက်မယ့် folder လမ်းကြောင်း။ ဥပမာ `L"C:\\data\\temp"` |
 
@@ -40,7 +40,7 @@ BOOL RemoveDirectoryW(
 
 ### ဆက်စပ် error code များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ERROR_DIR_NOT_EMPTY` | `0x91 (145)` | Folder မလွတ်ဘူး |
 | `ERROR_FILE_NOT_FOUND` | `0x2 (2)` | မတွေ့ဘူး |

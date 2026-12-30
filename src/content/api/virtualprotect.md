@@ -8,7 +8,7 @@ min_windows: Windows XP+
 summary: >-
   ကိုယ့် process ထဲက memory page တွေရဲ့ protection ကို ပြောင်းတာ — ဥပမာ read-only ကို writable လုပ်တာ၊ writable ကို executable လုပ်တာ။
 why_use: >-
-  Code patch လုပ်ချင်ရင် (hook, crack)၊ ဒါမှမဟုတ် data ရေးပြီးသား page ကို execute လုပ်ချင်ရင် အရင် protection ပြောင်းရတယ်။
+  Code patch လုပ်ချင်ရင် (hook, crack)၊ ဒါမှမဟုတ် data Written page ကို execute လုပ်ချင်ရင် အရင် protection ပြောင်းရတယ်။
 related: [VirtualAlloc, VirtualProtectEx, VirtualQuery]
 pitfalls:
   - "Protection ပြောင်းတာ page တစ်ခုလုံး သက်ရောက်တယ် — ကိုယ်ပြောင်းချင်တဲ့ byte ပဲ မဟုတ်ဘူး။"
@@ -30,7 +30,7 @@ BOOL VirtualProtect(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | lpAddress | ပြောင်းမယ့် နေရာရဲ့ address |
 | dwSize | အရွယ်အစား (bytes)။ ထိတဲ့ page အကုန် ပြောင်းတယ် |
@@ -39,7 +39,7 @@ BOOL VirtualProtect(
 
 ## Values
 
-**[flNewProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualprotect/values/)**
+**[flNewProtect (PAGE_*) Values →](/gwapi/api/virtualprotect/values/)**
 
 ## Terms
 

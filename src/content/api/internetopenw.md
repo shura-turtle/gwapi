@@ -31,7 +31,7 @@ HINTERNET InternetOpenW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpszAgent | LPCWSTR | User-Agent စာသား။ ဥပမာ `L"gwapi/1.0"` |
 | dwAccessType | DWORD | ပုံမှန် `INTERNET_OPEN_TYPE_PRECONFIG` — system proxy setting သုံး |
@@ -41,7 +41,7 @@ HINTERNET InternetOpenW(
 
 ## Values
 
-**[dwAccessType, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/internetopenw/values/)**
+**[dwAccessType, dwFlags Values →](/gwapi/api/internetopenw/values/)**
 
 ## Terms
 
@@ -49,7 +49,7 @@ HINTERNET InternetOpenW(
 |---|---|
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
-| `HINTERNET` | WinINet/WinHTTP session/connection/request ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် InternetCloseHandle / WinHttpCloseHandle |
+| `HINTERNET` | WinINet/WinHTTP session/connection/request ရဲ့ handle။ ပိတ်ရင် InternetCloseHandle / WinHttpCloseHandle |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 
 ## Return value

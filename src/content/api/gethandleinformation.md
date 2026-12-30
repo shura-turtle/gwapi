@@ -28,7 +28,7 @@ BOOL GetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hObject | HANDLE | စစ်မယ့် handle |
 | lpdwFlags | LPDWORD | အဖြေ flag တွေ ရေးပေးမယ့် နေရာ |
@@ -39,7 +39,7 @@ BOOL GetHandleInformation(
 
 ### HANDLE_FLAG_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HANDLE_FLAG_INHERIT` | `0x00000001` | Child process က ဒီ handle ကို အမွေဆက်ခံ ရတယ် |
 | `HANDLE_FLAG_PROTECT_FROM_CLOSE` | `0x00000002` | CloseHandle ခေါ်ရင် exception တက်တယ် — ပိတ်လို့မရအောင် ကာထားတာ |
@@ -52,7 +52,7 @@ BOOL GetHandleInformation(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေ ရေးပေးဖို့ |
 | `BOOL` | `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ် |
 

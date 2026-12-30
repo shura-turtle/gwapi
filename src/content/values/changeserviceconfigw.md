@@ -8,7 +8,7 @@ slug_ref: "changeserviceconfigw"
 
 ## dwServiceType — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_KERNEL_DRIVER` | `0x00000001` | Kernel driver |
 | `SERVICE_FILE_SYSTEM_DRIVER` | `0x00000002` | File system driver |
@@ -25,7 +25,7 @@ slug_ref: "changeserviceconfigw"
 
 ## dwStartType — စတင်ပုံ အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_BOOT_START` | `0x0 (0)` | Boot loader က စတယ် (driver ပဲ) |
 | `SERVICE_SYSTEM_START` | `0x1 (1)` | Kernel စတင်ချိန်မှာ စတယ် (driver ပဲ) |
@@ -35,7 +35,7 @@ slug_ref: "changeserviceconfigw"
 
 ## dwErrorControl — စမရရင် ဘာလုပ်မလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_ERROR_IGNORE` | `0x0 (0)` | မစရလည်း လျစ်လျူရှု၊ ဆက်သွား |
 | `SERVICE_ERROR_NORMAL` | `0x1 (1)` | မစရရင် မှတ်တမ်းတင်၊ ဆက်သွား (ပုံမှန်) |
@@ -44,6 +44,6 @@ slug_ref: "changeserviceconfigw"
 
 ## မပြောင်းချင်ရင် ပေးရတဲ့ တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_NO_CHANGE` | `0xFFFFFFFF` | ဒီ field ကို မပြောင်းနဲ့ |

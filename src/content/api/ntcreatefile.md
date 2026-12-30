@@ -39,11 +39,11 @@ NTSTATUS NtCreateFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | PHANDLE | ဖွင့်ရတဲ့ ဖိုင်ရဲ့ လက်မှတ်နံပါတ် (handle) ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| FileHandle | PHANDLE | ဖွင့်ရတဲ့ ဖိုင်ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
 | DesiredAccess | ACCESS_MASK | FILE_GENERIC_READ စသဖြင့် + SYNCHRONIZE ထည့်ဖို့ မမေ့နဲ့ |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ လက်မှတ်နံပါတ် (handle), attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ ObjectName က UNICODE_STRING NT path |
+| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ ObjectName က UNICODE_STRING NT path |
 | IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် — Information field က FILE_CREATED / FILE_OPENED စသဖြင့် ပြောတယ် |
 | AllocationSize | PLARGE_INTEGER | ပုံမှန် NULL |
 | FileAttributes | ULONG | FILE_ATTRIBUTE_NORMAL စသဖြင့် |
@@ -54,22 +54,22 @@ NTSTATUS NtCreateFile(
 
 ## Values
 
-**[DesiredAccess (FILE_*), ShareAccess, CreateDisposition (FILE_*), CreateOptions (FILE_*), IoStatusBlock.Information တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatefile/values/)**
+**[DesiredAccess (FILE_*), ShareAccess, CreateDisposition (FILE_*), CreateOptions (FILE_*), IoStatusBlock.Information Values →](/gwapi/api/ntcreatefile/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`FileHandle`** — ဖိုင် ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateFileW (NT ဆို NtCreateFile/NtOpenFile)။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ GENERIC_READ/GENERIC_WRITE အတွင်းပဲ။
-- **`ObjectAttributes`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`FileHandle`** — ဖိုင် ရဲ့ handle။ ရတဲ့နေရာ: CreateFileW (NT ဆို NtCreateFile/NtOpenFile)။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ GENERIC_READ/GENERIC_WRITE အတွင်းပဲ။
+- **`ObjectAttributes`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `PHANDLE` | Handle handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
 | `ACCESS_MASK` | ဘာလုပ်ခွင့် တောင်းတယ်ဆိုတဲ့ bit တွေ စုထားတဲ့ ကိန်း။ ဥပမာ PROCESS_VM_READ | PROCESS_QUERY_INFORMATION လို OR နဲ့ ပေါင်းပေးရတယ် |
 | `POBJECT_ATTRIBUTES` | NT API မှာ ပစ္စည်းနာမည်နဲ့ attribute တွေ စုပေးတဲ့ struct ရဲ့ လိပ်စာ။ InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ် |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေနဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
@@ -81,7 +81,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |

@@ -8,7 +8,7 @@ slug_ref: "ntqueryvolumeinformationfile"
 
 ## FsInformationClass — အကုန် (1 ကနေ စတယ်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FileFsVolumeInformation` | `1` | Volume label၊ serial number၊ ဆောက်တဲ့အချိန် |
 | `FileFsLabelInformation` | `2` | Volume label သတ်မှတ် (set အတွက်သာ) |

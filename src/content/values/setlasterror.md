@@ -8,7 +8,7 @@ slug_ref: "setlasterror"
 
 ## အသုံးများတဲ့ error code များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ERROR_SUCCESS` | `0x0000` (0) | အောင်မြင်တယ် / error မရှိ |
 | `ERROR_INVALID_FUNCTION` | `0x0001` (1) | Function မမှန်ဘူး |

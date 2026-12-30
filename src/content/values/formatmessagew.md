@@ -8,7 +8,7 @@ slug_ref: "formatmessagew"
 
 ## dwFlags — FORMAT_MESSAGE_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FORMAT_MESSAGE_ALLOCATE_BUFFER` | `0x00000100` | Buffer ကို Windows က ခွဲပေးတယ် (LocalFree နဲ့ လွှတ်ရမယ်) |
 | `FORMAT_MESSAGE_IGNORE_INSERTS` | `0x00000200` | %1 %2 တွေ မဖြည့်နဲ့ |

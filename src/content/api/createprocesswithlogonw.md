@@ -42,7 +42,7 @@ BOOL CreateProcessWithLogonW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpUsername | LPCWSTR | ဘယ် user အဖြစ် run မလဲ — user နာမည်။ UPN ပုံစံ `user@domain` လည်း ရတယ် (အဲဒါဆို lpDomain `NULL` ထား) |
 | lpDomain | LPCWSTR | Domain နာမည်။ Local account ဆိုရင် `.` (အစက်) ဒါမှမဟုတ် စက်နာမည် |
@@ -54,17 +54,17 @@ BOOL CreateProcessWithLogonW(
 | lpEnvironment | LPVOID | Environment block။ `NULL` ဆိုရင် အဲဒီ user ရဲ့ environment ကို Windows က ဆောက်ပေးတယ် |
 | lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
 | lpStartupInfo | LPSTARTUPINFOW | Window အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | process/thread လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
+| lpProcessInformation | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
 
 ## Values
 
-**[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocesswithlogonw/values/)**
+**[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*) Values →](/gwapi/api/createprocesswithlogonw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-- **ပြန်ရတဲ့ handle တွေ** — `pi.hProcess` နဲ့ `pi.hThread` က လက်မှတ်နံပါတ်တွေ။ သုံးပြီးရင် `CloseHandle` နှစ်ခုလုံး ပိတ်ရတယ်။ မပိတ်ရင် child ပြီးသွားတောင် process object က ကျန်နေတယ်။
+- **ပြန်ရတဲ့ handle တွေ** — `pi.hProcess` နဲ့ `pi.hThread` က handleတွေ။ သုံးပြီးရင် `CloseHandle` နှစ်ခုလုံး ပိတ်ရတယ်။ မပိတ်ရင် child ပြီးသွားတောင် process object က ကျန်နေတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — process လက်မှတ်ကို token နေရာမှာ ပေးရင် error ကျတယ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |

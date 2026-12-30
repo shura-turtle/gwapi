@@ -8,7 +8,7 @@ slug_ref: "adjusttokenprivileges"
 
 ## TOKEN_PRIVILEGES ထဲက Attributes — SE_PRIVILEGE_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x00000000` | Privilege ပိတ်ထား (disable) |
 | `SE_PRIVILEGE_ENABLED_BY_DEFAULT` | `0x00000001` | ပုံမှန်အားဖြင့် ဖွင့်ထားတယ် |
@@ -20,7 +20,7 @@ Privilege က token ထဲမှာ ရှိမှ ဖွင့်လို့�
 
 ## Privilege နာမည်များ — LookupPrivilegeValueW မှာ ပေးရတဲ့ စာသား
 
-| တန်ဖိုးနာမည် | စာသား တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Value | Meaning |
 |---|---|---|
 | `SE_DEBUG_NAME` | `"SeDebugPrivilege"` | တခြား process အကုန်လုံးကို ဖွင့်ခွင့် (debugger/admin) |
 | `SE_BACKUP_NAME` | `"SeBackupPrivilege"` | ခွင့်ပြုချက်ကျော်ပြီး ဖိုင်ဖတ်ခွင့် (backup) |
@@ -49,7 +49,7 @@ Privilege က token ထဲမှာ ရှိမှ ဖွင့်လို့�
 
 ## TokenHandle ဖွင့်တုန်းက လိုတဲ့ access — TOKEN_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ASSIGN_PRIMARY` | `0x0001` | Process အတွက် primary token အဖြစ် တပ်ခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | Token ပွားခွင့် |

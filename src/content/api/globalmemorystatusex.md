@@ -30,7 +30,7 @@ BOOL GlobalMemoryStatusEx(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpBuffer | LPMEMORYSTATUSEX | အချက်အလက် လက်ခံမယ့် struct ရဲ့ လိပ်စာ။ မခေါ်ခင် `dwLength = sizeof(MEMORYSTATUSEX)` လုပ်ထားရမယ် |
 
@@ -42,7 +42,7 @@ BOOL GlobalMemoryStatusEx(
 
 ### dwMemoryLoad
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0 – 100` | `0x0 – 0x64` | Memory သုံးစွဲမှု ရာခိုင်နှုန်း |
 

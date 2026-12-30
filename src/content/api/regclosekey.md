@@ -26,9 +26,9 @@ LSTATUS RegCloseKey(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hKey | ပိတ်မယ့် registry key ရဲ့ လက်မှတ်နံပါတ် (handle) — RegOpenKeyExW / RegCreateKeyExW ကရတာ |
+| hKey | ပိတ်မယ့် registry key ရဲ့ handle — RegOpenKeyExW / RegCreateKeyExW ကရတာ |
 
 ## Values
 
@@ -36,7 +36,7 @@ LSTATUS RegCloseKey(
 
 ### Return value — LSTATUS error code အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ERROR_SUCCESS` | `0x0 (0)` | အောင်မြင်တယ် |
 | `ERROR_INVALID_HANDLE` | `0x6 (6)` | Handle မမှန်ဘူး |
@@ -49,7 +49,7 @@ LSTATUS RegCloseKey(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ handle။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
 | **Registry key** | Registry (Windows ဆက်တင်သိုလှောင်ရာ) ထဲက folder လိုဟာ။ အထဲမှာ value (နာမည်=တန်ဖိုး) တွေ ရှိတယ် |
 
 ## Return value

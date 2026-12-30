@@ -8,7 +8,7 @@ slug_ref: "bind"
 
 ## ဆက်စပ် တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INVALID_SOCKET` | `(SOCKET)~0` | Socket လုပ်တာ ကျရင် ပြန်တဲ့ တန်ဖိုး |
 | `SOCKET_ERROR` | `-1 (0xFFFFFFFF)` | Socket API ကျရင် ပြန်တဲ့ တန်ဖိုး — WSAGetLastError() နဲ့ စစ် |

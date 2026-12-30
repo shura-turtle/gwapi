@@ -33,7 +33,7 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hProvider | NCRYPT_PROV_HANDLE | NCryptOpenStorageProvider က ရတဲ့ provider handle |
 | phKey | NCRYPT_KEY_HANDLE* | ရလာမယ့် key handle (OUT) |
@@ -44,7 +44,7 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 
 ### Finalize မတိုင်ခင် သတ်မှတ်တတ်တဲ့ property တွေ (NCryptSetProperty နဲ့)
 
-| Constant | တန်ဖိုး | အဓိပ္ပာယ် |
+| Constant | Value | Meaning |
 |---|---|---|
 | `NCRYPT_LENGTH_PROPERTY` | L"Length" | Key အရွယ် bit နဲ့ (DWORD) — RSA ဆို 2048/3072 |
 | `NCRYPT_EXPORT_POLICY_PROPERTY` | L"Export Policy" | Export ခွင့်ပြုမပြု (DWORD) — `NCRYPT_ALLOW_EXPORT_FLAG` (0x1) |
@@ -53,23 +53,23 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 
 ## Values
 
-**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptcreatepersistedkey/values/)**
+**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ Values →](/gwapi/api/ncryptcreatepersistedkey/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hProvider`** — provider ရဲ့ လက်မှတ်နံပါတ်။
-- **`phKey`** — key ရဲ့ လက်မှတ်နံပါတ် (OUT)။ NCryptFreeObject နဲ့ handle ပိတ်ရတယ် (key ကိုယ်တိုင် store ထဲမှာ ကျန်တယ်၊ ဖျက်ချင်ရင် NCryptDeleteKey)။
+- **`hProvider`** — provider ရဲ့ handle။
+- **`phKey`** — key ရဲ့ handle (OUT)။ NCryptFreeObject နဲ့ handle ပိတ်ရတယ် (key ကိုယ်တိုင် store ထဲမှာ ကျန်တယ်၊ ဖျက်ချင်ရင် NCryptDeleteKey)။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `NCRYPT_PROV_HANDLE` | Key storage provider (key သိမ်းတဲ့နေရာ) ရဲ့ လက်မှတ်နံပါတ် — NCryptOpenStorageProvider ကရတာ၊ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
-| `NCRYPT_KEY_HANDLE` | NCrypt key ရဲ့ လက်မှတ်နံပါတ် — provider ထဲမှာ သိမ်းထားတဲ့ (သို့) ခဏသုံး key ကို ညွှန်းတယ်။ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
+| `NCRYPT_PROV_HANDLE` | Key storage provider (key သိမ်းတဲ့နေရာ) ရဲ့ handle — NCryptOpenStorageProvider ကရတာ၊ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
+| `NCRYPT_KEY_HANDLE` | NCrypt key ရဲ့ handle — provider ထဲမှာ သိမ်းထားတဲ့ (သို့) ခဏသုံး key ကို ညွှန်းတယ်။ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ်။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag တွေမှာ အသုံးများတယ် |
 | `SECURITY_STATUS` | NCrypt ပြန်ပေးတဲ့ အခြေအနေကုဒ် (LONG)။ `ERROR_SUCCESS` (0) ဆို အောင်မြင်တယ်။ ကျရင် NTE_* ကုဒ် (0x8009xxxx) ပြန်တယ် |
@@ -80,7 +80,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `SECURITY_STATUS` ပြန်တယ်။ `ERROR_SUCCESS` (0) ဆို အောင်မြင်တယ်။ ကျရင် NTE_* ကုဒ် ပြန်တယ် — `GetLastError()` မဟုတ်ဘူး၊ return တန်ဖိုးကိုပဲ စစ်။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0 ERROR_SUCCESS | Key အခွံ ဆောက်ပြီးပြီ (finalize လုပ်ရဦးမယ်) |
 | 0x8009000F NTE_EXISTS | နာမည်တူ key ရှိပြီးသား |

@@ -8,7 +8,7 @@ slug_ref: "sendmessagew"
 
 ## Msg — WM_* message အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WM_NULL` | `0x0000` | ဘာမှမဟုတ် |
 | `WM_CREATE` | `0x0001` | Window ဖန်တီးပြီ |

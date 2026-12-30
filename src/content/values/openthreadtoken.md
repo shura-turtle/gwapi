@@ -8,7 +8,7 @@ slug_ref: "openthreadtoken"
 
 ## DesiredAccess — TOKEN_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ASSIGN_PRIMARY` | `0x0001` | Process အတွက် primary token အဖြစ် တပ်ခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | Token ပွားခွင့် |

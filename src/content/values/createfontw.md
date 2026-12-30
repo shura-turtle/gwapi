@@ -8,7 +8,7 @@ slug_ref: "createfontw"
 
 ## အထူ (FW_*)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FW_DONTCARE` | `0x0 (0)` | မရွေးဘူး (400 ဖြစ်သွားတယ်) |
 | `FW_THIN` | `0x64 (100)` | အပါးဆုံး |
@@ -23,7 +23,7 @@ slug_ref: "createfontw"
 
 ## Charset / Quality / Pitch-Family
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ANSI_CHARSET` | `0x0 (0)` | အနောက်တိုင်း စာ |
 | `DEFAULT_CHARSET` | `0x1 (1)` | Font နာမည်အလိုက် (ပုံမှန် ဒါသုံး) |

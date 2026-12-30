@@ -28,7 +28,7 @@ BOOL VirtualFree(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | lpAddress | လွှတ်မယ့် address |
 | dwSize | အရွယ်အစား။ `MEM_RELEASE` ဆိုရင် 0 ပဲပေးရတယ် |
@@ -39,7 +39,7 @@ BOOL VirtualFree(
 
 ### dwFreeType — MEM_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MEM_DECOMMIT` | `0x00004000` | Commit လုပ်ထားတာ ပြန်ရုပ် — data ပျောက်တယ်၊ address နေရာက reserve ဆက်ရှိတယ် |
 | `MEM_RELEASE` | `0x00008000` | နေရာတစ်ခုလုံး ပြန်ပေး — reserve + commit အကုန် ပျောက်တယ်။ dwSize က 0 ဖြစ်ရမယ် |

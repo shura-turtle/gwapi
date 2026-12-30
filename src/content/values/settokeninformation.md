@@ -65,7 +65,7 @@ slug_ref: "settokeninformation"
 
 Token handle ဖွင့်တဲ့အခါ တောင်းရတဲ့ လုပ်ခွင့်တွေ။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ASSIGN_PRIMARY` | `0x0001` | Process ရဲ့ primary token အဖြစ် တပ်ခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | Token ပွားယူခွင့် |

@@ -36,7 +36,7 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hPrf | BCRYPT_ALG_HANDLE | Hash algorithm handle — `BCRYPT_SHA256_ALGORITHM` ကို `BCRYPT_ALG_HANDLE_HMAC_FLAG` နဲ့ ဖွင့်ထားတာ |
 | pbPassword | PUCHAR | Password byte တွေ |
@@ -50,21 +50,21 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptderivekeypbkdf2/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptderivekeypbkdf2/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hPrf`** — HMAC hash algorithm ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider (HMAC flag နဲ့)။
+- **`hPrf`** — HMAC hash algorithm ရဲ့ handle။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider (HMAC flag နဲ့)။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ လက်မှတ်နံပါတ် — BCryptOpenAlgorithmProvider ကရတာ |
+| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ handle — BCryptOpenAlgorithmProvider ကရတာ |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ (unsigned char*) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `ULONGLONG` | 64-bit အပေါင်းကိန်း |
@@ -78,7 +78,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Key ရပြီ |
 | 0xC000000D STATUS_INVALID_PARAMETER | HMAC flag မပါတာ၊ iteration 0 ဖြစ်တာ၊ buffer NULL ဖြစ်တာ |

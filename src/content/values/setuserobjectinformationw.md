@@ -20,15 +20,15 @@ slug_ref: "setuserobjectinformationw"
 
 ## USEROBJECTFLAGS.dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | (flag မပါ) | `0x0000` | ပုံမှန် |
 | `WSF_VISIBLE` | `0x0001` | Window station က မြင်ရတယ် (visible) — window station အတွက်ပဲ အဓိပ္ပာယ် ရှိတယ် |
 
 ## USEROBJECTFLAGS field များ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
-| fInherit | `TRUE` ဆိုရင် child process က ဒီ လက်မှတ်နံပါတ်ကို ဆက်ခံရမယ် |
+| fInherit | `TRUE` ဆိုရင် child process က ဒီ handleကို ဆက်ခံရမယ် |
 | fReserved | သိမ်းထားတာ — `FALSE` (0) ထားပါ |
 | dwFlags | `WSF_VISIBLE` (`0x0001`) ဒါမှမဟုတ် `0` |

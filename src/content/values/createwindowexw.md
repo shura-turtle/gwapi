@@ -8,7 +8,7 @@ slug_ref: "createwindowexw"
 
 ## dwStyle — WS_* style အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WS_OVERLAPPED` | `0x00000000` | ပုံမှန် window |
 | `WS_POPUP` | `0x80000000` | Popup window (border မပါ) |
@@ -37,7 +37,7 @@ slug_ref: "createwindowexw"
 
 ## dwExStyle — WS_EX_* style အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WS_EX_DLGMODALFRAME` | `0x00000001` | Dialog modal frame |
 | `WS_EX_NOPARENTNOTIFY` | `0x00000004` | Parent ကို အသိမပေးနဲ့ |

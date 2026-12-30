@@ -35,7 +35,7 @@ NTSTATUS LdrLoadDll(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SearchPath | PWCHAR | DLL ရှာရမယ့် folder လမ်းကြောင်း။ မလိုရင် `NULL` — အဲဒါဆို ပုံမှန် search order အတိုင်း ရှာတယ် |
 | DllCharacteristics | PULONG | Load ပုံစံ flag တွေကို ညွှန်တဲ့ pointer။ မလိုရင် `NULL`။ Flag တန်ဖိုးတွေက undocumented မို့ version အလိုက် အဓိပ္ပာယ် ပြောင်းနိုင်တယ် |
@@ -44,7 +44,7 @@ NTSTATUS LdrLoadDll(
 
 ## Values
 
-**[Flags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrloaddll/values/)**
+**[Flags Values →](/gwapi/api/ldrloaddll/values/)**
 
 ## Terms
 
@@ -53,14 +53,14 @@ NTSTATUS LdrLoadDll(
 | `PULONG` | ULONG variable ရဲ့ လိပ်စာ — အဖြေရေးပေးဖို့ |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ Win32 error code နဲ့ မတူဘူး |
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | **Pointer** | memory ထဲက နေရာလိပ်စာ။ Data ကိုယ်တိုင်မဟုတ်၊ data ရှိတဲ့နေရာ။ အိမ်လိပ်စာစာရွက်လိုပဲ — စာရွက်က အိမ်မဟုတ်ဘူး |
 | **Flags** | ရွေးချယ်စရာတွေကို bit တစ်ခုချင်းနဲ့ ဖွင့်/ပိတ် သတ်မှတ်တာ။ `|` (OR) နဲ့ ပေါင်းပေးရတယ်၊ ဥပမာ `GENERIC_READ | GENERIC_WRITE` |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ်၊ BaseAddress ထဲမှာ DLL address ရှိတယ် |
 | 0xC0000135 STATUS_DLL_NOT_FOUND | DLL ကို ရှာမတွေ့ဘူး၊ ဒါမှမဟုတ် မှီခို DLL တစ်ခု ပျောက်နေတယ် |

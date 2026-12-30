@@ -29,9 +29,9 @@ BOOL VirtualFreeEx(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenProcess ကရတာ |
+| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
 | lpAddress | VirtualAllocEx ပြန်ပေးထားတဲ့ address |
 | dwSize | `MEM_RELEASE` ဆိုရင် 0 |
 | dwFreeType | `MEM_RELEASE` အကုန်လွှတ်၊ `MEM_DECOMMIT` commit ပဲဖြုတ် |
@@ -41,7 +41,7 @@ BOOL VirtualFreeEx(
 
 ### dwFreeType — MEM_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MEM_DECOMMIT` | `0x00004000` | Commit လုပ်ထားတာ ပြန်ရုပ် — data ပျောက်တယ်၊ address နေရာက reserve ဆက်ရှိတယ် |
 | `MEM_RELEASE` | `0x00008000` | နေရာတစ်ခုလုံး ပြန်ပေး — reserve + commit အကုန် ပျောက်တယ်။ dwSize က 0 ဖြစ်ရမယ် |
@@ -52,7 +52,7 @@ BOOL VirtualFreeEx(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |

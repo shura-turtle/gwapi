@@ -31,7 +31,7 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SystemInformationClass | SYSTEM_INFORMATION_CLASS | 5 = SystemProcessInformation, 16 = SystemHandleInformation, 11 = SystemModuleInformation |
 | SystemInformation | PVOID | အဖြေ buffer |
@@ -40,7 +40,7 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Values
 
-**[SystemInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntquerysysteminformation/values/)**
+**[SystemInformationClass Values →](/gwapi/api/ntquerysysteminformation/values/)**
 
 ## Terms
 
@@ -54,7 +54,7 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC0000004 STATUS_INFO_LENGTH_MISMATCH | Buffer အရွယ်အစား မကိုက်ဘူး။ ReturnLength ကြည့်ပြီး ပြန်ခေါ် |

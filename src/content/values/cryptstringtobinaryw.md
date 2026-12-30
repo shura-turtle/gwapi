@@ -8,7 +8,7 @@ slug_ref: "cryptstringtobinaryw"
 
 ## dwFlags — CRYPT_STRING_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CRYPT_STRING_BASE64HEADER` | `0x00000000` | Base64 + header (-----BEGIN-----) |
 | `CRYPT_STRING_BASE64` | `0x00000001` | Base64 ပဲ |

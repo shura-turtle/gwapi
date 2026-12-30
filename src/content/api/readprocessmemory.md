@@ -34,10 +34,10 @@ BOOL ReadProcessMemory(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hProcess | OpenProcess ကရတဲ့ လက်မှတ်နံပါတ် (handle) |
-| lpBaseAddress | ပစ်မှတ် process ရဲ့ လက်မှတ်နံပါတ် (handle) — NtOpenProcess / OpenProcess ကရတာ ထဲက ဖတ်ချင်တဲ့ address |
+| hProcess | OpenProcess ကရတဲ့ handle |
+| lpBaseAddress | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက ဖတ်ချင်တဲ့ address |
 | lpBuffer | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
 | nSize | ဘယ်နှစ် byte ဖတ်မလဲ |
 | lpNumberOfBytesRead | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ မလိုရင် NULL |
@@ -48,7 +48,7 @@ BOOL ReadProcessMemory(
 
 ### လိုတဲ့ access / ဆက်စပ် တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_VM_READ` | `0x0010` | ReadProcessMemory အတွက် လိုတဲ့ access |
 | `PROCESS_VM_WRITE` | `0x0020` | WriteProcessMemory အတွက် လိုတဲ့ access |
@@ -61,7 +61,7 @@ BOOL ReadProcessMemory(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | `LPCVOID` | ဖတ်ဖို့ပဲ ပေးတဲ့ data buffer ရဲ့ လိပ်စာ။ API က မပြောင်းဘူး |

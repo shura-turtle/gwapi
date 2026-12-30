@@ -34,7 +34,7 @@ int WSAAPI WSASend(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိတ်ထားတဲ့ socket |
 | lpBuffers | LPWSABUF | ပို့မယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
@@ -46,7 +46,7 @@ int WSAAPI WSASend(
 
 ## Values
 
-**[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasend/values/)**
+**[flags (MSG_*) Values →](/gwapi/api/wsasend/values/)**
 
 ## Terms
 

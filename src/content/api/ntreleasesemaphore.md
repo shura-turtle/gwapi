@@ -29,9 +29,9 @@ NTSTATUS NtReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| SemaphoreHandle | HANDLE | Semaphore ရဲ့ လက်မှတ်နံပါတ် |
+| SemaphoreHandle | HANDLE | Semaphore ရဲ့ handle |
 | ReleaseCount | LONG | ပြန်ထည့်မယ့် လက်မှတ် အရေအတွက် (ပုံမှန် 1) |
 | PreviousCount | PLONG | မထည့်ခင် count ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
@@ -41,7 +41,7 @@ NTSTATUS NtReleaseSemaphore(
 
 ### ReleaseCount — ဥပမာ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `1` | `1` | ပုံမှန် — တစ်ယောက် ပြီးသွားလို့ တစ်နေရာ လွတ်တယ် |
 | `N` | `N` | တစ်ခါတည်း N နေရာ ဖွင့်ပေးတယ် |
@@ -50,14 +50,14 @@ NTSTATUS NtReleaseSemaphore(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LONG` | 32-bit အပေါင်း/အနှုတ် ကိန်း |
 | `PLONG` | LONG variable ရဲ့ လိပ်စာ — အရင်တန်ဖိုး ပြန်ရေးပေးဖို့၊ မလိုရင် NULL |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ပြန်ထည့်ပြီးပြီ |
 | 0xC0000047 STATUS_SEMAPHORE_LIMIT_EXCEEDED | MaximumCount ကျော်သွားမယ် |

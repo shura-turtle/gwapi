@@ -32,15 +32,15 @@ HANDLE OpenMutexW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwDesiredAccess | DWORD | တောင်းတဲ့ access။ ပုံမှန် `SYNCHRONIZE` (စောင့်ယူခွင့်)၊ အကုန်လိုရင် `MUTEX_ALL_ACCESS` |
-| bInheritHandle | BOOL | Child process ကို ဒီ လက်မှတ်နံပါတ် (handle) ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| bInheritHandle | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | lpName | LPCWSTR | ဖွင့်မယ့် mutex ရဲ့ နာမည်။ CreateMutexW မှာ ပေးထားတဲ့ နာမည်နဲ့ အတိအကျ တူရမယ် |
 
 ## Values
 
-**[Access rights, Create flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openmutexw/values/)**
+**[Access rights, Create flag များ Values →](/gwapi/api/openmutexw/values/)**
 
 ## Terms
 
@@ -49,7 +49,7 @@ HANDLE OpenMutexW(
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | **Access rights** | လက်မှတ် (handle) ယူတဲ့အချိန်မှာ တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်းရင် အောင်မြင်ဖို့ ပိုများတယ် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 

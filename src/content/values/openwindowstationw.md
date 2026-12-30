@@ -8,7 +8,7 @@ slug_ref: "openwindowstationw"
 
 ## dwDesiredAccess — WINSTA_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WINSTA_ENUMDESKTOPS` | `0x0001` | Desktop တွေ စာရင်းကောက်ခွင့် (EnumDesktops) |
 | `WINSTA_READATTRIBUTES` | `0x0002` | Window station အချက်အလက် ဖတ်ခွင့် |

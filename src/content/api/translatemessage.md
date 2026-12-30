@@ -26,7 +26,7 @@ BOOL TranslateMessage(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpMsg | const MSG * | GetMessageW / PeekMessageW က ရလာတဲ့ message |
 

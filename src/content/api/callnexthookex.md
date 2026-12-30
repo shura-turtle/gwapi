@@ -29,23 +29,23 @@ LRESULT CallNextHookEx(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hhk | HHOOK | ကိုယ့် hook လက်မှတ်နံပါတ် (handle) (လက်တွေ့မှာ `NULL` ပေးလည်း ရတယ်) |
+| hhk | HHOOK | ကိုယ့် hook handle (လက်တွေ့မှာ `NULL` ပေးလည်း ရတယ်) |
 | nCode | int | Callback ကို ရလာတဲ့ nCode အတိုင်း ဆက်ပို့ |
 | wParam / lParam | WPARAM / LPARAM | Callback ကို ရလာတဲ့အတိုင်း ဆက်ပို့ |
 
 ## Values
 
-**[idHook (WH_*), Callback ရဲ့ nCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/callnexthookex/values/)**
+**[idHook (WH_*), Callback ရဲ့ nCode Values →](/gwapi/api/callnexthookex/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hhk`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hhk`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 

@@ -34,7 +34,7 @@ SECURITY_STATUS NCryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hKey | NCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle |
 | pbInput | PBYTE | Ciphertext |
@@ -47,21 +47,21 @@ SECURITY_STATUS NCryptDecrypt(
 
 ## Values
 
-**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptdecrypt/values/)**
+**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ Values →](/gwapi/api/ncryptdecrypt/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — private key ပါတဲ့ NCrypt key ရဲ့ လက်မှတ်နံပါတ်။
+- **`hKey`** — private key ပါတဲ့ NCrypt key ရဲ့ handle။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `NCRYPT_KEY_HANDLE` | NCrypt key ရဲ့ လက်မှတ်နံပါတ် — provider ထဲမှာ သိမ်းထားတဲ့ (သို့) ခဏသုံး key ကို ညွှန်းတယ်။ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
+| `NCRYPT_KEY_HANDLE` | NCrypt key ရဲ့ handle — provider ထဲမှာ သိမ်းထားတဲ့ (သို့) ခဏသုံး key ကို ညွှန်းတယ်။ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
 | `PBYTE` | Byte buffer ရဲ့ လိပ်စာ (BYTE*) — NCrypt က PUCHAR အစား ဒါသုံးတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag တွေမှာ အသုံးများတယ် |
 | `VOID*` | ဘယ် struct အမျိုးအစားဖြစ်ဖြစ် လက်ခံတဲ့ ယေဘုယျ လိပ်စာ — algorithm အလိုက် struct မတူလို့ ဒီလိုပေးထားတာ |
@@ -74,7 +74,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `SECURITY_STATUS` ပြန်တယ်။ `ERROR_SUCCESS` (0) ဆို အောင်မြင်တယ်။ ကျရင် NTE_* ကုဒ် ပြန်တယ် — `GetLastError()` မဟုတ်ဘူး၊ return တန်ဖိုးကိုပဲ စစ်။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0 ERROR_SUCCESS | Plaintext ရပြီ |
 | 0x80090028 NTE_BUFFER_TOO_SMALL | Buffer သေးနေတယ် |

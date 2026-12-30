@@ -8,7 +8,7 @@ slug_ref: "textoutw"
 
 ## စာဆွဲ ချိန်ညှိမှု (SetTextAlign flag)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TA_LEFT` | `0x0 (0)` | ဘယ်ကပ် (ပုံမှန်) |
 | `TA_RIGHT` | `0x2 (2)` | ညာကပ် |

@@ -38,9 +38,9 @@ BOOL CryptAcquireContextW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| phProv | HCRYPTPROV* | ရလာမယ့် context ရဲ့ လက်မှတ်နံပါတ် (handle) (OUT) |
+| phProv | HCRYPTPROV* | ရလာမယ့် context ရဲ့ handle (OUT) |
 | szContainer | LPCWSTR | Key container နာမည်။ ခဏတာသုံးဆို `NULL` |
 | szProvider | LPCWSTR | Provider နာမည် (ဥပမာ `MS_ENH_RSA_AES_PROV_W`)။ `NULL` ဆို default |
 | dwProvType | DWORD | Provider အမျိုးအစား — AES လိုချင်ရင် `PROV_RSA_AES` |
@@ -48,21 +48,21 @@ BOOL CryptAcquireContextW(
 
 ## Values
 
-**[dwProvType (PROV_*), dwFlags (CRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptacquirecontextw/values/)**
+**[dwProvType (PROV_*), dwFlags (CRYPT_*) Values →](/gwapi/api/cryptacquirecontextw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`phProv`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`phProv`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HCRYPTPROV` | CryptoAPI provider ရဲ့ လက်မှတ်နံပါတ် |
+| `HCRYPTPROV` | CryptoAPI provider ရဲ့ handle |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |

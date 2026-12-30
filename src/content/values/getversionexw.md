@@ -8,7 +8,7 @@ slug_ref: "getversionexw"
 
 ## dwPlatformId — VER_PLATFORM_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VER_PLATFORM_WIN32s` | `0x0 (0)` | Win32s (Windows 3.1) |
 | `VER_PLATFORM_WIN32_WINDOWS` | `0x1 (1)` | Windows 95/98/ME |
@@ -16,7 +16,7 @@ slug_ref: "getversionexw"
 
 ## wProductType — VER_NT_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VER_NT_WORKSTATION` | `0x1 (1)` | Workstation (ပုံမှန် Windows) |
 | `VER_NT_DOMAIN_CONTROLLER` | `0x2 (2)` | Domain controller |
@@ -24,7 +24,7 @@ slug_ref: "getversionexw"
 
 ## wSuiteMask — VER_SUITE_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VER_SUITE_SMALLBUSINESS` | `0x00000001` | Small Business |
 | `VER_SUITE_ENTERPRISE` | `0x00000002` | Enterprise |

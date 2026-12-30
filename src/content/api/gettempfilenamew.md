@@ -33,7 +33,7 @@ UINT GetTempFileNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpPathName | LPCWSTR | Temp folder လမ်းကြောင်း။ GetTempPathW ကရတာ ပေးတာ များတယ် |
 | lpPrefixString | LPCWSTR | နာမည်အစ စာလုံး။ ဥပမာ `L"gw"` |
@@ -46,7 +46,7 @@ UINT GetTempFileNameW(
 
 ### uUnique တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | Windows က နာမည် ဖန်တီးပြီး ဖိုင်ပါ လုပ်ပေးတယ် |
 | `0 မဟုတ်` | `—` | အဲဒီ နံပါတ်နဲ့ နာမည်ပဲ လုပ်ပေးတယ်၊ ဖိုင် မလုပ်ပေးဘူး |

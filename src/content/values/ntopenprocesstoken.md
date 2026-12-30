@@ -8,7 +8,7 @@ slug_ref: "ntopenprocesstoken"
 
 ## DesiredAccess — TOKEN_* access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ASSIGN_PRIMARY` | `0x0001` | Primary token အဖြစ် ထည့်ခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | ကူးခွင့် |

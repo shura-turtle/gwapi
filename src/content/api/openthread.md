@@ -30,7 +30,7 @@ HANDLE OpenThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwDesiredAccess | DWORD | တောင်းတဲ့ access — ဥပမာ `THREAD_SUSPEND_RESUME \| THREAD_GET_CONTEXT` |
 | bInheritHandle | BOOL | Child process ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
@@ -38,7 +38,7 @@ HANDLE OpenThread(
 
 ## Values
 
-**[dwDesiredAccess (THREAD_*), Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openthread/values/)**
+**[dwDesiredAccess (THREAD_*), Standard rights Values →](/gwapi/api/openthread/values/)**
 
 ## Terms
 
@@ -46,7 +46,7 @@ HANDLE OpenThread(
 |---|---|
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | **TID** | Thread ID၊ thread တစ်ခုချင်းစီရဲ့ နံပါတ် |
 | **Context** | thread ရဲ့ CPU register တန်ဖိုးတွေ အကုန်စုထားတာ။ Thread ရပ်ထားတုန်း ဘယ်နေရာရောက်နေလဲ သိဖို့/ပြောင်းဖို့ သုံးတယ် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |

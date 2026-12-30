@@ -32,10 +32,10 @@ DWORD QueueUserAPC(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| pfnAPC | PAPCFUNC | Run စေချင်တဲ့ function — `VOID CALLBACK Func(ULONG_PTR)` ပုံစံ။ ပစ်မှတ် process ရဲ့ လက်မှတ်နံပါတ် (handle) — NtOpenProcess / OpenProcess ကရတာ ထဲက address ဖြစ်ရတယ် |
-| hThread | HANDLE | ပစ်မှတ် thread ရဲ့ လက်မှတ်နံပါတ် (handle) — OpenThread / CreateThread ကရတာ |
+| pfnAPC | PAPCFUNC | Run စေချင်တဲ့ function — `VOID CALLBACK Func(ULONG_PTR)` ပုံစံ။ ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက address ဖြစ်ရတယ် |
+| hThread | HANDLE | ပစ်မှတ် thread ရဲ့ handle — OpenThread / CreateThread ကရတာ |
 | dwData | ULONG_PTR | Function ကို ပေးမယ့် argument တစ်ခု |
 
 ## Values
@@ -44,7 +44,7 @@ DWORD QueueUserAPC(
 
 ### လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `THREAD_SET_CONTEXT` | `0x0010` | OpenThread မှာ ဒီ access လိုတယ် |
 
@@ -52,16 +52,16 @@ DWORD QueueUserAPC(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`pfnAPC`** — process ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenProcess။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ PROCESS_* access အတွင်းပဲ — ဥပမာ ဖတ်ဖို့ PROCESS_VM_READ။
-- **`hThread`** — thread ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateThread။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ THREAD_* access အတွင်းပဲ။
+- **`pfnAPC`** — process ရဲ့ handle။ ရတဲ့နေရာ: OpenProcess။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ PROCESS_* access အတွင်းပဲ — ဥပမာ ဖတ်ဖို့ PROCESS_VM_READ။
+- **`hThread`** — thread ရဲ့ handle။ ရတဲ့နေရာ: CreateThread။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ THREAD_* access အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `ULONG_PTR` | Pointer အရွယ်နဲ့ တူတဲ့ ကိန်း (64-bit Windows မှာ 64-bit) |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | **Callback** | ကိုယ်ရေးထားတဲ့ function ကို Windows က အချိန်တန်ရင် ပြန်ခေါ်ပေးတာ။ ကိုယ်က လိပ်စာပေးထား၊ Windows က ခေါ်တယ် |

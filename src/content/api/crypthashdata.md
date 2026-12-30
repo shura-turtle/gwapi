@@ -36,34 +36,34 @@ BOOL CryptHashData(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hHash | HCRYPTHASH | CryptCreateHash က ရတဲ့ hash ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hHash | HCRYPTHASH | CryptCreateHash က ရတဲ့ hash ရဲ့ handle |
 | pbData | const BYTE* | Hash လုပ်မယ့် data |
 | dwDataLen | DWORD | Data အရွယ် |
 | dwFlags | DWORD | `0` ထားရတယ် (reserved) |
 
 ## Values
 
-**[Algorithm ID, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/crypthashdata/values/)**
+**[Algorithm ID, dwFlags Values →](/gwapi/api/crypthashdata/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hHash`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CryptCreateHash။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hHash`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: CryptCreateHash။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HCRYPTHASH` | CryptoAPI (အဟောင်း) hash အလုပ်ရဲ့ လက်မှတ်နံပါတ် |
+| `HCRYPTHASH` | CryptoAPI (အဟောင်း) hash အလုပ်ရဲ့ handle |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
-| `HCRYPTPROV` | CryptoAPI provider ရဲ့ လက်မှတ်နံပါတ် |
+| `HCRYPTPROV` | CryptoAPI provider ရဲ့ handle |
 | **Context** | thread ရဲ့ CPU register တန်ဖိုးတွေ အကုန်စုထားတာ။ Thread ရပ်ထားတုန်း ဘယ်နေရာရောက်နေလဲ သိဖို့/ပြောင်းဖို့ သုံးတယ် |
 
 ## Return value
@@ -72,7 +72,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 | Error | အဓိပ္ပာယ် |
 |---|---|
-| ERROR_INVALID_HANDLE | hash ရဲ့ လက်မှတ်နံပါတ် (handle) မမှန်ဘူး |
+| ERROR_INVALID_HANDLE | hash ရဲ့ handle မမှန်ဘူး |
 | NTE_BAD_HASH_STATE (0x8009000C) | Hash ကို တန်ဖိုးထုတ်ပြီးသား / အခြေအနေ မမှန်ဘူး |
 
 ## Example

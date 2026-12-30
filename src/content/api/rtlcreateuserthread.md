@@ -37,9 +37,9 @@ NTSTATUS RtlCreateUserThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ProcessHandle | HANDLE | Thread ဆောက်မယ့် process ရဲ့ လက်မှတ်နံပါတ် (PROCESS_CREATE_THREAD စတဲ့ access လို) |
+| ProcessHandle | HANDLE | Thread ဆောက်မယ့် process ရဲ့ handle (PROCESS_CREATE_THREAD စတဲ့ access လို) |
 | ThreadSecurityDescriptor | PSECURITY_DESCRIPTOR | Security descriptor၊ ပုံမှန် NULL |
 | CreateSuspended | BOOLEAN | TRUE ဆို ရပ်ထားတဲ့ အခြေအနေနဲ့ ဆောက် |
 | ZeroBits | ULONG | Stack လိပ်စာ ကန့်သတ်ချက်၊ ပုံမှန် 0 |
@@ -47,7 +47,7 @@ NTSTATUS RtlCreateUserThread(
 | CommittedStackSize | SIZE_T | Stack အစ commit အရွယ်၊ 0 = default |
 | StartAddress | PUSER_THREAD_START_ROUTINE | Thread စမယ့် function လိပ်စာ (target process ထဲက) |
 | Parameter | PVOID | Start function ကို ပေးမယ့် parameter |
-| ThreadHandle | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
+| ThreadHandle | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
 | ClientId | PCLIENT_ID | Process/thread ID ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
@@ -56,7 +56,7 @@ NTSTATUS RtlCreateUserThread(
 
 ### CreateSuspended
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FALSE` | `0` | ချက်ချင်း စတယ် |
 | `TRUE` | `1` | ရပ်ထားတယ် — NtResumeThread နဲ့ စရတယ် |
@@ -65,18 +65,18 @@ NTSTATUS RtlCreateUserThread(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOLEAN` | 1-byte ဟုတ်/မဟုတ်။ Win32 BOOL (4-byte) နဲ့ မတူဘူး — TRUE=1, FALSE=0 |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
-| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `PHANDLE` | Handle handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
 | `Struct` | ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ် |
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Thread ဆောက်ပြီးပြီ |
 | 0xC0000022 STATUS_ACCESS_DENIED | Process access မလောက်ဘူး / protected process |

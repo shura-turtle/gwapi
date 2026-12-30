@@ -29,7 +29,7 @@ SOCKET accept(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | Listen လုပ်ထားတဲ့ socket |
 | addr | sockaddr* | Client ရဲ့ IP/port ပြန်ထည့်ပေးမယ့်နေရာ။ မလိုရင် `NULL` |
@@ -37,7 +37,7 @@ SOCKET accept(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/accept/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/accept/values/)**
 
 ## Terms
 

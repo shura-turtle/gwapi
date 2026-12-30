@@ -32,9 +32,9 @@ BOOL FreeLibrary(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hLibModule | HMODULE | `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` က ရထားတဲ့ လက်မှတ်နံပါတ် (handle) |
+| hLibModule | HMODULE | `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` က ရထားတဲ့ handle |
 
 Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ် — DLL တစ်ခုကို `LoadLibraryW` သုံးခါခေါ်ရင် count က 3 ဖြစ်ပြီး handle သုံးခုလုံးက တန်ဖိုးတူတူပဲ။ `FreeLibrary` တစ်ခါခေါ်ရင် 2 ဖြစ်သွားတယ်၊ DLL က ဆက်ရှိနေသေးတယ်။ သုံးခါလုံး Free ပြီးမှ count သုညဖြစ်ပြီး DLL ရဲ့ `DllMain` ကို `DLL_PROCESS_DETACH` နဲ့ ခေါ်ကာ memory ကနေ ဖြုတ်ချတယ်။
 
@@ -46,7 +46,7 @@ Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TRUE` | `0x1` | Reference count လျှော့ပြီးပြီ |
 | `FALSE` | `0x0` | ကျတယ် — GetLastError() စစ် |
@@ -55,15 +55,15 @@ Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hLibModule`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hLibModule`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 
 ## Return value

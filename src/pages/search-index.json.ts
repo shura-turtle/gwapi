@@ -40,7 +40,7 @@ export async function GET() {
     search: 'process access rights guide beginner handle access denied',
   });
   items.push({
-    name: 'Handle ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Handle (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: ['handle'],
@@ -49,7 +49,7 @@ export async function GET() {
     search: 'handle လက်မှတ် နံပါတ် ticket closehandle invalid_handle_value pseudo beginner guide',
   });
   items.push({
-    name: 'စကားလုံးရှင်းပြချက် (Glossary)',
+    name: 'Glossary (Glossary)',
     dll: 'guide',
     category: 'Guides',
     aliases: ['glossary'],
@@ -58,7 +58,7 @@ export async function GET() {
     search: 'glossary pointer buffer dword lpwstr null struct callback flags pid tid socket token section apc context စကားလုံး beginner guide',
   });
   items.push({
-    name: 'AES Encrypt လုပ်နည်း (guide)',
+    name: 'AES Encryption (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: ['aes'],
@@ -67,7 +67,7 @@ export async function GET() {
     search: 'aes encrypt decrypt cbc gcm bcrypt key iv nonce tag padding guide',
   });
   items.push({
-    name: 'Process ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Process (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -76,7 +76,7 @@ export async function GET() {
     search: 'process pid program run beginner guide',
   });
   items.push({
-    name: 'Thread ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Thread (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -85,7 +85,7 @@ export async function GET() {
     search: 'thread tid main thread beginner guide',
   });
   items.push({
-    name: 'Memory ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is Memory (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -94,7 +94,7 @@ export async function GET() {
     search: 'memory virtual ram page address beginner guide',
   });
   items.push({
-    name: 'DLL ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a DLL (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -103,7 +103,7 @@ export async function GET() {
     search: 'dll library kernel32 user32 ntdll export beginner guide',
   });
   items.push({
-    name: 'Window / HWND ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Window / HWND (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -112,7 +112,7 @@ export async function GET() {
     search: 'window hwnd message ui beginner guide',
   });
   items.push({
-    name: 'Registry ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is Registry (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -121,7 +121,7 @@ export async function GET() {
     search: 'registry key value hklm hkcu beginner guide',
   });
   items.push({
-    name: 'Service ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Service (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -130,7 +130,7 @@ export async function GET() {
     search: 'service scm system background beginner guide',
   });
   items.push({
-    name: 'Token / Privilege ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Token / Privilege (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -139,7 +139,7 @@ export async function GET() {
     search: 'token privilege sid admin uac beginner guide',
   });
   items.push({
-    name: 'Socket ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a Socket (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -148,7 +148,7 @@ export async function GET() {
     search: 'socket network tcp udp port winsock beginner guide',
   });
   items.push({
-    name: 'File / Path ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is a File / Path (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -157,7 +157,7 @@ export async function GET() {
     search: 'file path folder drive beginner guide',
   });
   items.push({
-    name: 'Unicode / W vs A ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is Unicode / W vs A (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -166,7 +166,7 @@ export async function GET() {
     search: 'unicode ansi wide utf-16 lpwstr beginner guide',
   });
   items.push({
-    name: 'Error Code ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is Error Code (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -175,7 +175,7 @@ export async function GET() {
     search: 'error code getlasterror ntstatus access denied beginner guide',
   });
   items.push({
-    name: 'Pointer / Buffer ဆိုတာ ဘာလဲ (guide)',
+    name: 'What is Pointer / Buffer (guide)',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -184,7 +184,7 @@ export async function GET() {
     search: 'pointer buffer null address lpvoid beginner guide',
   });
   items.push({
-    name: 'Stack ဆိုတာ ဘာလဲ',
+    name: 'What is Stack',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -193,7 +193,7 @@ export async function GET() {
     search: 'stack call stack frame return address overflow local variable rsp beginner guide',
   });
   items.push({
-    name: 'Heap ဆိုတာ ဘာလဲ',
+    name: 'What is Heap',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -202,7 +202,7 @@ export async function GET() {
     search: 'heap malloc free heapalloc virtualalloc leak fragmentation beginner guide',
   });
   items.push({
-    name: 'Callback ဆိုတာ ဘာလဲ',
+    name: 'What is a Callback',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -211,7 +211,7 @@ export async function GET() {
     search: 'callback function pointer wndproc enumwindows hook beginner guide',
   });
   items.push({
-    name: 'Message Queue ဆိုတာ ဘာလဲ',
+    name: 'What is Message Queue',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -220,7 +220,7 @@ export async function GET() {
     search: 'message queue wm_ getmessage dispatch postmessage sendmessage beginner guide',
   });
   items.push({
-    name: 'Mutex / Sync ဆိုတာ ဘာလဲ',
+    name: 'What is Mutex / Sync',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -229,7 +229,7 @@ export async function GET() {
     search: 'mutex event semaphore critical section sync deadlock race condition beginner guide',
   });
   items.push({
-    name: 'Driver / Kernel ဆိုတာ ဘာလဲ',
+    name: 'What is a Driver / Kernel',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -238,7 +238,7 @@ export async function GET() {
     search: 'driver kernel ring0 ring3 syscall user mode bsod beginner guide',
   });
   items.push({
-    name: 'PE File ဆိုတာ ဘာလဲ',
+    name: 'What is PE File',
     dll: 'guide',
     category: 'Guides',
     aliases: [],
@@ -247,7 +247,7 @@ export async function GET() {
     search: 'pe file exe dll section text data import export entry point mz beginner guide',
   });
   items.push({
-    name: 'Address / ASLR ဆိုတာ ဘာလဲ',
+    name: 'What is Address / ASLR',
     dll: 'guide',
     category: 'Guides',
     aliases: [],

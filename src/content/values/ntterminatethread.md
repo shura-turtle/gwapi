@@ -8,7 +8,7 @@ slug_ref: "ntterminatethread"
 
 ## Return value — NTSTATUS အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STATUS_SUCCESS` | `0x00000000` | အောင်မြင်တယ် |
 | `STATUS_WAIT_0` | `0x00000000` | စောင့်တာ ပြီးပြီ |

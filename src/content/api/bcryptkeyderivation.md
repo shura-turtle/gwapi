@@ -33,7 +33,7 @@ NTSTATUS BCryptKeyDerivation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hKey | BCRYPT_KEY_HANDLE | KDF algorithm နဲ့ ဆောက်ထားတဲ့ key handle (secret က အထဲမှာ ပါတယ်) |
 | pParameterList | BCryptBufferDesc* | KDF parameter စာရင်း (salt, iteration, hash နာမည် စသည်) |
@@ -67,21 +67,21 @@ typedef struct _BCryptBufferDesc {
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptkeyderivation/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptkeyderivation/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — secret ထည့်ထားတဲ့ KDF key ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptGenerateSymmetricKey (KDF algorithm handle ကနေ)။ သုံးပြီးရင် BCryptDestroyKey + object buffer free။
+- **`hKey`** — secret ထည့်ထားတဲ့ KDF key ရဲ့ handle။ ရတဲ့နေရာ: BCryptGenerateSymmetricKey (KDF algorithm handle ကနေ)။ သုံးပြီးရင် BCryptDestroyKey + object buffer free။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ (unsigned char*) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ `BCRYPT_SUCCESS(st)` နဲ့ စစ်၊ GetLastError() မဟုတ်ဘူး |
@@ -94,7 +94,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Key ရပြီ — pcbResult က အရွယ်ကို စစ် |
 | 0xC0000023 STATUS_BUFFER_TOO_SMALL | Buffer သေးနေတယ် |

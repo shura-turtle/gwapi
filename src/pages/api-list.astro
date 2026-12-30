@@ -7,12 +7,12 @@ import { url } from '../lib/url';
 const written = new Set((await getCollection('api')).map((e) => e.id));
 ---
 
-<Base title="API အကုန်စာရင်း" current="api-list">
+<Base title="API List" current="api-list">
   <div class="crumb"><a href={url('/')}>gwapi</a> / api-list</div>
-  <h1 class="plain">API အကုန်စာရင်း ({catalog.length})</h1>
+  <h1 class="plain">API List ({catalog.length})</h1>
   <p>
-    ဒါက gwapi မှာ ထည့်မယ့် API စာရင်း အပြည့်အစုံပါ။ ရေးပြီးသားတွေကို နှိပ်ဖတ်လို့ရတယ်၊
-    မရေးရသေးတာတွေကို ဖုံးမထားဘဲ အခြေအနေအတိုင်း ပြထားတယ် — batch လိုက် ဆက်ဖြည့်မယ်။
+    ဒါက gwapi မှာ ထည့်မယ့် API List အပြည့်အစုံပါ။ Writtenတွေကို နှိပ်ဖတ်လို့ရတယ်၊
+    Not written yetတာတွေကို ဖုံးမထားဘဲ အခြေအနေအတိုင်း ပြထားတယ် — batch လိုက် ဆက်ဖြည့်မယ်။
     စုစုပေါင်း ရေးပြီး {written.size} / {catalog.length}။
   </p>
 
@@ -23,7 +23,7 @@ const written = new Set((await getCollection('api')).map((e) => e.id));
       <>
         <h2><a href={url(`/category/${cat.slug}/`)}>{cat.title}</a> ({done}/{entries.length})</h2>
         <table>
-          <thead><tr><th>API</th><th>DLL</th><th>အမျိုးအစား</th><th>အခြေအနေ</th></tr></thead>
+          <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>
           <tbody>
             {entries.map((e) => (
               <tr id={e.slug}>
@@ -35,8 +35,8 @@ const written = new Set((await getCollection('api')).map((e) => e.id));
                   ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
                   : e.status}</td>
                 <td class="plain">{written.has(e.slug)
-                  ? <span class="status-done">ရေးပြီးသား</span>
-                  : <span class="status-todo">မရေးရသေး</span>}</td>
+                  ? <span class="status-done">Written</span>
+                  : <span class="status-todo">Not written yet</span>}</td>
               </tr>
             ))}
           </tbody>

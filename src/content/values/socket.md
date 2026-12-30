@@ -8,7 +8,7 @@ slug_ref: "socket"
 
 ## af — AF_* address family အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `AF_UNSPEC` | `0x00 (0)` | မသတ်မှတ်ထားဘူး — getaddrinfo က ရွေးပေးတယ် |
 | `AF_UNIX` | `0x01 (1)` | Unix domain socket (Windows မှာ AF_UNIX path socket အဖြစ် ရတယ်) |
@@ -49,7 +49,7 @@ slug_ref: "socket"
 
 ## type — SOCK_* အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SOCK_STREAM` | `0x1 (1)` | ယုံကြည်ရတဲ့ အစဉ်လိုက် data စီးကြောင်း — TCP |
 | `SOCK_DGRAM` | `0x2 (2)` | Packet တစ်ခုချင်း ပို့တာ၊ ရောက်ဖို့ အာမမခံ — UDP |
@@ -59,7 +59,7 @@ slug_ref: "socket"
 
 ## protocol — IPPROTO_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IPPROTO_HOPOPTS / IPPROTO_IP` | `0x00 (0)` | IP header option / ပုံမှန် IP (protocol 0 = type ကနေ မှန်းပေး) |
 | `IPPROTO_ICMP` | `0x01 (1)` | ICMP (ping) |

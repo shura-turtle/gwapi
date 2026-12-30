@@ -34,22 +34,22 @@ Link လုပ်ရင် `psapi.lib` လိုတယ်။
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hProcess | HANDLE | Module ရှိနေတဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) နှစ်ခုလုံး ပါရမယ် |
+| hProcess | HANDLE | Module ရှိနေတဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) နှစ်ခုလုံး ပါရမယ် |
 | hModule | HMODULE | Module ရဲ့ handle။ `EnumProcessModules` ကနေ ရတယ်။ ကိုယ့် process ဆိုရင် `GetModuleHandleW(NULL)` က exe ကိုယ်တိုင် |
 | lpmodinfo | LPMODULEINFO | အဖြေ ရေးထည့်ပေးမယ့် `MODULEINFO` struct ရဲ့ လိပ်စာ |
 | cb | DWORD | `MODULEINFO` struct ရဲ့ အရွယ်အစား — `sizeof(MODULEINFO)` ပဲ ပေးရတယ် |
 
 ## Values
 
-**[MODULEINFO struct ရဲ့ field များ, hProcess မှာ လိုတဲ့ access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getmoduleinformation/values/)**
+**[MODULEINFO struct ရဲ့ field များ, hProcess မှာ လိုတဲ့ access rights Values →](/gwapi/api/getmoduleinformation/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `HMODULE` | Module (exe/DLL) ရဲ့ handle။ တကယ်တော့ module ရဲ့ base address ကိုယ်တိုင်ပဲ |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Module** | Process ထဲ load လုပ်ထားတဲ့ exe ဖိုင် ဒါမှမဟုတ် DLL ဖိုင် တစ်ခုချင်းစီ |

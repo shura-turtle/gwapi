@@ -8,7 +8,7 @@ slug_ref: "createrestrictedtoken"
 
 ## Flags — တန်ဖိုးအကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DISABLE_MAX_PRIVILEGE` | `0x00000001` | Privilege အကုန်လုံးနီးပါး ဖြုတ်ပစ်တယ် (SeChangeNotifyPrivilege တစ်ခုပဲ ကျန်တယ်) |
 | `SANDBOX_INERT` | `0x00000002` | Token ကို sandbox-inert လို့ မှတ်တယ် — AppLocker/software restriction policy တွေ ဒီ token ကို ထပ်မစစ်တော့ဘူး |
@@ -21,7 +21,7 @@ Flag တွေကို `|` နဲ့ တွဲသုံးလို့ရတယ
 
 SidsToDisable / SidsToRestrict array ထဲက Attributes field မှာ သုံးတယ်။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SE_GROUP_MANDATORY` | `0x00000001` | ဒီ group ကို ပိတ်လို့ မရဘူး (အမြဲပါ) |
 | `SE_GROUP_ENABLED_BY_DEFAULT` | `0x00000002` | မူလအတိုင်း ဖွင့်ထားတဲ့ group |
@@ -35,6 +35,6 @@ SidsToDisable / SidsToRestrict array ထဲက Attributes field မှာ သု
 
 ## မူလ token မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_DUPLICATE` | `0x0002` | Token ပွားယူခွင့် |

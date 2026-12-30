@@ -28,7 +28,7 @@ LONG CompareFileTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpFileTime1 | const FILETIME* | ပထမ အချိန် |
 | lpFileTime2 | const FILETIME* | ဒုတိယ အချိန် |
@@ -39,7 +39,7 @@ LONG CompareFileTime(
 
 ### Return တန်ဖိုး
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | `-1` | ပထမဟာ စောတယ် (အဟောင်းပိုကျ) |
 | `0` | အတူတူပဲ |

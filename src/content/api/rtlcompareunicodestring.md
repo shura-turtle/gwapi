@@ -29,7 +29,7 @@ LONG RtlCompareUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | String1 | PCUNICODE_STRING | ပထမ စာသား |
 | String2 | PCUNICODE_STRING | ဒုတိယ စာသား |
@@ -41,7 +41,7 @@ LONG RtlCompareUnicodeString(
 
 ### Return တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0` | နှစ်ခု တူတယ် |
 | `အနှုတ်ကိန်း` | `<0` | String1 က အရင်လာတယ် (ငယ်တယ်) |
@@ -57,7 +57,7 @@ LONG RtlCompareUnicodeString(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | LONG | 0 = တူတယ်၊ အနှုတ်/အပေါင်း = အစဉ် — NTSTATUS မဟုတ်ဘူး |
 

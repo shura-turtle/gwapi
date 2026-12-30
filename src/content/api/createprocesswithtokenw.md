@@ -40,9 +40,9 @@ BOOL CreateProcessWithTokenW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hToken | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token လက်မှတ်နံပါတ် (handle)။ `TOKEN_QUERY \| TOKEN_DUPLICATE \| TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
+| hToken | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token handle။ `TOKEN_QUERY \| TOKEN_DUPLICATE \| TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
 | dwLogonFlags | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
 | lpApplicationName | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
 | lpCommandLine | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
@@ -50,23 +50,23 @@ BOOL CreateProcessWithTokenW(
 | lpEnvironment | LPVOID | Environment block။ `NULL` ဆိုရင် token ပိုင်ရှင်ရဲ့ environment ရမယ် |
 | lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
 | lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | process/thread လက်မှတ်နံပါတ် (handle) နဲ့ PID ပြန်ရမယ့် struct |
+| lpProcessInformation | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
 
 ## Values
 
-**[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*), hToken မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocesswithtokenw/values/)**
+**[dwLogonFlags (LOGON_*), dwCreationFlags (CREATE_*), hToken မှာ လိုတဲ့ access Values →](/gwapi/api/createprocesswithtokenw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-- **`hToken`** — token ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken ပြီးရင် DuplicateTokenEx နဲ့ primary ပြောင်းတာ။ လိုတဲ့အခွင့် အပေါ်က table မှာ ကြည့်။
+- **`hToken`** — token ရဲ့ handle။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken ပြီးရင် DuplicateTokenEx နဲ့ primary ပြောင်းတာ။ လိုတဲ့အခွင့် အပေါ်က table မှာ ကြည့်။
 - **Primary token** — process တစ်ခုရဲ့ ကိုယ်ပိုင် အထောက်အထား။ **Impersonation token** — thread က ခဏယူဝတ်ထားတဲ့ တခြားသူရဲ့ အထောက်အထား။ ဒီ API က primary ပဲ လက်ခံတယ်။
 - သုံးပြီးရင် `pi.hProcess` / `pi.hThread` ကို CloseHandle လုပ်ရတယ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPCWSTR` / `LPWSTR` | Unicode စာသား လိပ်စာ။ C ပါရင် ဖတ်ပဲဖတ်တယ်၊ မပါရင် ပြင်ရေးလို့ရတဲ့ buffer |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ Flag တွေမှာ သုံးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |

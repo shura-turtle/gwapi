@@ -40,13 +40,13 @@ BOOL CreateProcessW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpApplicationName | LPCWSTR | Run မယ့် exe လမ်းကြောင်း။ `NULL` ပေးရင် command line ရဲ့ ပထမစကားလုံးကို exe လို့ ယူတယ် |
 | lpCommandLine | LPWSTR | Command line တစ်ခုလုံး။ ပြင်လို့ရတဲ့ buffer ဖြစ်ရမယ် |
 | lpProcessAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
 | lpThreadAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
-| bInheritHandles | BOOL | ကိုယ့် လက်မှတ်နံပါတ် (handle) တွေ child ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| bInheritHandles | BOOL | ကိုယ့် handle တွေ child ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwCreationFlags | DWORD | `CREATE_SUSPENDED` ဆိုရင် thread ရပ်ထားပြီး စတယ်၊ `CREATE_NEW_CONSOLE` ဆိုရင် console အသစ် |
 | lpEnvironment | LPVOID | Environment variable တွေ။ `NULL` ဆိုရင် parent ဟာ ဆက်သုံးတယ် |
 | lpCurrentDirectory | LPCWSTR | Child ရဲ့ working directory။ `NULL` ဆိုရင် parent ဟာ |
@@ -55,7 +55,7 @@ BOOL CreateProcessW(
 
 ## Values
 
-**[dwCreationFlags (CREATE_*), STARTUPINFOW.dwFlags (STARTF_*), STARTUPINFOW.wShowWindow (SW_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createprocessw/values/)**
+**[dwCreationFlags (CREATE_*), STARTUPINFOW.dwFlags (STARTF_*), STARTUPINFOW.wShowWindow (SW_*) Values →](/gwapi/api/createprocessw/values/)**
 
 ## Terms
 
@@ -63,7 +63,7 @@ BOOL CreateProcessW(
 |---|---|
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `LPWSTR` | Unicode စာသား ထည့်မယ့် buffer ရဲ့ လိပ်စာ။ API က ဒီနေရာမှာ စာသား ရေးပေးတယ် — buffer အရွယ် လောက်အောင် ကြိုပေးရတယ် |
-| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |

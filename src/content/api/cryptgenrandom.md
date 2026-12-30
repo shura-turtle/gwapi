@@ -33,7 +33,7 @@ BOOL CryptGenRandom(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hProv | HCRYPTPROV | CryptAcquireContextW က ရတဲ့ context |
 | dwLen | DWORD | လိုချင်တဲ့ bytes အရေအတွက် |
@@ -45,7 +45,7 @@ BOOL CryptGenRandom(
 
 ### dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | Flag မရှိ — ပုံမှန် random byte ထုတ် |
 
@@ -53,15 +53,15 @@ BOOL CryptGenRandom(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hProv`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CryptAcquireContextW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hProv`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: CryptAcquireContextW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HCRYPTPROV` | CryptoAPI provider ရဲ့ လက်မှတ်နံပါတ် |
+| `HCRYPTPROV` | CryptoAPI provider ရဲ့ handle |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
@@ -74,7 +74,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 | Error | အဓိပ္ပာယ် |
 |---|---|
-| ERROR_INVALID_HANDLE | context ရဲ့ လက်မှတ်နံပါတ် (handle) မမှန်ဘူး |
+| ERROR_INVALID_HANDLE | context ရဲ့ handle မမှန်ဘူး |
 | NTE_FAIL (0x80090020) | Provider အတွင်းပိုင်း ကျတာ |
 
 ## Example

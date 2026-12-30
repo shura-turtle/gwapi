@@ -31,7 +31,7 @@ BOOL CheckRemoteDebuggerPresent(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hProcess | HANDLE | စစ်မယ့် process ရဲ့ handle။ ကိုယ့်အတွက်ဆို `GetCurrentProcess()` ပေး |
 | pbDebuggerPresent | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ Debugger ရှိရင် `TRUE` ဖြစ်လာမယ် |
@@ -43,7 +43,7 @@ BOOL CheckRemoteDebuggerPresent(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TRUE` | `0x1` | Debugger ရှိနေတယ် |
 | `FALSE` | `0x0` | Debugger မရှိ |
@@ -52,7 +52,7 @@ BOOL CheckRemoteDebuggerPresent(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PBOOL` | `BOOL` တန်ဖိုး ထည့်မယ့်နေရာရဲ့ လိပ်စာ (pointer)။ API က ဒီနေရာမှာ အဖြေ ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး |
 

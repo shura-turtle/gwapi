@@ -31,7 +31,7 @@ BOOL MoveFileExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpExistingFileName | LPCWSTR | လက်ရှိ ဖိုင်/folder လမ်းကြောင်း |
 | lpNewFileName | LPCWSTR | အသစ်သွားမယ့် လမ်းကြောင်း/နာမည် |
@@ -43,7 +43,7 @@ BOOL MoveFileExW(
 
 ### dwFlags — MOVEFILE_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MOVEFILE_REPLACE_EXISTING` | `0x00000001` | ရှိပြီးသား ဖိုင်ကို အစားထိုး |
 | `MOVEFILE_COPY_ALLOWED` | `0x00000002` | တခြား drive ဆိုရင် copy+delete လုပ် |

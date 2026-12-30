@@ -8,7 +8,7 @@ slug_ref: "ntcreatethreadex"
 
 ## dwCreationFlags — thread ဖန်တီးတဲ့ flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x00000000` | ချက်ချင်း run တယ် |
 | `CREATE_SUSPENDED` | `0x00000004` | ရပ်ထားပြီး စတယ် — ResumeThread မှ run |
@@ -16,7 +16,7 @@ slug_ref: "ntcreatethreadex"
 
 ## CreateFlags — NT thread flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `THREAD_CREATE_FLAGS_CREATE_SUSPENDED` | `0x00000001` | ရပ်ထားပြီး စတယ် |
 | `THREAD_CREATE_FLAGS_SKIP_THREAD_ATTACH` | `0x00000002` | DLL thread-attach အသိပေးတာ ကျော် |

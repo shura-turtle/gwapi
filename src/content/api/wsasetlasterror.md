@@ -28,13 +28,13 @@ void WSAAPI WSASetLastError(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | iError | int | သတ်မှတ်မယ့် error code။ ဥပမာ `WSAEINVAL`၊ `WSAECONNREFUSED` |
 
 ## Values
 
-**[WSA error code အကုန် တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasetlasterror/values/)**
+**[WSA error code အကုန် Values →](/gwapi/api/wsasetlasterror/values/)**
 
 ## Terms
 

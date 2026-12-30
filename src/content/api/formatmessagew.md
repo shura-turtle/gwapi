@@ -37,7 +37,7 @@ DWORD FormatMessageW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwFlags | DWORD | ဘယ်လိုရှာမလဲ။ ပုံမှန် `FORMAT_MESSAGE_FROM_SYSTEM \| FORMAT_MESSAGE_IGNORE_INSERTS`၊ buffer ကို Windows ခွဲပေးစေချင်ရင် `FORMAT_MESSAGE_ALLOCATE_BUFFER` ပါ ထည့် |
 | lpSource | LPCVOID | `FROM_SYSTEM` သုံးရင် `NULL` |
@@ -49,7 +49,7 @@ DWORD FormatMessageW(
 
 ## Values
 
-**[dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/formatmessagew/values/)**
+**[dwFlags Values →](/gwapi/api/formatmessagew/values/)**
 
 ## Terms
 

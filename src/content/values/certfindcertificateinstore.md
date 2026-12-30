@@ -8,7 +8,7 @@ slug_ref: "certfindcertificateinstore"
 
 ## dwFindType — CERT_FIND_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CERT_FIND_ANY` | `0x0 (0)` | ဘယ် certificate မဆို |
 | `CERT_FIND_CERT_ID` | `0x00010000` | Certificate ID နဲ့ ရှာ |

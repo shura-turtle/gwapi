@@ -33,7 +33,7 @@ NTSTATUS BCryptVerifySignature(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hKey | BCRYPT_KEY_HANDLE | Public key ပါတဲ့ key handle (private ပါလည်း ရတယ်) |
 | pPaddingInfo | VOID* | Sign တုန်းကအတိုင်း — PKCS1/PSS struct၊ ECDSA ဆို `NULL` |
@@ -45,21 +45,21 @@ NTSTATUS BCryptVerifySignature(
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptverifysignature/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptverifysignature/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — public key ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptImportKeyPair (သူများပေးတဲ့ public blob ကနေ) ဒါမှမဟုတ် ကိုယ့် key အတွဲ။
+- **`hKey`** — public key ရဲ့ handle။ ရတဲ့နေရာ: BCryptImportKeyPair (သူများပေးတဲ့ public blob ကနေ) ဒါမှမဟုတ် ကိုယ့် key အတွဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ (unsigned char*) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `VOID*` | ဘယ် struct အမျိုးအစားဖြစ်ဖြစ် လက်ခံတဲ့ ယေဘုယျ လိပ်စာ — algorithm အလိုက် struct မတူလို့ ဒီလိုပေးထားတာ |
@@ -73,7 +73,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။ ဒီ API မှာ အရေးကြီးတာက အောင်မြင်တာ (လက်မှတ်မှန်) နဲ့ STATUS_INVALID_SIGNATURE (လက်မှတ်မှား) ကို ခွဲတာပဲ။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | လက်မှတ် မှန်တယ် — data မပြင်ထားဘူး |
 | 0xC000A000 STATUS_INVALID_SIGNATURE | လက်မှတ် မမှန်ဘူး — data ပြင်ထားတာ ဒါမှမဟုတ် key မကိုက်တာ |

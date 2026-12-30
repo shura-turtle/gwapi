@@ -35,7 +35,7 @@ NTSTATUS BCryptSignHash(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hKey | BCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle (finalize ပြီးသား) |
 | pPaddingInfo | VOID* | RSA PKCS1 ဆို `BCRYPT_PKCS1_PADDING_INFO`၊ PSS ဆို `BCRYPT_PSS_PADDING_INFO`၊ ECDSA ဆို `NULL` |
@@ -67,21 +67,21 @@ typedef struct _BCRYPT_PSS_PADDING_INFO {
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptsignhash/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptsignhash/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — private key ပါတဲ့ key ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptGenerateKeyPair + BCryptFinalizeKeyPair၊ ဒါမှမဟုတ် BCryptImportKeyPair။
+- **`hKey`** — private key ပါတဲ့ key ရဲ့ handle။ ရတဲ့နေရာ: BCryptGenerateKeyPair + BCryptFinalizeKeyPair၊ ဒါမှမဟုတ် BCryptImportKeyPair။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ (unsigned char*) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `VOID*` | ဘယ် struct အမျိုးအစားဖြစ်ဖြစ် လက်ခံတဲ့ ယေဘုယျ လိပ်စာ — algorithm အလိုက် struct မတူလို့ ဒီလိုပေးထားတာ |
@@ -96,7 +96,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Signature ရပြီ |
 | 0xC0000023 STATUS_BUFFER_TOO_SMALL | Output buffer သေးနေတယ် — pcbResult မှာ လိုတဲ့အရွယ် ပါတယ် |

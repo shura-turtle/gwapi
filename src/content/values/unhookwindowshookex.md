@@ -8,7 +8,7 @@ slug_ref: "unhookwindowshookex"
 
 ## idHook — WH_* hook အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WH_MSGFILTER` | `0xFFFFFFFF (-1)` | Dialog/menu/scrollbar message တွေ ကြားဝင် |
 | `WH_JOURNALRECORD` | `0x0 (0)` | Keyboard/mouse input အကုန် မှတ်တမ်းတင် |
@@ -31,7 +31,7 @@ Global hook (dwThreadId = 0) ဆိုရင် callback က DLL ထဲမှာ
 
 ## Callback ရဲ့ nCode — HC_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HC_ACTION` | `0x0 (0)` | ပုံမှန် — wParam/lParam မှာ အချက်အလက် ပါတယ် |
 | `HC_GETNEXT` | `0x1 (1)` | နောက် message ယူပါ (journal playback) |

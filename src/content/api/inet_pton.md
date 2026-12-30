@@ -30,7 +30,7 @@ INT inet_pton(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Family | INT | IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
 | pszAddrString | PCSTR | ပြောင်းမယ့် IP စာသား၊ ဥပမာ `"192.168.1.1"` |
@@ -42,7 +42,7 @@ INT inet_pton(
 
 ### af — address family
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `AF_INET` | `0x2 (2)` | IPv4 ("192.168.0.1") |
 | `AF_INET6` | `0x17 (23)` | IPv6 ("::1") |

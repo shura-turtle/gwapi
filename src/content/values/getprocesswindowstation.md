@@ -6,9 +6,9 @@ slug_ref: "getprocesswindowstation"
 
 ဒီ page မှာသုံးတဲ့ တန်ဖိုးအကုန်ကို ဒီမှာစုထားတယ် — တခြားနေရာ ရှာစရာမလိုဘူး။
 
-## ဆက်စပ် WINSTA_* access rights (ပြန်ရတဲ့ လက်မှတ်နံပါတ် အကြောင်း နားလည်ဖို့)
+## ဆက်စပ် WINSTA_* access rights (ပြန်ရတဲ့ handle အကြောင်း နားလည်ဖို့)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WINSTA_ENUMDESKTOPS` | `0x0001` | Desktop တွေ စာရင်းကောက်ခွင့် |
 | `WINSTA_READATTRIBUTES` | `0x0002` | Window station အချက်အလက် ဖတ်ခွင့် |

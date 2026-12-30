@@ -30,7 +30,7 @@ BOOL GetComputerNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpBuffer | LPWSTR | နာမည် လက်ခံမယ့် buffer |
 | nSize | LPDWORD | အဝင်မှာ buffer အရွယ်အစား (စာလုံး၊ အဆုံးသတ် `\0` အပါ)၊ အထွက်မှာ တကယ်ရေးလိုက်တဲ့ စာလုံးအရေအတွက် (`\0` မပါ) |
@@ -43,7 +43,7 @@ Buffer အရွယ်အစားက `MAX_COMPUTERNAME_LENGTH + 1` (16) ဆိ�
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAX_COMPUTERNAME_LENGTH` | `0xF (15)` | Computer နာမည် အရှည်ဆုံး (NetBIOS) |
 

@@ -36,7 +36,7 @@ int WSAAPI WSAIoctl(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ထိန်းချင်တဲ့ socket |
 | dwIoControlCode | DWORD | Control code။ ဥပမာ `FIONBIO`၊ `SIO_RCVALL`၊ `SIO_KEEPALIVE_VALS` |
@@ -50,7 +50,7 @@ int WSAAPI WSAIoctl(
 
 ## Values
 
-**[dwIoControlCode (SIO_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaioctl/values/)**
+**[dwIoControlCode (SIO_*) Values →](/gwapi/api/wsaioctl/values/)**
 
 ## Terms
 

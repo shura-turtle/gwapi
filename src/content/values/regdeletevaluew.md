@@ -8,7 +8,7 @@ slug_ref: "regdeletevaluew"
 
 ## samDesired — KEY_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `KEY_QUERY_VALUE` | `0x0001` | Value တွေ ဖတ်ခွင့် |
 | `KEY_SET_VALUE` | `0x0002` | Value တွေ ရေး/ဖျက်ခွင့် |
@@ -25,7 +25,7 @@ slug_ref: "regdeletevaluew"
 
 ## hKey — ကြိုသတ်မှတ်ထားတဲ့ HKEY_* root များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HKEY_CLASSES_ROOT` | `0x80000000` | File type / COM class မှတ်ပုံတင်ထားတဲ့နေရာ (HKCR) |
 | `HKEY_CURRENT_USER` | `0x80000001` | လက်ရှိ user ရဲ့ setting တွေ (HKCU) |
@@ -40,7 +40,7 @@ slug_ref: "regdeletevaluew"
 
 ## Value အမျိုးအစား — REG_* type အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `REG_NONE` | `0x0` | အမျိုးအစား မသတ်မှတ်ထားဘူး |
 | `REG_SZ` | `0x1` | စာသား (null နဲ့ အဆုံးသတ်တဲ့ Unicode string) |
@@ -57,7 +57,7 @@ slug_ref: "regdeletevaluew"
 
 ## ulOptions / dwOptions — REG_OPTION_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `REG_OPTION_NON_VOLATILE` | `0x00000000` | ပုံမှန် — စက်ပိတ်လည်း key ဆက်ရှိတယ် (ဖိုင်ထဲ သိမ်းတယ်) |
 | `REG_OPTION_VOLATILE` | `0x00000001` | Memory ထဲမှာပဲ — စက်ပိတ်ရင် ပျောက်တယ် |
@@ -67,7 +67,7 @@ slug_ref: "regdeletevaluew"
 
 ## lpdwDisposition — RegCreateKeyExW က ပြန်ပေးတဲ့ အဖြေ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `REG_CREATED_NEW_KEY` | `0x00000001` | Key အသစ် လုပ်လိုက်တယ် |
 | `REG_OPENED_EXISTING_KEY` | `0x00000002` | ရှိပြီးသား key ကို ဖွင့်လိုက်တယ် |

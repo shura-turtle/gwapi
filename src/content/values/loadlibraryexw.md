@@ -8,7 +8,7 @@ slug_ref: "loadlibraryexw"
 
 ## dwFlags — LOAD_LIBRARY_* / LOAD_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x00000000` | Flag မရှိ — LoadLibraryW နဲ့ အတူတူပဲ |
 | `DONT_RESOLVE_DLL_REFERENCES` | `0x00000001` | DLL ကို map ပဲလုပ်၊ သူ့မှီခို DLL တွေ မခေါ်နဲ့၊ DllMain မခေါ်နဲ့ |

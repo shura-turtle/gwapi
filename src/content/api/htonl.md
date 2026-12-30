@@ -27,7 +27,7 @@ u_long htonl(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hostlong | u_long | ပြောင်းမယ့် 32-bit တန်ဖိုး၊ ဥပမာ IPv4 address နံပါတ် |
 

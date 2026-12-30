@@ -32,7 +32,7 @@ HANDLE CreateIoCompletionPort(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | FileHandle | HANDLE | ချိတ်မယ့် ဖိုင်/pipe/socket handle။ Port အသစ်ဆောက်ရုံဆို `INVALID_HANDLE_VALUE` |
 | ExistingCompletionPort | HANDLE | ရှိပြီးသား port။ အသစ်ဆောက်ရင် `NULL` |
@@ -45,7 +45,7 @@ HANDLE CreateIoCompletionPort(
 
 ### ဆက်စပ် တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INVALID_HANDLE_VALUE` | `0xFFFFFFFF (-1)` | Port အသစ် ဆောက်မယ်လို့ ပြောတာ / ကျရင် ပြန်တာ |
 | `INFINITE` | `0xFFFFFFFF` | အကန့်အသတ်မရှိ စောင့် |
@@ -57,7 +57,7 @@ HANDLE CreateIoCompletionPort(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `OVERLAPPED` | Async (overlapped) I/O တစ်ခု စထားကြောင်း မှတ်တဲ့ struct။ `Offset/OffsetHigh` = ဖိုင်နေရာ၊ `hEvent` = ပြီးရင် အကြောင်းကြားမယ့် event။ I/O မပြီးမချင်း struct နဲ့ buffer ကို မဖျက်/မရွှေ့ရ |
 | **IOCP** | I/O Completion Port — async I/O ပြီးကြောင်း အကြောင်းကြားချက်တွေ စုတဲ့ တန်းစီစနစ် |
 | `ULONG_PTR` | Pointer အရွယ်အစားရှိတဲ့ ကိန်း။ မှတ်သားတန်ဖိုး/pointer ထည့်ဖို့ |

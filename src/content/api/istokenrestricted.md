@@ -30,9 +30,9 @@ BOOL IsTokenRestricted(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_QUERY` access လိုတယ် |
+| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ handle။ `TOKEN_QUERY` access လိုတယ် |
 
 ## Values
 
@@ -48,7 +48,7 @@ Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာ�
 
 ### Token handle မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့် |
 
@@ -56,7 +56,7 @@ Flag တန်ဖိုး မရှိဘူး။ သိထားရမှာ�
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ ရတဲ့နေရာ: OpenProcessToken / OpenThreadToken။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ ရတဲ့နေရာ: OpenProcessToken / OpenThreadToken။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ ဒီ API မှာ return ကိုယ်တိုင်က အဖြေ — `TRUE` = restricted ဟုတ်တယ် |
 | **Restricted token** | မူလ token ကနေ အခွင့်လျှော့ပြီး ပွားထားတဲ့ token။ Sandbox တွေမှာ သုံးတယ် |
 | **SID** | User/group တစ်ခုချင်းစီရဲ့ မပြောင်းလဲတဲ့ နံပါတ် |

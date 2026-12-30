@@ -30,7 +30,7 @@ int WSAPoll(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | fdArray | WSAPOLLFD* | စောင့်မယ့် socket array။ တစ်ခုချင်းမှာ `fd` (socket)၊ `events` (စောင့်ချင်တာ)၊ `revents` (တကယ်ဖြစ်တာ) ပါတယ် |
 | fds | ULONG | Array ထဲက အရေအတွက် |
@@ -38,7 +38,7 @@ int WSAPoll(
 
 ## Values
 
-**[events / revents တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsapoll/values/)**
+**[events / revents Values →](/gwapi/api/wsapoll/values/)**
 
 ## Terms
 

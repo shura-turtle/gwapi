@@ -8,7 +8,7 @@ slug_ref: "createprocesswithlogonw"
 
 ## dwLogonFlags — LOGON_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `LOGON_WITH_PROFILE` | `0x00000001` | User ရဲ့ profile (registry hive, environment) ကိုပါ load လုပ်ပေး။ HKCU လိုတဲ့ program တွေအတွက် လိုတယ်။ နည်းနည်း ပိုကြာတယ် |
 | `LOGON_NETCREDENTIALS_ONLY` | `0x00000002` | Process က ကိုယ့်အဖြစ်နဲ့ပဲ run တယ်၊ network ဝင်တဲ့အခါမှ ပေးထားတဲ့ account သုံးတယ်။ Password မှန်မမှန် စစ်မပေးဘူး — network သုံးတဲ့အခါမှ သိရတယ် |
@@ -17,7 +17,7 @@ slug_ref: "createprocesswithlogonw"
 
 ## dwCreationFlags — ဒီ API မှာ သုံးလို့ရတဲ့ CREATE_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CREATE_SUSPENDED` | `0x00000004` | Main thread ကို ရပ်ထားပြီး စတယ် — ResumeThread မှ run မယ် |
 | `CREATE_NEW_CONSOLE` | `0x00000010` | Console window အသစ် ဖွင့်ပေး |

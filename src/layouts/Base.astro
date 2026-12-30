@@ -39,7 +39,7 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
   </head>
   <body>
-    <a class="skip" href="#main">အကြောင်းအရာဆီ ကျော်ရန်</a>
+    <a class="skip" href="#main">Skip to content</a>
     {/* Original decoration: segmented canvas dragon (script at end of body)
         swimming in the background + embers/energy lines in the empty
         margins beyond the 1440px layout. */}
@@ -71,23 +71,23 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         <g fill="#4cc3ff" opacity=".7"><circle cx="318" cy="24" r="1.4"/><circle cx="486" cy="34" r="1.2"/><circle cx="452" cy="10" r="1"/></g>
         <g fill="#e5484d" opacity=".7"><circle cx="352" cy="8" r="1.2"/><circle cx="520" cy="26" r="1.3"/></g>
       </svg>
-      <button class="navtoggle" id="navtoggle" aria-label="စာရင်း ဖွင့်/ပိတ်" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidebar">☰</button>
       <a href={url('/')}><img src={url('/logo.png')} alt="gwapi logo" /></a>
       <a class="brand" href={url('/')}>gwapi</a>
       <div class="searchwrap">
         <input class="search" id="q" type="search" autocomplete="off"
-          placeholder="" aria-label="API ရှာရန်" />
-        <div class="results" id="results" role="listbox" aria-label="ရှာတွေ့တာ"></div>
+          placeholder="" aria-label="Search API" />
+        <div class="results" id="results" role="listbox" aria-label="Search results"></div>
       </div>
       <nav>
-        <a href={url('/category/process-thread/')}>Win32</a>
-        <a href={url('/category/nt-process-thread/')}>NT</a>
-        <a href={url('/api-list/')}>API စာရင်း</a>
-        <a href={url('/guides/process-access/')}>Guides</a>
+        <a href={url('/category/process-thread/')} class:list={['navbtn', { on: currentCat && !currentCat.startsWith('nt-') }]}>Win32</a>
+        <a href={url('/category/nt-process-thread/')} class:list={['navbtn', { on: currentCat?.startsWith('nt-') }]}>NT</a>
+        <a href={url('/api-list/')} class:list={['navbtn', { on: current === 'api-list' }]}>API List</a>
+        <a href={url('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') }]}>Guides</a>
       </nav>
     </header>
     <div class="wrap">
-      <aside class="side" id="sidebar" aria-label="API စာရင်း">
+      <aside class="side" id="sidebar" aria-label="API List">
         {byCategory.map(({ cat, entries, done }) => (
           <details open={cat.slug === currentCat}>
             <summary>{cat.title} ({done}/{entries.length})</summary>
@@ -100,33 +100,33 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         ))}
         <details open>
           <summary>Guide</summary>
-          <a href={url('/guides/what-is-a-process/')} class:list={['guide', { on: current === 'what-is-a-process' }]}>Process ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-thread/')} class:list={['guide', { on: current === 'what-is-a-thread' }]}>Thread ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-handle/')} class:list={['guide', { on: current === 'what-is-a-handle' }]}>Handle ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-memory/')} class:list={['guide', { on: current === 'what-is-memory' }]}>Memory ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-dll/')} class:list={['guide', { on: current === 'what-is-a-dll' }]}>DLL ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-window/')} class:list={['guide', { on: current === 'what-is-a-window' }]}>Window / HWND ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-registry/')} class:list={['guide', { on: current === 'what-is-registry' }]}>Registry ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-service/')} class:list={['guide', { on: current === 'what-is-a-service' }]}>Service ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-token/')} class:list={['guide', { on: current === 'what-is-a-token' }]}>Token / Privilege ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-socket/')} class:list={['guide', { on: current === 'what-is-a-socket' }]}>Socket ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-file/')} class:list={['guide', { on: current === 'what-is-a-file' }]}>File / Path ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-unicode/')} class:list={['guide', { on: current === 'what-is-unicode' }]}>Unicode / W vs A ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-an-error-code/')} class:list={['guide', { on: current === 'what-is-an-error-code' }]}>Error Code ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-pointer/')} class:list={['guide', { on: current === 'what-is-a-pointer' }]}>Pointer / Buffer ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-stack/')} class:list={['guide', { on: current === 'what-is-stack' }]}>Stack ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-heap/')} class:list={['guide', { on: current === 'what-is-heap' }]}>Heap ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-callback/')} class:list={['guide', { on: current === 'what-is-a-callback' }]}>Callback ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-message-queue/')} class:list={['guide', { on: current === 'what-is-a-message-queue' }]}>Message Queue ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-mutex/')} class:list={['guide', { on: current === 'what-is-a-mutex' }]}>Mutex / Sync ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-a-driver/')} class:list={['guide', { on: current === 'what-is-a-driver' }]}>Driver / Kernel ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-pe-file/')} class:list={['guide', { on: current === 'what-is-pe-file' }]}>PE File (EXE/DLL) ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/what-is-an-address/')} class:list={['guide', { on: current === 'what-is-an-address' }]}>Address / ASLR ဆိုတာ ဘာလဲ</a>
-          <a href={url('/guides/glossary/')} class:list={['guide', { on: current === 'glossary' }]}>စကားလုံးရှင်းပြချက်</a>
-          <a href={url('/guides/process-access/')} class:list={['guide', { on: current === 'process-access' }]}>Process Access အသေးစိတ်</a>
+          <a href={url('/guides/what-is-a-process/')} class:list={['guide', { on: current === 'what-is-a-process' }]}>What is a Process</a>
+          <a href={url('/guides/what-is-a-thread/')} class:list={['guide', { on: current === 'what-is-a-thread' }]}>What is a Thread</a>
+          <a href={url('/guides/what-is-a-handle/')} class:list={['guide', { on: current === 'what-is-a-handle' }]}>What is a Handle</a>
+          <a href={url('/guides/what-is-memory/')} class:list={['guide', { on: current === 'what-is-memory' }]}>What is Memory</a>
+          <a href={url('/guides/what-is-a-dll/')} class:list={['guide', { on: current === 'what-is-a-dll' }]}>What is a DLL</a>
+          <a href={url('/guides/what-is-a-window/')} class:list={['guide', { on: current === 'what-is-a-window' }]}>What is a Window / HWND</a>
+          <a href={url('/guides/what-is-registry/')} class:list={['guide', { on: current === 'what-is-registry' }]}>What is Registry</a>
+          <a href={url('/guides/what-is-a-service/')} class:list={['guide', { on: current === 'what-is-a-service' }]}>What is a Service</a>
+          <a href={url('/guides/what-is-a-token/')} class:list={['guide', { on: current === 'what-is-a-token' }]}>What is a Token / Privilege</a>
+          <a href={url('/guides/what-is-a-socket/')} class:list={['guide', { on: current === 'what-is-a-socket' }]}>What is a Socket</a>
+          <a href={url('/guides/what-is-a-file/')} class:list={['guide', { on: current === 'what-is-a-file' }]}>What is a File / Path</a>
+          <a href={url('/guides/what-is-unicode/')} class:list={['guide', { on: current === 'what-is-unicode' }]}>What is Unicode / W vs A</a>
+          <a href={url('/guides/what-is-an-error-code/')} class:list={['guide', { on: current === 'what-is-an-error-code' }]}>What is Error Code</a>
+          <a href={url('/guides/what-is-a-pointer/')} class:list={['guide', { on: current === 'what-is-a-pointer' }]}>What is Pointer / Buffer</a>
+          <a href={url('/guides/what-is-stack/')} class:list={['guide', { on: current === 'what-is-stack' }]}>What is Stack</a>
+          <a href={url('/guides/what-is-heap/')} class:list={['guide', { on: current === 'what-is-heap' }]}>What is Heap</a>
+          <a href={url('/guides/what-is-a-callback/')} class:list={['guide', { on: current === 'what-is-a-callback' }]}>What is a Callback</a>
+          <a href={url('/guides/what-is-a-message-queue/')} class:list={['guide', { on: current === 'what-is-a-message-queue' }]}>What is Message Queue</a>
+          <a href={url('/guides/what-is-a-mutex/')} class:list={['guide', { on: current === 'what-is-a-mutex' }]}>What is Mutex / Sync</a>
+          <a href={url('/guides/what-is-a-driver/')} class:list={['guide', { on: current === 'what-is-a-driver' }]}>What is a Driver / Kernel</a>
+          <a href={url('/guides/what-is-pe-file/')} class:list={['guide', { on: current === 'what-is-pe-file' }]}>What is PE File (EXE/DLL)</a>
+          <a href={url('/guides/what-is-an-address/')} class:list={['guide', { on: current === 'what-is-an-address' }]}>What is Address / ASLR</a>
+          <a href={url('/guides/glossary/')} class:list={['guide', { on: current === 'glossary' }]}>Glossary</a>
+          <a href={url('/guides/process-access/')} class:list={['guide', { on: current === 'process-access' }]}>Process Access</a>
           <a href={url('/guides/malicious-techniques/')} class:list={['guide', { on: current === 'malicious-techniques' }]}>Malicious Techniques</a>
-          <a href={url('/guides/aes-encryption/')} class:list={['guide', { on: current === 'aes-encryption' }]}>AES Encrypt လုပ်နည်း</a>
-          <a href={url('/api-list/')} class:list={['guide', { on: current === 'api-list' }]}>API အကုန်စာရင်း</a>
+          <a href={url('/guides/aes-encryption/')} class:list={['guide', { on: current === 'aes-encryption' }]}>AES Encryption</a>
+          <a href={url('/api-list/')} class:list={['guide', { on: current === 'api-list' }]}>API List</a>
         </details>
       </aside>
       <main id="main" data-pagefind-body>
@@ -135,9 +135,9 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
       <aside class="rail">
         <slot name="rail" />
         <div class="box">
-          <h4>အခြေအနေ</h4>
+          <h4>Status</h4>
           Catalog: {catalog.length} API<br />
-          ရေးပြီးသား: {written.size}<br />
+          Written: {written.size}<br />
           Guide: 3<br />
           Theme: gwapi original
         </div>
@@ -160,8 +160,8 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         box.innerHTML = items.length
           ? items.map((it, i) =>
               `<a href="${it.href}" class="${i === sel ? 'sel' : ''}"><span class="rname">${it.name}</span> ` +
-              `<span class="rmeta">${it.dll} · ${it.category}${it.written ? '' : ' · မရေးရသေး'}</span></a>`).join('')
-          : '<div class="none">မတွေ့ဘူး — API နာမည်၊ DLL၊ မြန်မာစကားလုံးနဲ့ ရှာကြည့်</div>';
+              `<span class="rmeta">${it.dll} · ${it.category}${it.written ? '' : ' · Not written yet'}</span></a>`).join('')
+          : '<div class="none">No results — try an API name, DLL, or Burmese word</div>';
         box.classList.add('open');
       }
       input.addEventListener('input', async () => {
@@ -216,10 +216,10 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
       document.querySelectorAll('pre').forEach((pre) => {
         const b = document.createElement('button');
         b.className = 'copybtn'; b.type = 'button'; b.textContent = 'Copy';
-        b.setAttribute('aria-label', 'code ကူးရန်');
+        b.setAttribute('aria-label', 'Copy code');
         b.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(pre.innerText); b.textContent = 'ကူးပြီ'; }
-          catch { b.textContent = 'မရဘူး'; }
+          try { await navigator.clipboard.writeText(pre.innerText); b.textContent = 'Copied'; }
+          catch { b.textContent = 'Failed'; }
           setTimeout(() => (b.textContent = 'Copy'), 1500);
         });
         pre.appendChild(b);

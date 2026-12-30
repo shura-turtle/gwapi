@@ -27,7 +27,7 @@ NTSTATUS NtQuerySystemTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SystemTime | PLARGE_INTEGER | လက်ရှိ UTC အချိန် (1601-01-01 ကနေ 100-ns unit) ပြန်ရေးပေးတယ် (OUT) |
 
@@ -37,7 +37,7 @@ NTSTATUS NtQuerySystemTime(
 
 ### တန်ဖိုး ပုံစံ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SystemTime.QuadPart` | `100-ns unit` | 1601 ကနေ ရေတွက်တာ — FILETIME နဲ့ တူတယ် |
 | `Unix time ပြောင်း` | `QuadPart/10000000 - 11644473600` | 1970 ကနေ second |
@@ -51,7 +51,7 @@ NTSTATUS NtQuerySystemTime(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ဖတ်ပြီးပြီ — လက်တွေ့မှာ အမြဲ အောင်မြင်တယ် |
 

@@ -8,7 +8,7 @@ slug_ref: "ntcreateuserprocess"
 
 ## ProcessFlags / ThreadFlags အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_CREATE_FLAGS_BREAKAWAY` | `0x00000001` | Job ကနေ လွတ်ထွက် |
 | `PROCESS_CREATE_FLAGS_NO_DEBUG_INHERIT` | `0x00000002` | Debug မဆက်ခံနဲ့ |

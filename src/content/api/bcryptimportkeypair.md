@@ -34,7 +34,7 @@ NTSTATUS BCryptImportKeyPair(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hAlgorithm | BCRYPT_ALG_HANDLE | Blob ရဲ့ algorithm နဲ့ ကိုက်တဲ့ algorithm handle |
 | hImportKey | BCRYPT_KEY_HANDLE | Blob ကို wrap လုပ်ထားတဲ့ key — ပုံမှန် `NULL` |
@@ -58,23 +58,23 @@ NTSTATUS BCryptImportKeyPair(
 
 ## Values
 
-**[pszBlobType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptimportkeypair/values/)**
+**[pszBlobType Values →](/gwapi/api/bcryptimportkeypair/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hAlgorithm`** — algorithm ရဲ့ လက်မှတ်နံပါတ်။
-- **`phKey`** — import လုပ်ပြီးသား key ရဲ့ လက်မှတ်နံပါတ် (OUT)။ BCryptDestroyKey နဲ့ ပိတ်ရတယ်။
+- **`hAlgorithm`** — algorithm ရဲ့ handle။
+- **`phKey`** — import လုပ်ပြီးသား key ရဲ့ handle (OUT)။ BCryptDestroyKey နဲ့ ပိတ်ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ လက်မှတ်နံပါတ် — BCryptOpenAlgorithmProvider ကရတာ |
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
+| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ handle — BCryptOpenAlgorithmProvider ကရတာ |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ်။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ (unsigned char*) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
@@ -86,7 +86,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Key handle ရပြီ၊ တန်းသုံးလို့ရတယ် |
 | 0xC000000D STATUS_INVALID_PARAMETER | Blob type/algorithm မကိုက်တာ၊ blob ပျက်နေတာ |

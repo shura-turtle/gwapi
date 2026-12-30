@@ -30,7 +30,7 @@ BOOL StartServiceCtrlDispatcherW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpServiceStartTable | const SERVICE_TABLE_ENTRYW* | Service နာမည်နဲ့ သူ့ ServiceMain function တွဲထားတဲ့ table — အဆုံးမှာ `{NULL, NULL}` ပါရတယ် |
 
@@ -42,7 +42,7 @@ ServiceMain ရဲ့ ပုံစံက `VOID WINAPI ServiceMain(DWORD argc, LP
 
 ### SERVICE_TABLE_ENTRY တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `lpServiceName = NULL` | `NULL` | စာရင်း အဆုံး မှတ်သား |
 | `lpServiceProc` | `—` | ServiceMain function pointer |

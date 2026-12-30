@@ -29,7 +29,7 @@ BOOL FreeEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpszEnvironmentBlock | LPWCH | GetEnvironmentStringsW က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 

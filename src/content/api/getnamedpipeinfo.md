@@ -32,7 +32,7 @@ BOOL GetNamedPipeInfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hNamedPipe | HANDLE | Pipe handle |
 | lpFlags | LPDWORD | PIPE_* flag တွေ (အောက်ဇယား) |
@@ -42,14 +42,14 @@ BOOL GetNamedPipeInfo(
 
 ## Values
 
-**[Pipe flag တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getnamedpipeinfo/values/)**
+**[Pipe flag Values →](/gwapi/api/getnamedpipeinfo/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | **Pipe** | Program နှစ်ခုကြား data စီးသွားတဲ့ လမ်းကြောင်း။ တစ်ဖက်က WriteFile၊ တစ်ဖက်က ReadFile |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — အဖြေ ရေးပေးဖို့။ မလိုရင် `NULL` |
 
 ## Return value

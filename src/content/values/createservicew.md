@@ -8,7 +8,7 @@ slug_ref: "createservicew"
 
 ## dwDesiredAccess — SERVICE_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_QUERY_CONFIG` | `0x0001` | Service config မေးခွင့် |
 | `SERVICE_CHANGE_CONFIG` | `0x0002` | Config ပြင်ခွင့် |
@@ -27,7 +27,7 @@ slug_ref: "createservicew"
 
 ## dwServiceType — SERVICE_* အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_KERNEL_DRIVER` | `0x00000001` | Kernel driver |
 | `SERVICE_FILE_SYSTEM_DRIVER` | `0x00000002` | File system driver |
@@ -44,7 +44,7 @@ slug_ref: "createservicew"
 
 ## dwStartType — စတင်ပုံ အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_BOOT_START` | `0x0 (0)` | Boot loader က စတယ် (driver ပဲ) |
 | `SERVICE_SYSTEM_START` | `0x1 (1)` | Kernel စတင်ချိန်မှာ စတယ် (driver ပဲ) |
@@ -56,7 +56,7 @@ Delayed auto-start က start type မဟုတ်ဘူး — ChangeServiceConf
 
 ## dwErrorControl — စမရရင် ဘာလုပ်မလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_ERROR_IGNORE` | `0x0 (0)` | မစရလည်း လျစ်လျူရှု၊ ဆက်သွား |
 | `SERVICE_ERROR_NORMAL` | `0x1 (1)` | မစရရင် မှတ်တမ်းတင်၊ ဆက်သွား (ပုံမှန်) |

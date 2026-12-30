@@ -29,7 +29,7 @@ SOCKET socket(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | af | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
 | type | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
@@ -37,7 +37,7 @@ SOCKET socket(
 
 ## Values
 
-**[af (AF_*), type (SOCK_*), protocol (IPPROTO_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/socket/values/)**
+**[af (AF_*), type (SOCK_*), protocol (IPPROTO_*) Values →](/gwapi/api/socket/values/)**
 
 ## Terms
 

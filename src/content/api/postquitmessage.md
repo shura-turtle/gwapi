@@ -26,7 +26,7 @@ void PostQuitMessage(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | nExitCode | int | Program ရဲ့ exit code။ ပုံမှန် 0။ GetMessageW loop အပြီး `msg.wParam` မှာ ပြန်ရတယ် |
 
@@ -36,7 +36,7 @@ void PostQuitMessage(
 
 ### nExitCode
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | ပုံမှန် ထွက်တယ် (WM_QUIT ရဲ့ wParam ဖြစ်သွားတယ်) |
 

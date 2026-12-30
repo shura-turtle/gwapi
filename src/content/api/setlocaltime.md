@@ -28,13 +28,13 @@ BOOL SetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemTime | const SYSTEMTIME* | သတ်မှတ်မယ့် local အချိန် |
 
 ## Values
 
-**[SYSTEMTIME field များ, FILETIME တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setlocaltime/values/)**
+**[SYSTEMTIME field များ, FILETIME Values →](/gwapi/api/setlocaltime/values/)**
 
 ## Terms
 

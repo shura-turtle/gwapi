@@ -22,7 +22,7 @@ typedef struct _MODULEINFO {
 
 ## hProcess မှာ လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် မေးခွင့် (ဒါမှမဟုတ် အောက်က limited) |
 | `PROCESS_QUERY_LIMITED_INFORMATION` | `0x1000` | အချက်အလက် အချို့ပဲ မေးခွင့် — ဒီ API အတွက် ဒါလည်း ရတယ် |

@@ -28,7 +28,7 @@ int WSAStartup(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | wVersionRequired | WORD | လိုချင်တဲ့ Winsock version။ ပုံမှန် `MAKEWORD(2,2)` |
 | lpWSAData | LPWSADATA | Version အချက်အလက် ပြန်ထည့်ပေးမယ့် struct။ ပုံမှန် ကြည့်စရာ မလိုဘူး |
@@ -39,7 +39,7 @@ int WSAStartup(
 
 ### wVersionRequested — Winsock version
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAKEWORD(2,2)` | `0x0202` | Winsock 2.2 — အသုံးအများဆုံး |
 | `MAKEWORD(2,0)` | `0x0200` | Winsock 2.0 |

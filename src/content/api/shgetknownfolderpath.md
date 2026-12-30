@@ -35,7 +35,7 @@ HRESULT SHGetKnownFolderPath(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | rfid | REFKNOWNFOLDERID | ဘယ် folder လဲ — `FOLDERID_Desktop`၊ `FOLDERID_Documents`၊ `FOLDERID_Downloads`၊ `FOLDERID_RoamingAppData` (AppData\\Roaming)၊ `FOLDERID_LocalAppData` (AppData\\Local)၊ `FOLDERID_ProgramFiles` စသဖြင့် |
 | dwFlags | DWORD | ပုံမှန် `0`။ `KF_FLAG_CREATE` (0x00008000) ဆိုရင် folder မရှိသေးရင် ဆောက်ပေးတယ် |
@@ -44,7 +44,7 @@ HRESULT SHGetKnownFolderPath(
 
 ## Values
 
-**[dwFlags, rfid (FOLDERID_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shgetknownfolderpath/values/)**
+**[dwFlags, rfid (FOLDERID_*) Values →](/gwapi/api/shgetknownfolderpath/values/)**
 
 ## Terms
 
@@ -56,7 +56,7 @@ HRESULT SHGetKnownFolderPath(
 | `PWSTR*` | Unicode စာသားရဲ့ လိပ်စာကို လက်ခံမယ့် နေရာ။ API က စာသားကို သူ့ဘာသာ ဆောက်ပြီး လိပ်စာ ပေးတယ် |
 | `HRESULT` | COM ပုံစံ အဖြေကုဒ်။ `S_OK` (0) ဆိုရင် အောင်မြင် |
 | `DWORD` | 32-bit အပေါင်းကိန်း |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle |
 
 ## Return value
 

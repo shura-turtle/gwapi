@@ -34,21 +34,21 @@ BOOL CheckTokenMembership(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ လက်မှတ်နံပါတ် (handle)။ impersonation token ဖြစ်ရမယ်၊ `TOKEN_QUERY` access လိုတယ်။ `NULL` ဆိုရင် လက်ရှိ thread/process token |
+| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ handle။ impersonation token ဖြစ်ရမယ်၊ `TOKEN_QUERY` access လိုတယ်။ `NULL` ဆိုရင် လက်ရှိ thread/process token |
 | SidToCheck | PSID | စစ်ချင်တဲ့ group ရဲ့ SID လိပ်စာ။ CreateWellKnownSid နဲ့ ဆောက်လို့ရတယ် |
 | IsMember | PBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = group ဝင်ပြီး ဖွင့်ထားတယ် |
 
 ## Values
 
-**[အသုံးများတဲ့ Well-known SID များ, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/checktokenmembership/values/)**
+**[အသုံးများတဲ့ Well-known SID များ, Token handle မှာ လိုတဲ့ access Values →](/gwapi/api/checktokenmembership/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ `NULL` ပေးရင် လက်ရှိ thread ရဲ့ token ကို သုံးတယ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ `NULL` ပေးရင် လက်ရှိ thread ရဲ့ token ကို သုံးတယ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PSID` | SID ရဲ့ လိပ်စာ။ SID ဆိုတာ user/group တစ်ခုချင်းစီရဲ့ မပြောင်းလဲတဲ့ နံပါတ် |
 | `PBOOL` | BOOL variable ရဲ့ လိပ်စာ။ API က အဖြေကို ဒီနေရာမှာ ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ Return value အနေနဲ့ `TRUE` = စစ်ဆေးမှု အောင်မြင် (အဖြေက IsMember ထဲမှာ) |

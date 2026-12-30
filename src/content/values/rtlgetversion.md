@@ -8,7 +8,7 @@ slug_ref: "rtlgetversion"
 
 ## RTL_OSVERSIONINFOW field များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `dwOSVersionInfoSize` | `ULONG` | Struct အရွယ် — ကြိုဖြည့်ရတယ် |
 | `dwMajorVersion` | `ULONG` | 10 = Windows 10/11, 6 = Vista/7/8 |
@@ -19,7 +19,7 @@ slug_ref: "rtlgetversion"
 
 ## Version နံပါတ် အဓိပ္ပာယ်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `10.0` | `—` | Windows 10 / 11 (build နဲ့ ခွဲရတယ်) |
 | `6.3` | `—` | Windows 8.1 |

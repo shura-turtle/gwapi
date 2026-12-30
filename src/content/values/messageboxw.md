@@ -8,7 +8,7 @@ slug_ref: "messageboxw"
 
 ## uType (အပိုင်း ၁) — ခလုတ် အမျိုးအစား (တစ်ခုပဲ ရွေး)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MB_OK` | `0x00000000` | OK ခလုတ် တစ်ခု |
 | `MB_OKCANCEL` | `0x00000001` | OK + Cancel |
@@ -20,7 +20,7 @@ slug_ref: "messageboxw"
 
 ## uType (အပိုင်း ၂) — Icon (တစ်ခုပဲ ရွေး)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MB_ICONHAND / MB_ICONERROR / MB_ICONSTOP` | `0x00000010` | အနီရောင် ရပ်/အမှား icon |
 | `MB_ICONQUESTION` | `0x00000020` | မေးခွန်းအမှတ် icon |
@@ -30,7 +30,7 @@ slug_ref: "messageboxw"
 
 ## uType (အပိုင်း ၃) — ပုံမှန် ရွေးထားတဲ့ ခလုတ်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MB_DEFBUTTON1` | `0x00000000` | ပထမ ခလုတ် (ပုံမှန်) |
 | `MB_DEFBUTTON2` | `0x00000100` | ဒုတိယ ခလုတ် |
@@ -39,7 +39,7 @@ slug_ref: "messageboxw"
 
 ## uType (အပိုင်း ၄) — Modality နဲ့ တခြား flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MB_APPLMODAL` | `0x00000000` | ဒီ program ရဲ့ window တွေပဲ ပိတ်ထား (ပုံမှန်) |
 | `MB_SYSTEMMODAL` | `0x00001000` | Window အကုန် အပေါ်မှာ နေတယ် |
@@ -58,7 +58,7 @@ slug_ref: "messageboxw"
 
 ## Return value — နှိပ်လိုက်တဲ့ ခလုတ် ID_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IDOK` | `0x1 (1)` | OK နှိပ်တယ် |
 | `IDCANCEL` | `0x2 (2)` | Cancel နှိပ်တယ် / Esc / X ပိတ်တယ် |

@@ -30,7 +30,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | DestinationString | PUNICODE_STRING | အဖြေ UNICODE_STRING (OUT) |
 | SourceString | PCUNICODE_STRING | ပြောင်းမယ့် မူရင်း |
@@ -42,7 +42,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 
 ### AllocateDestinationString
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TRUE` | `1` | Buffer ခွဲပေးတယ် — လွှတ်ဖို့ မမေ့နဲ့ |
 | `FALSE` | `0` | ကိုယ့် buffer — MaximumLength ကြိုဖြည့်ထား |
@@ -58,7 +58,7 @@ NTSTATUS RtlUpcaseUnicodeString(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ပြောင်းပြီးပြီ |
 | 0x80000005 STATUS_BUFFER_OVERFLOW | Destination buffer မဆန့်ဘူး |

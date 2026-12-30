@@ -8,7 +8,7 @@ slug_ref: "loadiconw"
 
 ## lpIconName — IDI_* ကြိုသတ်မှတ်ထားတဲ့ icon များ (MAKEINTRESOURCE)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IDI_APPLICATION` | `32512` | ပုံမှန် program icon |
 | `IDI_HAND / IDI_ERROR` | `32513` | အမှား icon |

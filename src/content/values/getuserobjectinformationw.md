@@ -19,7 +19,7 @@ slug_ref: "getuserobjectinformationw"
 
 ## USEROBJECTFLAGS.dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | (flag မပါ) | `0x0000` | ပုံမှန် |
 | `WSF_VISIBLE` | `0x0001` | Window station က မြင်ရတယ် (visible) — interactive window station မှာ ပါတယ် |

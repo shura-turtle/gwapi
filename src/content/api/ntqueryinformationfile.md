@@ -32,9 +32,9 @@ NTSTATUS NtQueryInformationFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ လက်မှတ်နံပါတ် |
+| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ handle |
 | IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် — Information က တကယ် ရေးလိုက်တဲ့ (ဒါမှမဟုတ် လိုတဲ့) byte အရေအတွက် |
 | FileInformation | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ပုံစံကွာတယ် |
 | Length | ULONG | Buffer အရွယ်အစား (byte) |
@@ -42,13 +42,13 @@ NTSTATUS NtQueryInformationFile(
 
 ## Values
 
-**[FileInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationfile/values/)**
+**[FileInformationClass Values →](/gwapi/api/ntqueryinformationfile/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေ (Status) နဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် (Information) ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
@@ -57,7 +57,7 @@ NTSTATUS NtQueryInformationFile(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အဖြေ buffer ထဲ ရောက်ပြီ |
 | 0x80000005 STATUS_BUFFER_OVERFLOW | Buffer မလောက်ဘူး — တစ်စိတ်တစ်ပိုင်း ပါလာတတ်တယ်၊ ကြီးပြီး ပြန်ခေါ် |

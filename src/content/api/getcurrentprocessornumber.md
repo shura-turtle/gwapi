@@ -29,7 +29,7 @@ Parameter မရှိဘူး။
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | — | ဘာမှ ပေးစရာမလိုဘူး |
 

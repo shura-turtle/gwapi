@@ -37,7 +37,7 @@ BOOL CallNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpNamedPipeName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` (တခြား စက်ဆိုရင် `\\စက်နာမည်\pipe\နာမည်`) |
 | lpInBuffer | LPVOID | Server ဆီ ပို့မယ့် data (မေးခွန်း) |
@@ -50,7 +50,7 @@ BOOL CallNamedPipeW(
 
 ## Values
 
-**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/callnamedpipew/values/)**
+**[dwOpenMode, dwPipeMode, nMaxInstances Values →](/gwapi/api/callnamedpipew/values/)**
 
 ## Terms
 

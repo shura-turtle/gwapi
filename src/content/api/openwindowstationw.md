@@ -6,7 +6,7 @@ category: ui-user32
 status: documented
 min_windows: Windows 2000+
 summary: >-
-  ရှိပြီးသား window station တစ်ခုကို နာမည်နဲ့ ဖွင့်ပြီး လက်မှတ်နံပါတ်
+  ရှိပြီးသား window station တစ်ခုကို နာမည်နဲ့ ဖွင့်ပြီး handle
   (handle) ယူတာ။ အသုံးအများဆုံးက “WinSta0” — logon လုပ်ထားတဲ့ user ရဲ့
   interactive window station, မြင်ရတဲ့ desktop က အဲဒီထဲမှာ ရှိတယ်။
 why_use: >-
@@ -35,30 +35,30 @@ HWINSTA OpenWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpszWinSta | LPCWSTR | ဖွင့်ချင်တဲ့ window station နာမည် (ဥပမာ `L"WinSta0"`)။ Case မခွဲဘူး |
-| fInherit | BOOL | Child process ကို ဒီ လက်မှတ်နံပါတ် ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| fInherit | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
 
 ## Values
 
-**[dwDesiredAccess (WINSTA_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openwindowstationw/values/)**
+**[dwDesiredAccess (WINSTA_*) Values →](/gwapi/api/openwindowstationw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **Return `HWINSTA`** — window station ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: window station handle။ သုံးပြီးရင် `CloseWindowStation` နဲ့ ပိတ်ရတယ် — `CloseHandle` မဟုတ်ဘူး။
+- **Return `HWINSTA`** — window station ရဲ့ handle။ အမျိုးအစား: window station handle။ သုံးပြီးရင် `CloseWindowStation` နဲ့ ပိတ်ရတယ် — `CloseHandle` မဟုတ်ဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — desktop လက်မှတ်ကို window station နေရာမှာ ပေးရင် error ကျတယ်။
 - လိုတဲ့အခွင့်: `dwDesiredAccess` မှာ တောင်းထားတဲ့ WINSTA_* rights တွေပဲ ရတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HWINSTA` | Window station လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HWINSTA` | Window station handle ရဲ့ type နာမည် |
 | `ACCESS_MASK` | Access rights စုထားတဲ့ 32-bit နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = မှန်၊ `FALSE` = မှား |
 | **Window station** | Desktop တွေ + clipboard + global atom တွေ စုထားတဲ့ အခန်း |
@@ -68,7 +68,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် `HWINSTA` လက်မှတ်နံပါတ်။ ကျရင် `NULL` — မရှိရင် `ERROR_FILE_NOT_FOUND` (2), access မရရင် `ERROR_ACCESS_DENIED` (5)။
+အောင်မြင်ရင် `HWINSTA` handle။ ကျရင် `NULL` — မရှိရင် `ERROR_FILE_NOT_FOUND` (2), access မရရင် `ERROR_ACCESS_DENIED` (5)။
 
 ## Example
 

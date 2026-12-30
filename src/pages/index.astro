@@ -15,7 +15,7 @@ const written = new Set((await getCollection('api')).map((e) => e.id));
       <>
         <h2><a href={url(`/category/${cat.slug}/`)}>{cat.title}</a> ({done}/{entries.length})</h2>
         <table>
-          <thead><tr><th>API</th><th>DLL</th><th>အမျိုးအစား</th><th>အခြေအနေ</th></tr></thead>
+          <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>
           <tbody>
             {entries.map((e) => (
               <tr id={e.slug}>
@@ -27,8 +27,8 @@ const written = new Set((await getCollection('api')).map((e) => e.id));
                   ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
                   : e.status}</td>
                 <td class="plain">{written.has(e.slug)
-                  ? <span class="status-done">ရေးပြီးသား</span>
-                  : <span class="status-todo">မရေးရသေး</span>}</td>
+                  ? <span class="status-done">Written</span>
+                  : <span class="status-todo">Not written yet</span>}</td>
               </tr>
             ))}
           </tbody>

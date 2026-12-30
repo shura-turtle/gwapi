@@ -8,7 +8,7 @@ slug_ref: "localalloc"
 
 ## uFlags — LMEM_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `LMEM_FIXED` | `0x0000` | နေရာ မရွှေ့တဲ့ memory |
 | `LMEM_MOVEABLE` | `0x0002` | ရွှေ့လို့ရတဲ့ memory |

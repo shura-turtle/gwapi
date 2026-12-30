@@ -38,9 +38,9 @@ BOOL EnumServicesStatusExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ လက်မှတ်နံပါတ် (handle) (SC_MANAGER_ENUMERATE_SERVICE ပါရမယ်) |
+| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_ENUMERATE_SERVICE ပါရမယ်) |
 | InfoLevel | SC_ENUM_TYPE | ပုံမှန် `SC_ENUM_PROCESS_INFO` — PID ပါ ပါတဲ့ အချက်အလက် |
 | dwServiceType | DWORD | `SERVICE_WIN32` = ပုံမှန် service တွေ၊ `SERVICE_DRIVER` = driver တွေ |
 | dwServiceState | DWORD | `SERVICE_STATE_ALL` = အကုန်၊ `SERVICE_ACTIVE` = run နေတာပဲ၊ `SERVICE_INACTIVE` = ရပ်နေတာပဲ |
@@ -53,21 +53,21 @@ BOOL EnumServicesStatusExW(
 
 ## Values
 
-**[dwCurrentState (SERVICE_*), dwControlsAccepted, dwServiceType (SERVICE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/enumservicesstatusexw/values/)**
+**[dwCurrentState (SERVICE_*), dwControlsAccepted, dwServiceType (SERVICE_*) Values →](/gwapi/api/enumservicesstatusexw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hSCManager`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
+- **`hSCManager`** — service ရဲ့ handle။ ရတဲ့နေရာ: OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ handle။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |

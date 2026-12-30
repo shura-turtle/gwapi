@@ -33,28 +33,28 @@ BOOL SetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hDesktop | HDESK | Thread ကို သတ်မှတ်ပေးမယ့် desktop ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
+| hDesktop | HDESK | Thread ကို သတ်မှတ်ပေးမယ့် desktop ရဲ့ handle။ ရတဲ့နေရာ: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
 
 ## Values
 
-**[hDesktop လက်မှတ်နံပါတ်မှာ ရှိသင့်တဲ့ DESKTOP_* access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setthreaddesktop/values/)**
+**[hDesktop handleမှာ ရှိသင့်တဲ့ DESKTOP_* access rights Values →](/gwapi/api/setthreaddesktop/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hDesktop`** — desktop ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: desktop handle။ ရတဲ့နေရာ: CreateDesktopW / OpenDesktopW / GetThreadDesktop။
+- **`hDesktop`** — desktop ရဲ့ handle။ အမျိုးအစား: desktop handle။ ရတဲ့နေရာ: CreateDesktopW / OpenDesktopW / GetThreadDesktop။
 - **ပိတ်တဲ့နည်း ရတဲ့နေရာပေါ် မူတည်တယ်** — Create/Open က ရတာကို `CloseDesktop` နဲ့ ပိတ်ရတယ်, GetThreadDesktop က ရတာကို မပိတ်ရဘူး။ Thread သုံးနေတဲ့ desktop ကို ပိတ်လို့ မရဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — window station လက်မှတ်ကို ဒီနေရာမှာ ပေးရင် error ကျတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HDESK` | Desktop လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HDESK` | Desktop handle ရဲ့ type နာမည် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Thread** | Process ထဲက အလုပ်လုပ်တဲ့ လမ်းကြောင်း တစ်ခု။ Desktop က thread တစ်ခုချင်းစီမှာ သီးခြား ရှိတယ် |
 | **Desktop** | Window တွေ ထားတဲ့ သီးခြား စားပွဲခုံ |

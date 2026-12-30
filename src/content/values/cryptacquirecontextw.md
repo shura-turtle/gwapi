@@ -8,7 +8,7 @@ slug_ref: "cryptacquirecontextw"
 
 ## dwProvType — PROV_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROV_RSA_FULL` | `0x1 (1)` | RSA full provider |
 | `PROV_RSA_SIG` | `0x2 (2)` | RSA signature |
@@ -31,7 +31,7 @@ slug_ref: "cryptacquirecontextw"
 
 ## dwFlags — CRYPT_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CRYPT_VERIFYCONTEXT` | `0xF0000000` | Key မသုံးဘူး၊ hash/encrypt ပဲ (အသုံးအများဆုံး) |
 | `CRYPT_NEWKEYSET` | `0x00000008` | Key container အသစ် လုပ် |

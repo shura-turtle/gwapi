@@ -28,7 +28,7 @@ ULONG NtGetCurrentProcessorNumber(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး |
 
@@ -38,7 +38,7 @@ ULONG NtGetCurrentProcessorNumber(
 
 ### Return တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0..N-1` | `ULONG` | လက်ရှိ CPU core နံပါတ် (group အတွင်း) |
 
@@ -50,7 +50,7 @@ ULONG NtGetCurrentProcessorNumber(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | ULONG | လက်ရှိ core နံပါတ် — error မရှိဘူး |
 

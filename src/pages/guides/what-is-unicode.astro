@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Unicode / W vs A ဆိုတာ ဘာလဲ" current="what-is-unicode">
+<Base title="What is Unicode / W vs A" current="what-is-unicode">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-unicode</div>
-  <h1 class="plain">Unicode / W vs A ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is Unicode / W vs A</h1>
   <p><b>Unicode ဆိုတာ ကမ္ဘာ့စာလုံးအားလုံးကို နံပါတ်ပေးထားတဲ့ စနစ်။</b> မြန်မာစာလည်း ပါတယ်။ Windows API မှာ W (wide/Unicode) နဲ့ A (ANSI) နှစ်မျိုး ရှိတယ် — W ကို သုံးတာ အမှန်ပဲ။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
@@ -13,7 +13,7 @@ import { url } from '../../lib/url';
 
   <h2>အဓိက အချက်တွေ</h2>
   <table>
-    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <thead><tr><th>Item</th><th>Meaning</th></tr></thead>
     <tbody>
       <tr><td>CreateFileW</td><td class="plain">Unicode version — ဒါကို သုံး</td></tr>
       <tr><td>CreateFileA</td><td class="plain">ANSI version — အဟောင်း၊ မသုံးနဲ့</td></tr>

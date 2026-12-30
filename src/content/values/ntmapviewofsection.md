@@ -8,14 +8,14 @@ slug_ref: "ntmapviewofsection"
 
 ## InheritDisposition — child က ဆက်ခံမလား
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ViewShare` | `0x1 (1)` | Child process က ဒီ view ကို ဆက်ခံတယ် |
 | `ViewUnmap` | `0x2 (2)` | Child က မဆက်ခံဘူး |
 
 ## AllocationType — MEM_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MEM_COMMIT` | `0x00001000` | Commit လုပ် |
 | `MEM_RESERVE` | `0x00002000` | Reserve လုပ် |
@@ -24,7 +24,7 @@ slug_ref: "ntmapviewofsection"
 
 ## Win32Protect — PAGE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PAGE_NOACCESS` | `0x01` | ဘာမှ လုပ်ခွင့်မရ |
 | `PAGE_READONLY` | `0x02` | ဖတ်ပဲရတယ် |

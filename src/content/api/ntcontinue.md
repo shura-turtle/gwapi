@@ -29,7 +29,7 @@ NTSTATUS NtContinue(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Context | PCONTEXT | ပြန်တင်မယ့် register အခြေအနေ (CONTEXT struct) |
 | TestAlert | BOOLEAN | TRUE ဆို pending APC/alert အရင် လုပ်ဆောင်ပြီးမှ ဆက်သွား |
@@ -40,7 +40,7 @@ NTSTATUS NtContinue(
 
 ### CONTEXT field အရေးကြီးတာများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ContextFlags` | `ULONG` | ဘယ် register တွေ တင်မလဲ (CONTEXT_FULL စသည်) |
 | `Rip` | `DWORD64` | ဆက်လုပ်မယ့် instruction လိပ်စာ (x64) |
@@ -58,7 +58,7 @@ NTSTATUS NtContinue(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | — | အောင်မြင်ရင် ပြန်မလာဘူး — CONTEXT.Rip ကနေ ဆက်လုပ်တယ် |
 | 0xC0000022 STATUS_ACCESS_DENIED | Context က မမှန်ဘူး / ခွင့်မပြုတဲ့ register ပြောင်းဖို့ ကြိုးစားတယ် |

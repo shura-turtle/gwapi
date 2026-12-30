@@ -31,7 +31,7 @@ Parameter မရှိဘူး။ ခေါ်လိုက်တာနဲ့ �
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | — | ဘာမှ ပေးစရာမလိုဘူး |
 

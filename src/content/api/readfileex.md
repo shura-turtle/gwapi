@@ -32,7 +32,7 @@ BOOL ReadFileEx(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hFile | HANDLE | FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ handle |
 | lpBuffer | LPVOID | Data လက်ခံမယ့် buffer |
@@ -42,13 +42,13 @@ BOOL ReadFileEx(
 
 ## Values
 
-**[Callback ပုံစံ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/readfileex/values/)**
+**[Callback ပုံစံ Values →](/gwapi/api/readfileex/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `OVERLAPPED` | Async (overlapped) I/O တစ်ခု စထားကြောင်း မှတ်တဲ့ struct။ `Offset/OffsetHigh` = ဖိုင်နေရာ၊ `hEvent` = ပြီးရင် အကြောင်းကြားမယ့် event။ I/O မပြီးမချင်း struct နဲ့ buffer ကို မဖျက်/မရွှေ့ရ |
 | **APC / Completion routine** | Thread က alertable wait မှာ ရှိနေတုန်း Windows က ဝင်ခေါ်ပေးတဲ့ callback |
 | **Alertable wait** | SleepEx(TRUE) လို callback လက်ခံဖို့ စောင့်နေတဲ့ အခြေအနေ |

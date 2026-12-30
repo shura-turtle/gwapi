@@ -37,29 +37,29 @@ BOOL WTSQueryUserToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SessionId | ULONG | Token ယူချင်တဲ့ session ရဲ့ နံပါတ်။ ရှာတဲ့နည်း: `WTSGetActiveConsoleSessionId()` (လက်ရှိ console user) ဒါမှမဟုတ် `WTSEnumerateSessionsW` (session အကုန် စာရင်း) |
-| phToken | PHANDLE | Token လက်မှတ်နံပါတ် ပြန်ရေးပေးမယ့် HANDLE variable ရဲ့ လိပ်စာ။ အောင်မြင်ရင် primary token ရတယ် |
+| phToken | PHANDLE | Token handle ပြန်ရေးပေးမယ့် HANDLE variable ရဲ့ လိပ်စာ။ အောင်မြင်ရင် primary token ရတယ် |
 
 ## Values
 
-**[Session အထူးတန်ဖိုးများ, လိုတဲ့ privilege နဲ့ ကျတတ်တဲ့ error များ, ပြန်ရတဲ့ token မှာ ပါတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wtsqueryusertoken/values/)**
+**[Session အထူးတန်ဖိုးများ, လိုတဲ့ privilege နဲ့ ကျတတ်တဲ့ error များ, ပြန်ရတဲ့ token မှာ ပါတဲ့ access Values →](/gwapi/api/wtsqueryusertoken/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`*phToken`** — ပြန်ရတဲ့ token ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: primary token handle။ ရတဲ့နေရာ: ဒီ API ကိုယ်တိုင်။ သုံးပြီးရင် `CloseHandle` နဲ့ ပိတ်ရတယ်။
+- **`*phToken`** — ပြန်ရတဲ့ token ရဲ့ handle။ အမျိုးအစား: primary token handle။ ရတဲ့နေရာ: ဒီ API ကိုယ်တိုင်။ သုံးပြီးရင် `CloseHandle` နဲ့ ပိတ်ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — token လက်မှတ်ကို ဖိုင်/process နေရာမှာ ပေးရင် error ကျတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `ULONG` | 32-bit အပေါင်းကိန်း (DWORD နဲ့ အရွယ် တူတယ်) |
-| `PHANDLE` | HANDLE variable ရဲ့ လိပ်စာ။ API က အဲဒီနေရာမှာ လက်မှတ်နံပါတ် ပြန်ရေးပေးတယ် |
+| `PHANDLE` | HANDLE variable ရဲ့ လိပ်စာ။ API က အဲဒီနေရာမှာ handle ပြန်ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Session** | Logon တစ်ခုစာ သီးခြား အခန်း။ Service တွေက session 0, user တွေက session 1 ကနေ စတယ် |
 | **LocalSystem** | Windows service တွေ run တဲ့ အမြင့်ဆုံး အခွင့်ရှိတဲ့ စက်အကောင့် (SYSTEM) |
@@ -69,7 +69,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် `TRUE`, `*phToken` ထဲမှာ user ရဲ့ primary token လက်မှတ်နံပါတ် ရတယ်။ ကျရင် `FALSE` — LocalSystem မဟုတ်ရင် `ERROR_PRIVILEGE_NOT_HELD` (1314), session မှာ user မရှိရင် `ERROR_NO_TOKEN` (1008)။
+အောင်မြင်ရင် `TRUE`, `*phToken` ထဲမှာ user ရဲ့ primary token handle ရတယ်။ ကျရင် `FALSE` — LocalSystem မဟုတ်ရင် `ERROR_PRIVILEGE_NOT_HELD` (1314), session မှာ user မရှိရင် `ERROR_NO_TOKEN` (1008)။
 
 ## Example
 

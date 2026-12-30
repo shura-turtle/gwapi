@@ -34,9 +34,9 @@ Link လုပ်ရင် `psapi.lib` လိုတယ်။
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ် |
+| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ် |
 | lpImageFileName | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
 | nSize | DWORD | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) |
 
@@ -54,7 +54,7 @@ Drive စာလုံးနဲ့ လဲချင်ရင် `QueryDosDeviceW(L
 
 ### hProcess မှာ လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် အပြည့်အစုံ မေးခွင့်။ ဒီ API အတွက် ဒါလိုတယ် |
 | `PROCESS_QUERY_LIMITED_INFORMATION` | `0x1000` | အချက်အလက် အချို့ပဲ မေးခွင့်။ ဒီ API အတွက် မလုံလောက်ဘူး |
@@ -63,7 +63,7 @@ Drive စာလုံးနဲ့ လဲချင်ရင် `QueryDosDeviceW(L
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295) |
 | `LPWSTR` | Unicode (wide char, တစ်လုံး 2 byte) စာသားရဲ့ လိပ်စာ |
 | **Device path** | Windows အတွင်းပိုင်း (kernel) မြင်တဲ့ လမ်းကြောင်း။ Drive စာလုံး (C:) က user တွေအတွက် အတိုကောက် နာမည်ပဲ — အတွင်းမှာ `\Device\HarddiskVolume3` လို့ ခေါ်တယ် |

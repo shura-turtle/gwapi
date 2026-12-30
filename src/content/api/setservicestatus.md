@@ -30,14 +30,14 @@ BOOL SetServiceStatus(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hServiceStatus | SERVICE_STATUS_HANDLE | RegisterServiceCtrlHandlerExW က ရထားတဲ့ လက်မှတ်နံပါတ် (handle) |
+| hServiceStatus | SERVICE_STATUS_HANDLE | RegisterServiceCtrlHandlerExW က ရထားတဲ့ handle |
 | lpServiceStatus | LPSERVICE_STATUS | အခြေအနေ အချက်အလက် — အောက်က field တွေ ဖြည့်ပေးရတယ် |
 
 `SERVICE_STATUS` ရဲ့ အရေးကြီး field များ:
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | dwServiceType | ပုံမှန် `SERVICE_WIN32_OWN_PROCESS` |
 | dwCurrentState | `SERVICE_START_PENDING`, `SERVICE_RUNNING`, `SERVICE_STOP_PENDING`, `SERVICE_STOPPED` စသည် |
@@ -48,15 +48,15 @@ BOOL SetServiceStatus(
 
 ## Values
 
-**[SERVICE_STATUS.dwCurrentState, dwControlsAccepted, dwServiceType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setservicestatus/values/)**
+**[SERVICE_STATUS.dwCurrentState, dwControlsAccepted, dwServiceType Values →](/gwapi/api/setservicestatus/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hServiceStatus`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenServiceW / OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
+- **`hServiceStatus`** — service ရဲ့ handle။ ရတဲ့နေရာ: OpenServiceW / OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 

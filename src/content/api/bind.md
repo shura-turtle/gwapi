@@ -29,7 +29,7 @@ int bind(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | socket() ကရတဲ့ socket |
 | name | sockaddr* | IP + port ပါတဲ့ address။ IPv4 ဆို `sockaddr_in` ကို cast လုပ်ပေး |
@@ -37,7 +37,7 @@ int bind(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bind/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/bind/values/)**
 
 ## Terms
 

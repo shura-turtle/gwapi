@@ -35,11 +35,11 @@ BOOL DuplicateToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ExistingTokenHandle | HANDLE | ပွားမယ့် မူလ token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_DUPLICATE` access လိုတယ် |
+| ExistingTokenHandle | HANDLE | ပွားမယ့် မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
 | ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | ပွားလာမယ့် token ရဲ့ ယုံကြည်ခွင့် အဆင့် — အောက်က enum table ကြည့် |
-| DuplicateTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ လက်မှတ်နံပါတ် ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
+| DuplicateTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
 
 ## Values
 
@@ -60,7 +60,7 @@ Impersonation ဆိုတာ တခြား user အဖြစ် ခဏ ဟန
 
 ### မူလ token မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားယူခွင့် |
 
@@ -68,7 +68,7 @@ Impersonation ဆိုတာ တခြား user အဖြစ် ခဏ ဟန
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ ရတဲ့နေရာ: OpenProcessToken / OpenThreadToken / LogonUserW။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ ရတဲ့နေရာ: OpenProcessToken / OpenThreadToken / LogonUserW။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PHANDLE` | Handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ။ `HANDLE hNew;` ကြေညာပြီး `&hNew` ပေးရတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Impersonation token** | Thread က ခဏယူဝတ်တဲ့ တခြားသူရဲ့ အထောက်အထား။ Process ရဲ့ ကိုယ်ပိုင် primary token နဲ့ မတူဘူး |

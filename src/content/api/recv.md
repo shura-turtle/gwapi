@@ -30,7 +30,7 @@ int recv(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိတ်ထားတဲ့ socket |
 | buf | char* | လက်ခံမယ့် buffer |
@@ -39,7 +39,7 @@ int recv(
 
 ## Values
 
-**[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/recv/values/)**
+**[flags (MSG_*) Values →](/gwapi/api/recv/values/)**
 
 ## Terms
 

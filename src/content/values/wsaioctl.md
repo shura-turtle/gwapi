@@ -8,7 +8,7 @@ slug_ref: "wsaioctl"
 
 ## dwIoControlCode — SIO_* / FION* code အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FIONREAD` | `0x4004667F` | ဖတ်စရာ byte ဘယ်လောက် ရှိလဲ မေး |
 | `FIONBIO` | `0x8004667E` | Non-blocking mode ဖွင့်/ပိတ် |

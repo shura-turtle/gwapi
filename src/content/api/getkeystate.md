@@ -26,13 +26,13 @@ SHORT GetKeyState(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | nVirtKey | int | Virtual-key code။ ဥပမာ `VK_SHIFT`၊ `VK_CAPITAL` (Caps Lock) |
 
 ## Values
 
-**[vKey (VK_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getkeystate/values/)**
+**[vKey (VK_*) Values →](/gwapi/api/getkeystate/values/)**
 
 ## Terms
 

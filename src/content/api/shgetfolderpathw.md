@@ -36,7 +36,7 @@ HRESULT SHGetFolderPathW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hwnd | HWND | ပိုင်ရှင် window။ ပုံမှန် `NULL` |
 | csidl | int | ဘယ် folder လဲ ဆိုတဲ့ နံပါတ် — `CSIDL_APPDATA` (0x001A)၊ `CSIDL_DESKTOP` (0x0000)၊ `CSIDL_PERSONAL` (Documents, 0x0005)၊ `CSIDL_PROGRAM_FILES` (0x0026) စသဖြင့် |
@@ -46,7 +46,7 @@ HRESULT SHGetFolderPathW(
 
 ## Values
 
-**[nFolder (CSIDL_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shgetfolderpathw/values/)**
+**[nFolder (CSIDL_*) Values →](/gwapi/api/shgetfolderpathw/values/)**
 
 ## Terms
 
@@ -55,8 +55,8 @@ HRESULT SHGetFolderPathW(
 | **CSIDL** | အထူး folder တစ်ခုချင်းစီကို ပေးထားတဲ့ နံပါတ်ကုဒ်။ အခုခေတ်မှာ KNOWNFOLDERID က အစားထိုးနေပြီ |
 | `HRESULT` | COM ပုံစံ အဖြေကုဒ်။ `S_OK` (0) ဆိုရင် အောင်မြင်။ `SUCCEEDED()` / `FAILED()` နဲ့ စစ် |
 | `LPWSTR` | Unicode စာသား ထည့်မယ့် buffer ရဲ့ လိပ်စာ။ API က ဒီနေရာမှာ လမ်းကြောင်း ရေးပေးတယ် |
-| `HWND` | Window ရဲ့ လက်မှတ်နံပါတ် (handle) |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ် |
+| `HWND` | Window ရဲ့ handle |
+| `HANDLE` | Windows ကပေးတဲ့ handle |
 | `DWORD` | 32-bit အပေါင်းကိန်း |
 | **Buffer** | Data ခဏထည့်ထားတဲ့ memory နေရာ |
 

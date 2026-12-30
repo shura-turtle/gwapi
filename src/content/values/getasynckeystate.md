@@ -8,7 +8,7 @@ slug_ref: "getasynckeystate"
 
 ## vKey — VK_* virtual key code အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VK_LBUTTON` | `0x01 (1)` | ဘယ် mouse ခလုတ် |
 | `VK_RBUTTON` | `0x02 (2)` | ညာ mouse ခလုတ် |

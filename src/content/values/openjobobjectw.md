@@ -6,7 +6,7 @@ slug_ref: "openjobobjectw"
 
 ## dwDesiredAccess — JOB_OBJECT_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `JOB_OBJECT_ASSIGN_PROCESS` | `0x0001` | AssignProcessToJobObject နဲ့ job ထဲ process ထည့်ခွင့် |
 | `JOB_OBJECT_SET_ATTRIBUTES` | `0x0002` | SetInformationJobObject နဲ့ job ရဲ့ ကန့်သတ်ချက်/သတ်မှတ်ချက်တွေ ပြင်ခွင့် |
@@ -17,7 +17,7 @@ slug_ref: "openjobobjectw"
 
 ## Standard rights — handle တိုင်းမှာပါတဲ့ အခြေခံ လုပ်ခွင့်များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DELETE` | `0x00010000` | Object ကို ဖျက်ခွင့် |
 | `READ_CONTROL` | `0x00020000` | Security descriptor (ဘယ်သူ ဘာလုပ်ခွင့်ရှိလဲ စာရင်း) ဖတ်ခွင့် |

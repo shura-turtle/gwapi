@@ -32,9 +32,9 @@ NTSTATUS NtCreateEvent(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| EventHandle | PHANDLE | ဆောက်ရတဲ့ event ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| EventHandle | PHANDLE | ဆောက်ရတဲ့ event ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
 | DesiredAccess | ACCESS_MASK | တောင်းတဲ့ အခွင့် — EVENT_ALL_ACCESS ဒါမှမဟုတ် EVENT_MODIFY_STATE \| SYNCHRONIZE |
 | ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute — နာမည်မလိုရင် NULL ပေးလို့ရတယ် |
 | EventType | EVENT_TYPE | Manual-reset လား auto-reset လား — အောက်က တန်ဖိုးများ ကြည့် |
@@ -42,13 +42,13 @@ NTSTATUS NtCreateEvent(
 
 ## Values
 
-**[EventType, DesiredAccess (EVENT_*), ObjectAttributes.Attributes (OBJ_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreateevent/values/)**
+**[EventType, DesiredAccess (EVENT_*), ObjectAttributes.Attributes (OBJ_*) Values →](/gwapi/api/ntcreateevent/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `PHANDLE` | Handle handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
 | `ACCESS_MASK` | ဘာလုပ်ခွင့် တောင်းတယ်ဆိုတဲ့ bit တွေ စုထားတဲ့ ကိန်း။ OR (\\|) နဲ့ ပေါင်းပေးရတယ် |
 | `POBJECT_ATTRIBUTES` | NT API မှာ ပစ္စည်းနာမည်နဲ့ attribute တွေ စုပေးတဲ့ struct ရဲ့ လိပ်စာ။ InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ နာမည်မလိုရင် NULL / ObjectName NULL |
 | `BOOLEAN` | 1-byte ဟုတ်/မဟုတ်။ Win32 BOOL (4-byte) နဲ့ မတူဘူး — TRUE=1, FALSE=0 |
@@ -56,7 +56,7 @@ NTSTATUS NtCreateEvent(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ဆောက်ပြီးပြီ |
 | 0x40000000 STATUS_OBJECT_NAME_EXISTS | နာမည်တူ ရှိပြီးသား (OBJ_OPENIF နဲ့ ဖွင့်လိုက်တာ) — handle က သုံးလို့ရတယ် |

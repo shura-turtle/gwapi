@@ -27,13 +27,13 @@ ATOM RegisterClassExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpwcx | const WNDCLASSEXW * | ပုံစံအချက်အလက်တွေ ထည့်ထားတဲ့ struct။ အရေးကြီးဆုံးက `lpfnWndProc` (message ကိုင်မယ့် function) နဲ့ `lpszClassName` (နာမည်) |
 
 ## Values
 
-**[WNDCLASSEXW.style (CS_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/registerclassexw/values/)**
+**[WNDCLASSEXW.style (CS_*) Values →](/gwapi/api/registerclassexw/values/)**
 
 ## Terms
 

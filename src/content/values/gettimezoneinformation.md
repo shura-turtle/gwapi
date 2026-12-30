@@ -8,7 +8,7 @@ slug_ref: "gettimezoneinformation"
 
 ## Return တန်ဖိုး — TIME_ZONE_ID_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TIME_ZONE_ID_UNKNOWN` | `0x00000000 (0)` | DST မသုံးဘူး / မသိဘူး (မြန်မာ ဒီဟာ) |
 | `TIME_ZONE_ID_STANDARD` | `0x00000001 (1)` | အခု standard အချိန်မှာ ရှိနေတယ် |
@@ -17,7 +17,7 @@ slug_ref: "gettimezoneinformation"
 
 ## TIME_ZONE_INFORMATION field များ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | `Bias` | UTC နဲ့ ကွာတဲ့ မိနစ်။ မြန်မာ UTC+06:30 ဆို Bias = -390 (သတိ: လက္ခဏာ ပြောင်းပြန်) |
 | `StandardName` | ဥပမာ L"Myanmar Standard Time" |

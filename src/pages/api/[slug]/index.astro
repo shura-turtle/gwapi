@@ -34,7 +34,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
 function relatedLabel(name: string): string {
   if (name === 'process-access') return 'Process Access guide';
-  if (name === 'what-is-a-handle') return 'Handle ဆိုတာ ဘာလဲ (guide)';
+  if (name === 'what-is-a-handle') return 'What is a Handle (guide)';
   return name;
 }
 ---
@@ -42,9 +42,9 @@ function relatedLabel(name: string): string {
 <Base title={d.name} current={entry.id} description={d.summary.replace(/<[^>]+>/g, '')}>
   {toc.length > 1 && (
     <div class="box toc" slot="rail">
-      <h4>ဒီ page မှာ</h4>
+      <h4>On this page</h4>
       {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-      <a href="#related">ဆက်စပ် API</a>
+      <a href="#related">Related APIs</a>
     </div>
   )}
   <div class="crumb">
@@ -53,28 +53,28 @@ function relatedLabel(name: string): string {
   <h1>
     {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span>
   </h1>
-  <div class="meta">Header: {d.header} · {d.min_windows} · နောက်ဆုံးပြင်: {d.last_updated}</div>
+  <div class="meta">Header: {d.header} · {d.min_windows} · Updated: {d.last_updated}</div>
 
   <p><span set:html={codeify(d.summary)} /></p>
-  <div class="begin"><b class="t">ဘာလို့သုံးလဲ:</b> <span set:html={codeify(d.why_use)} /></div>
+  <div class="begin"><b class="t">Why:</b> <span set:html={codeify(d.why_use)} /></div>
 
   <Content />
 
   {d.pitfalls.length > 0 && (
     <>
-      <h2>မှတ်ချက် / အမှားများတဲ့နေရာ</h2>
+      <h2>Pitfalls</h2>
       {d.pitfalls.map((p) => <div class="note">{p}</div>)}
     </>
   )}
 
   {d.related.length > 0 && (
     <p id="related">
-      ဆက်စပ်: {d.related.map((r, i) => (
+      Related: {d.related.map((r, i) => (
         <>{i > 0 && ' · '}<a href={relatedHref(r)}>{relatedLabel(r)}</a></>
       ))}
     </p>
   )}
-  <nav class="prevnext" aria-label="အရင်/နောက် API">
+  <nav class="prevnext" aria-label="Previous / next API">
     {prev ? <a href={url(`/api/${prev.slug}/`)}>← {prev.name}</a> : <span></span>}
     {next && <a href={url(`/api/${next.slug}/`)}>{next.name} →</a>}
   </nav>

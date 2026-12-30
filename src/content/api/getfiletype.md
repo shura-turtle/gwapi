@@ -27,7 +27,7 @@ DWORD GetFileType(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hFile | HANDLE | စစ်မယ့် handle (ဖိုင်/pipe/console) |
 
@@ -37,7 +37,7 @@ DWORD GetFileType(
 
 ### FILE_TYPE_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_TYPE_UNKNOWN` | `0x0000 (0)` | မသိဘူး (ဒါမှမဟုတ် error — GetLastError စစ်) |
 | `FILE_TYPE_DISK` | `0x0001 (1)` | Disk ဖိုင် |
@@ -49,7 +49,7 @@ DWORD GetFileType(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 – 4,294,967,295)။ Flag၊ အရွယ်အစား၊ error code တွေမှာ သုံးတယ် |
 | **Redirect** | Output ကို console အစား ဖိုင်/pipe ထဲ လွှဲထားတာ (ဥပမာ `app.exe > out.txt`) |
 

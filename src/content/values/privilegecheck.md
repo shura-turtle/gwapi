@@ -30,7 +30,7 @@ typedef struct _LUID_AND_ATTRIBUTES {
 
 ## Attributes — SE_PRIVILEGE_* တန်ဖိုးအကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SE_PRIVILEGE_ENABLED_BY_DEFAULT` | `0x00000001` | မူလအတိုင်း ဖွင့်ထားတဲ့ privilege |
 | `SE_PRIVILEGE_ENABLED` | `0x00000002` | လက်ရှိ ဖွင့်ထားတယ် — ဒါမှ အလုပ်လုပ်တယ် |
@@ -39,6 +39,6 @@ typedef struct _LUID_AND_ATTRIBUTES {
 
 ## Token handle မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့် |

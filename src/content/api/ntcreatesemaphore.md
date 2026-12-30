@@ -31,9 +31,9 @@ NTSTATUS NtCreateSemaphore(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| SemaphoreHandle | PHANDLE | ဆောက်ရတဲ့ semaphore ရဲ့ လက်မှတ်နံပါတ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| SemaphoreHandle | PHANDLE | ဆောက်ရတဲ့ semaphore ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
 | DesiredAccess | ACCESS_MASK | တောင်းတဲ့ အခွင့် — SEMAPHORE_ALL_ACCESS ဒါမှမဟုတ် SEMAPHORE_MODIFY_STATE \| SYNCHRONIZE |
 | ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
 | InitialCount | LONG | အစ လက်မှတ် အရေအတွက် — wait လုပ်လို့ရတဲ့ အကြိမ်ရေ |
@@ -41,13 +41,13 @@ NTSTATUS NtCreateSemaphore(
 
 ## Values
 
-**[DesiredAccess (SEMAPHORE_*), ObjectAttributes.Attributes (OBJ_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntcreatesemaphore/values/)**
+**[DesiredAccess (SEMAPHORE_*), ObjectAttributes.Attributes (OBJ_*) Values →](/gwapi/api/ntcreatesemaphore/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `PHANDLE` | Handle လက်မှတ်နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
+| `PHANDLE` | Handle handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (pointer)။ API က အဲဒီနေရာမှာ နံပါတ်အသစ် ရေးပေးတယ် (OUT) |
 | `ACCESS_MASK` | ဘာလုပ်ခွင့် တောင်းတယ်ဆိုတဲ့ bit တွေ စုထားတဲ့ ကိန်း။ OR (\\|) နဲ့ ပေါင်းပေးရတယ် |
 | `POBJECT_ATTRIBUTES` | NT API မှာ ပစ္စည်းနာမည်နဲ့ attribute တွေ စုပေးတဲ့ struct ရဲ့ လိပ်စာ။ InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ နာမည်မလိုရင် NULL / ObjectName NULL |
 | `LONG` | 32-bit အပေါင်း/အနှုတ် ကိန်း |
@@ -55,7 +55,7 @@ NTSTATUS NtCreateSemaphore(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ဆောက်ပြီးပြီ |
 | 0xC000000D STATUS_INVALID_PARAMETER | InitialCount > MaximumCount / အနှုတ်ကိန်း |

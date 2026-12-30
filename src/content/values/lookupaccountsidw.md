@@ -8,7 +8,7 @@ slug_ref: "lookupaccountsidw"
 
 ## peUse — SID_NAME_USE အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SidTypeUser` | `0x1 (1)` | User |
 | `SidTypeGroup` | `0x2 (2)` | Group |

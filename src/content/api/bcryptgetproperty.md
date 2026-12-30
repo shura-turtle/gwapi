@@ -32,7 +32,7 @@ NTSTATUS BCryptGetProperty(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hObject | BCRYPT_HANDLE | Algorithm / key / hash handle |
 | pszProperty | LPCWSTR | Property နာမည် (BCryptSetProperty page က ဇယားနဲ့ အတူတူ) |
@@ -43,15 +43,15 @@ NTSTATUS BCryptGetProperty(
 
 ## Values
 
-**[pszProperty, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgetproperty/values/)**
+**[pszProperty, dwFlags Values →](/gwapi/api/bcryptgetproperty/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hObject`** — property ဖတ်မယ့် object ရဲ့ လက်မှတ်နံပါတ်။
+- **`hObject`** — property ဖတ်မယ့် object ရဲ့ handle။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
@@ -70,7 +70,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | တန်ဖိုး ရပြီ |
 | 0xC0000023 STATUS_BUFFER_TOO_SMALL | Buffer သေးနေတယ် — pcbResult မှာ လိုတဲ့အရွယ် ပါတယ် |

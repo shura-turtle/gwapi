@@ -31,33 +31,33 @@ DWORD WaitForSingleObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hHandle | HANDLE | စောင့်မယ့် ပစ္စည်းရဲ့ လက်မှတ်နံပါတ် (handle) — process, thread, event, mutex, semaphore စသဖြင့် |
+| hHandle | HANDLE | စောင့်မယ့် ပစ္စည်းရဲ့ handle — process, thread, event, mutex, semaphore စသဖြင့် |
 | dwMilliseconds | DWORD | အများဆုံး စောင့်မယ့် အချိန် (ms)။ `INFINITE` ဆိုရင် မပြီးမချင်း၊ `0` ဆိုရင် ချက်ချင်းစစ်ပြီး ပြန် |
 
 ## Values
 
-**[Return value, dwMilliseconds တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/waitforsingleobject/values/)**
+**[Return value, dwMilliseconds Values →](/gwapi/api/waitforsingleobject/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hHandle`** — mutex ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateMutexW / OpenMutexW။ လိုတဲ့အခွင့်: SYNCHRONIZE ပါမှ စောင့်လို့ရတယ်။
+- **`hHandle`** — mutex ရဲ့ handle။ ရတဲ့နေရာ: CreateMutexW / OpenMutexW။ လိုတဲ့အခွင့်: SYNCHRONIZE ပါမှ စောင့်လို့ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | `WAIT_OBJECT_0` (0) | Signaled ဖြစ်ပြီ — စောင့်တာ ပြီးပြီ |
 | `WAIT_TIMEOUT` (258) | အချိန်ကုန်သွားတယ်၊ မပြီးသေးဘူး |

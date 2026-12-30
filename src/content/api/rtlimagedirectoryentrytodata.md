@@ -30,7 +30,7 @@ PVOID RtlImageDirectoryEntryToData(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Base | PVOID | PE image base လိပ်စာ |
 | MappedAsImage | BOOLEAN | TRUE = memory ထဲ load ထားတာ၊ FALSE = file buffer |
@@ -39,7 +39,7 @@ PVOID RtlImageDirectoryEntryToData(
 
 ## Values
 
-**[DirectoryEntry တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/rtlimagedirectoryentrytodata/values/)**
+**[DirectoryEntry Values →](/gwapi/api/rtlimagedirectoryentrytodata/values/)**
 
 ## Terms
 
@@ -52,7 +52,7 @@ PVOID RtlImageDirectoryEntryToData(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | PVOID | Directory လိပ်စာ — မရှိရင် NULL |
 

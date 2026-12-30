@@ -30,7 +30,7 @@ BOOL CopyFileW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpExistingFileName | LPCWSTR | မူရင်းဖိုင် လမ်းကြောင်း |
 | lpNewFileName | LPCWSTR | မိတ္တူသွားမယ့် လမ်းကြောင်း |
@@ -42,7 +42,7 @@ BOOL CopyFileW(
 
 ### Parameter တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `bFailIfExists = TRUE` | `0x1` | ရှိပြီးသားဆို ကျ |
 | `bFailIfExists = FALSE` | `0x0` | ရှိပြီးသားကို အစားထိုး |

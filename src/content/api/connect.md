@@ -29,7 +29,7 @@ int connect(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | socket() ကရတဲ့ socket |
 | name | sockaddr* | Server ရဲ့ IP + port |
@@ -37,7 +37,7 @@ int connect(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/connect/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/connect/values/)**
 
 ## Terms
 

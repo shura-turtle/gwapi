@@ -8,7 +8,7 @@ slug_ref: "rtlimagedirectoryentrytodata"
 
 ## DirectoryEntry — IMAGE_DIRECTORY_ENTRY_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IMAGE_DIRECTORY_ENTRY_EXPORT` | `0` | Export table — ထုတ်ပေးတဲ့ function တွေ |
 | `IMAGE_DIRECTORY_ENTRY_IMPORT` | `1` | Import table — သုံးတဲ့ DLL/function တွေ |

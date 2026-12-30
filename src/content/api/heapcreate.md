@@ -28,7 +28,7 @@ HANDLE HeapCreate(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | flOptions | 0 ပုံမှန်။ `HEAP_CREATE_ENABLE_EXECUTE` = execute ရတဲ့ heap၊ `HEAP_NO_SERIALIZE` = lock မသုံး (thread တစ်ခုတည်းအတွက်ပဲ) |
 | dwInitialSize | အစ commit အရွယ်အစား။ 0 ဆိုရင် page တစ်ခု |
@@ -36,13 +36,13 @@ HANDLE HeapCreate(
 
 ## Values
 
-**[dwFlags (HEAP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/heapcreate/values/)**
+**[dwFlags (HEAP_*) Values →](/gwapi/api/heapcreate/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit — buffer အရွယ်တွေ ဒါနဲ့ပေးတယ် |
 

@@ -8,7 +8,7 @@ slug_ref: "ntopenprocess"
 
 ## dwDesiredAccess — PROCESS_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_TERMINATE` | `0x0001` | TerminateProcess နဲ့ ဒီ process ကို အတင်းပိတ်ခွင့် |
 | `PROCESS_CREATE_THREAD` | `0x0002` | ဒီ process ထဲမှာ thread အသစ် ဖန်တီးခွင့် (CreateRemoteThread) |
@@ -28,7 +28,7 @@ slug_ref: "ntopenprocess"
 
 ## Standard rights — handle တိုင်းမှာပါတဲ့ အခြေခံ လုပ်ခွင့်များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DELETE` | `0x00010000` | ဒီ object ကို ဖျက်ခွင့် (process ဆိုရင် terminate လုပ်တာနဲ့ မတူဘူး၊ object ကိုယ်တိုင် ဖျက်တာ) |
 | `READ_CONTROL` | `0x00020000` | Security descriptor (ဘယ်သူ ဘာလုပ်ခွင့်ရှိလဲ စာရင်း) ကို ဖတ်ခွင့် |
@@ -48,7 +48,7 @@ Flag တွေကို `|` (bitwise OR) နဲ့ တွဲတောင်း�
 
 ## OBJECT_ATTRIBUTES.Attributes — Nt* API တွေမှာ သုံးတဲ့ flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `OBJ_INHERIT` | `0x00000002` | Child process က ဒီ handle ကို ဆက်ခံခွင့်ရတယ် |
 | `OBJ_PERMANENT` | `0x00000010` | Handle အကုန်ပိတ်လည်း object မပျက်ဘူး (driver သုံး) |

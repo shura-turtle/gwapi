@@ -8,7 +8,7 @@ slug_ref: "process32nextw"
 
 ## ဆက်စပ် — snapshot flag များ (CreateToolhelp32Snapshot)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TH32CS_SNAPPROCESS` | `0x00000002` | Process စာရင်း |
 | `TH32CS_SNAPMODULE` | `0x00000008` | Module စာရင်း (64-bit) |

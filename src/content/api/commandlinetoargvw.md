@@ -33,7 +33,7 @@ LPWSTR* CommandLineToArgvW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpCmdLine | LPCWSTR | ခွဲမယ့် command line စာသား။ ပုံမှန် `GetCommandLineW()` က ရတာ ပေးတယ် |
 | pNumArgs | int* | Argument အရေအတွက် ပြန်ပေးတယ် (argc နဲ့ အတူတူပဲ) |

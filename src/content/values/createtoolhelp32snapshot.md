@@ -8,7 +8,7 @@ slug_ref: "createtoolhelp32snapshot"
 
 ## dwFlags — TH32CS_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TH32CS_INHERIT` | `0x80000000` | Handle ကို child ဆက်ခံခွင့်ပေး |
 | `TH32CS_SNAPHEAPLIST` | `0x00000001` | Heap စာရင်း |

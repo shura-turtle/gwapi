@@ -17,10 +17,10 @@ const done = entries.filter((e) => written.has(e.slug)).length;
 <Base title={cat.title} current="">
   <div class="crumb"><a href={url('/')}>gwapi</a> / category / {cat.title}</div>
   <h1 class="plain">{cat.title}</h1>
-  <p>{cat.description} · အဓိက DLL: <code>{cat.dll}</code> · ရေးပြီး {done} / {entries.length}</p>
+  <p>{cat.description} · Main DLL: <code>{cat.dll}</code> · Written {done} / {entries.length}</p>
 
   <table>
-    <thead><tr><th>API</th><th>DLL</th><th>အမျိုးအစား</th><th>အခြေအနေ</th></tr></thead>
+    <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>
     <tbody>
       {entries.map((e) => (
         <tr id={e.slug}>
@@ -32,8 +32,8 @@ const done = entries.filter((e) => written.has(e.slug)).length;
             ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
             : e.status}</td>
           <td class="plain">{written.has(e.slug)
-            ? <span class="status-done">ရေးပြီးသား</span>
-            : <span class="status-todo">မရေးရသေး</span>}</td>
+            ? <span class="status-done">Written</span>
+            : <span class="status-todo">Not written yet</span>}</td>
         </tr>
       ))}
     </tbody>

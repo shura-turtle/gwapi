@@ -8,7 +8,7 @@ slug_ref: "heapalloc"
 
 ## dwFlags — HEAP_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HEAP_NO_SERIALIZE` | `0x00000001` | Lock မချဘူး — thread တစ်ခုတည်းကပဲ သုံးမှ၊ မြန်တယ် |
 | `HEAP_GROWABLE` | `0x00000002` | Heap ကြီးလာလို့ရတယ် (HeapCreate) |

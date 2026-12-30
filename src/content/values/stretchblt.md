@@ -8,7 +8,7 @@ slug_ref: "stretchblt"
 
 ## ROP code (dwRop) — ဘယ်လို ပေါင်းဆွဲမလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SRCCOPY` | `0x00CC0020` | Source ကို ဒီအတိုင်း ကူးချ (အသုံးအများဆုံး) |
 | `SRCPAINT` | `0x00EE0086` | Source OR destination |
@@ -30,7 +30,7 @@ slug_ref: "stretchblt"
 
 ## Stretch mode (SetStretchBltMode နဲ့ သတ်မှတ်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `BLACKONWHITE` | `0x1 (1)` | AND ပေါင်း — အမည်းဘက် ဦးစား |
 | `WHITEONBLACK` | `0x2 (2)` | OR ပေါင်း — အဖြူဘက် ဦးစား |

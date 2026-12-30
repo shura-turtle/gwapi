@@ -31,7 +31,7 @@ BOOL ConnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
 | lpOverlapped | LPOVERLAPPED | Async စောင့်ချင်ရင် `OVERLAPPED` struct လိပ်စာ၊ ရပ်စောင့်ချင်ရင် `NULL` |
@@ -39,13 +39,13 @@ BOOL ConnectNamedPipe(
 
 ## Values
 
-**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/connectnamedpipe/values/)**
+**[dwOpenMode, dwPipeMode, nMaxInstances Values →](/gwapi/api/connectnamedpipe/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPOVERLAPPED` | Async I/O အတွက် struct ရဲ့ လိပ်စာ။ “မစောင့်ဘဲ နောက်မှ အကြောင်းကြား” လို့ ပြောတဲ့ နည်း |
 | **Async** | အလုပ် စထားပြီး မပြီးသေးခင် တခြားအလုပ် ဆက်လုပ်တာ |
 | `BOOL` | မှန်/မှား တန်ဖိုး |

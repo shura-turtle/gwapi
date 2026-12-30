@@ -34,9 +34,9 @@ FARPROC GetProcAddress(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hModule | HMODULE | DLL ရဲ့ လက်မှတ်နံပါတ် (handle)။ `LoadLibraryW` ဒါမှမဟုတ် `GetModuleHandleW` က ရတာ |
+| hModule | HMODULE | DLL ရဲ့ handle။ `LoadLibraryW` ဒါမှမဟုတ် `GetModuleHandleW` က ရတာ |
 | lpProcName | LPCSTR | Function နာမည် (ANSI string)။ ဒါမှမဟုတ် ordinal နံပါတ်နဲ့ ရှာချင်ရင် `MAKEINTRESOURCEA(နံပါတ်)` |
 
 Ordinal ဆိုတာ function ကို နာမည်အစား နံပါတ်နဲ့ export လုပ်ထားတာ။ နံပါတ်နဲ့ ရှာရင် `lpProcName` ရဲ့ အပေါ် word က သုညဖြစ်နေရပြီး အောက် word က နံပါတ်ဖြစ်ရတယ် — `MAKEINTRESOURCEA` က အဲဒီပုံစံ လုပ်ပေးတယ်။
@@ -52,18 +52,18 @@ Export က တခြား DLL ဆီ forward လုပ်ထားတာဆိ�
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hModule`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hModule`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | `LPCSTR` | ASCII စာသား (တစ်လုံး 1 byte) ရဲ့ လိပ်စာ။ API က ဖတ်ပဲဖတ်တယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် (handle)။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
+| `HWND` | Window တစ်ခုရဲ့ handle။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
 | `UINT` | 32-bit အပေါင်းကိန်း |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
 | **Pointer** | memory ထဲက နေရာလိပ်စာ။ Data ကိုယ်တိုင်မဟုတ်၊ data ရှိတဲ့နေရာ။ အိမ်လိပ်စာစာရွက်လိုပဲ — စာရွက်က အိမ်မဟုတ်ဘူး |

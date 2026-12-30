@@ -8,7 +8,7 @@ slug_ref: "ntadjustprivilegestoken"
 
 ## LUID_AND_ATTRIBUTES.Attributes — privilege အခြေအနေ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SE_PRIVILEGE_ENABLED_BY_DEFAULT` | `0x00000001` | မူလကတည်းက enable |
 | `SE_PRIVILEGE_ENABLED` | `0x00000002` | Enable လုပ်ထား |
@@ -17,7 +17,7 @@ slug_ref: "ntadjustprivilegestoken"
 
 ## အသုံးများတဲ့ privilege LUID များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SeCreateTokenPrivilege` | `2` | Token ဆောက်ခွင့် |
 | `SeAssignPrimaryTokenPrivilege` | `3` | Primary token ထည့်ခွင့် |

@@ -41,9 +41,9 @@ BOOL CreateRestrictedToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ExistingTokenHandle | HANDLE | မူလ token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_DUPLICATE` access လိုတယ် |
+| ExistingTokenHandle | HANDLE | မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
 | Flags | DWORD | `DISABLE_MAX_PRIVILEGE` စတဲ့ flag တွေ — အောက်က table ကြည့် |
 | DisableSidCount | DWORD | ပိတ်မယ့် group SID အရေအတွက် |
 | SidsToDisable | PSID_AND_ATTRIBUTES | ပိတ်မယ့် group SID စာရင်း (array)။ မရှိရင် `NULL` + count 0 |
@@ -51,17 +51,17 @@ BOOL CreateRestrictedToken(
 | PrivilegesToDelete | PLUID_AND_ATTRIBUTES | ဖြုတ်မယ့် privilege (LUID) စာရင်း။ မရှိရင် `NULL` + count 0 |
 | RestrictedSidCount | DWORD | Restricting SID အရေအတွက် |
 | SidsToRestrict | PSID_AND_ATTRIBUTES | Restricting SID စာရင်း — access ရဖို့ ဒီ SID တွေပါ ခွင့်ပြုခံရမှ ရမယ် |
-| NewTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ လက်မှတ်နံပါတ် ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ |
+| NewTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ |
 
 ## Values
 
-**[Flags, SID_AND_ATTRIBUTES.Attributes, မူလ token မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createrestrictedtoken/values/)**
+**[Flags, SID_AND_ATTRIBUTES.Attributes, မူလ token မှာ လိုတဲ့ access Values →](/gwapi/api/createrestrictedtoken/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PHANDLE` | Handle ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
 | `PSID_AND_ATTRIBUTES` | SID + attribute အတွဲတွေ စီထားတဲ့ array ရဲ့ လိပ်စာ |
 | `PLUID_AND_ATTRIBUTES` | Privilege LUID + attribute အတွဲတွေ စီထားတဲ့ array ရဲ့ လိပ်စာ |

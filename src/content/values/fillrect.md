@@ -8,7 +8,7 @@ slug_ref: "fillrect"
 
 ## System color (GetSysColor / system brush အတွက် +1 တွဲ)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `COLOR_SCROLLBAR` | `0x0 (0)` | Scrollbar |
 | `COLOR_BACKGROUND / COLOR_DESKTOP` | `0x1 (1)` | Desktop နောက်ခံ |

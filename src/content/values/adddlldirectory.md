@@ -8,7 +8,7 @@ slug_ref: "adddlldirectory"
 
 ## DLL ရှာတဲ့နေရာ flag များ (LoadLibraryExW / SetDefaultDllDirectories မှာ သုံး)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR` | `0x00000100` | DLL ရှိတဲ့ folder ထဲမှာ ရှာ (full path ပေးမှ) |
 | `LOAD_LIBRARY_SEARCH_APPLICATION_DIR` | `0x00000200` | Program (.exe) ရှိတဲ့ folder |

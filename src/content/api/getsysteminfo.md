@@ -29,7 +29,7 @@ VOID GetSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemInfo | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
 
@@ -37,7 +37,7 @@ VOID GetSystemInfo(
 
 ## Values
 
-**[wProcessorArchitecture တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsysteminfo/values/)**
+**[wProcessorArchitecture Values →](/gwapi/api/getsysteminfo/values/)**
 
 ## Terms
 

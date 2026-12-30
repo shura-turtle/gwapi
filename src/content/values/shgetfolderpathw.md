@@ -8,7 +8,7 @@ slug_ref: "shgetfolderpathw"
 
 ## nFolder — CSIDL_* အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CSIDL_DESKTOP` | `0x0000` | Desktop |
 | `CSIDL_INTERNET` | `0x0001` | Internet |

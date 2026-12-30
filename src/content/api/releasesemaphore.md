@@ -31,9 +31,9 @@ BOOL ReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hSemaphore | HANDLE | Semaphore ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hSemaphore | HANDLE | Semaphore ရဲ့ handle |
 | lReleaseCount | LONG | Count ဘယ်လောက် တိုးမလဲ။ 0 ထက် များရမယ်၊ ပုံမှန် `1` |
 | lpPreviousCount | LPLONG | မတိုးခင် count အဟောင်းကို ပြန်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
 
@@ -43,7 +43,7 @@ BOOL ReleaseSemaphore(
 
 ### လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EVENT_MODIFY_STATE` | `0x0002` | SetEvent/ResetEvent အတွက် |
 | `MUTEX_MODIFY_STATE` | `0x0001` | ReleaseMutex အတွက် |
@@ -54,15 +54,15 @@ BOOL ReleaseSemaphore(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hSemaphore`** — semaphore ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateSemaphoreW။ လိုတဲ့အခွင့်: SEMAPHORE_MODIFY_STATE ပါမှ Release လုပ်လို့ရတယ်။
+- **`hSemaphore`** — semaphore ရဲ့ handle။ ရတဲ့နေရာ: CreateSemaphoreW။ လိုတဲ့အခွင့်: SEMAPHORE_MODIFY_STATE ပါမှ Release လုပ်လို့ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LONG` | 32-bit ကိန်း |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |

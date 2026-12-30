@@ -31,7 +31,7 @@ BOOL SetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hFile | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
 | FileInformationClass | FILE_INFO_BY_HANDLE_CLASS | ဘာပြင်မလဲ ရွေးတာ (အောက်ဇယား) |
@@ -40,13 +40,13 @@ BOOL SetFileInformationByHandle(
 
 ## Values
 
-**[FILE_INFO_BY_HANDLE_CLASS, လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setfileinformationbyhandle/values/)**
+**[FILE_INFO_BY_HANDLE_CLASS, လိုတဲ့ access Values →](/gwapi/api/setfileinformationbyhandle/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ။ Class အလိုက် struct မတူလို့ ဒီလိုပေးရတာ |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 – 4,294,967,295)။ Flag၊ အရွယ်အစား၊ error code တွေမှာ သုံးတယ် |
 | `BOOL` | `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ် |

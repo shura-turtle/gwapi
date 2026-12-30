@@ -33,9 +33,9 @@ Link လုပ်ရင် `user32.lib` လိုတယ်။
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ်။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
+| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ်။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
 | uiFlags | DWORD | ဘယ်အမျိုးအစား ရေတွက်မလဲ ရွေးတာ။ အောက်က table ကြည့် |
 
 ## Values
@@ -56,7 +56,7 @@ Process တစ်ခုအတွက် GDI/USER object ကန့်သတ်ခ�
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295) |
 | **GDI object** | ပုံဆွဲဖို့ သုံးတဲ့ ပစ္စည်းတွေ — pen (မျဉ်းဆွဲ)၊ brush (အရောင်ဖြည့်)၊ font၊ bitmap (ပုံ) စသည်။ သုံးပြီးရင် DeleteObject နဲ့ ဖျက်ရတယ် |
 | **USER object** | Window စနစ်ရဲ့ ပစ္စည်းတွေ — window၊ menu၊ cursor (mouse မြှား) စသည် |

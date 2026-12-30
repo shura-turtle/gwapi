@@ -8,7 +8,7 @@ slug_ref: "ntsetinformationfile"
 
 ## FileInformationClass — အကုန် (set ရတာကို မှတ်ချက်မှာ ရေးထားတယ်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FileDirectoryInformation` | `1` | folder ထဲက ဖိုင်စာရင်း (အခြေခံ) |
 | `FileFullDirectoryInformation` | `2` | ဖိုင်စာရင်း + EA အရွယ် |

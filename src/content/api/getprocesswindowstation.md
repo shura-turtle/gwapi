@@ -6,7 +6,7 @@ category: ui-user32
 status: documented
 min_windows: Windows 2000+
 summary: >-
-  ခေါ်တဲ့ process လက်ရှိ ချိတ်ထားတဲ့ window station ရဲ့ လက်မှတ်နံပါတ်
+  ခေါ်တဲ့ process လက်ရှိ ချိတ်ထားတဲ့ window station ရဲ့ handle
   (handle) ကို ယူတာ။ User program ဆိုရင် ပုံမှန် WinSta0, service
   ဆိုရင် သီးခြား non-interactive window station ဖြစ်မယ်။
 why_use: >-
@@ -15,8 +15,8 @@ why_use: >-
   GetUserObjectInformationW နဲ့ မေးဖို့ သုံးတယ်။
 related: [SetProcessWindowStation, OpenWindowStationW, CreateWindowStationW, GetUserObjectInformationW]
 pitfalls:
-  - "ပြန်ရတဲ့ လက်မှတ်နံပါတ်ကို CloseWindowStation မလုပ်ရဘူး — Windows က ပိုင်တဲ့ လက်မှတ်နံပါတ်, ကိုယ် ဖွင့်ထားတာ မဟုတ်ဘူး။"
-  - "နာမည် သိချင်ရင် ဒီ လက်မှတ်နံပါတ်ကို GetUserObjectInformationW (UOI_NAME) မှာ ပေးမေးရတယ် — ဒီ API က နာမည် မပေးဘူး။"
+  - "ပြန်ရတဲ့ handleကို CloseWindowStation မလုပ်ရဘူး — Windows က ပိုင်တဲ့ handle, ကိုယ် ဖွင့်ထားတာ မဟုတ်ဘူး။"
+  - "နာမည် သိချင်ရင် ဒီ handleကို GetUserObjectInformationW (UOI_NAME) မှာ ပေးမေးရတယ် — ဒီ API က နာမည် မပေးဘူး။"
 keywords: [get process window station, လက်ရှိ window station, HWINSTA, WinSta0 စစ်]
 last_updated: "2026-12-30"
 ---
@@ -33,29 +33,29 @@ Parameter မရှိဘူး — ခေါ်တဲ့ process ရဲ့ wind
 
 ## Values
 
-**[WINSTA_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getprocesswindowstation/values/)**
+**[WINSTA_* Values →](/gwapi/api/getprocesswindowstation/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **Return `HWINSTA`** — process ရဲ့ window station လက်မှတ်နံပါတ်။ အမျိုးအစား: window station handle။ **မပိတ်ရဘူး** — Windows က ပိုင်တယ်, `CloseWindowStation` ခေါ်စရာ မလိုဘူး။
+- **Return `HWINSTA`** — process ရဲ့ window station handle။ အမျိုးအစား: window station handle။ **မပိတ်ရဘူး** — Windows က ပိုင်တယ်, `CloseWindowStation` ခေါ်စရာ မလိုဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဒါကို desktop နေရာမှာ သုံးလို့ မရဘူး။
 - သုံးလို့ရတဲ့နေရာ: GetUserObjectInformationW, SetProcessWindowStation (မူလ ပြန်ချိတ်ဖို့), EnumDesktopsW စသည်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HWINSTA` | Window station လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HWINSTA` | Window station handle ရဲ့ type နာမည် |
 | **Window station** | Desktop တွေ + clipboard + global atom တွေ စုထားတဲ့ အခန်း။ Process တစ်ခုက တစ်ခုနဲ့ပဲ ချိတ်ထားတယ် |
 | **WinSta0** | Logon လုပ်ထားတဲ့ user ရဲ့ interactive window station နာမည် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ ကျရင် ဒါ ပြန်ရတယ် |
 
 ## Return value
 
-အောင်မြင်ရင် window station ရဲ့ `HWINSTA` လက်မှတ်နံပါတ် (မပိတ်ရဘူး)။ ကျရင် `NULL`။
+အောင်မြင်ရင် window station ရဲ့ `HWINSTA` handle (မပိတ်ရဘူး)။ ကျရင် `NULL`။
 
 ## Example
 

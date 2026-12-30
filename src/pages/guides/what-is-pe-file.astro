@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="PE File (EXE/DLL) ဆိုတာ ဘာလဲ" current="what-is-pe-file">
+<Base title="What is PE File (EXE/DLL)" current="what-is-pe-file">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-pe-file</div>
-  <h1 class="plain">PE File (EXE/DLL) ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is PE File (EXE/DLL)</h1>
 
   <p><b>PE (Portable Executable) ဆိုတာ Windows EXE နဲ့ DLL file တွေရဲ့ ပုံစံ။</b> File ထဲမှာ code ပဲ မဟုတ်ဘူး — ဘယ်လို load လုပ်ရမလဲ၊ ဘာ DLL တွေ လိုလဲ၊ ဘယ်က စရမလဲ ဆိုတဲ့ အချက်အလက်တွေ ပါတယ်။</p>
   <h2>စာအုပ် ဥပမာ</h2>
@@ -19,7 +19,7 @@ import { url } from '../../lib/url';
   <tr><td>.reloc</td><td class="plain">နေရာပြောင်း load ရင် ပြင်ရမယ့် လိပ်စာစာရင်း</td></tr>
   </tbody></table>
   <h2>Import / Export ဆိုတာ</h2>
-  <table><thead><tr><th></th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <table><thead><tr><th></th><th>Meaning</th></tr></thead><tbody>
   <tr><td>Import</td><td class="plain">“ငါ့ကို kernel32.dll က CreateFileW လိုတယ်” ဆိုတဲ့ စာရင်း — Windows က load ချိန်မှာ ရှာပြီး ချိတ်ပေးတယ်</td></tr>
   <tr><td>Export</td><td class="plain">DLL က “ငါ့ဆီမှာ ဒီ function တွေ ရှိတယ်” လို့ ကြေညာထားတာ</td></tr>
   <tr><td>Entry point</td><td class="plain">Code စ run တဲ့နေရာ — EXE ဆို main ဆီ သွားတဲ့ လမ်းစ</td></tr>
@@ -33,6 +33,6 @@ import { url } from '../../lib/url';
   <li>Import စာရင်းကြည့်ရင် program က ဘာတွေ လုပ်နိုင်လဲ ခန့်မှန်းလို့ရတယ် — reverse engineering ရဲ့ အစ။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/loadlibraryw/')}>LoadLibraryW</a> · <a href={url('/api/getprocaddress/')}>GetProcAddress</a> · <a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> · <a href={url('/guides/what-is-a-dll/')}>DLL ဆိုတာ ဘာလဲ</a></p>
+  <p><a href={url('/api/loadlibraryw/')}>LoadLibraryW</a> · <a href={url('/api/getprocaddress/')}>GetProcAddress</a> · <a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> · <a href={url('/guides/what-is-a-dll/')}>What is a DLL</a></p>
 
 </Base>

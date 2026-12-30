@@ -40,31 +40,31 @@ HWINSTA CreateWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpwinsta | LPCWSTR | Window station နာမည်။ Case မခွဲဘူး, backslash ပါလို့ မရဘူး။ `NULL`/အလွတ် ဆိုရင် Windows က နာမည် ဆောက်ပေးတယ်။ နာမည် ပေးချင်ရင် admin ဖြစ်ရမယ် |
 | dwFlags | DWORD | `0` ဒါမှမဟုတ် `CWF_CREATE_ONLY` |
 | dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
-| lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို လက်မှတ်နံပါတ် ဆက်ပေးမလား။ `NULL` ဆိုရင် user အကုန် GENERIC_ALL ရတယ် (သတိထား) |
+| lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို handle ဆက်ပေးမလား။ `NULL` ဆိုရင် user အကုန် GENERIC_ALL ရတယ် (သတိထား) |
 
 ## Values
 
-**[dwFlags, dwDesiredAccess (WINSTA_*), Generic rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createwindowstationw/values/)**
+**[dwFlags, dwDesiredAccess (WINSTA_*), Generic rights Values →](/gwapi/api/createwindowstationw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **Return `HWINSTA`** — window station ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: window station handle။ သုံးပြီးရင် `CloseWindowStation` နဲ့ ပိတ်ရတယ် — `CloseHandle` မဟုတ်ဘူး။
+- **Return `HWINSTA`** — window station ရဲ့ handle။ အမျိုးအစား: window station handle။ သုံးပြီးရင် `CloseWindowStation` နဲ့ ပိတ်ရတယ် — `CloseHandle` မဟုတ်ဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — desktop လက်မှတ်ကို window station နေရာမှာ ပေးရင် error ကျတယ်။
 - လိုတဲ့အခွင့်: `dwDesiredAccess` မှာ တောင်းထားတဲ့ WINSTA_* rights တွေပဲ ရတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HWINSTA` | Window station လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HWINSTA` | Window station handle ရဲ့ type နာမည် |
 | `ACCESS_MASK` | Access rights စုထားတဲ့ 32-bit နံပါတ် |
 | **Window station** | Desktop တွေ + clipboard + global atom တွေ စုထားတဲ့ အခန်း။ Process တစ်ခုက တစ်ခုနဲ့ပဲ ချိတ်ထားတယ် |
 | **WinSta0** | Logon လုပ်ထားတဲ့ user ရဲ့ interactive window station နာမည်။ မြင်ရတဲ့ desktop က ဒီထဲမှာ ရှိတယ် |
@@ -74,7 +74,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် `HWINSTA` လက်မှတ်နံပါတ်, process က အဲဒီ window station နဲ့ ချိတ်သွားတယ်။ နာမည် ရှိပြီးသားနဲ့ `CWF_CREATE_ONLY` မပါရင် ရှိပြီးသားရဲ့ လက်မှတ်နံပါတ် ပြန်ရတယ်။ ကျရင် `NULL`။
+အောင်မြင်ရင် `HWINSTA` handle, process က အဲဒီ window station နဲ့ ချိတ်သွားတယ်။ နာမည် ရှိပြီးသားနဲ့ `CWF_CREATE_ONLY` မပါရင် ရှိပြီးသားရဲ့ handle ပြန်ရတယ်။ ကျရင် `NULL`။
 
 ## Example
 

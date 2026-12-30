@@ -27,7 +27,7 @@ VOID RtlExitUserThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | ExitStatus | NTSTATUS | Thread exit code — GetExitCodeThread နဲ့ ပြန်ဖတ်လို့ရတယ် |
 
@@ -37,7 +37,7 @@ VOID RtlExitUserThread(
 
 ### ExitStatus — ဥပမာ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0` | ပုံမှန် ပြီးတယ် |
 | `တခြားကိန်း` | `—` | ကိုယ်သတ်မှတ်တဲ့ exit code |
@@ -50,7 +50,7 @@ VOID RtlExitUserThread(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | VOID | ပြန်မလာဘူး — thread ပြီးသွားတယ် |
 

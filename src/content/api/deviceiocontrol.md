@@ -37,9 +37,9 @@ BOOL DeviceIoControl(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hDevice | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ device ရဲ့ လက်မှတ်နံပါတ် (handle)။ ဥပမာ `L"\\\\.\\C:"` |
+| hDevice | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ device ရဲ့ handle။ ဥပမာ `L"\\\\.\\C:"` |
 | dwIoControlCode | DWORD | ဘာလုပ်ခိုင်းမလဲ ဆိုတဲ့ နံပါတ်။ ဥပမာ `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
 | lpInBuffer / nInBufferSize | LPVOID / DWORD | Driver ဆီ ပို့မယ့် data နဲ့ အရွယ်အစား။ မလိုရင် NULL / 0 |
 | lpOutBuffer / nOutBufferSize | LPVOID / DWORD | အဖြေ လက်ခံမယ့် buffer နဲ့ အရွယ်အစား |
@@ -48,21 +48,21 @@ BOOL DeviceIoControl(
 
 ## Values
 
-**[dwIoControlCode ကို ဘယ်လို တည်ဆောက်ထားလဲ, Method, Access, DeviceType, အသုံးများတဲ့ IOCTL / FSCTL code များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/deviceiocontrol/values/)**
+**[dwIoControlCode ကို ဘယ်လို တည်ဆောက်ထားလဲ, Method, Access, DeviceType, အသုံးများတဲ့ IOCTL / FSCTL code များ Values →](/gwapi/api/deviceiocontrol/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hDevice`** — device ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateFileW (device လမ်းကြောင်းနဲ့)။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ access အတွင်းပဲ။
+- **`hDevice`** — device ရဲ့ handle။ ရတဲ့နေရာ: CreateFileW (device လမ်းကြောင်းနဲ့)။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ access အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |

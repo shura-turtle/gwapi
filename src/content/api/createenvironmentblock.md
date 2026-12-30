@@ -35,10 +35,10 @@ BOOL CreateEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpEnvironment | LPVOID* | [out] ဆောက်ပြီးသား environment block ရဲ့ လိပ်စာ ပြန်ထည့်ပေးမယ့် variable။ `LPVOID env = NULL;` လို့ ကြေညာပြီး `&env` ပေးရတယ် |
-| hToken | HANDLE | ဘယ် user ရဲ့ environment ဆောက်မလဲ ဆိုတဲ့ token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `NULL` ဆိုရင် လက်ရှိ user |
+| hToken | HANDLE | ဘယ် user ရဲ့ environment ဆောက်မလဲ ဆိုတဲ့ token ရဲ့ handle။ `NULL` ဆိုရင် လက်ရှိ user |
 | bInherit | BOOL | `TRUE` ဆိုရင် လက်ရှိ process ရဲ့ environment ကိုပါ အခြေခံပြီး ပေါင်းထည့်တယ်။ ပုံမှန် `FALSE` (user ရဲ့ မူလ environment သီးသန့်) |
 
 ## Values
@@ -62,13 +62,13 @@ USERPROFILE=C:\Users\broo\0
 
 ### Process စတဲ့အခါ တွဲသုံးရမယ့် flag
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CREATE_UNICODE_ENVIRONMENT` | `0x00000400` | lpEnvironment block က Unicode လို့ Windows ကို ပြောတာ။ ဒီ API ရဲ့ block သုံးရင် မဖြစ်မနေ ထည့်ရတယ် |
 
 ### hToken မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့်။ hToken ဖွင့်ထားတဲ့အခါ ဒီ access ပါရမယ် |
 
@@ -76,7 +76,7 @@ USERPROFILE=C:\Users\broo\0
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW။ သုံးပြီးရင် CloseHandle နဲ့ ပိတ်ရတယ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW။ သုံးပြီးရင် CloseHandle နဲ့ ပိတ်ရတယ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPVOID*` | လိပ်စာကို ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ။ API က block ဆောက်ပြီး အဲဒီလိပ်စာကို ဒီနေရာမှာ ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | **Environment variable** | Program တွေ ဖတ်သုံးတဲ့ နာမည်=တန်ဖိုး အတွဲတွေ။ ဥပမာ `PATH` = program ရှာတဲ့ folder စာရင်း၊ `TEMP` = ယာယီဖိုင် folder |

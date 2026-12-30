@@ -8,7 +8,7 @@ slug_ref: "ntopenfile"
 
 ## DesiredAccess — FILE_* access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_READ_DATA` | `0x0001` | Data ဖတ်ခွင့် |
 | `FILE_WRITE_DATA` | `0x0002` | Data ရေးခွင့် |
@@ -32,7 +32,7 @@ slug_ref: "ntopenfile"
 
 ## ShareAccess — FILE_SHARE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x0` | မျှမသုံးနဲ့ |
 | `FILE_SHARE_READ` | `0x1` | တခြားသူ ဖတ်ခွင့်ပေး |
@@ -41,7 +41,7 @@ slug_ref: "ntopenfile"
 
 ## CreateDisposition — FILE_* disposition
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_SUPERSEDE` | `0x0 (0)` | ရှိရင် အစားထိုး၊ မရှိရင် အသစ်လုပ် |
 | `FILE_OPEN` | `0x1 (1)` | ရှိမှဖွင့် |
@@ -52,7 +52,7 @@ slug_ref: "ntopenfile"
 
 ## CreateOptions — FILE_* option flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_DIRECTORY_FILE` | `0x00000001` | Folder ဖြစ်ရမယ် |
 | `FILE_WRITE_THROUGH` | `0x00000002` | Write-through |
@@ -80,7 +80,7 @@ slug_ref: "ntopenfile"
 
 ## IoStatusBlock.Information — အဖြေ အမျိုးအစား
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_SUPERSEDED` | `0x0 (0)` | အစားထိုးလိုက်တယ် |
 | `FILE_OPENED` | `0x1 (1)` | ဖွင့်လိုက်တယ် |

@@ -34,28 +34,28 @@ BOOL SetProcessWindowStation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hWinSta | HWINSTA | Process ကို ချိတ်ပေးမယ့် window station ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
+| hWinSta | HWINSTA | Process ကို ချိတ်ပေးမယ့် window station ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
 
 ## Values
 
-**[hWinSta လက်မှတ်နံပါတ်မှာ ရှိသင့်တဲ့ WINSTA_* access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setprocesswindowstation/values/)**
+**[hWinSta handleမှာ ရှိသင့်တဲ့ WINSTA_* access rights Values →](/gwapi/api/setprocesswindowstation/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hWinSta`** — window station ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: window station handle။ ရတဲ့နေရာ: CreateWindowStationW / OpenWindowStationW / GetProcessWindowStation။
+- **`hWinSta`** — window station ရဲ့ handle။ အမျိုးအစား: window station handle။ ရတဲ့နေရာ: CreateWindowStationW / OpenWindowStationW / GetProcessWindowStation။
 - **ပိတ်တဲ့နည်း ရတဲ့နေရာပေါ် မူတည်တယ်** — Create/Open က ရတာကို `CloseWindowStation` နဲ့ ပိတ်ရတယ်, GetProcessWindowStation က ရတာကို မပိတ်ရဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — desktop လက်မှတ်ကို ဒီနေရာမှာ ပေးရင် error ကျတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HWINSTA` | Window station လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HWINSTA` | Window station handle ရဲ့ type နာမည် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Window station** | Desktop တွေ + clipboard + global atom တွေ စုထားတဲ့ အခန်း။ Process တစ်ခုက တစ်ခုနဲ့ပဲ ချိတ်ထားတယ် |
 | **Desktop** | Window တွေ ထားတဲ့ စားပွဲခုံ။ Window station ထဲမှာ ရှိတယ် |
@@ -64,7 +64,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် `TRUE` — process က window station အသစ်နဲ့ ချိတ်သွားတယ်။ ကျရင် `FALSE` — အများဆုံးက window station က တခြား session ထဲမှာ ရှိနေတာ, ဒါမှမဟုတ် လက်မှတ်နံပါတ် မှားတာ။
+အောင်မြင်ရင် `TRUE` — process က window station အသစ်နဲ့ ချိတ်သွားတယ်။ ကျရင် `FALSE` — အများဆုံးက window station က တခြား session ထဲမှာ ရှိနေတာ, ဒါမှမဟုတ် handle မှားတာ။
 
 ## Example
 

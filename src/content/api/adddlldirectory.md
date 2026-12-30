@@ -28,19 +28,19 @@ DLL_DIRECTORY_COOKIE AddDllDirectory(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | NewDirectory | PCWSTR | ထပ်ထည့်မယ့် folder ရဲ့ full path |
 
 ## Values
 
-**[DLL ရှာတဲ့နေရာ flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adddlldirectory/values/)**
+**[DLL ရှာတဲ့နေရာ flag များ Values →](/gwapi/api/adddlldirectory/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DLL_DIRECTORY_COOKIE` | ထည့်လိုက်တဲ့ folder ကို ပြန်ဖယ်ဖို့ သုံးတဲ့ မှတ်သားနံပါတ်။ Handle မဟုတ် |
 | `PCWSTR` | Unicode စာသားရဲ့ လိပ်စာ (LPCWSTR နဲ့ အတူတူပဲ) |
 

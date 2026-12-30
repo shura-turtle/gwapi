@@ -8,7 +8,7 @@ slug_ref: "createprocessw"
 
 ## dwCreationFlags — CREATE_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DEBUG_PROCESS` | `0x00000001` | Child ကို debug လုပ်မယ် (သူ့ child တွေပါ) |
 | `DEBUG_ONLY_THIS_PROCESS` | `0x00000002` | Child တစ်ခုတည်းကိုပဲ debug လုပ်မယ် |
@@ -46,7 +46,7 @@ Priority class က တစ်ခုပဲ ရွေးရတယ်၊ ကျန�
 
 ## STARTUPINFOW.dwFlags — STARTF_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STARTF_USESHOWWINDOW` | `0x00000001` | wShowWindow field ကို သုံး (SW_* တန်ဖိုး) |
 | `STARTF_USESIZE` | `0x00000002` | dwXSize / dwYSize ကို သုံး |
@@ -65,7 +65,7 @@ Priority class က တစ်ခုပဲ ရွေးရတယ်၊ ကျန�
 
 ## STARTUPINFOW.wShowWindow — SW_* တန်ဖိုးများ (STARTF_USESHOWWINDOW ပါမှ)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SW_HIDE` | `0x0` | Window ဖျောက်ထား |
 | `SW_SHOWNORMAL / SW_NORMAL` | `0x1` | ပုံမှန်အတိုင်း ပြ |

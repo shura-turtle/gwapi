@@ -30,7 +30,7 @@ LPVOID VirtualAlloc(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | lpAddress | လိုချင်တဲ့ address။ ပုံမှန် `NULL` — Windows က ရွေးပေးတယ် |
 | dwSize | တောင်းမယ့် အရွယ်အစား (bytes)။ Page အရွယ် (4096) အထိ round up ဖြစ်တယ် |
@@ -43,7 +43,7 @@ Reserve က “ဒီနေရာ ငါ့အတွက် ဖယ်ထား”
 
 ## Values
 
-**[flAllocationType (MEM_*), flProtect (PAGE_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualalloc/values/)**
+**[flAllocationType (MEM_*), flProtect (PAGE_*) Values →](/gwapi/api/virtualalloc/values/)**
 
 ## Terms
 

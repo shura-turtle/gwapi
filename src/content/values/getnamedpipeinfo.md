@@ -8,7 +8,7 @@ slug_ref: "getnamedpipeinfo"
 
 ## Pipe flag တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PIPE_CLIENT_END` | `0x00000000` | Client ဘက် အဆုံး |
 | `PIPE_SERVER_END` | `0x00000001` | Server ဘက် အဆုံး |

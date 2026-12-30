@@ -33,9 +33,9 @@ BOOL QueryFullProcessImageNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
 | dwFlags | DWORD | လမ်းကြောင်း ပုံစံ ရွေးတာ။ အောက်က တန်ဖိုးများ table ကြည့် |
 | lpExeName | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
 | lpdwSize | PDWORD | ဝင်တုန်း — buffer အရွယ်အစား (စာလုံးအရေအတွက်)။ ထွက်လာတော့ — ရေးထည့်လိုက်တဲ့ စာလုံးအရေအတွက် (နောက်ဆုံး null စာလုံး မပါ) |
@@ -44,14 +44,14 @@ BOOL QueryFullProcessImageNameW(
 
 ### dwFlags — လမ်းကြောင်း ပုံစံ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | (0 — နာမည်မရှိ) | `0x00000000` | Win32 ပုံစံ လမ်းကြောင်း။ ဥပမာ `C:\Windows\System32\notepad.exe`။ ပုံမှန် ဒါပဲ သုံးတယ် |
 | `PROCESS_NAME_NATIVE` | `0x00000001` | Native (NT) ပုံစံ လမ်းကြောင်း။ ဥပမာ `\Device\HarddiskVolume3\Windows\System32\notepad.exe`။ Drive စာလုံး (C:) မပါဘူး |
 
 ### hProcess မှာ လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် အပြည့်အစုံ မေးခွင့် |
 | `PROCESS_QUERY_LIMITED_INFORMATION` | `0x1000` | အချက်အလက် အချို့ပဲ မေးခွင့်။ ဒီ API အတွက် ဒါလေးနဲ့ လုံလောက်ပြီး ရဖို့ ပိုလွယ်တယ် |
@@ -63,7 +63,7 @@ BOOL QueryFullProcessImageNameW(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | `LPWSTR` | Unicode (wide char, တစ်လုံး 2 byte) စာသားရဲ့ လိပ်စာ |
 | `PDWORD` | DWORD variable ရဲ့ လိပ်စာ။ API က အဲဒီထဲ အဖြေ ရေးထည့်ပေးတယ် |

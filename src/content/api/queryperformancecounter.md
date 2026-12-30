@@ -30,7 +30,7 @@ BOOL QueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpPerformanceCount | LARGE_INTEGER* | Counter တန်ဖိုး လက်ခံမယ့် variable ရဲ့ လိပ်စာ။ တန်ဖိုးအစစ်က `.QuadPart` ထဲမှာ |
 

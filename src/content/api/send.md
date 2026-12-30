@@ -30,7 +30,7 @@ int send(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိတ်ထားတဲ့ socket |
 | buf | const char* | ပို့မယ့် data |
@@ -39,7 +39,7 @@ int send(
 
 ## Values
 
-**[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/send/values/)**
+**[flags (MSG_*) Values →](/gwapi/api/send/values/)**
 
 ## Terms
 

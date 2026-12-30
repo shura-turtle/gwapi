@@ -19,7 +19,7 @@ why_use: >-
 related: [UnloadUserProfile, GetUserProfileDirectoryW, CreateProcessAsUserW, LogonUserW]
 pitfalls:
   - "ခေါ်တဲ့သူက administrator ဒါမှမဟုတ် LocalSystem ဖြစ်ရမယ်, SeBackupPrivilege နဲ့ SeRestorePrivilege လည်း လိုတယ်။ Admin ကို impersonate ရုံနဲ့ မရဘူး — process ကိုယ်တိုင် admin/SYSTEM ဖြစ်ရမယ်။"
-  - "အောင်မြင်ရင် PROFILEINFO.hProfile ထဲမှာ registry key လက်မှတ်နံပါတ် ပြန်ရတယ်။ အဲဒါကို CloseHandle/RegCloseKey မလုပ်နဲ့ — UnloadUserProfile ကို ပေးရတယ်, သူက ပိတ်ပေးတယ်။"
+  - "အောင်မြင်ရင် PROFILEINFO.hProfile ထဲမှာ registry key handle ပြန်ရတယ်။ အဲဒါကို CloseHandle/RegCloseKey မလုပ်နဲ့ — UnloadUserProfile ကို ပေးရတယ်, သူက ပိတ်ပေးတယ်။"
   - "PROFILEINFO.dwSize ကို sizeof(PROFILEINFOW) အရင် ဖြည့်ရတယ်, lpUserName က မဖြစ်မနေ ပေးရတယ်။ ကျန်တဲ့ field တွေ ပုံမှန် NULL ထားလို့ရတယ်။"
   - "Load လုပ်ထားသမျှ အကုန် UnloadUserProfile နဲ့ ပြန်ဖြုတ်ရတယ်။ မဖြုတ်ရင် profile က lock ကျပြီး user logoff လုပ်တဲ့အခါ ပြဿနာ ဖြစ်တယ်။"
 keywords: [load user profile, PROFILEINFO, registry hive, ntuser, userenv, profile load လုပ်, service user profile]
@@ -42,20 +42,20 @@ typedef struct _PROFILEINFOW {
   LPWSTR  lpDefaultPath;  /* default profile လမ်းကြောင်း, ပုံမှန် NULL */
   LPWSTR  lpServerName;   /* domain controller နာမည်, ပုံမှန် NULL */
   LPWSTR  lpPolicyPath;   /* policy လမ်းကြောင်း, ပုံမှန် NULL */
-  HANDLE  hProfile;       /* [out] registry hive လက်မှတ်နံပါတ် ပြန်ရမယ် */
+  HANDLE  hProfile;       /* [out] registry hive handle ပြန်ရမယ် */
 } PROFILEINFOW;
 ```
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hToken | HANDLE | Profile load မယ့် user ရဲ့ token လက်မှတ်နံပါတ်။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access သုံးခုလုံး ပါရမယ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken, DuplicateToken |
-| lpProfileInfo | LPPROFILEINFOW | PROFILEINFOW struct ရဲ့ လိပ်စာ။ ဝင်တဲ့အခါ `dwSize`, `dwFlags`, `lpUserName` ဖြည့်ပေး၊ အောင်မြင်ရင် `hProfile` ထဲမှာ hive လက်မှတ်နံပါတ် ပြန်ရတယ် |
+| hToken | HANDLE | Profile load မယ့် user ရဲ့ token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access သုံးခုလုံး ပါရမယ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken, DuplicateToken |
+| lpProfileInfo | LPPROFILEINFOW | PROFILEINFOW struct ရဲ့ လိပ်စာ။ ဝင်တဲ့အခါ `dwSize`, `dwFlags`, `lpUserName` ဖြည့်ပေး၊ အောင်မြင်ရင် `hProfile` ထဲမှာ hive handle ပြန်ရတယ် |
 
 ### PROFILEINFOW field များ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | dwSize | Struct အရွယ်။ `sizeof(PROFILEINFOW)` မဖြည့်ရင် ကျတယ် |
 | dwFlags | `PI_NOUI` / `PI_APPLYPOLICY` flag များ (အောက်က table ကြည့်) |
@@ -64,26 +64,26 @@ typedef struct _PROFILEINFOW {
 | lpDefaultPath | Profile အသစ် ဆောက်ရင် ကူးယူမယ့် default profile လမ်းကြောင်း။ ပုံမှန် `NULL` |
 | lpServerName | Validating domain controller နာမည်။ ပုံမှန် `NULL` |
 | lpPolicyPath | Policy file လမ်းကြောင်း။ ပုံမှန် `NULL` |
-| hProfile | [out] User hive ရဲ့ root registry key လက်မှတ်နံပါတ် (`KEY_ALL_ACCESS`)။ HKEY_CURRENT_USER အစား ဒါကို သုံးလို့ရတယ်။ ကိုယ်တိုင် မပိတ်နဲ့ — UnloadUserProfile က ပိတ်ပေးတယ် |
+| hProfile | [out] User hive ရဲ့ root registry key handle (`KEY_ALL_ACCESS`)။ HKEY_CURRENT_USER အစား ဒါကို သုံးလို့ရတယ်။ ကိုယ်တိုင် မပိတ်နဲ့ — UnloadUserProfile က ပိတ်ပေးတယ် |
 
 ## Values
 
-**[PROFILEINFOW.dwFlags (PI_*), Profile အမျိုးအစား, hToken မှာ လိုတဲ့ token access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/loaduserprofilew/values/)**
+**[PROFILEINFOW.dwFlags (PI_*), Profile အမျိုးအစား, hToken မှာ လိုတဲ့ token access Values →](/gwapi/api/loaduserprofilew/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hToken`** — token ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: token handle။ လိုတဲ့အခွင့်: `TOKEN_QUERY | TOKEN_IMPERSONATE | TOKEN_DUPLICATE`။
-- **`hProfile`** — registry key ရဲ့ လက်မှတ်နံပါတ် (user hive root)။ အမျိုးအစား: registry key handle, `KEY_ALL_ACCESS` နဲ့ ဖွင့်ထားတယ်။ **ကိုယ်တိုင် မပိတ်ရ** — UnloadUserProfile ကို ပေးရတယ်။
+- **`hToken`** — token ရဲ့ handle။ အမျိုးအစား: token handle။ လိုတဲ့အခွင့်: `TOKEN_QUERY | TOKEN_IMPERSONATE | TOKEN_DUPLICATE`။
+- **`hProfile`** — registry key ရဲ့ handle (user hive root)။ အမျိုးအစား: registry key handle, `KEY_ALL_ACCESS` နဲ့ ဖွင့်ထားတယ်။ **ကိုယ်တိုင် မပိတ်ရ** — UnloadUserProfile ကို ပေးရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — token လက်မှတ်ကို registry key နေရာမှာ ပေးရင် error ကျတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
 | `LPPROFILEINFOW` | PROFILEINFOW struct ရဲ့ လိပ်စာ (LP = pointer, W = Unicode) |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ အရွယ်အစား၊ flag တွေမှာ သုံးတယ် |
@@ -95,7 +95,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် `TRUE`, `lpProfileInfo->hProfile` ထဲမှာ hive လက်မှတ်နံပါတ် ရတယ်။ ကျရင် `FALSE` — အများဆုံးက admin/SYSTEM မဟုတ်တာ, privilege (SeBackupPrivilege / SeRestorePrivilege) မရှိတာ (`ERROR_ACCESS_DENIED` 5 / `ERROR_PRIVILEGE_NOT_HELD` 1314)။
+အောင်မြင်ရင် `TRUE`, `lpProfileInfo->hProfile` ထဲမှာ hive handle ရတယ်။ ကျရင် `FALSE` — အများဆုံးက admin/SYSTEM မဟုတ်တာ, privilege (SeBackupPrivilege / SeRestorePrivilege) မရှိတာ (`ERROR_ACCESS_DENIED` 5 / `ERROR_PRIVILEGE_NOT_HELD` 1314)။
 
 ## Example
 

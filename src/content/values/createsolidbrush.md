@@ -12,7 +12,7 @@ slug_ref: "createsolidbrush"
 
 ## Brush အမျိုးအစား (LOGBRUSH.lbStyle မှာ သုံး — CreateBrushIndirect အတွက်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `BS_SOLID` | `0x0 (0)` | အပြည့်ဖြည့် |
 | `BS_NULL / BS_HOLLOW` | `0x1 (1)` | မဖြည့်ဘူး (အတွင်း ဟောင်း) |
@@ -27,7 +27,7 @@ slug_ref: "createsolidbrush"
 
 ## Hatch ပုံစံ (HS_*)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HS_HORIZONTAL` | `0x0 (0)` | အလျားလိုက် မျဉ်း — |
 | `HS_VERTICAL` | `0x1 (1)` | ဒေါင်လိုက် မျဉ်း \| |

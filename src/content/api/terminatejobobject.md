@@ -30,16 +30,16 @@ BOOL TerminateJobObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hJob | HANDLE | Job ရဲ့ လက်မှတ်နံပါတ် (handle)။ `JOB_OBJECT_TERMINATE` (`0x0008`) access ပါရမယ် |
+| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_TERMINATE` (`0x0008`) access ပါရမယ် |
 | uExitCode | UINT | ပိတ်ခံရတဲ့ process တွေရဲ့ exit code အဖြစ် ထားမယ့် တန်ဖိုး။ ကိုယ်ကြိုက်တာ ရွေးလို့ရတယ် (ဥပမာ 1) |
 
 ## Values
 
 ### လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `JOB_OBJECT_TERMINATE` | `0x0008` | Job ထဲက process အကုန် ပိတ်ခွင့် |
 
@@ -50,7 +50,7 @@ Job ကို ကိုယ်တိုင် ဖန်တီးထားရင�
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | `UINT` | 32-bit အပေါင်းကိန်း။ DWORD နဲ့ အရွယ်အစား အတူတူပဲ |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း |

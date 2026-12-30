@@ -20,7 +20,7 @@ slug_ref: "createdibsection"
 
 ## Values
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DIB_RGB_COLORS` | `0x0 (0)` | အရောင်ဇယားက RGB တန်ဖိုး |
 | `DIB_PAL_COLORS` | `0x1 (1)` | အရောင်ဇယားက palette index |

@@ -42,9 +42,9 @@ NTSTATUS BCryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Encrypt တုန်းက key ရဲ့ လက်မှတ်နံပါတ် (handle) (ဒါမှမဟုတ် key bytes အတူတူနဲ့ ဆောက်ထားတာ) |
+| hKey | BCRYPT_KEY_HANDLE | Encrypt တုန်းက key ရဲ့ handle (ဒါမှမဟုတ် key bytes အတူတူနဲ့ ဆောက်ထားတာ) |
 | pbInput | PUCHAR | Ciphertext |
 | cbInput | ULONG | Ciphertext အရွယ် |
 | pPaddingInfo | VOID* | CBC/ECB ဆို `NULL`။ GCM/CCM ဆို auth info struct |
@@ -57,21 +57,21 @@ NTSTATUS BCryptDecrypt(
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptdecrypt/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptdecrypt/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — registry key ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: RegOpenKeyExW / RegCreateKeyExW။ လိုတဲ့အခွင့်: KEY_READ/KEY_WRITE စတဲ့ တောင်းထားတဲ့ access အတွင်းပဲ။
+- **`hKey`** — registry key ရဲ့ handle။ ရတဲ့နေရာ: RegOpenKeyExW / RegCreateKeyExW။ လိုတဲ့အခွင့်: KEY_READ/KEY_WRITE စတဲ့ တောင်းထားတဲ့ access အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — BCryptGenerateSymmetricKey စသည်ကရတာ |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — BCryptGenerateSymmetricKey စသည်ကရတာ |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
@@ -85,7 +85,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(status)` (status >= 0) ဆို အောင်မြင်တယ်။
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC0000023 STATUS_BUFFER_TOO_SMALL | Output buffer သေးနေတယ် |

@@ -34,9 +34,9 @@ BOOL GetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | `TOKEN_QUERY` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| TokenHandle | HANDLE | `TOKEN_QUERY` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ handle |
 | TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာမေးချင်လဲ။ `TokenUser` = user SID, `TokenGroups` = group စာရင်း, `TokenPrivileges` = privilege စာရင်း, `TokenElevation` = admin အနေနဲ့ run နေလား |
 | TokenInformation | LPVOID | အဖြေထည့်ပေးမယ့် buffer။ ပထမအခေါက်မှာ `NULL` ထားလို့ရတယ် |
 | TokenInformationLength | DWORD | Buffer အရွယ် (byte) |
@@ -44,21 +44,21 @@ BOOL GetTokenInformation(
 
 ## Values
 
-**[TokenInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/gettokeninformation/values/)**
+**[TokenInformationClass Values →](/gwapi/api/gettokeninformation/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`TokenHandle`** — token ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW။ လိုတဲ့အခွင့်: `TOKEN_QUERY` ပါရမယ်။
+- **`TokenHandle`** — token ရဲ့ handle။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW။ လိုတဲ့အခွင့်: `TOKEN_QUERY` ပါရမယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `PDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |

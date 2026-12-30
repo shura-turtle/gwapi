@@ -8,7 +8,7 @@ slug_ref: "lookupprivilegevaluew"
 
 ## Privilege နာမည်များ — lpName မှာ ပေးရတဲ့ စာသား အဓိကများ
 
-| တန်ဖိုးနာမည် | စာသား တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Value | Meaning |
 |---|---|---|
 | `SE_DEBUG_NAME` | `"SeDebugPrivilege"` | တခြား process အကုန်လုံးကို ဖွင့်ခွင့် (debugger/admin) |
 | `SE_BACKUP_NAME` | `"SeBackupPrivilege"` | ခွင့်ပြုချက်ကျော်ပြီး ဖိုင်ဖတ်ခွင့် (backup) |

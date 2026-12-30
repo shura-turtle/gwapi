@@ -8,7 +8,7 @@ slug_ref: "showwindow"
 
 ## nCmdShow — SW_* တန်ဖိုး အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SW_HIDE` | `0x0 (0)` | ဖျောက် |
 | `SW_SHOWNORMAL / SW_NORMAL` | `0x1 (1)` | ပုံမှန်ပြ |

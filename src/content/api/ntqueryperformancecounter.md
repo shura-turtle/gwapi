@@ -28,7 +28,7 @@ NTSTATUS NtQueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | PerformanceCounter | PLARGE_INTEGER | လက်ရှိ counter တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
 | PerformanceFrequency | PLARGE_INTEGER | တစ်စက္ကန့်မှာ counter ဘယ်လောက် တက်လဲ၊ မလိုရင် NULL |
@@ -39,7 +39,7 @@ NTSTATUS NtQueryPerformanceCounter(
 
 ### တွက်ပုံ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `elapsed_seconds` | `(end-start)/frequency` | ကြာချိန် (second) |
 | `elapsed_ms` | `(end-start)*1000/frequency` | ကြာချိန် (millisecond) |
@@ -53,7 +53,7 @@ NTSTATUS NtQueryPerformanceCounter(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ဖတ်ပြီးပြီ — လက်တွေ့မှာ အမြဲ အောင်မြင်တယ် |
 

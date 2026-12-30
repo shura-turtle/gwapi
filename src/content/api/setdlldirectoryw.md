@@ -29,19 +29,19 @@ BOOL SetDllDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpPathName | LPCWSTR | ထပ်ထည့်မယ့် folder လမ်းကြောင်း။ `L""` = လက်ရှိ folder ကို ဖယ်၊ `NULL` = ပုံမှန်အတိုင်း ပြန်ထား |
 
 ## Values
 
-**[DLL ရှာတဲ့နေရာ flag များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setdlldirectoryw/values/)**
+**[DLL ရှာတဲ့နေရာ flag များ Values →](/gwapi/api/setdlldirectoryw/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPCWSTR` | Unicode စာသားရဲ့ လိပ်စာ။ API က ဖတ်ပဲဖတ်တယ် |
 | `BOOL` | `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ် |
 | **Current directory** | Program ကို run တဲ့ အချိန်မှာ ရှိနေတဲ့ folder။ .exe ရှိတဲ့ folder နဲ့ မတူနိုင်ဘူး |

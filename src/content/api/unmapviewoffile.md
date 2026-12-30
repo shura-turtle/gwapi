@@ -29,7 +29,7 @@ BOOL UnmapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpBaseAddress | LPCVOID | MapViewOfFile ပြန်ပေးခဲ့တဲ့ pointer အတိအကျ |
 
@@ -39,7 +39,7 @@ BOOL UnmapViewOfFile(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TRUE` | `0x1` | အောင်မြင်တယ် |
 | `FALSE` | `0x0` | ကျတယ် |

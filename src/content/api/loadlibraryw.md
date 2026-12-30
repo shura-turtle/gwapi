@@ -32,7 +32,7 @@ HMODULE LoadLibraryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpLibFileName | LPCWSTR | Load ချင်တဲ့ DLL နာမည် ဒါမှမဟုတ် path အပြည့်။ ဥပမာ `L"user32.dll"` ဒါမှမဟုတ် `L"C:\\MyApp\\plugin.dll"`။ Extension မပါရင် `.dll` လို့ ယူဆတယ် |
 
@@ -53,7 +53,7 @@ HMODULE LoadLibraryW(
 
 ### DLL ရှာတဲ့ အစဉ် (နာမည်ပဲ ပေးရင်)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `1` | `—` | ကိုယ့် .exe ရှိတဲ့ folder |
 | `2` | `—` | System32 folder |
@@ -69,7 +69,7 @@ SafeDllSearchMode ဖွင့်ထားရင် (ပုံမှန်) curr
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 
 ## Return value

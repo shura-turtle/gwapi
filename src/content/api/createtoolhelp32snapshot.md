@@ -33,21 +33,21 @@ HANDLE CreateToolhelp32Snapshot(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwFlags | DWORD | ဘာစာရင်း ရိုက်မလဲ။ `TH32CS_SNAPPROCESS` = process အားလုံး၊ `TH32CS_SNAPMODULE` = module တွေ၊ `TH32CS_SNAPTHREAD` = thread တွေ။ `\|` နဲ့ တွဲလို့ရတယ် |
 | th32ProcessID | DWORD | Module/heap snapshot အတွက် target PID။ Process snapshot ဆိုရင် `0` ထည့် (လျစ်လျူရှုတယ်)၊ module မှာ `0` ဆိုရင် ကိုယ့် process |
 
 ## Values
 
-**[dwFlags (TH32CS_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createtoolhelp32snapshot/values/)**
+**[dwFlags (TH32CS_*) Values →](/gwapi/api/createtoolhelp32snapshot/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | **PID** | Process ID၊ run နေတဲ့ program တစ်ခုချင်းစီရဲ့ နံပါတ်။ Task Manager မှာ မြင်ရတယ် |
 
 ## Return value

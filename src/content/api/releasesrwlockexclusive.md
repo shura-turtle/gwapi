@@ -30,7 +30,7 @@ void ReleaseSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SRWLock | PSRWLOCK | Exclusive ယူထားတဲ့ `SRWLOCK` ရဲ့ pointer |
 

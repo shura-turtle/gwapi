@@ -8,7 +8,7 @@ slug_ref: "loadcursorw"
 
 ## lpCursorName — IDC_* ကြိုသတ်မှတ်ထားတဲ့ cursor များ (MAKEINTRESOURCE)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IDC_ARROW` | `32512` | ပုံမှန် မြှား |
 | `IDC_IBEAM` | `32513` | စာရေးတဲ့ I ပုံ |

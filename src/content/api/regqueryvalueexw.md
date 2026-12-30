@@ -32,9 +32,9 @@ LSTATUS RegQueryValueExW(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hKey | ဖွင့်ထားတဲ့ key ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hKey | ဖွင့်ထားတဲ့ key ရဲ့ handle |
 | lpValueName | Value နာမည်။ NULL/"" ဆိုရင် default value |
 | lpReserved | NULL ပဲပေး |
 | lpType | အမျိုးအစား ပြန်ပြောတယ် — `REG_SZ`, `REG_DWORD`, `REG_BINARY` |
@@ -43,7 +43,7 @@ LSTATUS RegQueryValueExW(
 
 ## Values
 
-**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regqueryvalueexw/values/)**
+**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition Values →](/gwapi/api/regqueryvalueexw/values/)**
 
 ## Terms
 
@@ -52,7 +52,7 @@ LSTATUS RegQueryValueExW(
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ handle။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
 | **Buffer** | data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်အစား ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် data ပြတ်တယ်/overflow ဖြစ်တယ် |
 
 ## Return value

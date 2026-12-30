@@ -32,7 +32,7 @@ SC_HANDLE OpenSCManagerW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpMachineName | LPCWSTR | ဘယ် computer က SCM လဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
 | lpDatabaseName | LPCWSTR | ပုံမှန် `NULL` (active database ကိုပဲ သုံးတာ) |
@@ -40,7 +40,7 @@ SC_HANDLE OpenSCManagerW(
 
 ## Values
 
-**[dwDesiredAccess တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openscmanagerw/values/)**
+**[dwDesiredAccess Values →](/gwapi/api/openscmanagerw/values/)**
 
 ## Terms
 
@@ -48,7 +48,7 @@ SC_HANDLE OpenSCManagerW(
 |---|---|
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
-| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ handle။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
 | **Access rights** | လက်မှတ် (handle) ယူတဲ့အချိန်မှာ တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်းရင် အောင်မြင်ဖို့ ပိုများတယ် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 

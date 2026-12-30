@@ -16,9 +16,9 @@ why_use: >-
 related: [SetUserObjectInformationW, GetThreadDesktop, GetProcessWindowStation, OpenDesktopW]
 pitfalls:
   - "Buffer မလောက်ရင် FALSE ပြန်ပြီး lpnLengthNeeded ထဲမှာ လိုတဲ့ အရွယ် (byte) ထည့်ပေးတယ်။ UOI_USER_SID လို အရွယ် မသေချာတဲ့ ဟာတွေမှာ အရင် တစ်ခါ မေးပြီး အရွယ်သိမှ ထပ်ခေါ်တဲ့ ပုံစံ သုံးပါ။"
-  - "UOI_HEAPSIZE နဲ့ UOI_IO က Windows Vista နောက်ပိုင်းမှာပဲ ရတယ်, UOI_HEAPSIZE/UOI_IO က desktop လက်မှတ်နံပါတ်နဲ့ပဲ အလုပ်လုပ်တယ် — window station ပေးရင် ကျမယ်။"
+  - "UOI_HEAPSIZE နဲ့ UOI_IO က Windows Vista နောက်ပိုင်းမှာပဲ ရတယ်, UOI_HEAPSIZE/UOI_IO က desktop handleနဲ့ပဲ အလုပ်လုပ်တယ် — window station ပေးရင် ကျမယ်။"
   - "UOI_USER_SID မှာ user မချိတ်ထားရင် lpnLengthNeeded က 0 ပြန်တယ် — SID မရှိဘူး လို့ အဓိပ္ပာယ်ရတယ်, error မဟုတ်ဘူး။"
-  - "hObj က desktop ဒါမှမဟုတ် window station လက်မှတ်နံပါတ်ပဲ ဖြစ်ရမယ် — တခြား handle အမျိုးအစား ပေးရင် ကျမယ်။"
+  - "hObj က desktop ဒါမှမဟုတ် window station handleပဲ ဖြစ်ရမယ် — တခြား handle အမျိုးအစား ပေးရင် ကျမယ်။"
 keywords: [get user object information, UOI_NAME, desktop နာမည်, window station နာမည်, UOI_FLAGS, USEROBJECTFLAGS]
 last_updated: "2026-12-30"
 ---
@@ -35,7 +35,7 @@ BOOL GetUserObjectInformationW(
 );
 
 typedef struct _USEROBJECTFLAGS {
-  BOOL  fInherit;   /* လက်မှတ်နံပါတ်ကို child process ဆက်ပေးမလား */
+  BOOL  fInherit;   /* handleကို child process ဆက်ပေးမလား */
   BOOL  fReserved;  /* သိမ်းထားတာ — မသုံးနဲ့ */
   DWORD dwFlags;    /* WSF_VISIBLE စသည် */
 } USEROBJECTFLAGS;
@@ -43,9 +43,9 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hObj | HANDLE | Desktop (`HDESK`) ဒါမှမဟုတ် window station (`HWINSTA`) လက်မှတ်နံပါတ် |
+| hObj | HANDLE | Desktop (`HDESK`) ဒါမှမဟုတ် window station (`HWINSTA`) handle |
 | nIndex | int | ဘာမေးမလဲ — `UOI_*` တန်ဖိုး (အောက်က table) |
 | pvInfo | PVOID | အဖြေ ရေးပေးမယ့် buffer။ အမျိုးအစားက nIndex ပေါ် မူတည်တယ် |
 | nLength | DWORD | Buffer အရွယ် (byte) |
@@ -53,22 +53,22 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Values
 
-**[nIndex (UOI_*), USEROBJECTFLAGS.dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getuserobjectinformationw/values/)**
+**[nIndex (UOI_*), USEROBJECTFLAGS.dwFlags Values →](/gwapi/api/getuserobjectinformationw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hObj`** — desktop ဒါမှမဟုတ် window station လက်မှတ်နံပါတ်။ အမျိုးအစား: `HDESK` ဒါမှမဟုတ် `HWINSTA` တစ်ခုခုပဲ ရတယ်။ ရတဲ့နေရာ: GetThreadDesktop / GetProcessWindowStation / OpenDesktopW / OpenWindowStationW / CreateDesktopW / CreateWindowStationW။
+- **`hObj`** — desktop ဒါမှမဟုတ် window station handle။ အမျိုးအစား: `HDESK` ဒါမှမဟုတ် `HWINSTA` တစ်ခုခုပဲ ရတယ်။ ရတဲ့နေရာ: GetThreadDesktop / GetProcessWindowStation / OpenDesktopW / OpenWindowStationW / CreateDesktopW / CreateWindowStationW။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်/process/token လက်မှတ်ကို ဒီနေရာမှာ ပေးရင် error ကျတယ်။
 - **ပိတ်တဲ့နည်း ရတဲ့နေရာပေါ် မူတည်တယ်** — Get* က ရတာကို မပိတ်ရဘူး, Open/Create က ရတာကို CloseDesktop/CloseWindowStation နဲ့ ပိတ်ရတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **SID** | User/group တစ်ခုချင်းစီရဲ့ အမြဲတမ်း နံပါတ် အထောက်အထား (ဥပမာ S-1-5-21-...) |

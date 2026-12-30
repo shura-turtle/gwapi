@@ -28,7 +28,7 @@ BOOL GetUserNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpBuffer | LPWSTR | နာမည် လက်ခံမယ့် buffer |
 | pcbBuffer | LPDWORD | အဝင်မှာ buffer အရွယ်အစား (စာလုံး၊ အဆုံးသတ် `\0` အပါ)၊ အထွက်မှာ နာမည်စာလုံး အရေအတွက် (`\0` အပါ) |
@@ -41,7 +41,7 @@ Buffer အရွယ်အစားက `UNLEN + 1` (257၊ `lmcons.h` ထဲမ�
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `UNLEN` | `0x102 (258)` | User နာမည် အရှည်ဆုံး |
 

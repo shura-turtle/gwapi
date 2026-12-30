@@ -29,7 +29,7 @@ void ExitThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwExitCode | DWORD | Thread exit code။ GetExitCodeThread နဲ့ ပြန်ကြည့်လို့ရတယ် |
 

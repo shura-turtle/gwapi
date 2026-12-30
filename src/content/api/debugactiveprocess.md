@@ -32,13 +32,13 @@ BOOL DebugActiveProcess(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwProcessId | DWORD | တွဲမယ့် process ရဲ့ PID (နံပါတ်)။ Handle မဟုတ်ဘူး — နံပါတ်ပဲ ပေးရတယ် |
 
 ## Values
 
-**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/debugactiveprocess/values/)**
+**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ Values →](/gwapi/api/debugactiveprocess/values/)**
 
 ## Terms
 

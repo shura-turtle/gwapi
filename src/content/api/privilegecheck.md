@@ -34,21 +34,21 @@ BOOL PrivilegeCheck(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ClientToken | HANDLE | စစ်မယ့် client token ရဲ့ လက်မှတ်နံပါတ် (handle)။ impersonation token + `TOKEN_QUERY` access လိုတယ် |
+| ClientToken | HANDLE | စစ်မယ့် client token ရဲ့ handle။ impersonation token + `TOKEN_QUERY` access လိုတယ် |
 | RequiredPrivileges | PPRIVILEGE_SET | လိုအပ်တဲ့ privilege စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
 | pfResult | LPBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = လိုတာ ရှိတယ် |
 
 ## Values
 
-**[PRIVILEGE_SET struct ပုံစံ, Control, Attributes, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/privilegecheck/values/)**
+**[PRIVILEGE_SET struct ပုံစံ, Control, Attributes, Token handle မှာ လိုတဲ့ access Values →](/gwapi/api/privilegecheck/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ ဒီနေရာမှာ client ရဲ့ impersonation token။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ ဒီနေရာမှာ client ရဲ့ impersonation token။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PPRIVILEGE_SET` | PRIVILEGE_SET struct ရဲ့ လိပ်စာ |
 | `LPBOOL` | BOOL variable ရဲ့ လိပ်စာ။ အဖြေကို ဒီနေရာမှာ ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ Return `TRUE` = စစ်ဆေးမှု အောင်မြင် (အဖြေက pfResult ထဲမှာ) |

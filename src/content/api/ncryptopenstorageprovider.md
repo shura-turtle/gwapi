@@ -29,7 +29,7 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | phProvider | NCRYPT_PROV_HANDLE* | ရလာမယ့် provider handle (OUT) |
 | pszProviderName | LPCWSTR | Provider နာမည် (အောက်ဇယား) |
@@ -45,21 +45,21 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 
 ## Values
 
-**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ncryptopenstorageprovider/values/)**
+**[dwFlags (NCRYPT_*), Provider / algorithm နာမည်များ Values →](/gwapi/api/ncryptopenstorageprovider/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`phProvider`** — provider ရဲ့ လက်မှတ်နံပါတ် (OUT)။ NCryptCreatePersistedKey စတာတွေမှာ ပေးရတယ်၊ NCryptFreeObject နဲ့ ပိတ်ရတယ်။
+- **`phProvider`** — provider ရဲ့ handle (OUT)။ NCryptCreatePersistedKey စတာတွေမှာ ပေးရတယ်၊ NCryptFreeObject နဲ့ ပိတ်ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `NCRYPT_PROV_HANDLE` | Key storage provider (key သိမ်းတဲ့နေရာ) ရဲ့ လက်မှတ်နံပါတ် — NCryptOpenStorageProvider ကရတာ၊ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
+| `NCRYPT_PROV_HANDLE` | Key storage provider (key သိမ်းတဲ့နေရာ) ရဲ့ handle — NCryptOpenStorageProvider ကရတာ၊ NCryptFreeObject နဲ့ ပိတ်ရတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ်။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag တွေမှာ အသုံးများတယ် |
 | `SECURITY_STATUS` | NCrypt ပြန်ပေးတဲ့ အခြေအနေကုဒ် (LONG)။ `ERROR_SUCCESS` (0) ဆို အောင်မြင်တယ်။ ကျရင် NTE_* ကုဒ် (0x8009xxxx) ပြန်တယ် |
@@ -70,7 +70,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `SECURITY_STATUS` ပြန်တယ်။ `ERROR_SUCCESS` (0) ဆို အောင်မြင်တယ်။ ကျရင် NTE_* ကုဒ် ပြန်တယ် — `GetLastError()` မဟုတ်ဘူး၊ return တန်ဖိုးကိုပဲ စစ်။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0 ERROR_SUCCESS | Provider ဖွင့်ပြီးပြီ |
 | 0x80090014 NTE_PROV_NOT_FOUND | Provider နာမည် မရှိဘူး / မတပ်ထားဘူး (TPM မရှိတဲ့စက်မှာ platform provider ဖွင့်တာမျိုး) |

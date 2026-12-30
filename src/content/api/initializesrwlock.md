@@ -34,7 +34,7 @@ void InitializeSRWLock(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SRWLock | PSRWLOCK | ပြင်ဆင်မယ့် `SRWLOCK` structure ရဲ့ pointer |
 

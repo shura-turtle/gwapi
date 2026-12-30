@@ -31,7 +31,7 @@ BOOL GetVersionExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpVersionInfo | LPOSVERSIONINFOW | Version အချက်အလက် လက်ခံမယ့် struct။ မခေါ်ခင် `dwOSVersionInfoSize = sizeof(OSVERSIONINFOW)` လုပ်ထားရမယ် |
 
@@ -39,7 +39,7 @@ BOOL GetVersionExW(
 
 ## Values
 
-**[dwPlatformId, wProductType, wSuiteMask တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getversionexw/values/)**
+**[dwPlatformId, wProductType, wSuiteMask Values →](/gwapi/api/getversionexw/values/)**
 
 ## Terms
 

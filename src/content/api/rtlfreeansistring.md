@@ -27,7 +27,7 @@ VOID RtlFreeAnsiString(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | AnsiString | PANSI_STRING | လွှတ်မယ့် ANSI_STRING ရဲ့ လိပ်စာ |
 
@@ -37,7 +37,7 @@ VOID RtlFreeAnsiString(
 
 ### လွှတ်ပြီးရင်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `Buffer` | `NULL` | ညွှန်ချက် ရှင်းပေးတယ် |
 | `Length / MaximumLength` | `0` | အရှည်တွေ သုည ဖြစ်သွားတယ် |
@@ -50,7 +50,7 @@ VOID RtlFreeAnsiString(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | VOID | ပြန်တန်ဖိုး မရှိဘူး |
 

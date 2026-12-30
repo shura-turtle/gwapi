@@ -38,7 +38,7 @@ HWND CreateWindowExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwExStyle | DWORD | အပို style။ ပုံမှန် 0။ ဥပမာ `WS_EX_TOPMOST` = အမြဲ အပေါ်ဆုံး |
 | lpClassName | LPCWSTR | မှတ်ပုံတင်ထားတဲ့ class နာမည်။ ဒါမှမဟုတ် `L"BUTTON"` လို built-in class |
@@ -48,22 +48,22 @@ HWND CreateWindowExW(
 | nWidth / nHeight | int | အကျယ် / အမြင့် (pixel) |
 | hWndParent | HWND | မိဘ window။ Main window ဆို `NULL` |
 | hMenu | HMENU | Menu ဒါမှမဟုတ် child control ရဲ့ ID |
-| hInstance | HINSTANCE | Program ရဲ့ instance လက်မှတ်နံပါတ် (handle) (WinMain က ရတာ) |
+| hInstance | HINSTANCE | Program ရဲ့ instance handle (WinMain က ရတာ) |
 | lpParam | LPVOID | `WM_CREATE` နဲ့အတူ ပို့ချင်တဲ့ data။ ပုံမှန် `NULL` |
 
 ## Values
 
-**[dwStyle (WS_*), dwExStyle တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createwindowexw/values/)**
+**[dwStyle (WS_*), dwExStyle Values →](/gwapi/api/createwindowexw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hWndParent`** — window ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
-- **`hMenu`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
-- **`hInstance`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hWndParent`** — window ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hMenu`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hInstance`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
@@ -72,9 +72,9 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် (handle)။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
-| `HMENU` | Menu ရဲ့ လက်မှတ်နံပါတ် |
-| `HINSTANCE` | Program/DLL ရဲ့ လက်မှတ်နံပါတ် — HMODULE နဲ့ အတူတူပဲ |
+| `HWND` | Window တစ်ခုရဲ့ handle။ Window ကိုယ်တိုင်မဟုတ် — Windows ကို ပြတဲ့ နံပါတ် |
+| `HMENU` | Menu ရဲ့ handle |
+| `HINSTANCE` | Program/DLL ရဲ့ handle — HMODULE နဲ့ အတူတူပဲ |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |
 

@@ -6,7 +6,7 @@ category: ui-user32
 status: documented
 min_windows: Windows 2000+
 summary: >-
-  Thread တစ်ခု လက်ရှိ ဘယ် desktop ပေါ်မှာ ရှိလဲ ဆိုတဲ့ လက်မှတ်နံပါတ်
+  Thread တစ်ခု လက်ရှိ ဘယ် desktop ပေါ်မှာ ရှိလဲ ဆိုတဲ့ handle
   (handle) ကို ယူတာ။ ပုံမှန် ကိုယ့် thread အတွက်
   GetThreadDesktop(GetCurrentThreadId()) လို့ ခေါ်တယ်။
 why_use: >-
@@ -15,8 +15,8 @@ why_use: >-
   မေးဖို့ သုံးတယ်။
 related: [SetThreadDesktop, CreateDesktopW, OpenDesktopW, GetUserObjectInformationW]
 pitfalls:
-  - "ပြန်ရတဲ့ လက်မှတ်နံပါတ်ကို CloseDesktop မလုပ်ရဘူး — Windows က ပိုင်တဲ့ လက်မှတ်နံပါတ်, ကိုယ် ဖွင့်ထားတာ မဟုတ်ဘူး။"
-  - "ဒီ လက်မှတ်နံပါတ်ကို GetUserObjectInformationW / SetThreadDesktop လိုနေရာတွေမှာ သုံးလို့ရတယ်, ဒါပေမယ့် သူ့မှာ ပါတဲ့ access rights က Windows သတ်မှတ်ထားတဲ့အတိုင်းပဲ — ကိုယ် တောင်းလို့ မရဘူး။"
+  - "ပြန်ရတဲ့ handleကို CloseDesktop မလုပ်ရဘူး — Windows က ပိုင်တဲ့ handle, ကိုယ် ဖွင့်ထားတာ မဟုတ်ဘူး။"
+  - "ဒီ handleကို GetUserObjectInformationW / SetThreadDesktop လိုနေရာတွေမှာ သုံးလို့ရတယ်, ဒါပေမယ့် သူ့မှာ ပါတဲ့ access rights က Windows သတ်မှတ်ထားတဲ့အတိုင်းပဲ — ကိုယ် တောင်းလို့ မရဘူး။"
 keywords: [get thread desktop, လက်ရှိ desktop, HDESK, current desktop, desktop မှတ်ထား]
 last_updated: "2026-12-30"
 ---
@@ -31,28 +31,28 @@ HDESK GetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwThreadId | DWORD | Desktop မေးချင်တဲ့ thread ရဲ့ နံပါတ် (TID)။ ကိုယ့် thread ဆိုရင် `GetCurrentThreadId()` |
 
 ## Values
 
-**[DESKTOP_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getthreaddesktop/values/)**
+**[DESKTOP_* Values →](/gwapi/api/getthreaddesktop/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **Return `HDESK`** — thread ရဲ့ desktop လက်မှတ်နံပါတ်။ အမျိုးအစား: desktop handle။ **မပိတ်ရဘူး** — Windows က ပိုင်တယ်, `CloseDesktop` ခေါ်စရာ မလိုဘူး။
+- **Return `HDESK`** — thread ရဲ့ desktop handle။ အမျိုးအစား: desktop handle။ **မပိတ်ရဘူး** — Windows က ပိုင်တယ်, `CloseDesktop` ခေါ်စရာ မလိုဘူး။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဒါကို window station နေရာမှာ သုံးလို့ မရဘူး။
 - သုံးလို့ရတဲ့နေရာ: GetUserObjectInformationW, SetThreadDesktop, GetUserObjectSecurity စသည်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HDESK` | Desktop လက်မှတ်နံပါတ် (handle) ရဲ့ type နာမည် |
+| `HDESK` | Desktop handle ရဲ့ type နာမည် |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ Thread နံပါတ် (TID) မှာ သုံးတယ် |
 | **Thread** | Process ထဲက အလုပ်လုပ်တဲ့ လမ်းကြောင်း တစ်ခု။ Desktop က thread တစ်ခုချင်းစီမှာ သီးခြား ရှိတယ် |
 | **Desktop** | Window တွေ ထားတဲ့ သီးခြား စားပွဲခုံ။ ပုံမှန် နာမည်က “Default” |
@@ -60,7 +60,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value
 
-အောင်မြင်ရင် desktop ရဲ့ `HDESK` လက်မှတ်နံပါတ် (မပိတ်ရဘူး)။ ကျရင် `NULL` — thread နံပါတ် မှားနေရင် ကျတတ်တယ်။
+အောင်မြင်ရင် desktop ရဲ့ `HDESK` handle (မပိတ်ရဘူး)။ ကျရင် `NULL` — thread နံပါတ် မှားနေရင် ကျတတ်တယ်။
 
 ## Example
 

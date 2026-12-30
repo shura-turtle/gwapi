@@ -8,7 +8,7 @@ slug_ref: "bitblt"
 
 ## ROP code (dwRop) — ဘယ်လို ပေါင်းဆွဲမလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SRCCOPY` | `0x00CC0020` | Source ကို ဒီအတိုင်း ကူးချ (အသုံးအများဆုံး) |
 | `SRCPAINT` | `0x00EE0086` | Source OR destination |

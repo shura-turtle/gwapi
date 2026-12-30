@@ -30,7 +30,7 @@ int WSAAPI WSAEventSelect(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | စောင့်ကြည့်မယ့် socket |
 | hEventObject | WSAEVENT | အဖြစ်အပျက် ဖြစ်ရင် အချက်ပြမယ့် event (`WSACreateEvent()` နဲ့ ဆောက်) |
@@ -38,14 +38,14 @@ int WSAAPI WSAEventSelect(
 
 ## Values
 
-**[lNetworkEvents (FD_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaeventselect/values/)**
+**[lNetworkEvents (FD_*) Values →](/gwapi/api/wsaeventselect/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `SOCKET` | Network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle နဲ့ ဆင်ပေမဲ့ handle မဟုတ် — ပိတ်ရင် closesocket သုံးရတယ် |
-| `WSAEVENT` | Winsock event ရဲ့ လက်မှတ်နံပါတ် — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
+| `WSAEVENT` | Winsock event ရဲ့ handle — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
 | **Socket** | network ချိတ်ဆက်မှုရဲ့ နံပါတ်။ Handle မဟုတ်၊ closesocket နဲ့ ပိတ်ရတယ် |
 

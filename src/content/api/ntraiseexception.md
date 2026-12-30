@@ -30,7 +30,7 @@ NTSTATUS NtRaiseException(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | ExceptionRecord | PEXCEPTION_RECORD | Exception အသေးစိတ် — code, flag, parameter တွေ |
 | Context | PCONTEXT | Exception ဖြစ်တဲ့နေရာရဲ့ register အခြေအနေ |
@@ -42,7 +42,7 @@ NTSTATUS NtRaiseException(
 
 ### EXCEPTION_RECORD field များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ExceptionCode` | `NTSTATUS` | ဥပမာ 0xC0000005 access violation, 0xE06D7363 C++ exception |
 | `ExceptionFlags` | `ULONG` | EXCEPTION_NONCONTINUABLE (0x1) ဆို ဆက်သွားလို့မရဘူး |
@@ -60,7 +60,7 @@ NTSTATUS NtRaiseException(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Handler က ကိုင်တွယ်ပြီး ဆက်သွားခွင့် ပေးတယ် |
 | 0xC0000025 STATUS_NONCONTINUABLE_EXCEPTION | ဆက်သွားလို့မရတဲ့ exception ကို ဆက်သွားဖို့ ကြိုးစားတယ် |

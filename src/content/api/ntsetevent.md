@@ -28,9 +28,9 @@ NTSTATUS NtSetEvent(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| EventHandle | HANDLE | Event ရဲ့ လက်မှတ်နံပါတ် |
+| EventHandle | HANDLE | Event ရဲ့ handle |
 | PreviousState | PLONG | အရင်က signal ဖြစ်နေလား (1/0) ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
@@ -39,7 +39,7 @@ NTSTATUS NtSetEvent(
 
 ### PreviousState — ပြန်ရတဲ့ တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0` | အရင်က signal မဖြစ်သေးဘူး |
 | `1` | `1` | အရင်ကတည်းက signal ဖြစ်နေပြီ |
@@ -48,13 +48,13 @@ NTSTATUS NtSetEvent(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PLONG` | LONG variable ရဲ့ လိပ်စာ — အရင်တန်ဖိုး ပြန်ရေးပေးဖို့၊ မလိုရင် NULL |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Signal လုပ်ပြီးပြီ |
 | 0xC0000008 STATUS_INVALID_HANDLE | Handle မှားတယ် / event မဟုတ်ဘူး |

@@ -34,11 +34,11 @@ BOOL GetModuleHandleExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| dwFlags | DWORD | အောက်က flag တွေ။ `0` ဆိုရင် count တိုးပြီး လက်မှတ်နံပါတ် (handle) ပေး |
-| lpModuleName | LPCWSTR | DLL နာမည်။ `NULL` ဆိုရင် ကိုယ့် .exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ `FROM_ADDRESS` flag ပါရင်တော့ ဒါက နာမည်မဟုတ်ဘဲ module ထဲက address တစ်ခု |
-| phModule | HMODULE* | လက်မှတ်နံပါတ် (handle) ထည့်ပေးမယ့် နေရာ |
+| dwFlags | DWORD | အောက်က flag တွေ။ `0` ဆိုရင် count တိုးပြီး handle ပေး |
+| lpModuleName | LPCWSTR | DLL နာမည်။ `NULL` ဆိုရင် ကိုယ့် .exe ရဲ့ handle။ `FROM_ADDRESS` flag ပါရင်တော့ ဒါက နာမည်မဟုတ်ဘဲ module ထဲက address တစ်ခု |
+| phModule | HMODULE* | handle ထည့်ပေးမယ့် နေရာ |
 
 | Flag | အဓိပ္ပာယ် |
 |---|---|
@@ -52,7 +52,7 @@ BOOL GetModuleHandleExW(
 
 ### dwFlags — GET_MODULE_HANDLE_EX_FLAG_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `GET_MODULE_HANDLE_EX_FLAG_PIN` | `0x00000001` | DLL ကို unload မလုပ်အောင် pin လုပ်ထား |
 | `GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT` | `0x00000002` | Reference count မတိုးနဲ့ |
@@ -62,10 +62,10 @@ BOOL GetModuleHandleExW(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`dwFlags`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
-- **`phModule`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`dwFlags`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`phModule`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
@@ -73,7 +73,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 |---|---|
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | **Flags** | ရွေးချယ်စရာတွေကို bit တစ်ခုချင်းနဲ့ ဖွင့်/ပိတ် သတ်မှတ်တာ။ `|` (OR) နဲ့ ပေါင်းပေးရတယ်၊ ဥပမာ `GENERIC_READ | GENERIC_WRITE` |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |

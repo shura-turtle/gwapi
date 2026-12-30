@@ -31,7 +31,7 @@ BOOL ProcessIdToSessionId(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwProcessId | DWORD | မေးချင်တဲ့ process ရဲ့ PID နံပါတ် |
 | pSessionId | DWORD* | အဖြေ session နံပါတ် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&sid`) |

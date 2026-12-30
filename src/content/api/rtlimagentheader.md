@@ -27,7 +27,7 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Base | PVOID | PE image ရဲ့ base လိပ်စာ (ဥပမာ HMODULE) |
 
@@ -37,7 +37,7 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 
 ### IMAGE_NT_HEADERS အထဲက အရေးကြီးတာများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `Signature` | `0x00004550` | 'PE\0\0' လက်မှတ် |
 | `FileHeader.Machine` | `USHORT` | CPU အမျိုးအစား (0x8664 = x64, 0x14c = x86) |
@@ -58,7 +58,7 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | PIMAGE_NT_HEADERS | NT headers လိပ်စာ — မမှန်ရင် NULL |
 

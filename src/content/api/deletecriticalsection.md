@@ -29,7 +29,7 @@ void DeleteCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpCriticalSection | LPCRITICAL_SECTION | ဖျက်မယ့် `CRITICAL_SECTION` ရဲ့ pointer |
 

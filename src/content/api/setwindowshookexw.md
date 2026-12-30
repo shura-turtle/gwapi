@@ -30,31 +30,31 @@ HHOOK SetWindowsHookExW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | idHook | int | Hook အမျိုးအစား။ `WH_KEYBOARD_LL` = keyboard အကုန်၊ `WH_MOUSE_LL` = mouse အကုန်၊ `WH_GETMESSAGE` = message |
 | lpfn | HOOKPROC | ကြားဝင်ခေါ်ခံရမယ့် callback function |
-| hmod | HINSTANCE | Callback ပါတဲ့ DLL ရဲ့ လက်မှတ်နံပါတ် (handle)။ `WH_KEYBOARD_LL` လို low-level hook ဆိုရင် ကိုယ့် exe လက်မှတ်နံပါတ် (handle) နဲ့ ရတယ် |
+| hmod | HINSTANCE | Callback ပါတဲ့ DLL ရဲ့ handle။ `WH_KEYBOARD_LL` လို low-level hook ဆိုရင် ကိုယ့် exe handle နဲ့ ရတယ် |
 | dwThreadId | DWORD | ဘယ် thread ကို hook မလဲ။ 0 = system အကုန် (global) |
 
 ## Values
 
-**[idHook (WH_*), Callback ရဲ့ nCode တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setwindowshookexw/values/)**
+**[idHook (WH_*), Callback ရဲ့ nCode Values →](/gwapi/api/setwindowshookexw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hmod`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hmod`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
-| `HINSTANCE` | Program/DLL ရဲ့ လက်မှတ်နံပါတ် — HMODULE နဲ့ အတူတူပဲ |
+| `HINSTANCE` | Program/DLL ရဲ့ handle — HMODULE နဲ့ အတူတူပဲ |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | **Callback** | ကိုယ်ရေးထားတဲ့ function ကို Windows က အချိန်တန်ရင် ပြန်ခေါ်ပေးတာ။ ကိုယ်က လိပ်စာပေးထား၊ Windows က ခေါ်တယ် |
 | **NULL** | ဘာမှမရှိဘူး/မပေးဘူး ဆိုတဲ့ တန်ဖိုး 0။ Pointer ဆိုရင် ဘယ်နေရာမှ မညွှန်ဘူး |

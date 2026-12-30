@@ -29,7 +29,7 @@ int getsockname(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | မေးမယ့် socket |
 | name | sockaddr* | ကိုယ့် address လက်ခံမယ့် buffer။ လက်တွေ့မှာ `sockaddr_in` ပေးပြီး cast လုပ်တယ် |
@@ -37,7 +37,7 @@ int getsockname(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsockname/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/getsockname/values/)**
 
 ## Terms
 

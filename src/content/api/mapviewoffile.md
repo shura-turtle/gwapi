@@ -34,30 +34,30 @@ LPVOID MapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hFileMappingObject | HANDLE | File mapping ရဲ့ လက်မှတ်နံပါတ် (handle) — CreateFileMappingW ကရတာ |
+| hFileMappingObject | HANDLE | File mapping ရဲ့ handle — CreateFileMappingW ကရတာ |
 | dwDesiredAccess | DWORD | `FILE_MAP_READ` / `FILE_MAP_WRITE` / `FILE_MAP_ALL_ACCESS` |
 | dwFileOffsetHigh / Low | DWORD | ဖိုင်ထဲက စမယ့်နေရာ (64KB အဆဖြစ်ရမယ်) |
 | dwNumberOfBytesToMap | SIZE_T | Map လုပ်မယ့် အရွယ်အစား။ 0 = အဆုံးထိ |
 
 ## Values
 
-**[dwDesiredAccess တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/mapviewoffile/values/)**
+**[dwDesiredAccess Values →](/gwapi/api/mapviewoffile/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hFileMappingObject`** — file mapping ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateFileMappingW။ လိုတဲ့အခွင့်: FILE_MAP_READ/FILE_MAP_WRITE အတွင်းပဲ။
+- **`hFileMappingObject`** — file mapping ရဲ့ handle။ ရတဲ့နေရာ: CreateFileMappingW။ လိုတဲ့အခွင့်: FILE_MAP_READ/FILE_MAP_WRITE အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `SIZE_T` | Memory အရွယ်အစား ကိန်း။ 64-bit Windows မှာ 64-bit — buffer အရွယ်တွေ ဒါနဲ့ပေးတယ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |

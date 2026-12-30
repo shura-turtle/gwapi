@@ -8,7 +8,7 @@ slug_ref: "openmutexw"
 
 ## Access rights — EVENT_* / MUTEX_* / SEMAPHORE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EVENT_QUERY_STATE` | `0x0001` | Event အခြေအနေ မေးခွင့် |
 | `EVENT_MODIFY_STATE` | `0x0002` | SetEvent/ResetEvent လုပ်ခွင့် |
@@ -27,7 +27,7 @@ slug_ref: "openmutexw"
 
 ## Create flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CREATE_EVENT_MANUAL_RESET` | `0x00000001` | Manual-reset event (ResetEvent မလုပ်မချင်း signaled ဆက်ဖြစ်) |
 | `CREATE_EVENT_INITIAL_SET` | `0x00000002` | အစမှာ signaled အဖြစ် စတယ် |

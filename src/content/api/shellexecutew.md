@@ -37,7 +37,7 @@ HINSTANCE ShellExecuteW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hwnd | HWND | ပိုင်ရှင် window။ မရှိရင် `NULL` |
 | lpOperation | LPCWSTR | ဘာလုပ်မလဲ — `L"open"` (ပုံမှန်)၊ `L"edit"`၊ `L"print"`၊ `L"explore"`၊ `L"runas"` (admin အဖြစ် run)။ `NULL` ဆိုရင် ပုံမှန် verb |
@@ -48,7 +48,7 @@ HINSTANCE ShellExecuteW(
 
 ## Values
 
-**[lpOperation, nShowCmd (SW_*), Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/shellexecutew/values/)**
+**[lpOperation, nShowCmd (SW_*), Return value Values →](/gwapi/api/shellexecutew/values/)**
 
 ## Terms
 
@@ -57,7 +57,7 @@ HINSTANCE ShellExecuteW(
 | **Shell** | Windows Explorer နဲ့ သူ့ရဲ့ ဖိုင်ဖွင့်/စီမံတဲ့ စနစ်။ Double-click လုပ်ရင် ဘာနဲ့ ဖွင့်ရမလဲ သိတာ ဒီစနစ်ပဲ |
 | **Verb** | ဖိုင်တစ်ခုအပေါ် လုပ်နိုင်တဲ့ လုပ်ဆောင်ချက် နာမည် — open, edit, print စသဖြင့်။ Right-click menu ထဲက စာရင်းနဲ့ အတူတူပဲ |
 | `HINSTANCE` | ပုံမှန်အားဖြင့် module handle အမျိုးအစား။ ဒီ API မှာတော့ အောင်မြင်/ကျရှုံး ပြောတဲ့ တန်ဖိုးအနေနဲ့ပဲ သုံးတယ် |
-| `HWND` | Window ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| `HWND` | Window ရဲ့ handle |
 | `LPCWSTR` | Unicode စာသားရဲ့ လိပ်စာ။ API က ဖတ်ပဲဖတ်တယ် |
 | `INT` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
 

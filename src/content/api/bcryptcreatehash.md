@@ -39,36 +39,36 @@ NTSTATUS BCryptCreateHash(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ လက်မှတ်နံပါတ် (handle) (ဥပမာ SHA256) |
-| phHash | BCRYPT_HASH_HANDLE* | ရလာမယ့် hash ရဲ့ လက်မှတ်နံပါတ် (handle) (OUT) |
+| hAlgorithm | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ handle (ဥပမာ SHA256) |
+| phHash | BCRYPT_HASH_HANDLE* | ရလာမယ့် hash ရဲ့ handle (OUT) |
 | pbHashObject | PUCHAR | Hash object ထားဖို့ ကိုယ်ပေးတဲ့ buffer |
 | cbHashObject | ULONG | Buffer အရွယ် — `BCRYPT_OBJECT_LENGTH` နဲ့ မေးထားတာ |
 | pbSecret | PUCHAR | HMAC key။ ပုံမှန် hash ဆို `NULL` |
 | cbSecret | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
-| dwFlags | ULONG | `0`။ hash ရဲ့ လက်မှတ်နံပါတ် (handle) ကို copy ကူးချင်ရင် `BCRYPT_HASH_REUSABLE_FLAG` (Windows 8+) |
+| dwFlags | ULONG | `0`။ hash ရဲ့ handle ကို copy ကူးချင်ရင် `BCRYPT_HASH_REUSABLE_FLAG` (Windows 8+) |
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptcreatehash/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptcreatehash/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hAlgorithm`** — crypto algorithm ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
-- **`phHash`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
-- **`dwFlags`** — window ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hAlgorithm`** — crypto algorithm ရဲ့ handle။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`phHash`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`dwFlags`** — window ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowExW / FindWindowW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/SHA256 စသည်) ရဲ့ လက်မှတ်နံပါတ် — BCryptOpenAlgorithmProvider ကရတာ |
-| `BCRYPT_HASH_HANDLE` | BCrypt hash အလုပ်ရဲ့ လက်မှတ်နံပါတ် |
+| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/SHA256 စသည်) ရဲ့ handle — BCryptOpenAlgorithmProvider ကရတာ |
+| `BCRYPT_HASH_HANDLE` | BCrypt hash အလုပ်ရဲ့ handle |
 | `PUCHAR` | Byte buffer ရဲ့ လိပ်စာ — data အစိမ်းတွေ ပေးတဲ့နေရာ |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
@@ -82,11 +82,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(status)` (status >= 0) ဆို အောင်မြင်တယ်။
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
 | 0xC000000D STATUS_INVALID_PARAMETER | Buffer သေးတာ၊ HMAC flag မပါဘဲ secret ပေးတာ |
-| 0xC0000008 STATUS_INVALID_HANDLE | algorithm ရဲ့ လက်မှတ်နံပါတ် (handle) မမှန်ဘူး |
+| 0xC0000008 STATUS_INVALID_HANDLE | algorithm ရဲ့ handle မမှန်ဘူး |
 
 ## Example
 

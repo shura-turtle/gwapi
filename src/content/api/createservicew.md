@@ -42,12 +42,12 @@ SC_HANDLE CreateServiceW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ လက်မှတ်နံပါတ် (handle) (SC_MANAGER_CREATE_SERVICE ပါရမယ်) |
+| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_CREATE_SERVICE ပါရမယ်) |
 | lpServiceName | LPCWSTR | Service နာမည် — space မပါရ၊ နောက်ပိုင်း ဒီနာမည်နဲ့ပဲ ဖွင့်ရတယ် |
 | lpDisplayName | LPCWSTR | Services.msc မှာ မြင်ရတဲ့ နာမည် |
-| dwDesiredAccess | DWORD | ပြန်ရမယ့် လက်မှတ်နံပါတ် (handle) အတွက် access — ဥပမာ `SERVICE_ALL_ACCESS` |
+| dwDesiredAccess | DWORD | ပြန်ရမယ့် handle အတွက် access — ဥပမာ `SERVICE_ALL_ACCESS` |
 | dwServiceType | DWORD | ပုံမှန် `SERVICE_WIN32_OWN_PROCESS` (ကိုယ်ပိုင် process နဲ့ run တာ) |
 | dwStartType | DWORD | `SERVICE_AUTO_START` = စက်ဖွင့်တိုင်း အလိုအလျောက်၊ `SERVICE_DEMAND_START` = လိုမှစတာ၊ `SERVICE_DISABLED` = ပိတ်ထား |
 | dwErrorControl | DWORD | စမရရင် ဘာလုပ်မလဲ — ပုံမှန် `SERVICE_ERROR_NORMAL` |
@@ -60,22 +60,22 @@ SC_HANDLE CreateServiceW(
 
 ## Values
 
-**[dwDesiredAccess (SERVICE_*), dwServiceType (SERVICE_*), dwStartType, dwErrorControl တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/createservicew/values/)**
+**[dwDesiredAccess (SERVICE_*), dwServiceType (SERVICE_*), dwStartType, dwErrorControl Values →](/gwapi/api/createservicew/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hSCManager`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
-- **`dwDesiredAccess`** — service ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenServiceW / OpenSCManagerW။ လိုတဲ့အခွင့်: `SERVICE_ALL_ACCESS` ပါရမယ်။
+- **`hSCManager`** — service ရဲ့ handle။ ရတဲ့နေရာ: OpenSCManagerW။ လိုတဲ့အခွင့်: SERVICE_* access တောင်းထားတဲ့အတွင်းပဲ။
+- **`dwDesiredAccess`** — service ရဲ့ handle။ ရတဲ့နေရာ: OpenServiceW / OpenSCManagerW။ လိုတဲ့အခွင့်: `SERVICE_ALL_ACCESS` ပါရမယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
+| `SC_HANDLE` | Service ဒါမှမဟုတ် Service Control Manager ရဲ့ handle။ ပိတ်ရင် CloseServiceHandle သုံးရတယ် (CloseHandle မဟုတ်) |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |

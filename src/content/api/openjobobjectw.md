@@ -32,21 +32,21 @@ HANDLE OpenJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ။ အောက်က JOB_OBJECT_* table ကြည့်။ `\|` နဲ့ တွဲတောင်းလို့ရတယ် |
-| bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ လက်မှတ်နံပါတ် (handle) ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
 | lpName | LPCWSTR | ဖွင့်ချင်တဲ့ job ရဲ့ နာမည်။ CreateJobObjectW မှာ ပေးခဲ့တဲ့ နာမည်အတိအကျ |
 
 ## Values
 
-**[dwDesiredAccess, Standard rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/openjobobjectw/values/)**
+**[dwDesiredAccess, Standard rights Values →](/gwapi/api/openjobobjectw/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295) |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = မှန်၊ `FALSE` = မှား |
 | `LPCWSTR` | Unicode (wide char) စာသားရဲ့ လိပ်စာ။ ပြောင်းလဲလို့ မရတဲ့ စာသား |

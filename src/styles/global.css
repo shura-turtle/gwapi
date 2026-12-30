@@ -41,7 +41,34 @@ pre code { background: none; padding: 0; color: inherit; }
 .brand { font-family: ui-monospace, monospace; font-size: 18px; color: #f2f2f5; text-shadow: 0 0 10px rgba(229,72,77,.45), 0 0 18px rgba(76,195,255,.25); }
 .brand:hover { color: #f2f2f5; text-decoration: none; }
 .tagline { color: var(--muted); font-size: 12px; }
-.top nav { margin-left: auto; display: flex; gap: 16px; font-size: 13px; white-space: nowrap; }
+.top nav { margin-left: auto; display: flex; gap: 8px; font-size: 13px; white-space: nowrap; }
+.navbtn {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line2); background: rgba(18,18,24,.85);
+  color: var(--text); font-weight: 600; letter-spacing: .02em;
+  transition: transform .15s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, background .2s ease;
+  animation: nav-breathe 3.6s ease-in-out infinite;
+}
+.navbtn:nth-child(2) { animation-delay: .9s; }
+.navbtn:nth-child(3) { animation-delay: 1.8s; }
+.navbtn:nth-child(4) { animation-delay: 2.7s; }
+@keyframes nav-breathe {
+  0%, 100% { box-shadow: 0 0 0 rgba(76,195,255,0); transform: scale(1); }
+  50% { box-shadow: 0 0 10px rgba(76,195,255,.18), 0 0 4px rgba(229,72,77,.12); transform: scale(1.025); }
+}
+.navbtn:hover {
+  color: #fff; text-decoration: none; border-color: var(--cyan);
+  background: rgba(76,195,255,.10);
+  box-shadow: 0 0 14px rgba(76,195,255,.45), 0 0 6px rgba(229,72,77,.30);
+  transform: translateY(-1px) scale(1.04); animation-play-state: paused;
+}
+.navbtn:active { transform: scale(.94); box-shadow: 0 0 6px rgba(229,72,77,.5); }
+.navbtn.on {
+  color: #fff; border-color: var(--red);
+  background: linear-gradient(90deg, rgba(229,72,77,.22), rgba(76,195,255,.16));
+  box-shadow: 0 0 12px rgba(229,72,77,.35), inset 0 0 8px rgba(76,195,255,.15);
+}
+@media (prefers-reduced-motion: reduce) { .navbtn { animation: none; } }
 .searchwrap { position: relative; margin-left: 16px; }
 .search {
   background: var(--panel); border: 1px solid var(--line2); color: var(--text);

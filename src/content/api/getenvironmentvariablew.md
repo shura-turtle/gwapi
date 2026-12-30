@@ -31,7 +31,7 @@ DWORD GetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpName | LPCWSTR | Variable နာမည်၊ ဥပမာ `L"PATH"` (`%` မပါဘူး) |
 | lpBuffer | LPWSTR | တန်ဖိုး လက်ခံမယ့် buffer |

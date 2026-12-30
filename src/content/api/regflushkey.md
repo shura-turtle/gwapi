@@ -26,9 +26,9 @@ LSTATUS RegFlushKey(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hKey | Flush လုပ်မယ့် key ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hKey | Flush လုပ်မယ့် key ရဲ့ handle |
 
 ## Values
 
@@ -36,7 +36,7 @@ LSTATUS RegFlushKey(
 
 ### Return value — LSTATUS error code အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ERROR_SUCCESS` | `0x0 (0)` | အောင်မြင်တယ် |
 | `ERROR_INVALID_HANDLE` | `0x6 (6)` | Handle မမှန်ဘူး |
@@ -49,7 +49,7 @@ LSTATUS RegFlushKey(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ handle။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
 
 ## Return value
 

@@ -35,29 +35,29 @@ BOOL GetUserProfileDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hToken | HANDLE | Profile ရှာချင်တဲ့ user ရဲ့ token လက်မှတ်နံပါတ် (handle)။ `TOKEN_QUERY` access ပါရမယ်။ ရတဲ့နေရာ: OpenProcessToken, LogonUserW, WTSQueryUserToken |
+| hToken | HANDLE | Profile ရှာချင်တဲ့ user ရဲ့ token handle။ `TOKEN_QUERY` access ပါရမယ်။ ရတဲ့နေရာ: OpenProcessToken, LogonUserW, WTSQueryUserToken |
 | lpProfileDir | LPWSTR | လမ်းကြောင်း စာသား ပြန်ရေးပေးမယ့် buffer။ အရွယ် မသိသေးရင် `NULL` ပေးပြီး အရွယ်အရင် မေးလို့ရတယ် |
 | lpcchSize | LPDWORD | ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်ဘူး)။ ပြန်ထွက်တဲ့အခါ တကယ် ရေးလိုက်တဲ့ အရွယ်၊ buffer မလောက်ရင် လိုတဲ့ အရွယ် |
 
 ## Values
 
-**[hToken မှာ လိုတဲ့ token access, ကျတတ်တဲ့ error များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getuserprofiledirectoryw/values/)**
+**[hToken မှာ လိုတဲ့ token access, ကျတတ်တဲ့ error များ Values →](/gwapi/api/getuserprofiledirectoryw/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hToken`** — token ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: token handle။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW / WTSQueryUserToken။ လိုတဲ့အခွင့်: `TOKEN_QUERY` (`0x0008`)။
+- **`hToken`** — token ရဲ့ handle။ အမျိုးအစား: token handle။ ရတဲ့နေရာ: OpenProcessToken / LogonUserW / WTSQueryUserToken။ လိုတဲ့အခွင့်: `TOKEN_QUERY` (`0x0008`)။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို token နေရာမှာ ပေးရင် `ERROR_INVALID_HANDLE` ကျတယ်။
 - သုံးပြီးရင် `CloseHandle` နဲ့ ပိတ်ရတယ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
 | `LPWSTR` | Unicode စာသား ရေးထည့်မယ့် buffer ရဲ့ လိပ်စာ (W = wide, တစ်လုံး 2 byte) |
 | `LPDWORD` | DWORD တန်ဖိုး ထားတဲ့နေရာရဲ့ လိပ်စာ။ API က အဲဒီနေရာမှာ နံပါတ် ပြန်ရေးပေးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |

@@ -34,7 +34,7 @@ int WSAAPI WSARecv(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိတ်ထားတဲ့ socket |
 | lpBuffers | LPWSABUF | လက်ခံမယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
@@ -46,7 +46,7 @@ int WSAAPI WSARecv(
 
 ## Values
 
-**[flags (MSG_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsarecv/values/)**
+**[flags (MSG_*) Values →](/gwapi/api/wsarecv/values/)**
 
 ## Terms
 

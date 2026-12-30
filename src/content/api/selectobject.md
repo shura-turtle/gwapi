@@ -29,7 +29,7 @@ HGDIOBJ SelectObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hdc | HDC | ဆွဲမယ့် DC |
 | h | HGDIOBJ | ထည့်မယ့် pen/brush/font/bitmap/region |
@@ -40,7 +40,7 @@ HGDIOBJ SelectObject(
 
 ### Region select လုပ်ရင် ပြန်ရတဲ့ တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `NULLREGION` | `0x1 (1)` | Region က ဗလာ |
 | `SIMPLEREGION` | `0x2 (2)` | ထောင့်မှန် တစ်ခုတည်း |
@@ -52,7 +52,7 @@ HGDIOBJ SelectObject(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
 - **`hdc`** — device context လက်မှတ်
 - **`h`** — ထည့်မယ့် GDI object လက်မှတ်
@@ -62,7 +62,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `HDC` | Device context ရဲ့ လက်မှတ် — ဆွဲတဲ့နေရာ (screen/memory/printer) + လက်ရှိ pen/brush/font/အရောင် setting တွေ စုထားတဲ့ စာရွက်စာတမ်း |
-| `HWND` | Window တစ်ခုရဲ့ လက်မှတ်နံပါတ် |
+| `HWND` | Window တစ်ခုရဲ့ handle |
 | `HGDIOBJ` | GDI object အားလုံး (pen/brush/font/bitmap/region) ကို ကိုယ်စားပြုတဲ့ ယေဘုယျ လက်မှတ် အမျိုးအစား |
 | `COLORREF` | အရောင် တန်ဖိုး `0x00BBGGRR` — `RGB(r,g,b)` နဲ့ ဆောက် |
 | **NULL** | ဘာမှမရှိဘူး ဆိုတဲ့ တန်ဖိုး 0 |

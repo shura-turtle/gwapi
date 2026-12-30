@@ -8,7 +8,7 @@ slug_ref: "transactnamedpipe"
 
 ## dwOpenMode — PIPE_ACCESS_* နဲ့ flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PIPE_ACCESS_INBOUND` | `0x00000001` | Client ကနေ server ဆီ data ဝင် (ဖတ်ပဲ) |
 | `PIPE_ACCESS_OUTBOUND` | `0x00000002` | Server ကနေ client ဆီ data ထွက် (ရေးပဲ) |
@@ -22,7 +22,7 @@ slug_ref: "transactnamedpipe"
 
 ## dwPipeMode — PIPE_TYPE_* / PIPE_READMODE_* / PIPE_WAIT
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PIPE_TYPE_BYTE` | `0x00000000` | Byte စီးကြောင်း ပုံစံ |
 | `PIPE_TYPE_MESSAGE` | `0x00000004` | Message ပုံစံ |
@@ -35,6 +35,6 @@ slug_ref: "transactnamedpipe"
 
 ## nMaxInstances တန်ဖိုး
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PIPE_UNLIMITED_INSTANCES` | `0xFF (255)` | Instance အကန့်အသတ်မရှိ (system ကန့်သတ်ချက်အထိ) |

@@ -30,17 +30,17 @@ LSTATUS RegOpenKeyExW(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
-| hKey | အစ key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER` စသည်၊ ဒါမှမဟုတ် ဖွင့်ထားပြီးသား လက်မှတ်နံပါတ် (handle) |
+| hKey | အစ key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER` စသည်၊ ဒါမှမဟုတ် ဖွင့်ထားပြီးသား handle |
 | lpSubKey | အောက်က လမ်းကြောင်း — ဥပမာ `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
 | ulOptions | ပုံမှန် 0 |
 | samDesired | ဘာလုပ်ခွင့်တောင်းလဲ — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
-| phkResult | ဖွင့်ရတဲ့ လက်မှတ်နံပါတ် (handle) ကို ဒီထဲ ထည့်ပေးတယ် |
+| phkResult | ဖွင့်ရတဲ့ handle ကို ဒီထဲ ထည့်ပေးတယ် |
 
 ## Values
 
-**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regopenkeyexw/values/)**
+**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition Values →](/gwapi/api/regopenkeyexw/values/)**
 
 ## Terms
 
@@ -48,7 +48,7 @@ LSTATUS RegOpenKeyExW(
 |---|---|
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
-| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ handle။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
 | **Access rights** | လက်မှတ် (handle) ယူတဲ့အချိန်မှာ တောင်းတဲ့ လုပ်ခွင့်တွေ။ တောင်းထားတာထက် ပိုလုပ်လို့ မရဘူး။ လိုတာပဲ တောင်းရင် အောင်မြင်ဖို့ ပိုများတယ် |
 
 ## Return value

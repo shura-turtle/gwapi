@@ -31,7 +31,7 @@ int getsockopt(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ဖတ်မယ့် socket |
 | level | int | `SOL_SOCKET` ဒါမှမဟုတ် `IPPROTO_TCP` စတဲ့ အလွှာ |
@@ -41,7 +41,7 @@ int getsockopt(
 
 ## Values
 
-**[level, optname (SO_*), optname (TCP_*), optname (IP_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getsockopt/values/)**
+**[level, optname (SO_*), optname (TCP_*), optname (IP_*) Values →](/gwapi/api/getsockopt/values/)**
 
 ## Terms
 

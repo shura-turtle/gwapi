@@ -8,7 +8,7 @@ slug_ref: "unloaduserprofile"
 
 ## hToken မှာ လိုတဲ့ token access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားခွင့် |
 | `TOKEN_IMPERSONATE` | `0x0004` | ဒီ user အဖြစ် ဟန်ဆောင်ခွင့် |
@@ -18,7 +18,7 @@ slug_ref: "unloaduserprofile"
 
 Unload မလုပ်ခင် profile အမျိုးအစား သိချင်ရင် GetProfileType က ဒီ flag တွေ ပြန်ပေးတယ်။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PT_TEMPORARY` | `0x00000001` | ယာယီ profile — unload/logoff မှာ ဖျက်ပစ်မယ် |
 | `PT_ROAMING` | `0x00000002` | Roaming profile — unload လုပ်ရင် server ကို ပြန် sync လုပ်တယ် |

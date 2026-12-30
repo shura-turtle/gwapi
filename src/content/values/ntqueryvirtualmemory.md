@@ -8,7 +8,7 @@ slug_ref: "ntqueryvirtualmemory"
 
 ## MemoryInformationClass — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MemoryBasicInformation` | `0x0 (0)` | အခြေခံ memory အချက်အလက် (VirtualQuery နဲ့ တူတယ်) |
 | `MemoryWorkingSetInformation` | `0x1 (1)` | Working set |

@@ -31,7 +31,7 @@ NTSTATUS BCryptGenerateKeyPair(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hAlgorithm | BCRYPT_ALG_HANDLE | Algorithm handle — RSA ဆို `BCRYPT_RSA_ALGORITHM` (L"RSA")၊ ECDSA ဆို `BCRYPT_ECDSA_P256_ALGORITHM` (L"ECDSA_P256") စသဖြင့် ဖွင့်ထားတာ |
 | phKey | BCRYPT_KEY_HANDLE* | ရလာမယ့် key handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
@@ -52,23 +52,23 @@ NTSTATUS BCryptGenerateKeyPair(
 
 ## Values
 
-**[dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptgeneratekeypair/values/)**
+**[dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptgeneratekeypair/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hAlgorithm`** — algorithm ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။
-- **`phKey`** — key အတွဲရဲ့ လက်မှတ်နံပါတ် (OUT)။ Finalize ပြီးမှ သုံးလို့ရတယ်၊ BCryptDestroyKey နဲ့ ပိတ်ရတယ်။
+- **`hAlgorithm`** — algorithm ရဲ့ handle။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။
+- **`phKey`** — key အတွဲရဲ့ handle (OUT)။ Finalize ပြီးမှ သုံးလို့ရတယ်၊ BCryptDestroyKey နဲ့ ပိတ်ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ လက်မှတ်နံပါတ် — BCryptOpenAlgorithmProvider ကရတာ |
-| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ လက်မှတ်နံပါတ် — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
+| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/RSA/SHA256 စသည်) ရဲ့ handle — BCryptOpenAlgorithmProvider ကရတာ |
+| `BCRYPT_KEY_HANDLE` | BCrypt key ရဲ့ handle — key ကိုယ်တိုင် မဟုတ်ဘူး။ BCryptDestroyKey နဲ့ ပိတ်ရတယ် |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ `BCRYPT_SUCCESS(st)` နဲ့ စစ်၊ GetLastError() မဟုတ်ဘူး |
 | `Hash` | Data ကို ပုံသေအရွယ် လက်ဗွေလို တန်ဖိုးအဖြစ် ပြောင်းထားတာ (SHA-256 ဆို 32 bytes)။ Data နည်းနည်းပြောင်းရင် hash လုံးဝပြောင်းတယ် |
@@ -79,7 +79,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(st)` (st >= 0) ဆို အောင်မြင်တယ်။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် (finalize တော့ လုပ်ရဦးမယ်) |
 | 0xC000000D STATUS_INVALID_PARAMETER | dwLength က algorithm လက်ခံတဲ့ အရွယ်မဟုတ်တာ၊ handle မှားတာ |

@@ -31,7 +31,7 @@ NTSTATUS RtlHashUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | String | PCUNICODE_STRING | Hash လုပ်မယ့် စာသား |
 | CaseInSensitive | BOOLEAN | TRUE ဆို အကြီး/အသေး မခွဲဘဲ hash လုပ် |
@@ -44,7 +44,7 @@ NTSTATUS RtlHashUnicodeString(
 
 ### HashAlgorithm — တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `HASH_STRING_ALGORITHM_DEFAULT` | `0` | မူလ algorithm |
 | `HASH_STRING_ALGORITHM_X65599` | `1` | X65599 algorithm |
@@ -62,7 +62,7 @@ NTSTATUS RtlHashUnicodeString(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Hash ရပြီ |
 | 0xC000000D STATUS_INVALID_PARAMETER | HashAlgorithm မမှန်ဘူး |

@@ -24,7 +24,7 @@ Group ပိတ်ချင်ရင် Attributes မှာ `SE_GROUP_ENABLED` 
 
 ## Attributes — SE_GROUP_* တန်ဖိုးအကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SE_GROUP_MANDATORY` | `0x00000001` | ဒီ group ကို ပိတ်လို့ မရဘူး (အမြဲပါနေရမယ်) |
 | `SE_GROUP_ENABLED_BY_DEFAULT` | `0x00000002` | မူလအတိုင်း ဖွင့်ထားတဲ့ group |
@@ -38,7 +38,7 @@ Group ပိတ်ချင်ရင် Attributes မှာ `SE_GROUP_ENABLED` 
 
 ## Token handle မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ADJUST_GROUPS` | `0x0040` | Group ဖွင့်/ပိတ်ခွင့် |
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့် (group စာရင်း အရင်ဖတ်ဖို့ လိုတတ်တယ်) |

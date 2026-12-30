@@ -34,7 +34,7 @@ LSTATUS RegCreateKeyExW(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | hKey | အစ key |
 | lpSubKey | ဆောက်မယ့် လမ်းကြောင်း |
@@ -43,12 +43,12 @@ LSTATUS RegCreateKeyExW(
 | dwOptions | ပုံမှန် `REG_OPTION_NON_VOLATILE` (restart လုပ်လည်း ကျန်မယ်) |
 | samDesired | `KEY_WRITE` စတဲ့ access |
 | lpSecurityAttributes | ပုံမှန် NULL |
-| phkResult | လက်မှတ်နံပါတ် (handle) ပြန်ထည့်ပေးတယ် |
+| phkResult | handle ပြန်ထည့်ပေးတယ် |
 | lpdwDisposition | အသစ်လား ရှိပြီးသားလား ပြန်ပြောတယ်။ မလိုရင် NULL |
 
 ## Values
 
-**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/regcreatekeyexw/values/)**
+**[samDesired (KEY_*), hKey (HKEY_*), Value အမျိုးအစား, ulOptions / dwOptions, lpdwDisposition Values →](/gwapi/api/regcreatekeyexw/values/)**
 
 ## Terms
 
@@ -58,8 +58,8 @@ LSTATUS RegCreateKeyExW(
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — API က အဖြေကိန်းကို အဲဒီနေရာမှာ ရေးပေးဖို့ |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `LPWSTR` | Unicode စာသား ထည့်မယ့် buffer ရဲ့ လိပ်စာ။ API က ဒီနေရာမှာ စာသား ရေးပေးတယ် — buffer အရွယ် လောက်အောင် ကြိုပေးရတယ် |
-| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ လက်မှတ်နံပါတ် (handle) ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
-| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ လက်မှတ်နံပါတ်။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
+| `LPSECURITY_ATTRIBUTES` | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ စုထားတဲ့ struct ရဲ့ လိပ်စာ။ ပုံမှန်ဆို `NULL` ပေးရုံနဲ့ ရတယ် |
+| `HKEY` | Registry key (folder လိုဟာ) ရဲ့ handle။ ပိတ်ရင် RegCloseKey (CloseHandle မဟုတ်) |
 
 ## Return value
 

@@ -32,7 +32,7 @@ BOOL WaitForDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpDebugEvent | LPDEBUG_EVENT | အဖြေ လက်ခံမယ့် `DEBUG_EVENT` struct ရဲ့ လိပ်စာ။ `dwDebugEventCode` က ဘာဖြစ်တာလဲ ပြောတယ် |
 | dwMilliseconds | DWORD | အများဆုံး ဘယ်လောက် စောင့်မလဲ (millisecond)။ `INFINITE` ဆိုရင် event ရတဲ့ထိ စောင့် |
@@ -53,7 +53,7 @@ BOOL WaitForDebugEvent(
 
 ## Values
 
-**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/waitfordebugevent/values/)**
+**[DEBUG_EVENT.dwDebugEventCode, ContinueDebugEvent dwContinueStatus, EXCEPTION_RECORD.ExceptionCode အဓိကများ Values →](/gwapi/api/waitfordebugevent/values/)**
 
 ## Terms
 

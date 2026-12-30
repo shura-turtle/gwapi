@@ -8,7 +8,7 @@ slug_ref: "enumservicesstatusexw"
 
 ## dwCurrentState — SERVICE_* အခြေအနေ အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_STOPPED` | `0x1 (1)` | ရပ်နေတယ် |
 | `SERVICE_START_PENDING` | `0x2 (2)` | စနေတုန်း |
@@ -20,7 +20,7 @@ slug_ref: "enumservicesstatusexw"
 
 ## dwControlsAccepted — SERVICE_ACCEPT_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_ACCEPT_STOP` | `0x0001` | STOP control လက်ခံတယ် |
 | `SERVICE_ACCEPT_PAUSE_CONTINUE` | `0x0002` | PAUSE/CONTINUE လက်ခံတယ် |
@@ -37,7 +37,7 @@ slug_ref: "enumservicesstatusexw"
 
 ## dwServiceType — SERVICE_* အမျိုးအစား
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_KERNEL_DRIVER` | `0x00000001` | Kernel driver |
 | `SERVICE_FILE_SYSTEM_DRIVER` | `0x00000002` | File system driver |

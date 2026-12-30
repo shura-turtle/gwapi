@@ -34,22 +34,22 @@ BOOL SetInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hJob | HANDLE | Job ရဲ့ လက်မှတ်နံပါတ် (handle)။ `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access ပါရမယ် |
+| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access ပါရမယ် |
 | JobObjectInformationClass | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား သတ်မှတ်မလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
 | lpJobObjectInformation | LPVOID | သတ်မှတ်ချက်တွေ ဖြည့်ထားတဲ့ struct ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
 | cbJobObjectInformationLength | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
 ## Values
 
-**[JOBOBJECTINFOCLASS enum, JOB_OBJECT_LIMIT_*, JOB_OBJECT_UILIMIT_*, EndOfJobTimeAction တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/setinformationjobobject/values/)**
+**[JOBOBJECTINFOCLASS enum, JOB_OBJECT_LIMIT_*, JOB_OBJECT_UILIMIT_*, EndOfJobTimeAction Values →](/gwapi/api/setinformationjobobject/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း |
 | **Information class** | "ဘယ်အမျိုးအစား အချက်အလက်လဲ" ရွေးပေးတဲ့ နံပါတ်။ Class အလိုက် ပေးရတဲ့ struct ကွာတယ် |

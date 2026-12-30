@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Message Queue ဆိုတာ ဘာလဲ" current="what-is-a-message-queue">
+<Base title="What is Message Queue" current="what-is-a-message-queue">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-message-queue</div>
-  <h1 class="plain">Message Queue ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is Message Queue</h1>
 
   <p><b>Message queue ဆိုတာ window ရှိတဲ့ thread တိုင်းမှာ ရှိတဲ့ စာတိုက်ပုံး။</b> Click နှိပ်တာ၊ key ရိုက်တာ၊ window ရွှေ့တာ — အဖြစ်တိုင်းက message တစ်ခုအဖြစ် ဒီပုံးထဲ ဝင်လာပြီး thread က တစ်ခုချင်း ထုတ်ဖတ်တယ်။</p>
   <h2>စာတိုက်ပုံး ဥပမာ</h2>
@@ -17,7 +17,7 @@ while (GetMessageW(&amp;msg, NULL, 0, 0)) {'&#123;'}   // ပုံးက စာ
     DispatchMessageW(&amp;msg);                // သက်ဆိုင်ရာ WndProc ဆီ ပို့
 &#125;</code></pre>
   <h2>Message ဥပမာတွေ</h2>
-  <table><thead><tr><th>Message</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <table><thead><tr><th>Message</th><th>Meaning</th></tr></thead><tbody>
   <tr><td>WM_LBUTTONDOWN</td><td class="plain">Mouse ဘယ်ခလုတ် နှိပ်လိုက်ပြီ</td></tr>
   <tr><td>WM_KEYDOWN</td><td class="plain">Keyboard ခလုတ် နှိပ်လိုက်ပြီ</td></tr>
   <tr><td>WM_PAINT</td><td class="plain">Window ကို ပြန်ဆွဲဖို့ လိုပြီ</td></tr>
@@ -37,6 +37,6 @@ while (GetMessageW(&amp;msg, NULL, 0, 0)) {'&#123;'}   // ပုံးက စာ
   <li>GetMessage က message မရှိရင် စောင့်နေတယ် (CPU မစားဘူး)၊ PeekMessage က မစောင့်ဘဲ ကြည့်ရုံပဲ။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/getmessagew/')}>GetMessageW</a> · <a href={url('/api/dispatchmessagew/')}>DispatchMessageW</a> · <a href={url('/api/postmessagew/')}>PostMessageW</a> · <a href={url('/api/sendmessagew/')}>SendMessageW</a> · <a href={url('/guides/what-is-a-window/')}>Window ဆိုတာ ဘာလဲ</a></p>
+  <p><a href={url('/api/getmessagew/')}>GetMessageW</a> · <a href={url('/api/dispatchmessagew/')}>DispatchMessageW</a> · <a href={url('/api/postmessagew/')}>PostMessageW</a> · <a href={url('/api/sendmessagew/')}>SendMessageW</a> · <a href={url('/guides/what-is-a-window/')}>What is a Window</a></p>
 
 </Base>

@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Handle ဆိုတာ ဘာလဲ" current="what-is-a-handle"
-  description="Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ဖိုင်/process ကိုယ်တိုင်မဟုတ်ဘူး။ Beginner အတွက် မြန်မာလို ရှင်းပြချက်။">
+<Base title="What is a Handle" current="what-is-a-handle"
+  description="Handle ဆိုတာ Windows ကပေးတဲ့ handle — ဖိုင်/process ကိုယ်တိုင်မဟုတ်ဘူး။ Beginner အတွက် မြန်မာလို ရှင်းပြချက်။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-handle</div>
-  <h1 class="plain">Handle ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is a Handle</h1>
   <p>
     <b>Handle ဆိုတာ Windows ကပေးတဲ့ နံပါတ်လက်မှတ်တစ်ခုပဲ။</b>
     ဖိုင်ကိုယ်တိုင် မဟုတ်ဘူး၊ process ကိုယ်တိုင် မဟုတ်ဘူး။
-    “ဒီဖိုင်ကို သုံးမယ်” လို့ Windows ကို ပြရတဲ့ လက်မှတ်နံပါတ်ပဲ။
+    “ဒီဖိုင်ကို သုံးမယ်” လို့ Windows ကို ပြရတဲ့ handleပဲ။
   </p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
@@ -20,7 +20,7 @@ import { url } from '../../lib/url';
     Handle ကလည်း အဲဒီအတိုင်းပဲ —
   </p>
   <ul>
-    <li><a href={url('/api/createfilew/')}>CreateFileW</a> နဲ့ ဖိုင်ဖွင့်ရင် Windows က လက်မှတ်နံပါတ် (handle) တစ်ခု ပြန်ပေးတယ်</li>
+    <li><a href={url('/api/createfilew/')}>CreateFileW</a> နဲ့ ဖိုင်ဖွင့်ရင် Windows က handle တစ်ခု ပြန်ပေးတယ်</li>
     <li><a href={url('/api/readfile/')}>ReadFile</a> / <a href={url('/api/writefile/')}>WriteFile</a> ခေါ်တိုင်း အဲဒီနံပါတ်ကို ပြရတယ် — “ခုနက ဖွင့်ထားတဲ့ဖိုင်ကို ဖတ်မယ်” လို့ ဆိုလိုတာ</li>
     <li>သုံးပြီးရင် <a href={url('/api/closehandle/')}>CloseHandle</a> နဲ့ လက်မှတ် ပြန်အပ်ရတယ်</li>
   </ul>
@@ -40,7 +40,7 @@ import { url } from '../../lib/url';
 
   <h2>Handle အမျိုးအစားတွေ</h2>
   <table>
-    <thead><tr><th>အမျိုးအစား</th><th>ဘာရဲ့ လက်မှတ်လဲ</th><th>ဘယ် API က ရလဲ</th></tr></thead>
+    <thead><tr><th>Category</th><th>ဘာရဲ့ လက်မှတ်လဲ</th><th>ဘယ် API က ရလဲ</th></tr></thead>
     <tbody>
       <tr><td class="plain">ဖိုင် (file)</td><td class="plain">ဖွင့်ထားတဲ့ဖိုင်</td><td>CreateFileW</td></tr>
       <tr><td class="plain">Process</td><td class="plain">Run နေတဲ့ program တစ်ခု</td><td>OpenProcess / CreateProcessW</td></tr>

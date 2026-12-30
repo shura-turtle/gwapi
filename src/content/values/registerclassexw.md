@@ -8,7 +8,7 @@ slug_ref: "registerclassexw"
 
 ## WNDCLASSEXW.style — CS_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CS_VREDRAW` | `0x0001` | အမြင့် ပြောင်းရင် ပြန်ဆွဲ |
 | `CS_HREDRAW` | `0x0002` | အကျယ် ပြောင်းရင် ပြန်ဆွဲ |

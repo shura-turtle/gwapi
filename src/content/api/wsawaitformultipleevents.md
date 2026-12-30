@@ -31,7 +31,7 @@ DWORD WSAWaitForMultipleEvents(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | cEvents | DWORD | စောင့်မယ့် event အရေအတွက်။ အများဆုံး `WSA_MAXIMUM_WAIT_EVENTS` (64) |
 | lphEvents | WSAEVENT* | Event တွေရဲ့ array |
@@ -45,7 +45,7 @@ DWORD WSAWaitForMultipleEvents(
 
 ### Return value — WSA_WAIT_* အဖြေများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WSA_WAIT_EVENT_0 + i` | `0x00000000 + i` | i နံပါတ် event signaled ဖြစ်ပြီ |
 | `WSA_WAIT_IO_COMPLETION` | `0x000000C0 (192)` | I/O completion ကြောင့် နိုးလာတယ် |
@@ -59,7 +59,7 @@ DWORD WSAWaitForMultipleEvents(
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
-| `WSAEVENT` | Winsock event ရဲ့ လက်မှတ်နံပါတ် — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
+| `WSAEVENT` | Winsock event ရဲ့ handle — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
 

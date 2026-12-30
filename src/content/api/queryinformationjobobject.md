@@ -33,9 +33,9 @@ BOOL QueryInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hJob | HANDLE | Job ရဲ့ လက်မှတ်နံပါတ် (handle)။ `JOB_OBJECT_QUERY` (`0x0004`) access ပါရမယ်။ `NULL` ဆိုရင် ကိုယ့် process ရှိနေတဲ့ job ကို မေးတာ |
+| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_QUERY` (`0x0004`) access ပါရမယ်။ `NULL` ဆိုရင် ကိုယ့် process ရှိနေတဲ့ job ကို မေးတာ |
 | JobObjectInformationClass | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား မေးမလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
 | lpJobObjectInformation | LPVOID | အဖြေ ရေးထည့်ပေးမယ့် struct/buffer ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
 | cbJobObjectInformationLength | DWORD | Buffer ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
@@ -43,13 +43,13 @@ BOOL QueryInformationJobObject(
 
 ## Values
 
-**[JOBOBJECTINFOCLASS enum, JOBOBJECT_BASIC_ACCOUNTING_INFORMATION field များ, JOBOBJECT_BASIC_PROCESS_ID_LIST field များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/queryinformationjobobject/values/)**
+**[JOBOBJECTINFOCLASS enum, JOBOBJECT_BASIC_ACCOUNTING_INFORMATION field များ, JOBOBJECT_BASIC_PROCESS_ID_LIST field များ Values →](/gwapi/api/queryinformationjobobject/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း |
 | **Information class** | "ဘယ်အမျိုးအစား အချက်အလက်လဲ" ရွေးပေးတဲ့ နံပါတ်။ Class အလိုက် ပေးရတဲ့ struct ကွာတယ် |

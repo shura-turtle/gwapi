@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Heap ဆိုတာ ဘာလဲ" current="what-is-heap">
+<Base title="What is Heap" current="what-is-heap">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-heap</div>
-  <h1 class="plain">Heap ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is Heap</h1>
 
   <p><b>Heap ဆိုတာ program က လိုတဲ့အချိန်မှာ လိုသလောက် memory တောင်းသုံးလို့ ရတဲ့ ဂိုဒေါင်ကြီး။</b> Stack လို အလိုအလျောက် မဟုတ်ဘူး — ကိုယ်တောင်း၊ ကိုယ်ပြန်ပေး ရတယ်။</p>
   <h2>ဂိုဒေါင် ဥပမာ</h2>
@@ -18,7 +18,7 @@ import { url } from '../../lib/url';
   <tr><td>သက်တမ်း</td><td class="plain">Function ပြီးရင် ပျောက်</td><td class="plain">ပြန်မပေးမချင်း ရှိနေတယ်</td></tr>
   </tbody></table>
   <h2>ဘယ်လိုတောင်းလဲ</h2>
-  <table><thead><tr><th>နည်း</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody>
   <tr><td>malloc / new</td><td class="plain">C/C++ နည်းလမ်း — နောက်ကွယ်မှာ heap ကိုပဲ သုံးတာ</td></tr>
   <tr><td>HeapAlloc</td><td class="plain">Windows heap ကနေ တိုက်ရိုက်တောင်းတာ</td></tr>
   <tr><td>VirtualAlloc</td><td class="plain">Heap ကျော်ပြီး Windows ဆီက page လိုက် တောင်းတာ — ကြီးတဲ့နေရာအတွက်</td></tr>
@@ -34,6 +34,6 @@ import { url } from '../../lib/url';
   <li>နှစ်ခါ ပြန်ပေးရင် (double free) လည်း crash တယ်။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/heapalloc/')}>HeapAlloc</a> · <a href={url('/api/getprocessheap/')}>GetProcessHeap</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a> · <a href={url('/guides/what-is-stack/')}>Stack ဆိုတာ ဘာလဲ</a></p>
+  <p><a href={url('/api/heapalloc/')}>HeapAlloc</a> · <a href={url('/api/getprocessheap/')}>GetProcessHeap</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a> · <a href={url('/guides/what-is-stack/')}>What is Stack</a></p>
 
 </Base>

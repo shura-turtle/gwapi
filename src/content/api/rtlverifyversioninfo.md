@@ -29,7 +29,7 @@ NTSTATUS RtlVerifyVersionInfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | VersionInfo | PRTL_OSVERSIONINFOEXW | လိုချင်တဲ့ version တန်ဖိုးတွေ ဖြည့်ထားတဲ့ struct |
 | TypeMask | ULONG | ဘယ် field တွေ စစ်မလဲ (VER_MAJORVERSION စသည်) |
@@ -37,7 +37,7 @@ NTSTATUS RtlVerifyVersionInfo(
 
 ## Values
 
-**[TypeMask (VER_*), Condition တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/rtlverifyversioninfo/values/)**
+**[TypeMask (VER_*), Condition Values →](/gwapi/api/rtlverifyversioninfo/values/)**
 
 ## Terms
 
@@ -50,7 +50,7 @@ NTSTATUS RtlVerifyVersionInfo(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အခြေအနေ ကိုက်တယ် |
 | 0xC0000059 STATUS_REVISION_MISMATCH | အခြေအနေ မကိုက်ဘူး — version မလောက်ဘူး |

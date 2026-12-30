@@ -8,7 +8,7 @@ slug_ref: "registerservicectrlhandlerexw"
 
 ## Handler ရမယ့် dwControl — SERVICE_CONTROL_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_CONTROL_STOP` | `0x1 (1)` | ရပ်ခိုင်း |
 | `SERVICE_CONTROL_PAUSE` | `0x2 (2)` | ခဏရပ်ခိုင်း |

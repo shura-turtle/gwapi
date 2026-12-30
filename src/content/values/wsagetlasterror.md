@@ -8,7 +8,7 @@ slug_ref: "wsagetlasterror"
 
 ## WSA error code အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WSAEINTR` | `0x2714` (10004) | Blocking call ကို ကြားဖြတ်ခံရတယ် |
 | `WSAEACCES` | `0x271D` (10013) | ခွင့်မပြုဘူး (broadcast စသည်) |

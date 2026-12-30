@@ -27,7 +27,7 @@ NTSTATUS NtYieldExecution(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး |
 
@@ -37,7 +37,7 @@ NTSTATUS NtYieldExecution(
 
 ### Return status
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STATUS_SUCCESS` | `0x00000000` | တခြား thread ကို ပေးလိုက်ပြီ |
 | `STATUS_NO_YIELD_PERFORMED` | `0x40000024` | ပေးစရာ thread မရှိလို့ ဘာမှ မဖြစ်ဘူး |
@@ -50,7 +50,7 @@ NTSTATUS NtYieldExecution(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Yield လုပ်ပြီးပြီ |
 | 0x40000024 STATUS_NO_YIELD_PERFORMED | အဆင်သင့် တခြား thread မရှိဘူး |

@@ -8,7 +8,7 @@ slug_ref: "internetopenw"
 
 ## dwAccessType — INTERNET_OPEN_TYPE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INTERNET_OPEN_TYPE_PRECONFIG` | `0x0 (0)` | Registry က setting သုံး (ပုံမှန်) |
 | `INTERNET_OPEN_TYPE_DIRECT` | `0x1 (1)` | Proxy မသုံးဘဲ တိုက်ရိုက် |
@@ -17,7 +17,7 @@ slug_ref: "internetopenw"
 
 ## dwFlags — INTERNET_FLAG_* အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INTERNET_FLAG_ASYNC` | `0x10000000` | Async လုပ်ဆောင်ချက် |
 | `INTERNET_FLAG_FROM_CACHE` | `0x01000000` | Cache ကနေပဲ ယူ |

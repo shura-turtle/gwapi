@@ -33,9 +33,9 @@ NTSTATUS NtQueryInformationProcess(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ProcessHandle | HANDLE | မေးချင်တဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `OpenProcess` ကရတာ၊ ဒါမှမဟုတ် ကိုယ့်ကိုယ်ကို ဆိုရင် `(HANDLE)-1` |
+| ProcessHandle | HANDLE | မေးချင်တဲ့ process ရဲ့ handle။ `OpenProcess` ကရတာ၊ ဒါမှမဟုတ် ကိုယ့်ကိုယ်ကို ဆိုရင် `(HANDLE)-1` |
 | ProcessInformationClass | PROCESSINFOCLASS | ဘာမေးချင်လဲ ဆိုတဲ့ နံပါတ်။ `0` = basic info, `7` = debug port, `0x1B` = image file name |
 | ProcessInformation | PVOID | အဖြေထည့်ပေးမယ့် buffer။ ကိုယ်က နေရာပေးရတယ် |
 | ProcessInformationLength | ULONG | Buffer အရွယ်အစား (bytes) |
@@ -43,21 +43,21 @@ NTSTATUS NtQueryInformationProcess(
 
 ## Values
 
-**[ProcessInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationprocess/values/)**
+**[ProcessInformationClass Values →](/gwapi/api/ntqueryinformationprocess/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`ProcessHandle`** — process ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: OpenProcess / CreateProcessW (NT ဆို NtOpenProcess)။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ PROCESS_* access အတွင်းပဲ — ဥပမာ ဖတ်ဖို့ PROCESS_VM_READ။
+- **`ProcessHandle`** — process ရဲ့ handle။ ရတဲ့နေရာ: OpenProcess / CreateProcessW (NT ဆို NtOpenProcess)။ လိုတဲ့အခွင့်: တောင်းထားတဲ့ PROCESS_* access အတွင်းပဲ — ဥပမာ ဖတ်ဖို့ PROCESS_VM_READ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `PULONG` | ULONG variable ရဲ့ လိပ်စာ — အဖြေရေးပေးဖို့ |
@@ -67,11 +67,11 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ်၊ buffer ထဲမှာ အဖြေရှိတယ် |
 | 0xC0000004 STATUS_INFO_LENGTH_MISMATCH | Buffer သေးတယ်။ ReturnLength ကြည့်ပြီး အကြီးနဲ့ ပြန်ခေါ် |
-| 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
+| 0xC0000008 STATUS_INVALID_HANDLE | handle မှားတယ် / ပိတ်ပြီးသား |
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process ဖြစ်နိုင်တယ် |
 
 ## Malicious usage

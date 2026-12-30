@@ -8,7 +8,7 @@ slug_ref: "setthreadpriority"
 
 ## nPriority — THREAD_PRIORITY_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `THREAD_PRIORITY_IDLE` | `0xFFFFFFF1 (-15)` | အနိမ့်ဆုံး |
 | `THREAD_PRIORITY_LOWEST` | `0xFFFFFFFE (-2)` | အနိမ့် |

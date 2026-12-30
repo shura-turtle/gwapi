@@ -29,9 +29,9 @@ BOOL ReleaseMutex(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hMutex | HANDLE | ကိုယ်ပိုင်ထားတဲ့ mutex ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hMutex | HANDLE | ကိုယ်ပိုင်ထားတဲ့ mutex ရဲ့ handle |
 
 ## Values
 
@@ -39,7 +39,7 @@ BOOL ReleaseMutex(
 
 ### လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EVENT_MODIFY_STATE` | `0x0002` | SetEvent/ResetEvent အတွက် |
 | `MUTEX_MODIFY_STATE` | `0x0001` | ReleaseMutex အတွက် |
@@ -50,15 +50,15 @@ BOOL ReleaseMutex(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hMutex`** — mutex ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: CreateMutexW / OpenMutexW။ လိုတဲ့အခွင့်: SYNCHRONIZE ပါမှ စောင့်လို့ရတယ်။
+- **`hMutex`** — mutex ရဲ့ handle။ ရတဲ့နေရာ: CreateMutexW / OpenMutexW။ လိုတဲ့အခွင့်: SYNCHRONIZE ပါမှ စောင့်လို့ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 
 ## Return value

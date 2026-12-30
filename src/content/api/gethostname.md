@@ -29,7 +29,7 @@ int gethostname(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | name | char* | စက်နာမည် ထည့်ပေးမယ့် buffer |
 | namelen | int | Buffer အရွယ်အစား (byte) |

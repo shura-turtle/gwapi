@@ -26,7 +26,7 @@ void freeaddrinfo(
 
 ## Values
 
-**[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/freeaddrinfo/values/)**
+**[hints.ai_flags (AI_*), hints.ai_family / ai_socktype / ai_protocol, အဖြေ error code Values →](/gwapi/api/freeaddrinfo/values/)**
 
 ## Terms
 

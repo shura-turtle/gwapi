@@ -27,9 +27,9 @@ NTSTATUS NtAlertThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ThreadHandle | HANDLE | Alert ပို့မယ့် thread ရဲ့ လက်မှတ်နံပါတ် (THREAD_ALERT access ပါရမယ်) |
+| ThreadHandle | HANDLE | Alert ပို့မယ့် thread ရဲ့ handle (THREAD_ALERT access ပါရမယ်) |
 
 ## Values
 
@@ -37,7 +37,7 @@ NTSTATUS NtAlertThread(
 
 ### စောင့်နေတဲ့ thread ပြန်ရမယ့် status
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STATUS_ALERTED` | `0x00000101` | Alert ကြောင့် wait ကနေ နိုးလာတယ် |
 
@@ -45,13 +45,13 @@ NTSTATUS NtAlertThread(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
 | `APC` | Asynchronous Procedure Call — thread က alertable wait ထဲ ဝင်တဲ့အခါ ကြားဖြတ် ခေါ်ခံရတဲ့ callback |
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Alert ပို့ပြီးပြီ |
 | 0xC0000022 STATUS_ACCESS_DENIED | THREAD_ALERT access မပါဘူး |

@@ -35,22 +35,22 @@ BOOL SetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ handle |
 | TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာကို ပြင်မလဲ — အောက်က enum table ထဲက တစ်ခု |
 | TokenInformation | LPVOID | တန်ဖိုးအသစ် ထည့်ထားတဲ့ buffer/struct ရဲ့ လိပ်စာ။ ပုံစံက class ပေါ် မူတည်တယ် |
 | TokenInformationLength | DWORD | အဲဒီ buffer ရဲ့ အရွယ်အစား (byte) |
 
 ## Values
 
-**[TOKEN_INFORMATION_CLASS enum အကုန်, Token handle access, TokenType, TokenElevationType တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/settokeninformation/values/)**
+**[TOKEN_INFORMATION_CLASS enum အကုန်, Token handle access, TokenType, TokenElevationType Values →](/gwapi/api/settokeninformation/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ လိုတဲ့အခွင့်က ပြင်မယ့် class ပေါ် မူတည်တယ် (အပေါ် table)။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ လိုတဲ့အခွင့်က ပြင်မယ့် class ပေါ် မူတည်တယ် (အပေါ် table)။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ။ တန်ဖိုးအသစ် ထည့်ထားတဲ့ buffer ကို ညွှန်တယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ အရွယ်အစား/flag မှာ သုံးတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |

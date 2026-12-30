@@ -52,7 +52,7 @@ slug_ref: "setinformationjobobject"
 `BasicLimitInformation.LimitFlags`) ထဲ `|` နဲ့ တွဲထည့်ရတဲ့ flag တွေ။
 Flag ထည့်မှ သက်ဆိုင်ရာ field က အသက်ဝင်တယ်။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `JOB_OBJECT_LIMIT_WORKINGSET` | `0x00000001` | Process တိုင်းရဲ့ working set အနည်းဆုံး/အများဆုံး အရွယ်အစား သတ်မှတ်တာ (Minimum/MaximumWorkingSetSize) |
 | `JOB_OBJECT_LIMIT_PROCESS_TIME` | `0x00000002` | Process တစ်ခုချင်းစီရဲ့ user-mode CPU အချိန် ကန့်သတ်ချက် (PerProcessUserTimeLimit၊ 100ns ယူနစ်)။ ကျော်ရင် process ပိတ်ခံရတယ် |
@@ -84,7 +84,7 @@ notification limit struct (`JobObjectNotificationLimitInformation` /
 
 `JobObjectBasicUIRestrictions` class ရဲ့ `UIRestrictionsClass` field အတွက်။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `JOB_OBJECT_UILIMIT_NONE` | `0x00000000` | ကန့်သတ်ချက် မရှိ |
 | `JOB_OBJECT_UILIMIT_HANDLES` | `0x00000001` | တခြား process ရဲ့ USER handle တွေ သုံးခွင့် ပိတ်တာ |

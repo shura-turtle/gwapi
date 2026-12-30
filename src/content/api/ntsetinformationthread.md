@@ -31,22 +31,22 @@ NTSTATUS NtSetInformationThread(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ThreadHandle | HANDLE | Thread ရဲ့ လက်မှတ်နံပါတ် (THREAD_SET_INFORMATION ပါရမယ်) |
+| ThreadHandle | HANDLE | Thread ရဲ့ handle (THREAD_SET_INFORMATION ပါရမယ်) |
 | ThreadInformationClass | THREADINFOCLASS | ဘာပြောင်းမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 | ThreadInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ buffer/struct |
 | ThreadInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
 
 ## Values
 
-**[ThreadInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntsetinformationthread/values/)**
+**[ThreadInformationClass Values →](/gwapi/api/ntsetinformationthread/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ 0 = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း (0xC.../0x8...) = error။ Win32 error code နဲ့ မတူဘူး — NT_SUCCESS(status) နဲ့ စစ်ရတယ် |
@@ -54,7 +54,7 @@ NTSTATUS NtSetInformationThread(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ပြောင်းပြီးပြီ |
 | 0xC0000003 STATUS_INVALID_INFO_CLASS | Class မမှန်ဘူး / set လုပ်လို့မရတဲ့ class |

@@ -8,7 +8,7 @@ slug_ref: "setmailslotinfo"
 
 ## Mailslot တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAILSLOT_WAIT_FOREVER` | `0xFFFFFFFF (-1)` | Message လာတဲ့အထိ ထာဝရ စောင့် |
 | `MAILSLOT_NO_MESSAGE` | `0xFFFFFFFF (-1)` | နောက် message မရှိဘူး (GetMailslotInfo မှာ) |

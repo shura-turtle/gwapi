@@ -8,7 +8,7 @@ slug_ref: "gettokeninformation"
 
 ## TokenInformationClass — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TokenUser` | `0x1 (1)` | User SID |
 | `TokenGroups` | `0x2 (2)` | Group SID များ |
@@ -61,7 +61,7 @@ slug_ref: "gettokeninformation"
 
 ## ဆက်စပ် တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TokenElevationTypeDefault` | `0x1 (1)` | Default (UAC မရှိ / admin မဟုတ်) |
 | `TokenElevationTypeFull` | `0x2 (2)` | Elevated token အပြည့် |

@@ -8,7 +8,7 @@ slug_ref: "ntquerydirectoryfile"
 
 ## FileInformationClass — directory အတွက် သုံးလို့ရတာများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FileDirectoryInformation` | `1` | အခြေခံ — နာမည်၊ အရွယ်၊ အချိန်၊ attribute |
 | `FileFullDirectoryInformation` | `2` | အခြေခံ + EA အရွယ် |
@@ -21,7 +21,7 @@ slug_ref: "ntquerydirectoryfile"
 
 ## Entry struct အထဲက field အရေးကြီးတာများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `NextEntryOffset` | `ULONG (struct အစ)` | နောက် entry အထိ byte အကွာအဝေး၊ 0 ဆို နောက်ဆုံး |
 | `FileNameLength` | `ULONG` | နာမည် byte အရှည် (null မပါ) |

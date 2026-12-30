@@ -8,7 +8,7 @@ slug_ref: "createpen"
 
 ## Pen ပုံစံ (PS_*)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PS_SOLID` | `0x0 (0)` | အပြည့်မျဉ်း |
 | `PS_DASH` | `0x1 (1)` | အတိုမျဉ်း - - - |
@@ -22,7 +22,7 @@ slug_ref: "createpen"
 
 ## Geometric pen flag (ExtCreatePen မှာ တွဲသုံး)
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PS_ENDCAP_ROUND` | `0x00000000` | မျဉ်းအဆုံး အဝိုင်း |
 | `PS_ENDCAP_SQUARE` | `0x00000100` | မျဉ်းအဆုံး လေးထောင့် |

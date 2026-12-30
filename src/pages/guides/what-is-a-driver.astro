@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Driver / Kernel ဆိုတာ ဘာလဲ" current="what-is-a-driver">
+<Base title="What is a Driver / Kernel" current="what-is-a-driver">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-driver</div>
-  <h1 class="plain">Driver / Kernel ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is a Driver / Kernel</h1>
 
   <p><b>Windows မှာ အလွှာနှစ်လွှာ ရှိတယ် — program တွေ run တဲ့ user mode (Ring 3) နဲ့ Windows ကိုယ်တိုင် run တဲ့ kernel mode (Ring 0)။ Driver ဆိုတာ kernel ထဲမှာ run တဲ့ code။</b></p>
   <h2>အဆောက်အအုံ ဥပမာ</h2>
@@ -32,6 +32,6 @@ import { url } from '../../lib/url';
   <li>Kernel ထဲ ဝင်နိုင်တဲ့ bug က အန္တရာယ်အကြီးဆုံးပဲ — စက်တစ်ခုလုံး ထိန်းနိုင်သွားတယ်။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/deviceiocontrol/')}>DeviceIoControl</a> · <a href={url('/guides/what-is-a-process/')}>Process ဆိုတာ ဘာလဲ</a> · <a href={url('/guides/process-access/')}>Process Access အသေးစိတ်</a></p>
+  <p><a href={url('/api/deviceiocontrol/')}>DeviceIoControl</a> · <a href={url('/guides/what-is-a-process/')}>What is a Process</a> · <a href={url('/guides/process-access/')}>Process Access</a></p>
 
 </Base>

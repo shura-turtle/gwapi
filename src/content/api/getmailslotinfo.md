@@ -32,7 +32,7 @@ BOOL GetMailslotInfo(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hMailslot | HANDLE | Mailslot handle |
 | lpMaxMessageSize | LPDWORD | Message အကြီးဆုံး အရွယ် (မလိုရင် NULL) |
@@ -46,7 +46,7 @@ BOOL GetMailslotInfo(
 
 ### Mailslot တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAILSLOT_WAIT_FOREVER` | `0xFFFFFFFF (-1)` | Message လာတဲ့အထိ ထာဝရ စောင့် |
 | `MAILSLOT_NO_MESSAGE` | `0xFFFFFFFF (-1)` | နောက် message မရှိဘူး (GetMailslotInfo မှာ) |
@@ -62,7 +62,7 @@ BOOL GetMailslotInfo(
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | **Mailslot** | စာတိုပုံး လိုပဲ — ဆောက်သူက ဖတ်ပဲဖတ်တယ်၊ ပို့သူက နာမည်နဲ့ ဖွင့်ပြီး message တိုတွေ ပစ်ထည့်တယ်။ အဖြေပြန်ပို့တဲ့ လမ်းမရှိဘူး (one-way) |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPDWORD` | DWORD variable ရဲ့ လိပ်စာ — အဖြေ ရေးပေးဖို့။ မလိုရင် `NULL` |
 
 ## Return value

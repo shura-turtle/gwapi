@@ -30,7 +30,7 @@ BOOL DosDateTimeToFileTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | wFatDate | WORD | DOS ရက်စွဲ 16-bit |
 | wFatTime | WORD | DOS အချိန် 16-bit |
@@ -38,7 +38,7 @@ BOOL DosDateTimeToFileTime(
 
 ## Values
 
-**[DOS ရက်စွဲ bit ခွဲပုံ, DOS အချိန် bit ခွဲပုံ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/dosdatetimetofiletime/values/)**
+**[DOS ရက်စွဲ bit ခွဲပုံ, DOS အချိန် bit ခွဲပုံ Values →](/gwapi/api/dosdatetimetofiletime/values/)**
 
 ## Terms
 

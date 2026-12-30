@@ -8,7 +8,7 @@ slug_ref: "waitformultipleobjects"
 
 ## Return value — စောင့်တဲ့ အဖြေ အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WAIT_OBJECT_0 + i` | `0x00000000 + i` | i နံပါတ် object ပြီးသွားပြီ (bWaitAll = FALSE ဆိုရင်) |
 | `WAIT_ABANDONED_0 + i` | `0x00000080 + i` | i နံပါတ် mutex က abandoned ဖြစ်နေတယ် |
@@ -18,7 +18,7 @@ slug_ref: "waitformultipleobjects"
 
 ## Parameter တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAXIMUM_WAIT_OBJECTS` | `0x40 (64)` | တစ်ခါတည်း စောင့်နိုင်တဲ့ object အများဆုံး |
 | `INFINITE` | `0xFFFFFFFF` | dwMilliseconds မှာ ပေးရင် မပြီးမချင်း စောင့် |

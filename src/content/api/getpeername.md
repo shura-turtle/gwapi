@@ -29,7 +29,7 @@ int getpeername(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ချိတ်ထားတဲ့ socket |
 | name | sockaddr* | တစ်ဖက် address လက်ခံမယ့် buffer။ လက်တွေ့မှာ `sockaddr_in` ပေးပြီး cast လုပ်တယ် |
@@ -37,7 +37,7 @@ int getpeername(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getpeername/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/getpeername/values/)**
 
 ## Terms
 

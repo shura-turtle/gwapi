@@ -8,7 +8,7 @@ slug_ref: "bcryptsetproperty"
 
 ## pszProperty — property နာမည် စာသားများ
 
-| တန်ဖိုးနာမည် | စာသား တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Value | Meaning |
 |---|---|---|
 | `BCRYPT_OBJECT_LENGTH` | `L"ObjectLength"` | Object အရွယ် (DWORD) |
 | `BCRYPT_ALGORITHM_NAME` | `L"AlgorithmName"` | Algorithm နာမည် |
@@ -41,7 +41,7 @@ slug_ref: "bcryptsetproperty"
 
 ## dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `BCRYPT_ALG_HANDLE_HMAC_FLAG` | `0x00000008` | HMAC အဖြစ် သုံး (hash algorithm ဖွင့်တဲ့အခါ) |
 | `BCRYPT_HASH_REUSABLE_FLAG` | `0x00000020` | Hash object ပြန်သုံးလို့ရ |

@@ -33,7 +33,7 @@ SOCKET WSAAPI WSASocketW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | af | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
 | type | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
@@ -44,7 +44,7 @@ SOCKET WSAAPI WSASocketW(
 
 ## Values
 
-**[af (AF_*), type (SOCK_*), protocol (IPPROTO_*), dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsasocketw/values/)**
+**[af (AF_*), type (SOCK_*), protocol (IPPROTO_*), dwFlags Values →](/gwapi/api/wsasocketw/values/)**
 
 ## Terms
 

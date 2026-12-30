@@ -6,7 +6,7 @@ category: process-thread
 status: documented
 min_windows: Windows XP+
 summary: >-
-  Process တစ်ခုမှာ အခု ဖွင့်ထားတဲ့ handle (လက်မှတ်နံပါတ်) စုစုပေါင်း
+  Process တစ်ခုမှာ အခု ဖွင့်ထားတဲ့ handle စုစုပေါင်း
   ဘယ်နှခု ရှိလဲ ရေတွက်ပေးတာ။
 why_use: >-
   Handle leak ရှာဖို့ အဓိက သုံးတယ် — program run နေရင်း handle အရေအတွက်
@@ -29,16 +29,16 @@ BOOL GetProcessHandleCount(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hProcess | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
 | pdwHandleCount | PDWORD | အဖြေ အရေအတွက် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&count`) |
 
 ## Values
 
 ### hProcess မှာ လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် အပြည့်အစုံ မေးခွင့် |
 | `PROCESS_QUERY_LIMITED_INFORMATION` | `0x1000` | အချက်အလက် အချို့ပဲ မေးခွင့်။ ဒီ API အတွက် ဒါလေးနဲ့ လုံလောက်တယ် |
@@ -51,7 +51,7 @@ event/mutex handle စတဲ့ အမျိုးအစား အကုန် �
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ်။ သုံးပြီးရင် CloseHandle နဲ့ ပြန်အပ်ရတယ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ်။ သုံးပြီးရင် CloseHandle နဲ့ ပြန်အပ်ရတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | `PDWORD` | DWORD variable ရဲ့ လိပ်စာ။ API က အဲဒီထဲ အဖြေ ရေးထည့်ပေးတယ် |
 | **Handle leak** | Handle ဖွင့်ပြီး ပြန်မပိတ်မိတာ။ ကြာလာရင် handle ထောင်ချီ စုလာပြီး program က ဖိုင်အသစ် ဖွင့်မရတော့တာ ဖြစ်တတ်တယ် |

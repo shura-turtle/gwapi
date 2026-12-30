@@ -37,9 +37,9 @@ BOOL CryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hKey | HCRYPTKEY | Encrypt တုန်းက key ရဲ့ လက်မှတ်နံပါတ် (handle) |
+| hKey | HCRYPTKEY | Encrypt တုန်းက key ရဲ့ handle |
 | hHash | HCRYPTHASH | တစ်ပြိုင်တည်း hash လုပ်ချင်မှ ထည့်၊ ပုံမှန် `0` |
 | Final | BOOL | နောက်ဆုံးအပိုင်းဆို `TRUE` (padding ဖယ်မယ်) |
 | dwFlags | DWORD | ပုံမှန် `0` |
@@ -48,23 +48,23 @@ BOOL CryptDecrypt(
 
 ## Values
 
-**[Algorithm ID, dwFlags တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/cryptdecrypt/values/)**
+**[Algorithm ID, dwFlags Values →](/gwapi/api/cryptdecrypt/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hKey`** — registry key ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: RegOpenKeyExW / RegCreateKeyExW။ လိုတဲ့အခွင့်: KEY_READ/KEY_WRITE စတဲ့ တောင်းထားတဲ့ access အတွင်းပဲ။
-- **`hHash`** — ပစ္စည်း ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hKey`** — registry key ရဲ့ handle။ ရတဲ့နေရာ: RegOpenKeyExW / RegCreateKeyExW။ လိုတဲ့အခွင့်: KEY_READ/KEY_WRITE စတဲ့ တောင်းထားတဲ့ access အတွင်းပဲ။
+- **`hHash`** — ပစ္စည်း ရဲ့ handle။ ရတဲ့နေရာ: သက်ဆိုင်ရာ create/open API။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HCRYPTKEY` | CryptoAPI (အဟောင်း) key ရဲ့ လက်မှတ်နံပါတ် |
-| `HCRYPTHASH` | CryptoAPI (အဟောင်း) hash အလုပ်ရဲ့ လက်မှတ်နံပါတ် |
+| `HCRYPTKEY` | CryptoAPI (အဟောင်း) key ရဲ့ handle |
+| `HCRYPTHASH` | CryptoAPI (အဟောင်း) hash အလုပ်ရဲ့ handle |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `int` | 32-bit ကိန်း (အနှုတ်လည်း ဖြစ်နိုင်) |
@@ -77,7 +77,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | Error | အဓိပ္ပာယ် |
 |---|---|
 | NTE_BAD_DATA (0x80090005) | Padding စစ်မအောင်တာ — key/IV မှားတာ ဖြစ်နိုင်တယ် |
-| NTE_BAD_KEY (0x80090003) | key ရဲ့ လက်မှတ်နံပါတ် (handle) မမှန်ဘူး |
+| NTE_BAD_KEY (0x80090003) | key ရဲ့ handle မမှန်ဘူး |
 | NTE_BAD_LEN (0x80090004) | Data အရွယ် block အဆမဖြစ်တာ |
 
 ## Example

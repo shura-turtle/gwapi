@@ -28,6 +28,6 @@ CreateWellKnownSid နဲ့ ဆောက်တဲ့အခါ သုံးတ�
 
 ## Token handle မှာ လိုတဲ့ access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_QUERY` | `0x0008` | Token အချက်အလက် ဖတ်ခွင့် |

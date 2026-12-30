@@ -29,7 +29,7 @@ NTSTATUS NtSetSystemTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SystemTime | PLARGE_INTEGER | သတ်မှတ်မယ့် UTC အချိန် (1601 ကနေ 100-ns unit)၊ NULL ဆို မပြောင်းဘဲ အရင်အချိန်ပဲ ယူ |
 | PreviousTime | PLARGE_INTEGER | မပြောင်းခင် အချိန် ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
@@ -40,7 +40,7 @@ NTSTATUS NtSetSystemTime(
 
 ### လိုတဲ့ privilege
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SeSystemtimePrivilege` | `12 (LUID)` | Token ထဲမှာ ရှိပြီး enable လုပ်ထားရမယ် |
 
@@ -55,7 +55,7 @@ NTSTATUS NtSetSystemTime(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | ပြောင်းပြီးပြီ |
 | 0xC0000061 STATUS_PRIVILEGE_NOT_HELD | SeSystemtimePrivilege မရှိဘူး / enable မလုပ်ထားဘူး |

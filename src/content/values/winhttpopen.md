@@ -8,7 +8,7 @@ slug_ref: "winhttpopen"
 
 ## dwAccessType — WINHTTP_ACCESS_TYPE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY` | `0x0 (0)` | Default proxy (ခေတ်ဟောင်း) |
 | `WINHTTP_ACCESS_TYPE_NO_PROXY` | `0x1 (1)` | Proxy မသုံး — တိုက်ရိုက် |
@@ -17,7 +17,7 @@ slug_ref: "winhttpopen"
 
 ## dwFlags — WINHTTP_FLAG_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WINHTTP_FLAG_ASYNC` | `0x10000000` | Async လုပ်ဆောင်ချက် |
 | `WINHTTP_FLAG_SECURE` | `0x00800000` | HTTPS (WinHttpOpenRequest မှာ) |

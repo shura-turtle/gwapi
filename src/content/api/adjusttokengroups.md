@@ -37,9 +37,9 @@ BOOL AdjustTokenGroups(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ လက်မှတ်နံပါတ် (handle)။ `TOKEN_ADJUST_GROUPS` access လိုတယ် |
+| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ handle။ `TOKEN_ADJUST_GROUPS` access လိုတယ် |
 | ResetToDefault | BOOL | `TRUE` ဆိုရင် group အကုန်လုံးကို မူလအခြေအနေ (enabled by default) ပြန်ထားတယ် — NewState ကို လျစ်လျူရှုတယ် |
 | NewState | PTOKEN_GROUPS | ဖွင့်/ပိတ် လုပ်မယ့် group စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
 | BufferLength | DWORD | PreviousState buffer ရဲ့ အရွယ်အစား (byte) |
@@ -48,13 +48,13 @@ BOOL AdjustTokenGroups(
 
 ## Values
 
-**[TOKEN_GROUPS struct ပုံစံ, Attributes, Token handle မှာ လိုတဲ့ access တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/adjusttokengroups/values/)**
+**[TOKEN_GROUPS struct ပုံစံ, Attributes, Token handle မှာ လိုတဲ့ access Values →](/gwapi/api/adjusttokengroups/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ Token ကိုယ်တိုင်မဟုတ်။ လိုတဲ့အခွင့် `TOKEN_ADJUST_GROUPS`။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ Token ကိုယ်တိုင်မဟုတ်။ လိုတဲ့အခွင့် `TOKEN_ADJUST_GROUPS`။ သုံးပြီးရင် CloseHandle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PTOKEN_GROUPS` | TOKEN_GROUPS struct ရဲ့ လိပ်စာ |
 | `PDWORD` | DWORD variable ရဲ့ လိပ်စာ |
 | `DWORD` | 32-bit အပေါင်းကိန်း။ အရွယ်အစား/flag မှာ သုံးတယ် |

@@ -7,7 +7,7 @@ status: documented
 min_windows: Windows XP+
 summary: >-
   LoadUserProfileW နဲ့ load လုပ်ထားတဲ့ user profile ကို ပြန်ဖြုတ်တာ —
-  registry hive ကို HKEY_USERS ကနေ ဖြုတ်ပြီး hProfile လက်မှတ်နံပါတ်ကို
+  registry hive ကို HKEY_USERS ကနေ ဖြုတ်ပြီး hProfile handleကို
   ပိတ်ပေးတယ်။ Load တစ်ခါလုပ်ရင် Unload တစ်ခါ မဖြစ်မနေ ပြန်လုပ်ရတယ်။
 why_use: >-
   Profile ကို load ထားပြီး မဖြုတ်ရင် ntuser.dat file က lock ကျပြီး
@@ -34,29 +34,29 @@ BOOL UnloadUserProfile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hToken | HANDLE | Profile load တုန်းက သုံးခဲ့တဲ့ user token လက်မှတ်နံပါတ်။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access ပါရမယ် |
-| hProfile | HANDLE | LoadUserProfileW က `PROFILEINFO.hProfile` ထဲ ပြန်ပေးထားတဲ့ registry hive လက်မှတ်နံပါတ်။ ဒီ API က သူ့ကို ပိတ်ပေးတယ် |
+| hToken | HANDLE | Profile load တုန်းက သုံးခဲ့တဲ့ user token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access ပါရမယ် |
+| hProfile | HANDLE | LoadUserProfileW က `PROFILEINFO.hProfile` ထဲ ပြန်ပေးထားတဲ့ registry hive handle။ ဒီ API က သူ့ကို ပိတ်ပေးတယ် |
 
 ## Values
 
-**[hToken မှာ လိုတဲ့ token access, Profile အမျိုးအစား တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/unloaduserprofile/values/)**
+**[hToken မှာ လိုတဲ့ token access, Profile အမျိုးအစား Values →](/gwapi/api/unloaduserprofile/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hToken`** — token ရဲ့ လက်မှတ်နံပါတ်။ အမျိုးအစား: token handle။ သုံးပြီးရင် `CloseHandle` နဲ့ ကိုယ်တိုင် ပိတ်ရတယ်။
-- **`hProfile`** — registry key ရဲ့ လက်မှတ်နံပါတ် (user hive root)။ အမျိုးအစား: registry key handle။ **ဒီ API က ပိတ်ပေးတယ်** — ကိုယ်တိုင် ထပ်မပိတ်နဲ့။
+- **`hToken`** — token ရဲ့ handle။ အမျိုးအစား: token handle။ သုံးပြီးရင် `CloseHandle` နဲ့ ကိုယ်တိုင် ပိတ်ရတယ်။
+- **`hProfile`** — registry key ရဲ့ handle (user hive root)။ အမျိုးအစား: registry key handle။ **ဒီ API က ပိတ်ပေးတယ်** — ကိုယ်တိုင် ထပ်မပိတ်နဲ့။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — token နဲ့ hProfile နေရာ လွဲပေးရင် ကျတယ်။
 - အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | **User profile** | User ရဲ့ ကိုယ်ပိုင် folder + registry အပိုင်း (ntuser.dat) |
 | **Registry hive** | Registry ထဲ တပ်ထားတဲ့ file အကိုင်း။ Unload ဆိုတာ အဲဒီ အကိုင်း ပြန်ဖြုတ်တာ |

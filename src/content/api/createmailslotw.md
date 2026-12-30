@@ -32,7 +32,7 @@ HANDLE CreateMailslotW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpName | LPCWSTR | Mailslot နာမည်။ ပုံစံ `\\.\mailslot\နာမည်` |
 | nMaxMessageSize | DWORD | Message တစ်ခု အကြီးဆုံး အရွယ် (byte)။ 0 = ကန့်သတ်မထား |
@@ -45,7 +45,7 @@ HANDLE CreateMailslotW(
 
 ### Mailslot တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAILSLOT_WAIT_FOREVER` | `0xFFFFFFFF (-1)` | Message လာတဲ့အထိ ထာဝရ စောင့် |
 | `MAILSLOT_NO_MESSAGE` | `0xFFFFFFFF (-1)` | နောက် message မရှိဘူး (GetMailslotInfo မှာ) |
@@ -61,7 +61,7 @@ HANDLE CreateMailslotW(
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
 | **Mailslot** | စာတိုပုံး လိုပဲ — ဆောက်သူက ဖတ်ပဲဖတ်တယ်၊ ပို့သူက နာမည်နဲ့ ဖွင့်ပြီး message တိုတွေ ပစ်ထည့်တယ်။ အဖြေပြန်ပို့တဲ့ လမ်းမရှိဘူး (one-way) |
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPCWSTR` | Unicode စာသားရဲ့ လိပ်စာ |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 – 4,294,967,295)။ Flag၊ အရွယ်အစား၊ error code တွေမှာ သုံးတယ် |
 

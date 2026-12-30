@@ -35,30 +35,30 @@ NTSTATUS BCryptOpenAlgorithmProvider(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| phAlgorithm | BCRYPT_ALG_HANDLE* | ရလာမယ့် algorithm ရဲ့ လက်မှတ်နံပါတ် (handle) ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
+| phAlgorithm | BCRYPT_ALG_HANDLE* | ရလာမယ့် algorithm ရဲ့ handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
 | pszAlgId | LPCWSTR | Algorithm နာမည် — `BCRYPT_AES_ALGORITHM`၊ `BCRYPT_SHA256_ALGORITHM`၊ `BCRYPT_RNG_ALGORITHM` စသဖြင့် |
 | pszImplementation | LPCWSTR | Provider နာမည်။ ပုံမှန် `NULL` ထားရင် Windows default provider သုံးတယ် |
 | dwFlags | ULONG | ပုံမှန် `0`။ HMAC လိုချင်ရင် hash algorithm ဖွင့်တဲ့အခါ `BCRYPT_ALG_HANDLE_HMAC_FLAG` ထည့်ရတယ် |
 
 ## Values
 
-**[pszAlgId, dwFlags (BCRYPT_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/bcryptopenalgorithmprovider/values/)**
+**[pszAlgId, dwFlags (BCRYPT_*) Values →](/gwapi/api/bcryptopenalgorithmprovider/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`phAlgorithm`** — crypto algorithm ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`phAlgorithm`** — crypto algorithm ရဲ့ handle။ ရတဲ့နေရာ: BCryptOpenAlgorithmProvider။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/SHA256 စသည်) ရဲ့ လက်မှတ်နံပါတ် — BCryptOpenAlgorithmProvider ကရတာ |
+| `BCRYPT_ALG_HANDLE` | BCrypt algorithm (AES/SHA256 စသည်) ရဲ့ handle — BCryptOpenAlgorithmProvider ကရတာ |
 | `LPCWSTR` | Unicode စာသား (W = wide, တစ်လုံး 2 byte) ရဲ့ လိပ်စာ။ C = constant၊ API က ဖတ်ပဲဖတ်တယ် မပြောင်းဘူး။ စာသားအဆုံး `\0` နဲ့ ပိတ်ထားရတယ် |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ Win32 error code နဲ့ မတူဘူး |
@@ -71,10 +71,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 `NTSTATUS` ပြန်တယ်။ `BCRYPT_SUCCESS(status)` မှန်ရင် အောင်မြင်တယ် (status >= 0)။ `GetLastError()` မသုံးနဲ့ — BCrypt က အဲဒါကို မသတ်မှတ်ဘူး။
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အောင်မြင်တယ် |
-| 0xC000000D STATUS_INVALID_PARAMETER | Parameter မှားနေတယ် (လက်မှတ်နံပါတ် (handle) pointer NULL စသဖြင့်) |
+| 0xC000000D STATUS_INVALID_PARAMETER | Parameter မှားနေတယ် (handle pointer NULL စသဖြင့်) |
 | 0xC00000BB STATUS_NOT_SUPPORTED | အဲဒီ algorithm နာမည်ကို provider က မသိဘူး |
 
 ## Example

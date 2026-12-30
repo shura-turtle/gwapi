@@ -33,7 +33,7 @@ BOOL LookupPrivilegeValueW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemName | LPCWSTR | ဘယ်စက်မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
 | lpName | LPCWSTR | Privilege နာမည်။ ဥပမာ `L"SeDebugPrivilege"` ဒါမှမဟုတ် macro `SE_DEBUG_NAME` |
@@ -41,7 +41,7 @@ BOOL LookupPrivilegeValueW(
 
 ## Values
 
-**[Privilege နာမည်များ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupprivilegevaluew/values/)**
+**[Privilege နာမည်များ Values →](/gwapi/api/lookupprivilegevaluew/values/)**
 
 ## Terms
 

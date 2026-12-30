@@ -34,7 +34,7 @@ Parameter မရှိဘူး။ ဆောက်လိုက်တဲ့ event
 
 ### Event အခြေအနေ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WSA_INVALID_EVENT` | `NULL` | ကျရင် ပြန်တဲ့ တန်ဖိုး |
 | `TRUE (signaled)` | `0x1` | SetEvent လုပ်ထားတယ် / စောင့်တာ ပြီးပြီ |
@@ -44,7 +44,7 @@ Parameter မရှိဘူး။ ဆောက်လိုက်တဲ့ event
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `WSAEVENT` | Winsock event ရဲ့ လက်မှတ်နံပါတ် — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
+| `WSAEVENT` | Winsock event ရဲ့ handle — WSACreateEvent ကရတာ၊ WSACloseEvent နဲ့ ပိတ်ရတယ် |
 
 ## Return value
 

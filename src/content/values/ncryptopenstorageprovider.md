@@ -8,7 +8,7 @@ slug_ref: "ncryptopenstorageprovider"
 
 ## dwFlags — NCRYPT_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `NCRYPT_SILENT_FLAG` | `0x00000040` | Dialog မပြနဲ့ |
 | `NCRYPT_OVERWRITE_KEY_FLAG` | `0x00000080` | ရှိပြီးသား key ကို အစားထိုး |
@@ -30,7 +30,7 @@ slug_ref: "ncryptopenstorageprovider"
 
 ## Provider / algorithm နာမည်များ
 
-| တန်ဖိုးနာမည် | စာသား တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Value | Meaning |
 |---|---|---|
 | `MS_KEY_STORAGE_PROVIDER` | `L"Microsoft Software Key Storage Provider"` | ပုံမှန် software KSP |
 | `MS_SMART_CARD_KEY_STORAGE_PROVIDER` | `L"Microsoft Smart Card Key Storage Provider"` | Smart card KSP |

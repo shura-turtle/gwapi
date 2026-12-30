@@ -28,7 +28,7 @@ SIZE_T VirtualQuery(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | lpAddress | မေးချင်တဲ့ address |
 | lpBuffer | အဖြေထည့်မယ့် `MEMORY_BASIC_INFORMATION` struct |
@@ -36,7 +36,7 @@ SIZE_T VirtualQuery(
 
 ## MEMORY_BASIC_INFORMATION ထဲက အရေးကြီးတာတွေ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | BaseAddress | Region စတဲ့ address |
 | RegionSize | Region အရွယ်အစား |
@@ -46,7 +46,7 @@ SIZE_T VirtualQuery(
 
 ## Values
 
-**[MEMORY_BASIC_INFORMATION.State, MEMORY_BASIC_INFORMATION.Type, Protect / AllocationProtect တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/virtualquery/values/)**
+**[MEMORY_BASIC_INFORMATION.State, MEMORY_BASIC_INFORMATION.Type, Protect / AllocationProtect Values →](/gwapi/api/virtualquery/values/)**
 
 ## Terms
 

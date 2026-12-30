@@ -8,7 +8,7 @@ slug_ref: "ntfscontrolfile"
 
 ## FsControlCode — အသုံးများတဲ့ FSCTL များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FSCTL_GET_REPARSE_POINT` | `0x000900A8` | Reparse point data ဖတ် (symlink/junction target) |
 | `FSCTL_SET_REPARSE_POINT` | `0x000900A4` | Reparse point သတ်မှတ် |

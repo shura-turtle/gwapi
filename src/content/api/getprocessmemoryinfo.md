@@ -34,21 +34,21 @@ struct ကို cast လုပ်ပြီး ပေးရတယ် (အော�
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| Process | HANDLE | Process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) ပါရမယ် |
+| Process | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) ပါရမယ် |
 | ppsmemCounters | PPROCESS_MEMORY_COUNTERS | အဖြေ ရေးထည့်ပေးမယ့် struct ရဲ့ လိပ်စာ။ `PROCESS_MEMORY_COUNTERS` ဒါမှမဟုတ် ပိုစုံတဲ့ `PROCESS_MEMORY_COUNTERS_EX` |
 | cb | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
 ## Values
 
-**[PROCESS_MEMORY_COUNTERS_EX struct ရဲ့ field များ, Process handle မှာ လိုတဲ့ access rights တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getprocessmemoryinfo/values/)**
+**[PROCESS_MEMORY_COUNTERS_EX struct ရဲ့ field များ, Process handle မှာ လိုတဲ့ access rights Values →](/gwapi/api/getprocessmemoryinfo/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = အောင်မြင်၊ `FALSE` = ကျရှုံး |
 | `SIZE_T` | အရွယ်အစား ပြတဲ့ ကိန်း။ 64-bit program မှာ 64-bit၊ 32-bit မှာ 32-bit |
 | **Working set** | Process ရဲ့ memory ထဲက RAM ပေါ်မှာ တကယ် တင်ထားတဲ့ အပိုင်း |

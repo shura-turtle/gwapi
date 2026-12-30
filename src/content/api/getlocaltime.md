@@ -27,13 +27,13 @@ VOID GetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemTime | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
 
 ## Values
 
-**[SYSTEMTIME field များ, FILETIME တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getlocaltime/values/)**
+**[SYSTEMTIME field များ, FILETIME Values →](/gwapi/api/getlocaltime/values/)**
 
 ## Terms
 

@@ -8,14 +8,14 @@ slug_ref: "createdesktopw"
 
 ## dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | (flag မပါ) | `0x0000` | ပုံမှန် ဆောက်တာ |
 | `DF_ALLOWOTHERACCOUNTHOOK` | `0x0001` | တခြား account က process တွေရဲ့ hook ကို ဒီ desktop ပေါ်မှာ အလုပ်လုပ်ခွင့်ပေး။ လုံခြုံရေး လျော့သွားလို့ လိုမှသာ သုံး |
 
 ## dwDesiredAccess — DESKTOP_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DESKTOP_READOBJECTS` | `0x0001` | Desktop ပေါ်က object (window စသည်) တွေ ဖတ်ခွင့် |
 | `DESKTOP_CREATEWINDOW` | `0x0002` | ဒီ desktop ပေါ်မှာ window ဖန်တီးခွင့် |

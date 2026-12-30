@@ -8,7 +8,7 @@ slug_ref: "certopenstore"
 
 ## dwFlags — CERT_SYSTEM_STORE_* / CERT_STORE_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CERT_SYSTEM_STORE_CURRENT_USER` | `0x00010000` | လက်ရှိ user store |
 | `CERT_SYSTEM_STORE_LOCAL_MACHINE` | `0x00020000` | စက် store |

@@ -3,16 +3,16 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Stack ဆိုတာ ဘာလဲ" current="what-is-stack">
+<Base title="What is Stack" current="what-is-stack">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-stack</div>
-  <h1 class="plain">Stack ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is Stack</h1>
 
   <p><b>Stack ဆိုတာ function တွေ ခေါ်တိုင်း “ဘယ်ကနေ လာတယ်၊ ဘာတွေ သုံးနေတယ်” မှတ်ထားတဲ့ အထပ်ထပ် မှတ်စုပုံ။</b> Thread တစ်ခုချင်းစီမှာ ကိုယ်ပိုင် stack ရှိတယ်။ Function ခေါ်ရင် အပေါ်မှာ အထပ်အသစ် တင်တယ်၊ function ပြီးရင် အဲ့အထပ် ပြန်ဖြုတ်တယ်။</p>
   <h2>ပန်းကန်အထပ် ဥပမာ</h2>
   <p>ပန်းကန်တွေ အထပ်လိုက် တင်ထားသလိုပဲ — နောက်ဆုံးတင်တဲ့ ပန်းကန်ကို အရင်ယူရတယ် (LIFO — Last In, First Out)။ အလယ်က ပန်းကန်ကို တိုက်ရိုက် ယူလို့ မရဘူး။ Function တွေလည်း ဒီလိုပဲ — နောက်ဆုံးခေါ်တဲ့ function အရင်ပြီးမှ အရင်ခေါ်တာ ဆက်လုပ်တယ်။</p>
   <h2>Stack frame ဆိုတာ</h2>
   <p>Function တစ်ခုခေါ်တိုင်း stack ပေါ် တင်တဲ့ အထပ်တစ်ခုကို <b>stack frame</b> လို့ခေါ်တယ်။ အထဲမှာ ပါတာတွေက —</p>
-  <table><thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <table><thead><tr><th>Item</th><th>Meaning</th></tr></thead><tbody>
   <tr><td>Return address</td><td class="plain">Function ပြီးရင် ဘယ်နေရာ ပြန်သွားရမလဲ ဆိုတဲ့ လိပ်စာ</td></tr>
   <tr><td>Local variables</td><td class="plain">Function ထဲမှာ ကြေညာတဲ့ variable တွေ (int x; char buf[64];)</td></tr>
   <tr><td>Saved registers</td><td class="plain">အရင် function ရဲ့ တန်ဖိုးတွေ ခဏသိမ်းထားတာ</td></tr>
@@ -34,6 +34,6 @@ import { url } from '../../lib/url';
   <li>ကြီးတဲ့ data ဆိုရင် stack ပေါ် မတင်ဘဲ heap မှာ တောင်းတာ ပိုမှန်တယ်။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/createthread/')}>CreateThread</a> · <a href={url('/guides/what-is-heap/')}>Heap ဆိုတာ ဘာလဲ</a> · <a href={url('/guides/what-is-a-thread/')}>Thread ဆိုတာ ဘာလဲ</a></p>
+  <p><a href={url('/api/createthread/')}>CreateThread</a> · <a href={url('/guides/what-is-heap/')}>What is Heap</a> · <a href={url('/guides/what-is-a-thread/')}>What is a Thread</a></p>
 
 </Base>

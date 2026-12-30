@@ -34,9 +34,9 @@ BOOL DisableThreadLibraryCalls(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| hLibModule | HMODULE | အသိပေးချက် ပိတ်ချင်တဲ့ DLL ရဲ့ လက်မှတ်နံပါတ် (handle)။ ပုံမှန်အားဖြင့် ကိုယ့် DLL ကိုယ်တိုင် — `DllMain` ရဲ့ ပထမ parameter `hinstDLL` |
+| hLibModule | HMODULE | အသိပေးချက် ပိတ်ချင်တဲ့ DLL ရဲ့ handle။ ပုံမှန်အားဖြင့် ကိုယ့် DLL ကိုယ်တိုင် — `DllMain` ရဲ့ ပထမ parameter `hinstDLL` |
 
 ပုံမှန် အသုံးပြုပုံက DLL ရဲ့ `DllMain` ထဲ `DLL_PROCESS_ATTACH` ရတဲ့အချိန်မှာ တစ်ခါခေါ်ထားလိုက်တာပဲ။ အဲဒီနောက်ပိုင်း thread အသစ်တွေအတွက် ဒီ DLL ရဲ့ `DllMain` ကို thread အသိပေးချက်နဲ့ မခေါ်တော့ဘူး။
 
@@ -46,7 +46,7 @@ BOOL DisableThreadLibraryCalls(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TRUE` | `0x1` | Reference count လျှော့ပြီးပြီ |
 | `FALSE` | `0x0` | ကျတယ် — GetLastError() စစ် |
@@ -55,19 +55,19 @@ BOOL DisableThreadLibraryCalls(
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **`hLibModule`** — DLL/module ရဲ့ လက်မှတ်နံပါတ်။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
+- **`hLibModule`** — DLL/module ရဲ့ handle။ ရတဲ့နေရာ: LoadLibraryW / GetModuleHandleW။ လိုတဲ့အခွင့်: ဖွင့်တုန်းက တောင်းထားတဲ့ အခွင့်အတွင်းပဲ။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — ဖိုင်လက်မှတ်ကို process နေရာမှာ ပေးရင် error ကျတယ် (ERROR_INVALID_HANDLE / STATUS_INVALID_HANDLE)။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် ပိတ်ရတယ် — ပုံမှန် CloseHandle၊ registry key ဆို RegCloseKey၊ service ဆို CloseServiceHandle၊ socket ဆို closesocket။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag၊ error code တွေမှာ အသုံးများတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
-| `HINSTANCE` | Program/DLL ရဲ့ လက်မှတ်နံပါတ် — HMODULE နဲ့ အတူတူပဲ |
+| `HINSTANCE` | Program/DLL ရဲ့ handle — HMODULE နဲ့ အတူတူပဲ |
 
 ## Return value
 

@@ -33,7 +33,7 @@ BOOL EnumProcesses(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpidProcess | DWORD* | PID တွေ လက်ခံမယ့် array |
 | cb | DWORD | Array အရွယ်အစား (byte) |
@@ -45,7 +45,7 @@ BOOL EnumProcesses(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `lpidProcess array` | `DWORD[]` | PID စာရင်း ပြန်ရတယ် — cb က byte အရွယ်၊ lpcbNeeded က တကယ်ရေးလိုက်တဲ့ byte |
 

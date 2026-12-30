@@ -32,7 +32,7 @@ int select(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | nfds | int | Windows မှာ အသုံးမဝင်ဘူး၊ `0` ထားလို့ရတယ် |
 | readfds | fd_set* | Data ဖတ်လို့ရပြီလား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
@@ -46,7 +46,7 @@ int select(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FD_SETSIZE` | `0x40 (64)` | fd_set တစ်ခုမှာ ထည့်နိုင်တဲ့ socket အများဆုံး |
 | `SOCKET_ERROR` | `-1` | ကျရင် ပြန်တဲ့ တန်ဖိုး |

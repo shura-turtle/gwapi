@@ -8,7 +8,7 @@ slug_ref: "httpopenrequestw"
 
 ## dwFlags — INTERNET_FLAG_* အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INTERNET_FLAG_SECURE` | `0x00800000` | HTTPS သုံး |
 | `INTERNET_FLAG_KEEP_CONNECTION` | `0x00400000` | Connection ဆက်ထား |

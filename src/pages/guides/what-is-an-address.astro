@@ -3,15 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Address / ASLR ဆိုတာ ဘာလဲ" current="what-is-an-address">
+<Base title="What is Address / ASLR" current="what-is-an-address">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-an-address</div>
-  <h1 class="plain">Address / ASLR ဆိုတာ ဘာလဲ</h1>
+  <h1 class="plain">What is Address / ASLR</h1>
 
   <p><b>Address ဆိုတာ memory ထဲက နေရာတစ်ခုရဲ့ လိပ်စာနံပါတ်။</b> Pointer က ဒီလိပ်စာကို ကိုင်ထားတဲ့ variable။</p>
   <h2>အိမ်လိပ်စာ ဥပမာ</h2>
   <p>မြို့ထဲက အိမ်တိုင်းမှာ လိပ်စာ ရှိသလိုပဲ memory byte တိုင်းမှာ address ရှိတယ်။ 64-bit မှာ address က 0x00007FF6_12345000 လို ရှည်တဲ့ နံပါတ်။</p>
   <h2>သိရမယ့် စကားလုံးတွေ</h2>
-  <table><thead><tr><th>စကားလုံး</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody>
+  <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
   <tr><td>Virtual address (VA)</td><td class="plain">Process က မြင်ရတဲ့ လိပ်စာ အပြည့်အစုံ</td></tr>
   <tr><td>Base address</td><td class="plain">EXE/DLL စတင်တဲ့ လိပ်စာ</td></tr>
   <tr><td>RVA</td><td class="plain">Base ကနေ ဘယ်လောက်ဝေးလဲ ဆိုတဲ့ အကွာအဝေး (Relative VA)</td></tr>
@@ -28,6 +28,6 @@ import { url } from '../../lib/url';
   <li>Cheat/debugger တွေက base + offset နဲ့ နေရာ ရှာကြတယ် — ASLR ကြောင့် base ကို အရင် ရှာရတယ်။</li>
   </ul>
   <h2>ဆက်စပ် API တွေ</h2>
-  <p><a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> · <a href={url('/api/virtualquery/')}>VirtualQuery</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a> · <a href={url('/guides/what-is-memory/')}>Memory ဆိုတာ ဘာလဲ</a> · <a href={url('/guides/what-is-a-pointer/')}>Pointer ဆိုတာ ဘာလဲ</a></p>
+  <p><a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> · <a href={url('/api/virtualquery/')}>VirtualQuery</a> · <a href={url('/api/virtualalloc/')}>VirtualAlloc</a> · <a href={url('/guides/what-is-memory/')}>What is Memory</a> · <a href={url('/guides/what-is-a-pointer/')}>What is Pointer</a></p>
 
 </Base>

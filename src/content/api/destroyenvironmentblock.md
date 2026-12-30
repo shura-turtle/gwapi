@@ -29,7 +29,7 @@ BOOL DestroyEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpEnvironment | LPVOID | CreateEnvironmentBlock က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 

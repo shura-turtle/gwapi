@@ -8,7 +8,7 @@ slug_ref: "debugactiveprocessstop"
 
 ## DEBUG_EVENT.dwDebugEventCode — အဖြစ်အပျက် အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EXCEPTION_DEBUG_EVENT` | `0x1 (1)` | Exception ဖြစ်ပြီ |
 | `CREATE_THREAD_DEBUG_EVENT` | `0x2 (2)` | Thread အသစ် |
@@ -22,7 +22,7 @@ slug_ref: "debugactiveprocessstop"
 
 ## ContinueDebugEvent dwContinueStatus
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `DBG_CONTINUE` | `0x00010002` | Exception ကို ကိုင်တွယ်ပြီးပြီ၊ ဆက်သွား |
 | `DBG_EXCEPTION_NOT_HANDLED` | `0x80010001` | မကိုင်တွယ်ဘူး — program ရဲ့ handler ဆီ ပို့ |
@@ -35,7 +35,7 @@ slug_ref: "debugactiveprocessstop"
 
 ## EXCEPTION_RECORD.ExceptionCode အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `EXCEPTION_ACCESS_VIOLATION` | `0xC0000005` | Memory ထိခွင့်မရှိတဲ့နေရာ ထိတယ် |
 | `EXCEPTION_DATATYPE_MISALIGNMENT` | `0x80000002` | Alignment မမှန်ဘူး |

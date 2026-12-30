@@ -30,7 +30,7 @@ void EnterCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpCriticalSection | LPCRITICAL_SECTION | Initialize လုပ်ထားပြီးသား `CRITICAL_SECTION` ရဲ့ pointer |
 

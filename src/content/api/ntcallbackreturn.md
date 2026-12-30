@@ -29,7 +29,7 @@ NTSTATUS NtCallbackReturn(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Result | PVOID | Kernel ကို ပြန်ပေးမယ့် အဖြေ data ရဲ့ လိပ်စာ |
 | ResultLength | ULONG | အဖြေ data အရွယ်အစား (byte) |
@@ -41,7 +41,7 @@ NTSTATUS NtCallbackReturn(
 
 ### Status — ဥပမာ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STATUS_SUCCESS` | `0x00000000` | Callback အောင်မြင်တယ် |
 | `STATUS_UNSUCCESSFUL` | `0xC0000001` | Callback ကျတယ် |
@@ -56,7 +56,7 @@ NTSTATUS NtCallbackReturn(
 
 ## Return value
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | — | ပုံမှန် ပြန်မလာဘူး — kernel က မူလနေရာကနေ ဆက်လုပ်တယ်။ ပြန်လာရင် error status ဖြစ်တတ်တယ် |
 

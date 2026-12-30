@@ -33,7 +33,7 @@ NTSTATUS LdrUnloadDll(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | BaseAddress | PVOID | Unload လုပ်ချင်တဲ့ DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
 
@@ -41,7 +41,7 @@ NTSTATUS LdrUnloadDll(
 
 ## Values
 
-**[Return value တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ldrunloaddll/values/)**
+**[Return value Values →](/gwapi/api/ldrunloaddll/values/)**
 
 ## Terms
 
@@ -49,11 +49,11 @@ NTSTATUS LdrUnloadDll(
 |---|---|
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `NTSTATUS` | NT API တွေ ပြန်ပေးတဲ့ အခြေအနေကုဒ်။ `0` = အောင်မြင် (STATUS_SUCCESS)၊ အနှုတ်ကိန်း = error။ Win32 error code နဲ့ မတူဘူး |
-| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ် (handle)။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
+| `HMODULE` | Load ထားတဲ့ DLL/exe ရဲ့ handle။ တကယ်တော့ memory ထဲက စတင်လိပ်စာပဲ |
 
 ## Return value — NTSTATUS
 
-| NTSTATUS | အဓိပ္ပာယ် |
+| NTSTATUS | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Count လျှော့ပြီးပြီ။ သုညဖြစ်သွားရင် DLL ကိုပါ ဖြုတ်ချပြီးသား |
 | 0xC000000D STATUS_INVALID_PARAMETER | BaseAddress က load ထားတဲ့ module မဟုတ်ဘူး |

@@ -29,20 +29,20 @@ BOOL GetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hFile | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
 | lpFileInformation | LPBY_HANDLE_FILE_INFORMATION | အဖြေ struct ရေးပေးမယ့် နေရာ |
 
 ## Values
 
-**[BY_HANDLE_FILE_INFORMATION field များ, FILE_ATTRIBUTE_* အသုံးများတာများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getfileinformationbyhandle/values/)**
+**[BY_HANDLE_FILE_INFORMATION field များ, FILE_ATTRIBUTE_* အသုံးများတာများ Values →](/gwapi/api/getfileinformationbyhandle/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `FILETIME` | 1601-01-01 00:00 UTC ကနေ စတွက်တဲ့ 100-nanosecond (0.0000001 စက္ကန့်) အရေအတွက် 64-bit ကိန်း။ `dwLowDateTime` + `dwHighDateTime` နှစ်ပိုင်းခွဲထားတယ်။ လူဖတ်ဖို့ မဟုတ်၊ နှိုင်းယှဉ်/သိမ်းဖို့ ကောင်းတယ် |
 | `BOOL` | `TRUE` (0 မဟုတ်) = အောင်မြင်၊ `FALSE` (0) = ကျရှုံး။ ကျရင် `GetLastError()` နဲ့ အကြောင်းရင်း စစ် |
 | **Hard link** | ဖိုင်တစ်ခုတည်းကို နာမည်အများကြီးနဲ့ ညွှန်းထားတာ။ nNumberOfLinks က အဲဒီအရေအတွက် |

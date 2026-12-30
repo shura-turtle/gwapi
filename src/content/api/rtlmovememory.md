@@ -28,7 +28,7 @@ VOID RtlMoveMemory(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | Destination | ကူးထည့်မယ့်နေရာ |
 | Source | ကူးယူမယ့်နေရာ |

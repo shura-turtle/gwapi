@@ -31,7 +31,7 @@ DWORD ExpandEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSrc | LPCWSTR | `%VAR%` ပါတဲ့ မူရင်းစာသား |
 | lpDst | LPWSTR | အစားထိုးပြီး စာသား လက်ခံမယ့် buffer |
@@ -43,7 +43,7 @@ DWORD ExpandEnvironmentStringsW(
 
 ### တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MAX_PATH` | `0x104 (260)` | ပုံမှန် လမ်းကြောင်း အရှည်ဆုံး — ရှည်တဲ့ လမ်းကြောင်းဆို buffer ကြီးကြီး ပေး |
 | `ERROR_INSUFFICIENT_BUFFER` | `0x7A (122)` | Buffer မလုံလောက်ရင် ဒီ error |

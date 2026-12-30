@@ -30,7 +30,7 @@ NTSTATUS NtDelayExecution(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | Alertable | BOOLEAN | TRUE ဆို APC/alert လာရင် ကြားဖြတ် နိုးတယ်၊ FALSE ဆို အချိန်ပြည့်မှ နိုးတယ် |
 | DelayInterval | PLARGE_INTEGER | အိပ်မယ့် အချိန် (100-ns unit) — အနှုတ် = relative၊ အပေါင်း = absolute |
@@ -41,7 +41,7 @@ NTSTATUS NtDelayExecution(
 
 ### DelayInterval — ဥပမာ တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `-10000` | `-10000` | 1 millisecond ကြာ အိပ် |
 | `-10000000` | `-10000000` | 1 second ကြာ အိပ် |
@@ -59,7 +59,7 @@ NTSTATUS NtDelayExecution(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အချိန်ပြည့်လို့ နိုးပြီ |
 | 0x000000C0 STATUS_USER_APC | APC ကြောင့် စောနိုးတယ် (Alertable=TRUE) |

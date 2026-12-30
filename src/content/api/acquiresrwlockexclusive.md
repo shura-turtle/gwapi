@@ -31,7 +31,7 @@ void AcquireSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | SRWLock | PSRWLOCK | Initialize လုပ်ထားပြီးသား `SRWLOCK` ရဲ့ pointer |
 

@@ -30,9 +30,9 @@ BOOL IsProcessInJob(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| ProcessHandle | HANDLE | စစ်ချင်တဲ့ process ရဲ့ လက်မှတ်နံပါတ် (handle)။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| ProcessHandle | HANDLE | စစ်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
 | JobHandle | HANDLE | စစ်ချင်တဲ့ job ရဲ့ handle (`JOB_OBJECT_QUERY` `0x0004` access လိုတယ်)။ `NULL` ပေးရင် "ဘယ် job ထဲမှာမဆို ရှိနေလား" လို့ မေးတာ ဖြစ်တယ် |
 | Result | PBOOL | အဖြေ ရေးထည့်ပေးမယ့် BOOL variable ရဲ့ လိပ်စာ။ Job ထဲရှိရင် `TRUE`၊ မရှိရင် `FALSE` |
 
@@ -47,7 +47,7 @@ BOOL IsProcessInJob(
 
 ### လိုတဲ့ access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PROCESS_QUERY_INFORMATION` | `0x0400` | Process အချက်အလက် မေးခွင့် (ဒါမှမဟုတ် limited `0x1000`) |
 | `JOB_OBJECT_QUERY` | `0x0004` | Job အချက်အလက် မေးခွင့်။ JobHandle က NULL မဟုတ်ရင် လိုတယ် |
@@ -56,7 +56,7 @@ BOOL IsProcessInJob(
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အရာကိုယ်တိုင်မဟုတ် — "ဒီဟာကို သုံးမယ်" လို့ ပြတဲ့ နံပါတ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး။ `TRUE` = မှန်၊ `FALSE` = မှား |
 | `PBOOL` | BOOL variable ရဲ့ လိပ်စာ။ API က အဲဒီထဲ အဖြေ ရေးထည့်ပေးတယ် |
 | **Job object** | Process အုပ်စုတစ်ခုကို စုပြီး memory/CPU ကန့်သတ်တာ၊ တစ်ပေါင်းတည်း ပိတ်တာတွေ လုပ်ဖို့ Windows ပစ္စည်း။ Sandbox နဲ့ container တွေရဲ့ အခြေခံ |

@@ -6,7 +6,7 @@ slug_ref: "virtualquery"
 
 ## MEMORY_BASIC_INFORMATION.State
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MEM_COMMIT` | `0x00001000` | Commit လုပ်ထားပြီး သုံးလို့ရတယ် |
 | `MEM_RESERVE` | `0x00002000` | Reserve ပဲလုပ်ထားတယ်၊ ထိရင် ကျမယ် |
@@ -14,7 +14,7 @@ slug_ref: "virtualquery"
 
 ## MEMORY_BASIC_INFORMATION.Type
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `MEM_PRIVATE` | `0x00020000` | ကိုယ့် process အတွက် သီးသန့် memory |
 | `MEM_MAPPED` | `0x00040000` | File mapping ကနေ map လုပ်ထားတာ |
@@ -22,7 +22,7 @@ slug_ref: "virtualquery"
 
 ## Protect / AllocationProtect — PAGE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PAGE_NOACCESS` | `0x01` | ဘာမှ လုပ်ခွင့်မရ — ထိတာနဲ့ access violation ကျတယ် |
 | `PAGE_READONLY` | `0x02` | ဖတ်ပဲရတယ် |

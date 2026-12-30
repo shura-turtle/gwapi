@@ -8,7 +8,7 @@ slug_ref: "peekmessagew"
 
 ## wRemoveMsg — PM_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PM_NOREMOVE` | `0x0000` | Message ကို queue ထဲ ထားခဲ့ (ကြည့်ရုံ) |
 | `PM_REMOVE` | `0x0001` | Message ကို queue က ဖြုတ်ယူ |

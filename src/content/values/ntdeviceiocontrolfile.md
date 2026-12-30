@@ -8,7 +8,7 @@ slug_ref: "ntdeviceiocontrolfile"
 
 ## IoControlCode — အသုံးများတဲ့ IOCTL များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IOCTL_STORAGE_QUERY_PROPERTY` | `0x002D1400` | Disk/device property မေး |
 | `IOCTL_DISK_GET_DRIVE_GEOMETRY` | `0x00070000` | Disk geometry (cylinder/sector) |

@@ -30,19 +30,19 @@ BOOL DisconnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
 
 ## Values
 
-**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/disconnectnamedpipe/values/)**
+**[dwOpenMode, dwPipeMode, nMaxInstances Values →](/gwapi/api/disconnectnamedpipe/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | **Instance** | Pipe နာမည်တစ်ခုတည်းရဲ့ server အဆုံး တစ်ခုချင်းစီ။ Client တစ်ယောက်စီက instance တစ်ခုစီ ယူတယ် |
 | `BOOL` | မှန်/မှား တန်ဖိုး |
 

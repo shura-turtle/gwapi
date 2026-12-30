@@ -8,7 +8,7 @@ slug_ref: "ntcreatesection"
 
 ## SectionPageProtection — PAGE_* နဲ့ SEC_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PAGE_NOACCESS` | `0x01` | ဘာမှ လုပ်ခွင့်မရ |
 | `PAGE_READONLY` | `0x02` | ဖတ်ပဲရတယ် |
@@ -32,7 +32,7 @@ slug_ref: "ntcreatesection"
 
 ## DesiredAccess — SECTION_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `FILE_MAP_COPY` | `0x00000001` | Copy-on-write နဲ့ map |
 | `FILE_MAP_WRITE` | `0x00000002` | ဖတ်+ရေး map |

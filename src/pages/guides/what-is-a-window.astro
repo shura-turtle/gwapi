@@ -3,19 +3,19 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 ---
 
-<Base title="Window / HWND ဆိုတာ ဘာလဲ" current="what-is-a-window">
+<Base title="What is a Window / HWND" current="what-is-a-window">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-window</div>
-  <h1 class="plain">Window / HWND ဆိုတာ ဘာလဲ</h1>
-  <p><b>Window ဆိုတာ screen ပေါ်က ပြတင်းပေါက် တစ်ခုချင်းစီ။</b> Button၊ textbox တွေကလည်း တကယ်တော့ window အသေးလေးတွေပဲ။ HWND ဆိုတာ window တစ်ခုချင်းစီရဲ့ လက်မှတ်နံပါတ် (handle အမျိုးအစား)။</p>
+  <h1 class="plain">What is a Window / HWND</h1>
+  <p><b>Window ဆိုတာ screen ပေါ်က ပြတင်းပေါက် တစ်ခုချင်းစီ။</b> Button၊ textbox တွေကလည်း တကယ်တော့ window အသေးလေးတွေပဲ။ HWND ဆိုတာ window တစ်ခုချင်းစီရဲ့ handle (handle အမျိုးအစား)။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
   <p>အိမ်နဲ့ အခန်းတွေ လိုပဲ — app window က အိမ်၊ အထဲက button တွေက အခန်းတွေ။ HWND က အခန်းနံပါတ် — “ဒီအခန်းကို စာပို့” ဆိုရင် နံပါတ်ပြရတယ်။</p>
 
   <h2>အဓိက အချက်တွေ</h2>
   <table>
-    <thead><tr><th>အရာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <thead><tr><th>Item</th><th>Meaning</th></tr></thead>
     <tbody>
-      <tr><td>HWND</td><td class="plain">Window ရဲ့ လက်မှတ်နံပါတ်</td></tr>
+      <tr><td>HWND</td><td class="plain">Window ရဲ့ handle</td></tr>
       <tr><td>Parent window</td><td class="plain">အပြင်ဘက် window ကြီး</td></tr>
       <tr><td>Child window</td><td class="plain">အထဲက button/textbox</td></tr>
       <tr><td>Message</td><td class="plain">Window ကို ပို့တဲ့ အဖြစ်အပျက် (click, key)</td></tr>

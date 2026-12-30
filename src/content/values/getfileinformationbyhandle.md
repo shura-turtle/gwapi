@@ -8,7 +8,7 @@ slug_ref: "getfileinformationbyhandle"
 
 ## BY_HANDLE_FILE_INFORMATION field များ
 
-| Field | အဓိပ္ပာယ် |
+| Field | Meaning |
 |---|---|
 | `dwFileAttributes` | FILE_ATTRIBUTE_* flag တွေ |
 | `ftCreationTime` | ဆောက်တဲ့အချိန် (UTC FILETIME) |

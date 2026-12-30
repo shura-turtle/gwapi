@@ -32,7 +32,7 @@ BOOL GetQueuedCompletionStatus(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | CompletionPort | HANDLE | Port handle |
 | lpNumberOfBytesTransferred | LPDWORD | ပြီးသွားတဲ့ I/O ရဲ့ byte အရေအတွက် |
@@ -42,13 +42,13 @@ BOOL GetQueuedCompletionStatus(
 
 ## Values
 
-**[INVALID_*, ERROR_*, FILE_*, WAIT_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/getqueuedcompletionstatus/values/)**
+**[INVALID_*, ERROR_*, FILE_*, WAIT_* Values →](/gwapi/api/getqueuedcompletionstatus/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစားမတူရင် နံပါတ်တူနေလည်း ရောသုံးမရ။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `OVERLAPPED` | Async (overlapped) I/O တစ်ခု စထားကြောင်း မှတ်တဲ့ struct။ `Offset/OffsetHigh` = ဖိုင်နေရာ၊ `hEvent` = ပြီးရင် အကြောင်းကြားမယ့် event။ I/O မပြီးမချင်း struct နဲ့ buffer ကို မဖျက်/မရွှေ့ရ |
 | **Worker thread** | အလုပ်စောင့်ယူပြီး လုပ်ပေးတဲ့ thread အစု |
 

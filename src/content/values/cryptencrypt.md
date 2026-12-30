@@ -8,7 +8,7 @@ slug_ref: "cryptencrypt"
 
 ## Algorithm ID — CALG_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CALG_MD2` | `0x00008001` | MD2 hash |
 | `CALG_MD4` | `0x00008002` | MD4 hash |
@@ -57,7 +57,7 @@ slug_ref: "cryptencrypt"
 
 ## dwFlags
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CRYPT_OAEP` | `0x00000040` | OAEP padding (RSA) |
 | `CRYPT_DECRYPT_RSA_NO_PADDING_CHECK` | `0x00000020` | Padding မစစ်နဲ့ |

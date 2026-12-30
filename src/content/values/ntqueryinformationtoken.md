@@ -8,7 +8,7 @@ slug_ref: "ntqueryinformationtoken"
 
 ## TokenInformationClass — အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TokenUser` | `1` | ဘယ်သူ့ token လဲ (SID) |
 | `TokenGroups` | `2` | Group SID စာရင်း |

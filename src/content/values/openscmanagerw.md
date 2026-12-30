@@ -8,7 +8,7 @@ slug_ref: "openscmanagerw"
 
 ## dwDesiredAccess — SC_MANAGER_* access rights အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SC_MANAGER_CONNECT` | `0x0001` | SCM ကို ဆက်သွယ်ခွင့် |
 | `SC_MANAGER_CREATE_SERVICE` | `0x0002` | Service အသစ် လုပ်ခွင့် |
@@ -20,7 +20,7 @@ slug_ref: "openscmanagerw"
 
 ## ဆက်စပ် — SERVICE_* access rights
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SERVICE_QUERY_CONFIG` | `0x0001` | Service config မေးခွင့် |
 | `SERVICE_CHANGE_CONFIG` | `0x0002` | Config ပြင်ခွင့် |

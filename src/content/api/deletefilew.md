@@ -29,7 +29,7 @@ BOOL DeleteFileW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpFileName | LPCWSTR | ဖျက်မယ့် ဖိုင်လမ်းကြောင်း (Unicode) |
 
@@ -39,7 +39,7 @@ BOOL DeleteFileW(
 
 ### ဆက်စပ် error code များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ERROR_FILE_NOT_FOUND` | `0x2 (2)` | ဖိုင် မတွေ့ဘူး |
 | `ERROR_ACCESS_DENIED` | `0x5 (5)` | ခွင့်မပြုဘူး (read-only / သုံးနေတုန်း) |

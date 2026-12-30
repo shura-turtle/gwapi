@@ -8,7 +8,7 @@ slug_ref: "shgetknownfolderpath"
 
 ## dwFlags — KF_FLAG_* flag အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `KF_FLAG_DEFAULT` | `0x00000000` | Default |
 | `KF_FLAG_FORCE_APP_DATA_REDIRECTION` | `0x00080000` | App data redirection အတင်းလုပ် |

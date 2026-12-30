@@ -4,7 +4,7 @@ import { url } from '../../lib/url';
 
 const groups: [string, [string, string][]][] = [
   ['အခြေခံ အယူအဆတွေ', [
-    ['Handle (လက်မှတ်နံပါတ်)', 'Windows ကပေးတဲ့ နံပါတ်လက်မှတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစား ရောသုံးလို့ မရဘူး။ အသေးစိတ် Handle guide ဖတ်'],
+    ['Handle', 'Windows ကပေးတဲ့ နံပါတ်လက်မှတ်။ ဖိုင်/process ကိုယ်တိုင်မဟုတ် — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အမျိုးအစား ရောသုံးလို့ မရဘူး။ အသေးစိတ် Handle guide ဖတ်'],
     ['Pointer (လိပ်စာ)', 'Memory ထဲက နေရာလိပ်စာ။ Data ကိုယ်တိုင်မဟုတ်၊ data ရှိတဲ့နေရာ။ အိမ်လိပ်စာစာရွက်လိုပဲ'],
     ['Buffer', 'Data ခဏထည့်ထားတဲ့ memory နေရာ။ အရွယ်ကြိုသတ်မှတ်ရတယ်၊ မလောက်ရင် ပြတ်တယ်/overflow ဖြစ်တယ်'],
     ['Struct', 'ဆက်စပ်တဲ့ အချက်အလက်တွေ စုထားတဲ့ ပုံစံ။ Field တစ်ခုချင်းစီ အဓိပ္ပာယ်ရှိတယ်'],
@@ -40,14 +40,14 @@ const groups: [string, [string, string][]][] = [
     ['PHANDLE', 'Handle နံပါတ် ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (OUT)'],
   ]],
   ['Handle အမျိုးအစားတွေ — ရောသုံးလို့ မရဘူး', [
-    ['HANDLE', 'အထွေထွေ လက်မှတ်နံပါတ် — ဖိုင်/process/thread/mutex/event စသည်။ ဘယ်အမျိုးအစားလဲ ဆိုတာ page တိုင်းမှာ ရေးထားတယ်'],
-    ['HWND', 'Window ရဲ့ လက်မှတ်နံပါတ်'],
-    ['HMODULE / HINSTANCE', 'Load ထားတဲ့ DLL/exe ရဲ့ လက်မှတ်နံပါတ်'],
-    ['HKEY', 'Registry key ရဲ့ လက်မှတ်နံပါတ် — RegCloseKey နဲ့ ပိတ်'],
-    ['SC_HANDLE', 'Service ရဲ့ လက်မှတ်နံပါတ် — CloseServiceHandle နဲ့ ပိတ်'],
-    ['HINTERNET', 'WinINet/WinHTTP session/connection/request လက်မှတ်နံပါတ်'],
+    ['HANDLE', 'အထွေထွေ handle — ဖိုင်/process/thread/mutex/event စသည်။ ဘယ်အမျိုးအစားလဲ ဆိုတာ page တိုင်းမှာ ရေးထားတယ်'],
+    ['HWND', 'Window ရဲ့ handle'],
+    ['HMODULE / HINSTANCE', 'Load ထားတဲ့ DLL/exe ရဲ့ handle'],
+    ['HKEY', 'Registry key ရဲ့ handle — RegCloseKey နဲ့ ပိတ်'],
+    ['SC_HANDLE', 'Service ရဲ့ handle — CloseServiceHandle နဲ့ ပိတ်'],
+    ['HINTERNET', 'WinINet/WinHTTP session/connection/request handle'],
     ['SOCKET', 'Network နံပါတ် — handle မဟုတ်၊ closesocket နဲ့ ပိတ်'],
-    ['BCRYPT_*_HANDLE', 'BCrypt algorithm/key/hash လက်မှတ်နံပါတ်'],
+    ['BCRYPT_*_HANDLE', 'BCrypt algorithm/key/hash handle'],
   ]],
   ['Struct လိပ်စာတွေ', [
     ['LPSECURITY_ATTRIBUTES', 'Security + handle ဆက်ပေးမလား သတ်မှတ်ချက်။ ပုံမှန် NULL'],
@@ -59,10 +59,10 @@ const groups: [string, [string, string][]][] = [
 ];
 ---
 
-<Base title="စကားလုံးရှင်းပြချက် (Glossary)" current="glossary"
+<Base title="Glossary" current="glossary"
   description="Windows API စကားလုံးတွေ — handle, pointer, buffer, DWORD, LPWSTR စတာတွေကို မြန်မာလို ရှင်းပြချက်။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / glossary</div>
-  <h1 class="plain">စကားလုံးရှင်းပြချက်</h1>
+  <h1 class="plain">Glossary</h1>
   <p>
     API page ဖတ်ရင်း မသိတဲ့ စကားလုံး တွေ့ရင် ဒီမှာ လာကြည့်။
     Page တိုင်းမှာလည်း အဲဒီ page မှာ သုံးထားတဲ့ စကားလုံးတွေကို အောက်မှာ ရှင်းပြထားတယ်။
@@ -81,6 +81,6 @@ const groups: [string, [string, string][]][] = [
     </>
   ))}
   <p>
-    Handle ကို အသေးစိတ် သိချင်ရင် <a href={url('/guides/what-is-a-handle/')}>Handle ဆိုတာ ဘာလဲ</a> guide ဖတ်။
+    Handle ကို အသေးစိတ် သိချင်ရင် <a href={url('/guides/what-is-a-handle/')}>What is a Handle</a> guide ဖတ်။
   </p>
 </Base>

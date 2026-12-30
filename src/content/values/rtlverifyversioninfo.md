@@ -8,7 +8,7 @@ slug_ref: "rtlverifyversioninfo"
 
 ## TypeMask — VER_* flag
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VER_MINORVERSION` | `0x0000001` | Minor version စစ် |
 | `VER_MAJORVERSION` | `0x0000002` | Major version စစ် |
@@ -21,7 +21,7 @@ slug_ref: "rtlverifyversioninfo"
 
 ## Condition — နှိုင်းပုံ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `VER_EQUAL` | `1` | တူရမယ် |
 | `VER_GREATER` | `2` | ကြီးရမယ် |

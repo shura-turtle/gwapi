@@ -8,7 +8,7 @@ slug_ref: "ntqueryinformationthread"
 
 ## ThreadInformationClass — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ThreadBasicInformation` | `0x0 (0)` | TEB address, အခြေအနေ စသည် |
 | `ThreadTimes` | `0x1 (1)` | အချိန်များ |

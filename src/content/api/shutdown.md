@@ -28,7 +28,7 @@ int shutdown(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | ပိတ်မယ့် ချိတ်ထားတဲ့ socket |
 | how | int | `SD_RECEIVE` = လက်ခံတဲ့ဘက် ပိတ်၊ `SD_SEND` = ပို့တဲ့ဘက် ပိတ်၊ `SD_BOTH` = နှစ်ဘက်လုံး ပိတ် |
@@ -39,7 +39,7 @@ int shutdown(
 
 ### how — SD_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SD_RECEIVE` | `0x0 (0)` | လက်ခံတာ ပိတ် |
 | `SD_SEND` | `0x1 (1)` | ပို့တာ ပိတ် (FIN ပို့တယ်) |

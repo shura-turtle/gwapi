@@ -8,7 +8,7 @@ slug_ref: "internetconnectw"
 
 ## dwService — INTERNET_SERVICE_*
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INTERNET_SERVICE_FTP` | `0x1 (1)` | FTP |
 | `INTERNET_SERVICE_GOPHER` | `0x2 (2)` | Gopher (ခေတ်ဟောင်း) |
@@ -16,7 +16,7 @@ slug_ref: "internetconnectw"
 
 ## nServerPort — ပုံမှန် port များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INTERNET_DEFAULT_FTP_PORT` | `0x15 (21)` | FTP |
 | `INTERNET_DEFAULT_GOPHER_PORT` | `0x46 (70)` | Gopher |

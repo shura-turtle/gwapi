@@ -8,7 +8,7 @@ slug_ref: "getsockopt"
 
 ## level — option က ဘယ်အလွှာကလဲ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SOL_SOCKET` | `0xFFFF (65535)` | Socket အဆင့် option တွေ (SO_*) |
 | `IPPROTO_TCP` | `0x0006 (6)` | TCP အဆင့် option တွေ (TCP_*) |
@@ -18,7 +18,7 @@ slug_ref: "getsockopt"
 
 ## optname (level = SOL_SOCKET) — SO_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SO_DEBUG` | `0x0001` | Debug အချက်အလက် မှတ်ထား (BOOL) |
 | `SO_ACCEPTCONN` | `0x0002` | Listen လုပ်နေလား မေးတာ (getsockopt ပဲ၊ BOOL) |
@@ -54,7 +54,7 @@ slug_ref: "getsockopt"
 
 ## optname (level = IPPROTO_TCP) — TCP_* အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TCP_NODELAY` | `0x0001` | Nagle algorithm ပိတ် — data ကို မစုဘဲ ချက်ချင်းပို့ (BOOL)၊ game/chat အတွက် |
 | `TCP_EXPEDITED_1122` | `0x0002` | Urgent data ကို RFC 1122 ပုံစံနဲ့ ကိုင်တွယ် |
@@ -79,7 +79,7 @@ slug_ref: "getsockopt"
 
 ## optname (level = IPPROTO_IP) — IP_* အဓိကများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `IP_OPTIONS` | `0x01 (1)` | IP header option တွေ |
 | `IP_HDRINCL` | `0x02 (2)` | IP header ကိုယ်တိုင် ရေးမယ် (raw socket, BOOL) |

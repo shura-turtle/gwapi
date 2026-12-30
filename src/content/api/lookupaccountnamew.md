@@ -37,7 +37,7 @@ BOOL LookupAccountNameW(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpSystemName | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
 | lpAccountName | LPCWSTR | ရှာချင်တဲ့ နာမည်။ ဥပမာ `L"Administrator"` ဒါမှမဟုတ် `L"MYDOMAIN\\alice"` |
@@ -49,7 +49,7 @@ BOOL LookupAccountNameW(
 
 ## Values
 
-**[peUse တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/lookupaccountnamew/values/)**
+**[peUse Values →](/gwapi/api/lookupaccountnamew/values/)**
 
 ## Terms
 

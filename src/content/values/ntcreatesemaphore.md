@@ -8,7 +8,7 @@ slug_ref: "ntcreatesemaphore"
 
 ## DesiredAccess — SEMAPHORE_* access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `SEMAPHORE_QUERY_STATE` | `0x0001` | အခြေအနေ မေးခွင့် |
 | `SEMAPHORE_MODIFY_STATE` | `0x0002` | Release လုပ်ခွင့် |
@@ -17,7 +17,7 @@ slug_ref: "ntcreatesemaphore"
 
 ## ObjectAttributes.Attributes — OBJ_* flag
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `OBJ_INHERIT` | `0x00000002` | Child process က ဆက်ခံနိုင်တယ် |
 | `OBJ_PERMANENT` | `0x00000010` | Handle အကုန်ပိတ်လည်း object ကျန်တယ် (privilege လို) |

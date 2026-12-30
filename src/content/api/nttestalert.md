@@ -27,7 +27,7 @@ NTSTATUS NtTestAlert(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | (မရှိ) | VOID | Parameter မပါဘူး — လက်ရှိ thread ကိုပဲ စစ်တယ် |
 
@@ -37,7 +37,7 @@ NTSTATUS NtTestAlert(
 
 ### Return status အဓိပ္ပာယ်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `STATUS_SUCCESS` | `0x00000000` | Pending alert မရှိဘူး |
 | `STATUS_ALERTED` | `0x00000101` | Alert ရှိလို့ လုပ်ဆောင်လိုက်ပြီ |
@@ -51,7 +51,7 @@ NTSTATUS NtTestAlert(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Pending alert မရှိဘူး |
 | 0x00000101 STATUS_ALERTED | Alert/APC လုပ်ဆောင်ပြီးပြီ |

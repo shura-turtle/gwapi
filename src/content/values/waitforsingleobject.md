@@ -8,7 +8,7 @@ slug_ref: "waitforsingleobject"
 
 ## Return value — စောင့်တဲ့ အဖြေ အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `WAIT_OBJECT_0` | `0x00000000 (0)` | စောင့်နေတဲ့ဟာ ပြီးသွားပြီ / signaled ဖြစ်ပြီ |
 | `WAIT_ABANDONED` | `0x00000080 (128)` | Mutex ပိုင်ရှင် thread က မလွှတ်ဘဲ သေသွားတယ် — mutex က ကိုယ့်ဆီ ရောက်လာပေမယ့် data ပျက်နေနိုင်တယ် |
@@ -18,7 +18,7 @@ slug_ref: "waitforsingleobject"
 
 ## dwMilliseconds — စောင့်မယ့် အချိန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `0` | `0x00000000` | ချက်ချင်း စစ်ပြီး ပြန် (poll) |
 | `INFINITE` | `0xFFFFFFFF` | မပြီးမချင်း စောင့် |

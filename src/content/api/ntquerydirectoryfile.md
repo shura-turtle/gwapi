@@ -39,9 +39,9 @@ NTSTATUS NtQueryDirectoryFile(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| FileHandle | HANDLE | Folder ရဲ့ လက်မှတ်နံပါတ် (handle) — NtCreateFile နဲ့ FILE_LIST_DIRECTORY ပါအောင် ဖွင့်ထား |
+| FileHandle | HANDLE | Folder ရဲ့ handle — NtCreateFile နဲ့ FILE_LIST_DIRECTORY ပါအောင် ဖွင့်ထား |
 | Event | HANDLE | Async I/O ပြီးရင် signal လုပ်မယ့် event၊ synchronous ဆို NULL |
 | ApcRoutine | PIO_APC_ROUTINE | ပြီးရင် ခေါ်မယ့် callback၊ ပုံမှန် NULL |
 | ApcContext | PVOID | Callback ကို ပြန်ပေးမယ့် ကိုယ့်အချက်အလက်၊ ပုံမှန် NULL |
@@ -55,13 +55,13 @@ NTSTATUS NtQueryDirectoryFile(
 
 ## Values
 
-**[FileInformationClass, Entry struct အထဲက field အရေးကြီးတာများ တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntquerydirectoryfile/values/)**
+**[FileInformationClass, Entry struct အထဲက field အရေးကြီးတာများ Values →](/gwapi/api/ntquerydirectoryfile/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PIO_STATUS_BLOCK` | NT I/O API က အခြေအနေ (Status) နဲ့ ဖတ်/ရေးရတဲ့ byte အရေအတွက် (Information) ပြန်ရေးပေးတဲ့ struct ရဲ့ လိပ်စာ |
 | `PUNICODE_STRING` | UNICODE_STRING struct ရဲ့ လိပ်စာ — Length (byte, null မပါ), MaximumLength, Buffer (WCHAR*) သုံးခုပါတယ်။ RtlInitUnicodeString နဲ့ ပြင်ဆင် |
 | `BOOLEAN` | 1-byte ဟုတ်/မဟုတ်။ Win32 BOOL (4-byte) နဲ့ မတူဘူး — TRUE=1, FALSE=0 |
@@ -71,7 +71,7 @@ NTSTATUS NtQueryDirectoryFile(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | Entry တွေ buffer ထဲ ရောက်ပြီ |
 | 0x80000006 STATUS_NO_MORE_FILES | စာရင်းကုန်ပြီ / pattern နဲ့ ကိုက်တာ မရှိတော့ဘူး — ပုံမှန် အဆုံး |

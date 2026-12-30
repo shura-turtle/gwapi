@@ -8,7 +8,7 @@ slug_ref: "createprocesswithtokenw"
 
 ## dwLogonFlags — LOGON_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `LOGON_WITH_PROFILE` | `0x00000001` | Token ပိုင်ရှင် user ရဲ့ profile (HKCU registry) ကိုပါ load လုပ်ပေး |
 | `LOGON_NETCREDENTIALS_ONLY` | `0x00000002` | Process က token အဖြစ်နဲ့ run ပေမယ့် network ဝင်တဲ့အခါ token ရဲ့ credential ကိုပဲ သုံးတယ် (runas /netonly ပုံစံ) |
@@ -17,7 +17,7 @@ slug_ref: "createprocesswithtokenw"
 
 ## dwCreationFlags — ဒီ API မှာ သုံးလို့ရတဲ့ CREATE_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `CREATE_SUSPENDED` | `0x00000004` | Main thread ကို ရပ်ထားပြီး စတယ် — ResumeThread မှ run မယ် |
 | `CREATE_NEW_CONSOLE` | `0x00000010` | Console window အသစ် ဖွင့်ပေး |
@@ -28,7 +28,7 @@ slug_ref: "createprocesswithtokenw"
 
 ## hToken မှာ လိုတဲ့ access — TOKEN_* တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_ASSIGN_PRIMARY` | `0x0001` | ဒီ token ကို process ရဲ့ primary token အဖြစ် တပ်ခွင့် |
 | `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားယူခွင့် |

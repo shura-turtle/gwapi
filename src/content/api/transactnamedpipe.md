@@ -37,7 +37,7 @@ BOOL TransactNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | hNamedPipe | HANDLE | ချိတ်ပြီးသား pipe handle (server ဘက်ရော client ဘက်ရော ရတယ်) |
 | lpInBuffer | LPVOID | ပို့မယ့် data |
@@ -49,13 +49,13 @@ BOOL TransactNamedPipe(
 
 ## Values
 
-**[dwOpenMode, dwPipeMode, nMaxInstances တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/transactnamedpipe/values/)**
+**[dwOpenMode, dwPipeMode, nMaxInstances Values →](/gwapi/api/transactnamedpipe/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `LPVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer)။ Data buffer ပေးတဲ့နေရာမှာ သုံးတယ် |
 | `LPDWORD` | `DWORD` တန်ဖိုး ထည့်မယ့်နေရာရဲ့ လိပ်စာ။ API က အဖြေ ရေးပေးတယ် |
 | `LPOVERLAPPED` | Async I/O အတွက် struct ရဲ့ လိပ်စာ။ ပုံမှန် `NULL` |

@@ -8,7 +8,7 @@ slug_ref: "loaduserprofilew"
 
 ## PROFILEINFOW.dwFlags — PI_* flag များ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PI_NOUI` | `0x00000001` | Profile error message dialog တွေ မပြနဲ့။ Service မှာ UI ပြလို့ မရတဲ့အတွက် ဒါ အမြဲ ထည့်သင့်တယ် |
 | `PI_APPLYPOLICY` | `0x00000002` | NT4 ခေတ် policy အသုံးချဖို့။ ခုခေတ် Windows မှာ မထောက်ပံ့တော့ဘူး (not supported) — မသုံးနဲ့ |
@@ -17,7 +17,7 @@ slug_ref: "loaduserprofilew"
 
 ဒါတွေက dwFlags ထဲ ထည့်ရတာ မဟုတ်ဘူး — load ဖြစ်နေတဲ့ profile က ဘယ်အမျိုးအစားလဲ ဆိုတာ GetProfileType က ဒီ flag တွေနဲ့ ပြန်ပြောတာ။
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `PT_TEMPORARY` | `0x00000001` | ယာယီ profile — logoff လုပ်ရင် ဖျက်ပစ်မယ် |
 | `PT_ROAMING` | `0x00000002` | Roaming profile — server ပေါ်မှာ သိမ်းထားတဲ့ profile |
@@ -25,7 +25,7 @@ slug_ref: "loaduserprofilew"
 
 ## hToken မှာ လိုတဲ့ token access
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `TOKEN_DUPLICATE` | `0x0002` | Token ကို ပွားခွင့် |
 | `TOKEN_IMPERSONATE` | `0x0004` | ဒီ user အဖြစ် ဟန်ဆောင်ခွင့် |

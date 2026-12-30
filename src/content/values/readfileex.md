@@ -8,7 +8,7 @@ slug_ref: "readfileex"
 
 ## ဆက်စပ် တန်ဖိုးများ
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် |
+| Name | Hex | Meaning |
 |---|---|---|
 | `INVALID_HANDLE_VALUE` | `0xFFFFFFFF (-1)` | Port အသစ် ဆောက်မယ်လို့ ပြောတာ / ကျရင် ပြန်တာ |
 | `INFINITE` | `0xFFFFFFFF` | အကန့်အသတ်မရှိ စောင့် |

@@ -27,14 +27,14 @@ HLOCAL LocalAlloc(
 
 ## Parameters
 
-| Parameter | အဓိပ္ပာယ် |
+| Parameter | Meaning |
 |---|---|
 | uFlags | `LMEM_FIXED` / `LMEM_MOVEABLE` / `LMEM_ZEROINIT` |
 | uBytes | အရွယ်အစား (bytes) |
 
 ## Values
 
-**[uFlags (LMEM_*) တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/localalloc/values/)**
+**[uFlags (LMEM_*) Values →](/gwapi/api/localalloc/values/)**
 
 ## Terms
 

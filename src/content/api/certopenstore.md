@@ -32,7 +32,7 @@ HCERTSTORE CertOpenStore(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | lpszStoreProvider | LPCSTR | Store အမျိုးအစား — `CERT_STORE_PROV_SYSTEM_W` ((LPCSTR)10) က system store၊ `CERT_STORE_PROV_MEMORY` က memory ထဲက အလွတ် store |
 | dwEncodingType | DWORD | System store ဆို `0`။ ပုံမှန် `X509_ASN_ENCODING | PKCS_7_ASN_ENCODING` |
@@ -42,7 +42,7 @@ HCERTSTORE CertOpenStore(
 
 ### Store နာမည်နဲ့ flag တွေ
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | L"MY" | ကိုယ့် personal certificate တွေ (private key တွဲပါတတ်တယ်) |
 | L"ROOT" | ယုံကြည်ရတဲ့ root CA certificate တွေ |
@@ -54,21 +54,21 @@ HCERTSTORE CertOpenStore(
 
 ## Values
 
-**[dwFlags, lpszStoreProvider တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/certopenstore/values/)**
+**[dwFlags, lpszStoreProvider Values →](/gwapi/api/certopenstore/values/)**
 
 ## Terms
 
 ### Handle အသေးစိတ်
 
-Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံပါတ် — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
+Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး။ ဒီ page မှာ —
 
-- **Return တန်ဖိုး** — certificate store ရဲ့ လက်မှတ်နံပါတ် (HCERTSTORE)။ ကျရင် NULL။ CertCloseStore နဲ့ ပိတ်ရတယ်။
+- **Return တန်ဖိုး** — certificate store ရဲ့ handle (HCERTSTORE)။ ကျရင် NULL။ CertCloseStore နဲ့ ပိတ်ရတယ်။
 - **အမျိုးအစား ရောသုံးလို့ မရဘူး** — BCrypt key handle ကို NCrypt နေရာမှာ ပေးရင် error ကျတယ်။ နံပါတ်တူနေရင်တောင် အမျိုးအစားမတူရင် မရဘူး။
 - သုံးပြီးရင် သက်ဆိုင်ရာ API နဲ့ ပိတ်ရတယ် (BCrypt key ဆို BCryptDestroyKey၊ NCrypt ဆို NCryptFreeObject၊ cert store ဆို CertCloseStore)။ CloseHandle နဲ့ မပိတ်နဲ့။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ်။
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HCERTSTORE` | Certificate store (certificate တွေ စုထားတဲ့ သိုလှောင်ခန်း) ရဲ့ လက်မှတ်နံပါတ် — CertCloseStore နဲ့ ပိတ်ရတယ် |
+| `HCERTSTORE` | Certificate store (certificate တွေ စုထားတဲ့ သိုလှောင်ခန်း) ရဲ့ handle — CertCloseStore နဲ့ ပိတ်ရတယ် |
 | `LPCSTR` | ANSI စာသား (တစ်လုံး 1 byte) ရဲ့ လိပ်စာ။ CertOpenStore မှာ provider ကို နံပါတ်တန်ဖိုးအနေနဲ့ cast လုပ်ပေးရတတ်တယ် |
 | `DWORD` | 32-bit အပေါင်းကိန်း (0 ကနေ 4,294,967,295)။ အရွယ်အစား၊ flag တွေမှာ အသုံးများတယ် |
 | `Certificate` | Public key + ပိုင်ရှင်နာမည် + ထုတ်ပေးသူ (CA) လက်မှတ် ပါတဲ့ ဒစ်ဂျစ်တယ် မှတ်ပုံတင်ကတ်လိုဟာ |
@@ -80,7 +80,7 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 
 အောင်မြင်ရင် `HCERTSTORE` handle၊ ကျရင် `NULL` ပြန်တယ် (`GetLastError()` နဲ့ စစ်)။
 
-| ကုဒ် | အဓိပ္ပာယ် |
+| Code | Meaning |
 |---|---|
 | NULL မဟုတ်တဲ့ handle | Store ဖွင့်ပြီးပြီ |
 | NULL + ERROR_FILE_NOT_FOUND | Store နာမည် မရှိတာ (OPEN_EXISTING flag နဲ့ဆို) |

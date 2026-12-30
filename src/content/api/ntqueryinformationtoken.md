@@ -32,9 +32,9 @@ NTSTATUS NtQueryInformationToken(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
-| TokenHandle | HANDLE | Token ရဲ့ လက်မှတ်နံပါတ် (TOKEN_QUERY ပါရမယ်) |
+| TokenHandle | HANDLE | Token ရဲ့ handle (TOKEN_QUERY ပါရမယ်) |
 | TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 | TokenInformation | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ကွာတယ် |
 | TokenInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
@@ -42,13 +42,13 @@ NTSTATUS NtQueryInformationToken(
 
 ## Values
 
-**[TokenInformationClass တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/ntqueryinformationtoken/values/)**
+**[TokenInformationClass Values →](/gwapi/api/ntqueryinformationtoken/values/)**
 
 ## Terms
 
 | စကားလုံး | မြန်မာလို ရှင်းပြချက် |
 |---|---|
-| `HANDLE` | Windows ကပေးတဲ့ လက်မှတ်နံပါတ်။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
+| `HANDLE` | Windows ကပေးတဲ့ handle။ ပစ္စည်းကိုယ်တိုင် မဟုတ်ဘူး — “ဒီဟာကို သုံးမယ်” လို့ ပြတဲ့ နံပါတ်။ အသေးစိတ် [Handle guide](/gwapi/guides/what-is-a-handle/) ဖတ် |
 | `PVOID` | ဘာအမျိုးအစားမဆို ညွှန်နိုင်တဲ့ လိပ်စာ (pointer) |
 | `ULONG` | 32-bit အပေါင်းကိန်း။ NT API တွေမှာ DWORD နေရာ သုံးတယ် |
 | `PULONG` | ULONG variable ရဲ့ လိပ်စာ — အဖြေရေးပေးဖို့ (OUT) |
@@ -58,7 +58,7 @@ NTSTATUS NtQueryInformationToken(
 
 ## Return value — NTSTATUS
 
-| တန်ဖိုး | အဓိပ္ပာယ် |
+| Value | Meaning |
 |---|---|
 | 0x00000000 STATUS_SUCCESS | အဖြေ ရပြီ |
 | 0xC0000023 STATUS_BUFFER_TOO_SMALL | Buffer သေးတယ် — ReturnLength ကြည့်ပြီး ပြန်ခေါ် |

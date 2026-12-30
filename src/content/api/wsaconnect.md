@@ -33,7 +33,7 @@ int WSAAPI WSAConnect(
 
 ## Parameters
 
-| Parameter | Type | အဓိပ္ပာယ် |
+| Parameter | Type | Meaning |
 |---|---|---|
 | s | SOCKET | မချိတ်ရသေးတဲ့ socket |
 | name | const sockaddr* | ချိတ်မယ့် server ရဲ့ address နဲ့ port |
@@ -45,7 +45,7 @@ int WSAAPI WSAConnect(
 
 ## Values
 
-**[INVALID_*, SOCKET_*, AF_*, INADDR_* တန်ဖိုးများ ကြည့်ရန် →](/gwapi/api/wsaconnect/values/)**
+**[INVALID_*, SOCKET_*, AF_*, INADDR_* Values →](/gwapi/api/wsaconnect/values/)**
 
 ## Terms
 

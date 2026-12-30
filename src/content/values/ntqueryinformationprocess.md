@@ -8,7 +8,7 @@ slug_ref: "ntqueryinformationprocess"
 
 ## ProcessInformationClass — အမျိုးအစား အကုန်
 
-| တန်ဖိုးနာမည် | Hex တန်ဖိုး | မြန်မာလိုအဓိပ္ပာယ် / ဘာလုပ်ခွင့်ရလဲ |
+| Name | Hex | Meaning |
 |---|---|---|
 | `ProcessBasicInformation` | `0x0 (0)` | PEB address, parent PID စသည် (အသုံးအများဆုံး) |
 | `ProcessQuotaLimits` | `0x1 (1)` | Quota ကန့်သတ်ချက် |
