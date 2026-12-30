@@ -63,10 +63,10 @@ SetFileAttributesW(L"C:\\data\\note.txt", FILE_ATTRIBUTE_READONLY);
 SetFileAttributesW(L"C:\\data\\note.txt", FILE_ATTRIBUTE_NORMAL);
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 ဖိုင်ရဲ့ attribute ပြောင်းတဲ့ API ကို ဖိုင်ကို hidden/system လုပ်ပြီး မျက်စိရှေ့က ဖုံးကွယ်တဲ့ နေရာမှာ သုံးတယ် (Hidden Files and Directories, T1564.001)၊ read-only ဖြစ်နေတဲ့ ဖိုင်ကို ရေးလို့ရအောင် attribute ဖြုတ်ပြီးမှ encrypt/delete လုပ်တာမျိုးလည်း ရှိတယ်။ မှတ်ချက် — ဖိုင်ရဲ့ အချိန်တံဆိပ် (timestamp) ကို ပြင်ပြီး အဟောင်းလို ဟန်ဆောင်တဲ့ timestomping (T1070.006) ကတော့ ဒီ API မဟုတ်ဘဲ SetFileTime လို API နဲ့ လုပ်တာပါ၊ ဒါပေမယ့် နှစ်ခုလုံး ဖုံးကွယ်တဲ့ ရည်ရွယ်ချက်တူပြီး တွဲသုံးလေ့ရှိတယ်။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 2 (FileCreateTime, timestomping ကို ဖမ်းဖို့)၊ hidden attribute နဲ့ ပေါ်လာတဲ့ executable ဖိုင်အသစ်တွေ (Sysmon 11) ပါ။
 
-ကာကွယ်ရန် — hidden/system ဖိုင်တွေ ပြသဖို့ Explorer setting ဖွင့်ထားပြီး Sysmon Event 2 ကို စောင့်ကြည့်ပါ။
+Defense — hidden/system ဖိုင်တွေ ပြသဖို့ Explorer setting ဖွင့်ထားပြီး Sysmon Event 2 ကို စောင့်ကြည့်ပါ။

@@ -72,10 +72,10 @@ CloseServiceHandle(hSvc);   /* handle ပိတ်မှ တကယ်ပျေ�
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Defense Evasion / Indicator Removal (T1070) နဲ့ ဆက်စပ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက သူ ဖန်တီးထားတဲ့ service ကို အလုပ်ပြီးရင် ဒီ API နဲ့ ဖျက်ပြီး အထောက်အထား ဖျောက်တယ် — ဒါပေမဲ့ malware က memory ထဲမှာ ဆက် run နေနိုင်သေးတယ်။ တခါတလေ လုံခြုံရေး service တွေ (antivirus/EDR) ကို ရပ်ပစ်ဖို့/ဖျက်ဖို့ ကြိုးပမ်းရာမှာလည်း သုံးတယ် (T1562.001 Impair Defenses)။
 
 စစ်ဆေးရန် — System 7045 (install) ပေါ်ပြီး မကြာခင် service ပျောက်သွားတာ၊ Sysmon 12 (Registry key delete) မှာ Services အောက်က key ဖျက်တာကို ကြည့်ပါ။ လုံခြုံရေး service ရပ်သွားရင် 7036/7034 event တွေ ပေါ်တတ်တယ်။
 
-ကာကွယ်ရန် — EDR/antivirus ကို tamper protection ဖွင့်ထားပါ၊ service ဖျက်မှု/ရပ်မှုတွေကို alert လုပ်ပါ၊ admin အကောင့် ကန့်သတ်ပါ။
+Defense — EDR/antivirus ကို tamper protection ဖွင့်ထားပါ၊ service ဖျက်မှု/ရပ်မှုတွေကို alert လုပ်ပါ၊ admin အကောင့် ကန့်သတ်ပါ။

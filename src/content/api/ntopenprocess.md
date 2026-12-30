@@ -72,10 +72,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
 | 0xC0000034 STATUS_OBJECT_NAME_NOT_FOUND | အဲဒီ PID ရှိတဲ့ process မရှိဘူး |
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 OpenProcess ရဲ့ NT version — injection (T1055) နဲ့ LSASS dumping (T1003.001) အတွက် process handle ယူတာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106 Native API) တိုက်ရိုက် ခေါ်ကြတယ်။ Direct syscall variant တွေလည်း ဒီလမ်းကြောင်းပဲ။
 
 Kernel က handle ဖွင့်တာကို မြင်နေတုန်းမို့ Sysmon Event 10 (ProcessAccess) မှာ source၊ target၊ GrantedAccess အကုန် ပေါ်တယ်။ ETW Threat Intelligence ကလည်း အတူတူပဲ။ ဒါကြောင့် API name ပြောင်းတာက detection ကို မရှောင်နိုင်ဘူး။
 
-ကာကွယ်ရန် — Sysmon 10 ကို LSASS နဲ့ sensitive target တွေအတွက် alert ထားပြီး kernel telemetry ကို အဓိက ထားပါ။
+Defense — Sysmon 10 ကို LSASS နဲ့ sensitive target တွေအတွက် alert ထားပြီး kernel telemetry ကို အဓိက ထားပါ။

@@ -74,10 +74,10 @@ SuspendThread(t);
 ResumeThread(t);
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Process hollowing (T1055.012) နဲ့ thread execution hijacking (T1055.003) ရဲ့ ပထမအဆင့် — target thread ကို ရပ်ထားမှ memory အစားထိုးတာ၊ context ပြောင်းတာတွေကို race မဖြစ်ဘဲ လုပ်နိုင်တယ်။ Early-bird APC injection မှာလည်း suspend ထားတဲ့ process အသစ်ကို သုံးတယ်။
 
 သူ့တစ်လုံးတည်းက သံသယမဖြစ်ဘူး (debugger တွေလည်း သုံးတယ်) — ဒါပေမယ့် chain က မြင်သာတယ်: process အသစ် CREATE_SUSPENDED နဲ့ ပေါ် (Sysmon 1)၊ ပြီးရင် တခြား process က အဲဒါကို VM_WRITE access နဲ့ ဖွင့် (Sysmon 10)၊ နောက်ဆုံး resume လုပ်ပြီး image နဲ့ မကိုက်တဲ့ code run သွားတာ။
 
-ကာကွယ်ရန် — suspended process ဖန်တီးပြီး cross-process write လိုက်လာတဲ့ chain ကို Sysmon 1+10 နဲ့ စောင့်ကြည့်ပါ။
+Defense — suspended process ဖန်တီးပြီး cross-process write လိုက်လာတဲ့ chain ကို Sysmon 1+10 နဲ့ စောင့်ကြည့်ပါ။

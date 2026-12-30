@@ -68,10 +68,10 @@ freeaddrinfo(res);
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 domain ရှာဖွေခြင်း (MITRE ATT&CK T1071.004 DNS, T1568 Dynamic Resolution)။** `getaddrinfo` က domain name ကို IP address အဖြစ် ပြောင်းပေးတဲ့ function ဖြစ်လို့ malware က C2 server ကို ချိတ်ခါနီးတိုင်း ဒါကို ခေါ်ရတယ်။ DGA သုံးတဲ့ malware က ကျပန်း domain ရာချီ ထုတ်ပြီး တစ်ခုချင်း resolve စမ်းတယ် — တိုက်ခိုက်သူက အဲဒီထဲက တစ်ခုကိုပဲ တကယ် မှတ်ပုံတင်ထားလို့ ကျန်တာတွေ fail ဖြစ်ပြီး တစ်ခုပဲ အောင်မြင်တယ်။ DNS ကိုယ်တိုင်ကိုလည်း data ခိုးပို့တဲ့ လမ်းကြောင်း (DNS tunneling, T1048.003) အဖြစ် သုံးနိုင်သေးတယ်။
 
 **Defender detection:** Sysmon Event ID 22 (DNSQuery) မှာ ကျပန်းစာလုံး domain အများကြီး၊ NXDOMAIN တွေ ဆက်တိုက်ပေါ်တာ၊ ရှည်လျားတဲ့ subdomain တွေက DGA / tunneling အချက်ပြပါ။ DNS server log မှာလည်း query ပမာဏ ပုံမှန်မဟုတ်တာကို ကြည့်ပါ။
 
-ကာကွယ်ရန် — DNS ကို ကိုယ်ပိုင် resolver ကိုသာ ဖြတ်ခိုင်းပြီး DGA detection ပါတဲ့ DNS filtering ကို ဖွင့်ထားပါ။
+Defense — DNS ကို ကိုယ်ပိုင် resolver ကိုသာ ဖြတ်ခိုင်းပြီး DGA detection ပါတဲ့ DNS filtering ကို ဖွင့်ထားပါ။

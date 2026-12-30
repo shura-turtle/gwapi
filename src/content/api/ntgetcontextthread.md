@@ -62,10 +62,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC0000008 STATUS_INVALID_HANDLE | လက်မှတ်နံပါတ် (handle) မှားတယ် / ပိတ်ပြီးသား |
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 GetThreadContext ရဲ့ NT-layer version — thread hijacking (T1055.003) အတွက် register ဖတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ Debugger မဟုတ်တဲ့ process က တခြား thread ရဲ့ context ကို ဖတ်နေတာက သတိထားစရာပဲ။
 
 Kernel telemetry မှာ အတူတူ ပေါ်တုန်းပဲ — ETW Threat Intelligence နဲ့ Sysmon 10 ရဲ့ GrantedAccess မှာ THREAD_GET_CONTEXT ပါတာ။ နောက်မှာ NtSetContextThread နဲ့ resume လိုက်လာရင် hijacking chain ရှင်းသွားပြီ။
 
-ကာကွယ်ရန် — kernel-level telemetry (ETW-TI, Sysmon 10) ကို သုံးပြီး context access ကို API name မခွဲဘဲ စောင့်ကြည့်ပါ။
+Defense — kernel-level telemetry (ETW-TI, Sysmon 10) ကို သုံးပြီး context access ကို API name မခွဲဘဲ စောင့်ကြည့်ပါ။

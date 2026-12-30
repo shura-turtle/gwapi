@@ -73,10 +73,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
 | 0xC0000017 STATUS_NO_MEMORY | Memory မလောက်ဘူး |
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 VirtualAllocEx ရဲ့ NT version — တခြား process ထဲ executable memory တောင်းတာကို hook ရှောင်ပြီး (T1106) လုပ်တဲ့ လမ်းကြောင်း၊ injection chain (T1055.001) ရဲ့ အဆင့်တစ်ခုပဲ။ ကိုယ့် process ထဲ RWX တောင်းတာလည်း shellcode loader တွေက သုံးတယ်။
 
 ETW Threat Intelligence က remote allocation ကို kernel ကနေ မှတ်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Target ထဲမှာ private RWX region ပေါ်လာပြီး thread / APC လိုက်လာရင် chain ရှင်းပြီ။
 
-ကာကွယ်ရန် — ETW-TI allocation event နဲ့ Sysmon 10 ကို တွဲကြည့်ပြီး cross-process RWX allocation ကို alert ထားပါ။
+Defense — ETW-TI allocation event နဲ့ Sysmon 10 ကို တွဲကြည့်ပြီး cross-process RWX allocation ကို alert ထားပါ။

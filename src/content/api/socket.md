@@ -63,10 +63,10 @@ if (s == INVALID_SOCKET) {
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Command and Control (MITRE ATT&CK T1071.001 Web Protocols / T1071.004 DNS, T1095 Non-Application Layer Protocol)။** `socket` က network ဆက်သွယ်မှုရဲ့ အခြေခံအကျဆုံး အဆင့်ဖြစ်လို့ malware တိုင်းနီးပါး C2 server နဲ့ ချိတ်ဖို့၊ data ခိုးပို့ဖို့ (T1041) ဒါမှမဟုတ် reverse shell ဖွင့်ဖို့ socket တစ်ခု အရင် ဖန်တီးရတယ်။ Raw socket သုံးရင် HTTP မဟုတ်တဲ့ ကိုယ်ပိုင် protocol နဲ့လည်း စကားပြောနိုင်လို့ proxy စစ်ဆေးမှုကို ကျော်သွားနိုင်တယ်။ ဒါပေမယ့် socket ဖန်တီးတာတစ်ခုတည်းက ပုံမှန် app တိုင်းလည်း လုပ်တာမို့ အပြစ်မဟုတ်ဘူး — ဘယ်ကို ချိတ်တယ်၊ ဘာပို့တယ် ဆိုတာကသာ အရေးကြီးတယ်။
 
 **Defender detection:** Sysmon Event ID 3 (NetworkConnect) မှာ process နာမည်၊ destination IP/port ကို မှတ်ထားနိုင်ပြီး Windows Filtering Platform Event ID 5156 မှာလည်း connection ခွင့်ပြုမှုတွေ ပေါ်တယ်။ ပုံမှန် network မသုံးသင့်တဲ့ process (ဥပမာ document reader, script host) က socket ဖွင့်တာက သံသယအချက်ပြပါ။
 
-ကာကွယ်ရန် — outbound firewall ကို default-deny ထားပြီး ခွင့်ပြုထားတဲ့ process နဲ့ destination ကိုသာ ဖွင့်ပေးပါ။
+Defense — outbound firewall ကို default-deny ထားပြီး ခွင့်ပြုထားတဲ့ process နဲ့ destination ကိုသာ ဖွင့်ပေးပါ။

@@ -85,10 +85,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
 | 0xC0000018 STATUS_CONFLICTING_ADDRESSES | တောင်းတဲ့ address မှာ တစ်ခုခု ရှိနေတယ် |
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Section ကို process တစ်ခုရဲ့ memory ထဲ map လုပ်ပေးတဲ့ NT API ဖြစ်ပြီး section-based injection နဲ့ process hollowing တို့မှာ အဓိက အဆင့်ဖြစ်တယ် (Process Injection, T1055 / Process Hollowing, T1055.012)။ ကိုယ့် section ကို ပစ်မှတ် process ထဲ map လုပ်လိုက်တာနဲ့ payload က အဲဒီ process ရဲ့ memory ထဲ ရောက်သွားတဲ့ သဘောပါ။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) မှာ VM operation access တွေ၊ Sysmon 25 (ProcessTampering, hollowing/herpaderping လက္ခဏာ) ပါ။
 
-ကာကွယ်ရန် — EDR ရဲ့ process tampering detection ကို ဖွင့်ထားပြီး Sysmon 25 ကို alert တင်ပါ။
+Defense — EDR ရဲ့ process tampering detection ကို ဖွင့်ထားပြီး Sysmon 25 ကို alert တင်ပါ။

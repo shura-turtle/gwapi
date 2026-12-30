@@ -95,10 +95,10 @@ CloseHandle(h);
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Process / Module Discovery (MITRE ATT&CK T1057, T1518 Software Discovery)။** `EnumProcessModules` က process တစ်ခုထဲမှာ load လုပ်ထားတဲ့ DLL စာရင်းကို ပြန်ပေးလို့ malware က target process ထဲမှာ security DLL ပါသလား၊ ကိုယ် inject လုပ်ထားတဲ့ module ရောက်သွားပြီလား၊ ဒါမှမဟုတ် ဘယ် DLL version ရှိနေသလဲ ဆိုတာတွေ စစ်နိုင်တယ်။ ကိုယ့် process ကိုယ်တိုင်ရဲ့ module စာရင်းကို ကြည့်ပြီး analysis tool ရဲ့ DLL ပါနေသလား စစ်တာက anti-analysis နည်းတစ်ခုလည်း ဖြစ်တယ်။
 
 **Defender detection:** Event log တိုက်ရိုက် မရှိလို့ EDR API telemetry မှာ တခြား process ရဲ့ module စာရင်းကို လှည့်ကြည့်နေတဲ့ process ကို ကြည့်ရတယ်။ Sysmon Event ID 10 (ProcessAccess) မှာ query အခွင့်အရေးနဲ့ process အများကြီးကို ဆက်တိုက်ဝင်နေရင် discovery pattern ပါ။
 
-ကာကွယ်ရန် — EDR behavior detection ကို ဖွင့်ထားပြီး module enumeration နောက်မှာ injection ဆက်ဖြစ်တာကို alert ထားပါ။
+Defense — EDR behavior detection ကို ဖွင့်ထားပြီး module enumeration နောက်မှာ injection ဆက်ဖြစ်တာကို alert ထားပါ။

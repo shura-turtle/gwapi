@@ -67,10 +67,10 @@ if (!LookupPrivilegeValueW(NULL, SE_DEBUG_NAME, &luid)) {
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Privilege နာမည်ကို LUID နံပါတ်အဖြစ် ပြောင်းပေးတဲ့ API ဖြစ်ပြီး AdjustTokenPrivileges မခေါ်ခင် အမြဲပါတဲ့ ပြင်ဆင်အဆင့်ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက "SeDebugPrivilege" လို နာမည်ကို ဒီ API နဲ့ ရှာပြီးမှ privilege ဖွင့်တဲ့ chain ကို ဆက်လုပ်တယ် (T1134၊ credential access T1003.001 LSASS ဖတ်တာနဲ့ တွဲမြင်ရတယ်)။ ဒါကြောင့် malware analysis မှာ ဒီ API + AdjustTokenPrivileges တွဲတွေ့ရင် privilege escalation ကြိုးပမ်းမှုလို့ ယူဆနိုင်တယ်။
 
 စစ်ဆေးရန် — တိုက်ရိုက် log မရှိဘူး။ နောက်ဆက်တွဲ အကျိုးဆက်တွေဖြစ်တဲ့ Security 4672 (Special Logon), 4673/4674 နဲ့ Sysmon 10 (LSASS ProcessAccess) ကို စောင့်ကြည့်ပါ။
 
-ကာကွယ်ရန် — SeDebugPrivilege, SeBackupPrivilege လို အန္တရာယ်ရှိတဲ့ privilege တွေကို admin မဟုတ်တဲ့ အကောင့်တွေဆီက ဖယ်ထားပါ၊ LSA Protection ဖွင့်ပါ။
+Defense — SeDebugPrivilege, SeBackupPrivilege လို အန္တရာယ်ရှိတဲ့ privilege တွေကို admin မဟုတ်တဲ့ အကောင့်တွေဆီက ဖယ်ထားပါ၊ LSA Protection ဖွင့်ပါ။

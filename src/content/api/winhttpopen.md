@@ -66,10 +66,10 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001)။** `WinHttpOpen` က WinHTTP session စတဲ့ function ဖြစ်ပြီး service တွေနဲ့ background process တွေအတွက် ဒီဇိုင်းလုပ်ထားတာမို့ malware က user login မဝင်ထားချိန်မှာပါ C2 ချိတ်နိုင်တယ်။ WinINet နဲ့ မတူတာက proxy setting ကို browser ကနေ အလိုအလျောက် မယူဘဲ ကိုယ်တိုင် သတ်မှတ်ရတယ် — ဒါကြောင့် တိုက်ခိုက်သူက proxy ကို ကျော်ပြီး တိုက်ရိုက်ထွက်ဖို့ ကြိုးစားတာလည်း ဖြစ်နိုင်တယ်။ User-Agent ကိုလည်း ဟန်ဆောင်ထားနိုင်တယ်။
 
 **Defender detection:** Proxy ကို ကျော်ပြီး တိုက်ရိုက်အပြင်ထွက်တဲ့ connection တွေကို Sysmon Event ID 3 (NetworkConnect) နဲ့ firewall log မှာ ရှာပါ။ Service process ဒါမှမဟုတ် system process လို ဟန်ဆောင်ထားတဲ့ binary က web traffic ထုတ်နေရင် သံသယရှိရမယ်။
 
-ကာကွယ်ရန် — တိုက်ရိုက် egress ကို firewall မှာ ပိတ်ပြီး proxy ကိုသာ ဖြတ်ခွင့်ပေးထားပါ။
+Defense — တိုက်ရိုက် egress ကို firewall မှာ ပိတ်ပြီး proxy ကိုသာ ဖြတ်ခွင့်ပေးထားပါ။

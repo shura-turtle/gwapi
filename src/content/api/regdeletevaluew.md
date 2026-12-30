@@ -54,10 +54,10 @@ RegDeleteValueW(h, L"MyApp");
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Defense Evasion / Indicator Removal (T1070) နဲ့ ဆက်စပ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက သူ့ Run key persistence တန်ဖိုးကို အလုပ်ပြီးရင် ဒီ API နဲ့ ဖျက်ပြီး အထောက်အထား ဖျောက်တယ်၊ ဒါမှမဟုတ် လုံခြုံရေး setting တွေ (ဥပမာ firewall/antivirus ဆိုင်ရာ တန်ဖိုးတွေ) ကို ဖျက်ပြီး ကာကွယ်မှုကို အားနည်းစေတယ် (T1562.001 Impair Defenses)။
 
 စစ်ဆေးရန် — Sysmon Event ID 12 (Registry Delete) မှာ Run key / လုံခြုံရေးဆိုင်ရာ key အောက်က တန်ဖိုး ဖျက်တာကို ကြည့်ပါ။ Security 4657 audit မှာလည်း ဖျက်မှုတွေ ပေါ်နိုင်တယ်။
 
-ကာကွယ်ရန် — အရေးကြီး registry လမ်းကြောင်းတွေကို tamper protection နဲ့ ကာကွယ်ပါ၊ ဖျက်မှုတွေကို alert လုပ်ပါ၊ admin အကောင့် ကန့်သတ်ပါ။
+Defense — အရေးကြီး registry လမ်းကြောင်းတွေကို tamper protection နဲ့ ကာကွယ်ပါ၊ ဖျက်မှုတွေကို alert လုပ်ပါ၊ admin အကောင့် ကန့်သတ်ပါ။

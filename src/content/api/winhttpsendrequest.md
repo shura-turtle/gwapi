@@ -84,10 +84,10 @@ WinHttpReceiveResponse(req, NULL);
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 beacon / exfiltration (MITRE ATT&CK T1071.001, T1041)။** `WinHttpSendRequest` က WinHTTP request ကို တကယ် ပို့တဲ့ အဆင့်ဖြစ်လို့ beacon နဲ့ ခိုးထားတဲ့ data က ဒီကနေ ထွက်သွားတယ်။ HTTPS သုံးရင် content ကို လမ်းမှာ မမြင်ရဘူး။ Service အနေနဲ့ run နေတဲ့ malware က user မရှိချိန်မှာပါ အချိန်ခြားပြီး beacon ပို့နေနိုင်လို့ ညဘက် traffic ထဲမှာ ထင်ရှားတတ်တယ်။ Jitter ထည့်ပြီး အချိန်မှန်မှုကို ဖုံးထားတတ်တယ်။
 
 **Defender detection:** Proxy/firewall log မှာ အချိန်ခြား မှန်တဲ့ request pattern၊ အလုပ်ချိန်ပြင်ပ traffic၊ bytes-out ပမာဏ။ Sysmon Event ID 3 (NetworkConnect) နဲ့ Event ID 22 (DNSQuery) ကို process အမည်နဲ့ တွဲကြည့်ပြီး service binary ရဲ့ တည်နေရာကိုပါ စစ်ပါ။
 
-ကာကွယ်ရန် — egress ကို proxy ဖြတ်ခိုင်းပြီး beacon pattern နဲ့ အချိန်ပြင်ပ upload တွေကို alert ထားပါ။
+Defense — egress ကို proxy ဖြတ်ခိုင်းပြီး beacon pattern နဲ့ အချိန်ပြင်ပ upload တွေကို alert ထားပါ။

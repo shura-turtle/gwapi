@@ -66,10 +66,10 @@ VirtualProtectEx(h, addr, 16, PAGE_EXECUTE_READWRITE, &old);
 VirtualProtectEx(h, addr, 16, old, &old);
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 VirtualProtect ရဲ့ remote version — တခြား process ရဲ့ memory permission ကို ပြောင်းပေးတယ်။ Injection မှာ RW အဖြစ် ရေးထားတဲ့ payload ကို target ထဲမှာ RX ပြောင်းပြီး execute လုပ်ဖို့ သုံးတာ အများဆုံးပဲ (T1055.001)။ Process hollowing (T1055.012) မှာလည်း အစားထိုးထားတဲ့ image ကို executable ပြန်လုပ်ဖို့ လိုတယ်။
 
 Signal က chain မှာ ရှိတယ် — Sysmon 10 (VM_OPERATION ပါတဲ့ ProcessAccess) နောက်မှာ target ထဲက private region executable ဖြစ်သွားတာ၊ Sysmon 8 (CreateRemoteThread) လိုက်လာတာ။ ETW Threat Intelligence က remote protection change ကို တိုက်ရိုက် မြင်နိုင်တယ်။
 
-ကာကွယ်ရန် — cross-process protection change ကို EDR နဲ့ monitor လုပ်ပြီး Sysmon 8/10 နဲ့ တွဲကြည့်ပါ။
+Defense — cross-process protection change ကို EDR နဲ့ monitor လုပ်ပြီး Sysmon 8/10 နဲ့ တွဲကြည့်ပါ။

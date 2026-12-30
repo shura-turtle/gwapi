@@ -69,10 +69,10 @@ BOOL WriteProcessMemory(
 
 TRUE / FALSE + GetLastError()။
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 DLL injection (T1055.001) နဲ့ process hollowing (T1055.012) ရဲ့ အဓိက အဆင့် — target process ရဲ့ memory ထဲကို DLL path ဒါမှမဟုတ် shellcode ရေးထည့်ဖို့ သုံးတယ်။ Hollow မှာဆို suspend ထားတဲ့ legit process ရဲ့ image နေရာမှာ malicious code အစားထိုးရေးတာမျိုး ဖြစ်တယ်။
 
 Sysmon မှာ တိုက်ရိုက် event မရှိပေမယ့် chain တစ်ခုလုံးက မြင်သာတယ် — Event 10 (ProcessAccess, VM_WRITE ပါတဲ့ access)၊ ပြီးရင် Event 8 (CreateRemoteThread) ဒါမှမဟုတ် target ထဲမှာ executable memory အသစ် ပေါ်လာတာ။ EDR / ETW Threat Intelligence က cross-process write ကို တိုက်ရိုက် မှတ်နိုင်တယ်။
 
-ကာကွယ်ရန် — VM_WRITE + VM_OPERATION တွဲတောင်းတဲ့ ProcessAccess (Sysmon 10) ကို alert ထားပြီး EDR ရဲ့ cross-process write telemetry ကို ဖွင့်ထားပါ။
+Defense — VM_WRITE + VM_OPERATION တွဲတောင်းတဲ့ ProcessAccess (Sysmon 10) ကို alert ထားပြီး EDR ရဲ့ cross-process write telemetry ကို ဖွင့်ထားပါ။

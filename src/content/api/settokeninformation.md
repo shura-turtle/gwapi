@@ -75,10 +75,10 @@ if (!SetTokenInformation(hToken, TokenSessionId,
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Access Token Manipulation (T1134) မှာ token ရဲ့ အချက်အလက် ပြောင်းဖို့ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက token ရဲ့ session ID ကို ပြောင်းပြီး တခြား session ထဲ ဝင်တာ၊ integrity level ကို မြှင့်ဖို့ ကြိုးပမ်းတာ (T1134.001 နဲ့ ဆက်စပ်)၊ ဒါမှမဟုတ် token ကို တခြား user အဖြစ် process ဖွင့်ဖို့ ပြင်ဆင်တာတွေ လုပ်တယ်။ UAC bypass နည်းလမ်းအချို့မှာလည်း token ပြင်တဲ့ အဆင့် ပါတတ်တယ် (T1548.002 Bypass User Account Control)။
 
 စစ်ဆေးရန် — တိုက်ရိုက် log မရှိဘူး။ အကျိုးဆက်တွေဖြစ်တဲ့ Security 4672 (Special Logon), 4624 နဲ့ Sysmon 1 မှာ integrity level / user မကိုက်တဲ့ process တွေကို ကြည့်ပါ။ EDR API telemetry ကလည်း ဒီ ခေါ်မှုကို မှတ်နိုင်တယ်။
 
-ကာကွယ်ရန် — UAC ကို အမြင့်ဆုံး အဆင့်မှာ ထားပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ SeTcbPrivilege လို အန္တရာယ်ရှိတဲ့ privilege တွေကို SYSTEM မှာပဲ ထားပါ။
+Defense — UAC ကို အမြင့်ဆုံး အဆင့်မှာ ထားပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ SeTcbPrivilege လို အန္တရာယ်ရှိတဲ့ privilege တွေကို SYSTEM မှာပဲ ထားပါ။

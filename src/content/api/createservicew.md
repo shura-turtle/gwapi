@@ -100,10 +100,10 @@ CloseServiceHandle(hScm);
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Windows Service Persistence (T1543.003) ရဲ့ အဓိက API ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက admin အဆင့် ရသွားရင် ဒီ API နဲ့ service အသစ် တစ်ခု ဖန်တီးပြီး သူ့ malware ကို SYSTEM အဆင့်နဲ့ စက်ဖွင့်တိုင်း auto-run အောင် လုပ်ထားနိုင်တယ် — restart လုပ်လည်း ပြန်ပေါ်လာတယ်။ Service binary ကို တရားဝင် နာမည်နဲ့ ဖုံးထားတာလည်း များတယ် (T1036)။
 
 စစ်ဆေးရန် — System Event ID 7045 (Service Installed) နဲ့ Security 4697 (Service Installed) က အဓိက အချက်ပြပါ — service နာမည်၊ binary လမ်းကြောင်း၊ start type ကို စစ်ပါ။ Sysmon Event ID 12/13 (Registry) မှာ Services key အောက်မှာ အသစ်ပေါ်လာတာလည်း မြင်ရတယ်။
 
-ကာကွယ်ရန် — admin အကောင့် ကန့်သတ်ပါ၊ 7045/4697 event တွေကို SIEM မှာ alert လုပ်ပါ၊ service binary လမ်းကြောင်းမှာ space ပါပြီး quote မပါတဲ့ (unquoted service path, T1574.009) အားနည်းချက်တွေကို ပြင်ထားပါ။
+Defense — admin အကောင့် ကန့်သတ်ပါ၊ 7045/4697 event တွေကို SIEM မှာ alert လုပ်ပါ၊ service binary လမ်းကြောင်းမှာ space ပါပြီး quote မပါတဲ့ (unquoted service path, T1574.009) အားနည်းချက်တွေကို ပြင်ထားပါ။

@@ -53,10 +53,10 @@ BOOL shift  = GetKeyState(VK_SHIFT)   & 0x8000;
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Keylogging အထောက်အကူ / Input Capture (MITRE ATT&CK T1056.001)။** `GetKeyState` က message queue နဲ့ ဆက်စပ်ပြီး ခလုတ်အခြေအနေကို ပြန်ပေးလို့ keylogger တွေက Shift / Caps Lock အခြေအနေကို သိဖို့၊ ဒါမှမဟုတ် ရိုက်လိုက်တဲ့ စာလုံးက အကြီးလား အသေးလား ခွဲဖို့ အထောက်အကူအဖြစ် သုံးတတ်တယ်။ တစ်ခုတည်းနဲ့ keylogger အပြည့်အဝ မဖြစ်ပေမယ့် `GetAsyncKeyState` ဒါမှမဟုတ် keyboard hook နဲ့ တွဲသုံးရင် ခိုးထားတဲ့ စာသားကို တိတိကျကျ ပြန်တည်ဆောက်နိုင်တယ်။ Sandbox ထဲမှာ လူတကယ်ရိုက်နေသလား စစ်တဲ့ anti-analysis အတွက်လည်း သုံးနိုင်တယ်။
 
 **Defender detection:** သီးသန့် event log မရှိလို့ EDR API telemetry မှာ key-state function တွေကို ဆက်တိုက်ခေါ်တဲ့ pattern ကို ကြည့်ရတယ်။ Hook တပ်တာ (Sysmon Event ID 7 မှာ DLL load အများကြီး) နဲ့ တွဲတွေ့ရရင် ပိုသံသယရှိရမယ်။
 
-ကာကွယ်ရန် — EDR behavior detection နဲ့ MFA ကို တွဲသုံးပြီး password ကို ရိုက်ထည့်ရတဲ့ အကြိမ်ရေကို password manager နဲ့ လျှော့ထားပါ။
+Defense — EDR behavior detection နဲ့ MFA ကို တွဲသုံးပြီး password ကို ရိုက်ထည့်ရတဲ့ အကြိမ်ရေကို password manager နဲ့ လျှော့ထားပါ။

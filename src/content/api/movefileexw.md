@@ -74,10 +74,10 @@ if (!MoveFileExW(L"C:\\data\\save.tmp", L"C:\\data\\save.dat",
 }
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 ဖိုင်ရွှေ့တာ/နာမည်ပြောင်းတာကို ransomware က encrypt ပြီးသားဖိုင်တွေကို extension အသစ် ပြောင်းပေးတဲ့ နေရာမှာ သုံးတယ် (T1486 ရဲ့ အစိတ်အပိုင်း)။ မူရင်းဖိုင်နေရာမှာ ကိုယ့်ဖိုင်နဲ့ အစားထိုးပြီး ဟန်ဆောင်တာမျိုး (Masquerading, T1036) နဲ့၊ reboot လုပ်မှ ရွှေ့ဖို့ စီစဉ်ထားပြီး နောက်မှ အသက်ဝင်အောင် လုပ်တာမျိုးလည်း ရှိတယ်။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 (FileCreate) နဲ့ 23/26 (FileDelete) အတွဲလိုက် အများကြီး ဖြစ်နေတာ၊ extension တွေ တစ်ပြိုင်နက် ပြောင်းသွားတာမျိုးပါ။
 
-ကာကွယ်ရန် — ဖိုင် rename အစုလိုက် ဖြစ်တာကို EDR alert တင်ပြီး backup versioning ဖွင့်ထားပါ။
+Defense — ဖိုင် rename အစုလိုက် ဖြစ်တာကို EDR alert တင်ပြီး backup versioning ဖွင့်ထားပါ။

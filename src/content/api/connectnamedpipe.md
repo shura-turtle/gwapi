@@ -65,10 +65,10 @@ if (!ok && GetLastError() != ERROR_PIPE_CONNECTED) {
 /* client ချိတ်ပြီးပြီ — ReadFile(hPipe, ...) စလို့ရပြီ */
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Pipe server ဘက်က client ချိတ်လာတာကို စောင့်တဲ့ API ဖြစ်လို့ C2 server အဖြစ် စောင့်နေတဲ့ implant တွေမှာ သုံးတယ် — တခြားစက် ဒါမှမဟုတ် တခြား process က pipe ကနေ ချိတ်လာမှ အမိန့်လက်ခံပြီး run တဲ့ သဘောပါ (T1071)။ PsExec-style lateral movement မှာလည်း service ဘက်က ဒီနည်းနဲ့ စောင့်နေတတ်တယ် (T1021.002)။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 18 (PipeConnected) မှာ မမျှော်လင့်တဲ့ process တွေ ချိတ်ဆက်နေတာ၊ Sysmon 17 နဲ့ တွဲကြည့်ရင် ဘယ်သူက pipe လုပ်ပြီး ဘယ်သူက ချိတ်လဲ ရှင်းပါတယ်။
 
-ကာကွယ်ရန် — Sysmon 17/18 log ကို SIEM ထဲ ပို့ထားပြီး ပုံမှန်မဟုတ်တဲ့ pipe ဆက်သွယ်မှုကို alert တင်ပါ။
+Defense — Sysmon 17/18 log ကို SIEM ထဲ ပို့ထားပြီး ပုံမှန်မဟုတ်တဲ့ pipe ဆက်သွယ်မှုကို alert တင်ပါ။

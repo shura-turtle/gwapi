@@ -50,10 +50,10 @@ ULONGLONG elapsed = GetTickCount64() - start;
 printf("took %llu ms\n", elapsed);
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 စက် run နေတဲ့ အချိန်ကြာချိန်ကို တိုင်းတဲ့ API ကို sandbox စစ်ဆေးမှုမှာ သုံးတယ် — စက်က ဖွင့်ထားတာ မကြာသေးဘူးဆိုရင် analysis ပတ်ဝန်းကျင် ဖြစ်နိုင်တယ်လို့ ယူဆပြီး malware က မလုပ်ဘဲ နေတတ်တယ်၊ sleep လုပ်ပြီး တကယ်အချိန်ကုန်သလား ပြန်တိုင်းစစ်တာမျိုးလည်း ရှိတယ် (Time Based Evasion, T1497.003 / System Checks, T1497.001)။
 
 ကာကွယ်သူကြည့်ရမှာ — uptime တိုင်းတာတွေ ဆက်တိုက်လုပ်ပြီး ရပ်သွားတဲ့ process ပုံစံ၊ EDR ရဲ့ anti-evasion telemetry ပါ။
 
-ကာကွယ်ရန် — analysis စက်တွေကို ပုံမှန် user စက်လိုမျိုး uptime ကြာကြာ ထားပြီး အသုံးပြုနေတဲ့ လက္ခဏာတွေ ထည့်ထားပါ။
+Defense — analysis စက်တွေကို ပုံမှန် user စက်လိုမျိုး uptime ကြာကြာ ထားပြီး အသုံးပြုနေတဲ့ လက္ခဏာတွေ ထည့်ထားပါ။

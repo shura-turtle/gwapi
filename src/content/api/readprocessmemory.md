@@ -82,10 +82,10 @@ BOOL ok = ReadProcessMemory(h, (LPCVOID)0x00400000,
 if (!ok) printf("fail: %lu\n", GetLastError());
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 တခြား process ရဲ့ memory ကို ဖတ်နိုင်တာကြောင့် credential dumping (T1003.001) မှာ LSASS memory ထဲက password hash / ticket တွေကို ဆွဲထုတ်ဖို့ သုံးကြတယ်။ Injection မလုပ်ခင် target ရဲ့ memory layout စစ်တာ၊ cheat / info-stealer က browser process ထဲက token ဖတ်တာမျိုးလည်း ဒီ API ပဲ။
 
 သူ့တစ်လုံးတည်းနဲ့ Sysmon မှာ တိုက်ရိုက် event မပေါ်ဘူး — ဒါကြောင့် ကာကွယ်သူတွေက အရင်အဆင့် Sysmon Event 10 (ProcessAccess) မှာ VM_READ access ပါလား၊ source က ဘယ်သူလဲ ဆိုတာနဲ့ တွဲကြည့်တယ်။ ETW Threat Intelligence နဲ့ EDR တွေကတော့ cross-process memory read ကို kernel callback ကနေ မြင်နိုင်တယ်။
 
-ကာကွယ်ရန် — LSASS access (Sysmon 10) ကို monitor လုပ်ပြီး Credential Guard နဲ့ LSASS PPL ကို ဖွင့်ထားပါ။
+Defense — LSASS access (Sysmon 10) ကို monitor လုပ်ပြီး Credential Guard နဲ့ LSASS PPL ကို ဖွင့်ထားပါ။

@@ -67,10 +67,10 @@ while (sent < len) {
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041) နဲ့ C2 data ပို့ခြင်း (T1071)။** `send` က socket ကနေ data အပြင်ပို့တဲ့ function ဖြစ်လို့ ခိုးထားတဲ့ စာရွက်စာတမ်း၊ password၊ screenshot တွေကို တိုက်ခိုက်သူဆီ ပို့တဲ့နေရာမှာ သုံးတယ်။ ပို့ခါနီးမှာ data ကို encrypt ဒါမှမဟုတ် compress လုပ်ထားတတ်လို့ လမ်းမှာ ဖမ်းကြည့်ရင် အဓိပ္ပာယ် မပေါ်ဘူး။ Beacon အသေးလေးတွေ ပို့တာကလည်း ဒီ function နဲ့ပဲ ဖြစ်ပြီး data ပမာဏ ကြီးလာရင် exfiltration ဖြစ်ဖို့ များတယ်။
 
 **Defender detection:** Sysmon Event ID 3 က connection ကိုပဲ ပြပြီး ပမာဏကို မပြဘူး၊ ဒါကြောင့် proxy/firewall log မှာ bytes-out ပမာဏကို ကြည့်ရတယ်။ ပုံမှန် upload မလုပ်သင့်တဲ့ process က data အများကြီး ပို့နေတာ၊ အဝင်ထက် အထွက် အဆမတန် များနေတာက အချက်ပြပါ။ DLP tool တွေကလည်း ဒီနေရာမှာ ကူညီတယ်။
 
-ကာကွယ်ရန် — outbound data ပမာဏကို process အလိုက် စောင့်ကြည့်ပြီး ပုံမှန်မဟုတ်တဲ့ upload ကြီးတွေကို alert ထည့်ထားပါ။
+Defense — outbound data ပမာဏကို process အလိုက် စောင့်ကြည့်ပြီး ပုံမှန်မဟုတ်တဲ့ upload ကြီးတွေကို alert ထည့်ထားပါ။

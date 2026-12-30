@@ -80,10 +80,10 @@ HINTERNET c = InternetConnectW(h, L"example.com",
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 server ချိတ်ဆက်ခြင်း (MITRE ATT&CK T1071.001)။** `InternetConnectW` က WinINet session ကနေ သတ်မှတ်ထားတဲ့ server (များသောအားဖြင့် တိုက်ခိုက်သူရဲ့ C2 domain) ကို ချိတ်တဲ့ အဆင့်ပါ။ Domain ကို hardcode လုပ်ထားတာလည်း ရှိသလို၊ DGA (domain generation algorithm) နဲ့ နေ့တိုင်း domain အသစ်တွေ ထုတ်ပြီး တစ်ခုခု အလုပ်လုပ်မလား စမ်းချိတ်တာလည်း ရှိတယ် — ဒါက blocklist ကို ရှောင်ဖို့ပါ။ FTP service ကိုလည်း ဒီ function နဲ့ ချိတ်နိုင်လို့ data ခိုးပို့တဲ့ လမ်းကြောင်းလည်း ဖြစ်နိုင်တယ်။
 
 **Defender detection:** Sysmon Event ID 22 (DNSQuery) မှာ ကျပန်းစာလုံးတွေနဲ့ domain အများကြီး ဆက်တိုက် query လုပ်ပြီး အများစု fail ဖြစ်နေရင် DGA အချက်ပြပါ။ Proxy log မှာ မသိတဲ့ domain၊ အသစ်မှတ်ပုံတင်ထားတဲ့ domain တွေကိုလည်း စစ်ပါ။
 
-ကာကွယ်ရန် — DNS filtering နဲ့ newly-registered domain တွေကို ပိတ်ထားပြီး DNS query log ကို စောင့်ကြည့်ပါ။
+Defense — DNS filtering နဲ့ newly-registered domain တွေကို ပိတ်ထားပြီး DNS query log ကို စောင့်ကြည့်ပါ။

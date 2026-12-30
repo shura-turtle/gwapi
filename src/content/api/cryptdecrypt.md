@@ -92,10 +92,10 @@ if (CryptDecrypt(hKey, 0, TRUE, 0, buf, &cbData)) {
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Encrypted payload / config ဖွင့်ခြင်း (MITRE ATT&CK T1140, T1027)။** Malware က သူ့ရဲ့ C2 address၊ config ဒါမှမဟုတ် နောက်အဆင့် code ကို encrypt လုပ်ထားပြီး လိုအပ်ချိန်ကျမှ `CryptDecrypt` နဲ့ memory ထဲမှာ ပြန်ဖွင့်တတ်တယ်။ ဒါကြောင့် ဖိုင်ကို strings ရှာကြည့်ရုံနဲ့ C2 domain ကို မတွေ့ရတာ များတယ်။ Ransomware decryptor တွေလည်း ဒီ CAPI လမ်းကြောင်းကို သုံးနိုင်တယ်။
 
 **Defender detection:** API ကိုယ်တိုင်မှာ log မရှိလို့ အကျိုးဆက်ကို ကြည့်ရတယ် — decrypt ပြီးနောက် Sysmon Event ID 3 (NetworkConnect) နဲ့ မသိတဲ့ server ကို ချိတ်တာ၊ Event ID 7 (ImageLoad) နဲ့ ပုံမှန်မဟုတ်တဲ့ module load တာ၊ memory ထဲမှာ execute လုပ်လို့ရတဲ့ code အသစ် ပေါ်လာတာ။ EDR memory scan နဲ့ sandbox dynamic analysis က အထိရောက်ဆုံးပါ။
 
-ကာကွယ်ရန် — static scan တစ်ခုတည်းကို မယုံဘဲ behavior-based EDR နဲ့ sandbox စစ်ဆေးမှုကို တွဲသုံးပါ။
+Defense — static scan တစ်ခုတည်းကို မယုံဘဲ behavior-based EDR နဲ့ sandbox စစ်ဆေးမှုကို တွဲသုံးပါ။

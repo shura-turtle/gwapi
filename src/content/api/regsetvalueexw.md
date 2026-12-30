@@ -69,10 +69,10 @@ RegSetValueExW(h, L"Enabled", 0, REG_DWORD, (BYTE*)&v, sizeof(v));
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Registry Run Key Persistence (T1547.001 Registry Run Keys / Startup Folder) ရဲ့ အဓိက API ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက `Run` / `RunOnce` key အောက်မှာ သူ့ malware လမ်းကြောင်းကို ဒီ API နဲ့ ရေးထည့်လိုက်ရင် user logon ဝင်တိုင်း malware ပြန် run တယ်။ Service binPath ပြောင်းတာ (T1543.003)၊ Image File Execution Options debugger ထည့်တာ (T1546.012) လို တခြား registry persistence တွေမှာလည်း ဒီ API ပဲ သုံးတယ်။
 
 စစ်ဆေးရန် — Sysmon Event ID 13 (Registry Value Set) မှာ Run/RunOnce/Winlogon/Services key တွေ ပြောင်းတာကို စောင့်ကြည့်ပါ။ Security 4657 (Registry Value Modified) audit ဖွင့်ထားရင်လည်း မှတ်ပေးတယ်။
 
-ကာကွယ်ရန် — Autoruns လို tool နဲ့ startup နေရာတွေကို ပုံမှန် စစ်ပါ၊ Run key ပြောင်းလဲမှုကို alert လုပ်ပါ၊ ပုံမှန် user ကို HKLM အောက် ရေးခွင့် မပေးပါနဲ့။
+Defense — Autoruns လို tool နဲ့ startup နေရာတွေကို ပုံမှန် စစ်ပါ၊ Run key ပြောင်းလဲမှုကို alert လုပ်ပါ၊ ပုံမှန် user ကို HKLM အောက် ရေးခွင့် မပေးပါနဲ့။

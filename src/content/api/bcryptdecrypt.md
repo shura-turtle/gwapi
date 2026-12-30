@@ -121,10 +121,10 @@ free(pbPlain);
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Encrypted payload ဖွင့်ခြင်း (MITRE ATT&CK T1140: Deobfuscate/Decode Files or Information, T1027)။** Malware တွေက သူတို့ရဲ့ အဓိက code ဒါမှမဟုတ် နောက်အဆင့် payload ကို encrypt လုပ်ထားပြီး run ချိန်ကျမှ `BCryptDecrypt` နဲ့ ပြန်ဖွင့်တတ်တယ်။ ဒီလိုလုပ်ရင် disk ပေါ်က ဖိုင်ကို scan လုပ်တဲ့ antivirus က အထဲက code အစစ်ကို မမြင်ရဘူး။ Ransomware ဘက်မှာလည်း ငွေပေးပြီးရင် decryptor က ဒီ API နဲ့ပဲ ဖိုင်တွေ ပြန်ဖွင့်ပေးတာ ဖြစ်နိုင်တယ်။ Conceptual chain က — ဖုံးထားတဲ့ data ကို memory ထဲမှာ ဖွင့်တယ်၊ ပြီးမှ အဲဒီ code ကို execute လုပ်တယ် ဆိုတဲ့ ပုံစံပါ။
 
 **Defender detection:** Disk ပေါ်မှာ သံသယဖြစ်စရာ နည်းပေမယ့် memory ထဲမှာ code အသစ် ပေါ်လာတာ၊ Sysmon Event ID 7 (ImageLoad) မှာ ပုံမှန်မဟုတ်တဲ့ DLL load တွေ၊ Event ID 10 (ProcessAccess) နဲ့ တခြား process ထဲ ရေးတာတွေ တွဲတွေ့ရရင် သတိထားရမယ်။ EDR ရဲ့ memory scan က decrypt ပြီးသား payload ကို ဖမ်းဖို့ အကောင်းဆုံးနည်းပါ။
 
-ကာကွယ်ရန် — behavior-based EDR နဲ့ memory scanning ကို ဖွင့်ထားပြီး၊ မသိတဲ့ binary တွေကို sandbox မှာ run ကြည့်ပြီးမှ ခွင့်ပြုပါ။
+Defense — behavior-based EDR နဲ့ memory scanning ကို ဖွင့်ထားပြီး၊ မသိတဲ့ binary တွေကို sandbox မှာ run ကြည့်ပြီးမှ ခွင့်ပြုပါ။

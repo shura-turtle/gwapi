@@ -77,10 +77,10 @@ CloseHandle(snap);
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Process Discovery (MITRE ATT&CK T1057)။** `Process32FirstW` က snapshot ထဲက ပထမဆုံး process ကို ယူတဲ့ function ဖြစ်ပြီး `Process32NextW` နဲ့ တွဲပြီး process စာရင်းတစ်ခုလုံးကို လှည့်ကြည့်တယ်။ Malware က ဒီစာရင်းထဲမှာ antivirus၊ analysis tool၊ ဒါမှမဟုတ် inject လုပ်မယ့် target (ဥပမာ browser, explorer) ကို နာမည်နဲ့ ရှာတယ်။ Security tool တွေ့ရင် ရပ်ပစ်တာ ဒါမှမဟုတ် ရှောင်တာမျိုး လုပ်တတ်လို့ ဒါဟာ anti-analysis ရဲ့ အစိတ်အပိုင်းလည်း ဖြစ်တယ်။
 
 **Defender detection:** Event log တိုက်ရိုက် မရှိလို့ EDR API telemetry မှာ process enumeration လုပ်နေတဲ့ ပုံမှန်မဟုတ်တဲ့ process ကို ကြည့်ရတယ်။ Enumeration ပြီးနောက် Sysmon Event ID 10 (ProcessAccess) နဲ့ target ကို ဝင်တာ၊ Event ID 8 (CreateRemoteThread) နဲ့ thread ဖန်တီးတာ ဆက်လာရင် injection chain အချက်ပြပါ။
 
-ကာကွယ်ရန် — process enumeration ကို ပိတ်ဖို့ မကြိုးစားဘဲ နောက်ဆက်တွဲ injection လုပ်ရပ်တွေကို detect လုပ်ဖို့ EDR ကို ပြင်ဆင်ထားပါ။
+Defense — process enumeration ကို ပိတ်ဖို့ မကြိုးစားဘဲ နောက်ဆက်တွဲ injection လုပ်ရပ်တွေကို detect လုပ်ဖို့ EDR ကို ပြင်ဆင်ထားပါ။

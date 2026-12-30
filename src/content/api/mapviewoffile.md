@@ -79,10 +79,10 @@ if (p) {
 }
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Section ကို memory ထဲ map လုပ်ပေးတဲ့ API ဖြစ်လို့ section-based injection ရဲ့ ဒုတိယအဆင့်မှာ သုံးတယ် — ဖန်တီးထားတဲ့ section ကို ကိုယ့် ဒါမှမဟုတ် တခြား process ရဲ့ address space ထဲ ပေါ်လာစေပြီး အထဲက payload ကို run စေတဲ့ သဘောပါ (Process Injection, T1055)။ ဖိုင်ကို တိုက်ရိုက် map လုပ်ပြီး data ဖတ်တာမျိုးလည်း ရှိပေမယ့် injection မှာတော့ executable permission နဲ့ map လုပ်တာက သတိထားရတဲ့ လက္ခဏာပါ။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess)၊ 8 (CreateRemoteThread)၊ ပြီးတော့ disk ပေါ်က ဖိုင်နဲ့ မဆက်စပ်တဲ့ executable memory region တွေပါ။
 
-ကာကွယ်ရန် — EDR memory protection ကို ဖွင့်ထားပြီး unsigned process တွေရဲ့ cross-process access ကို alert တင်ပါ။
+Defense — EDR memory protection ကို ဖွင့်ထားပြီး unsigned process တွေရဲ့ cross-process access ကို alert တင်ပါ။

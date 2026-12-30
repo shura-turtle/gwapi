@@ -73,10 +73,10 @@ if (s == INVALID_SOCKET) {
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 ဆက်သွယ်မှု (MITRE ATT&CK T1071) နဲ့ overlapped I/O သုံးတဲ့ malware networking။** `WSASocketW` က `socket` ရဲ့ Winsock အဆင့်မြင့် version ဖြစ်ပြီး overlapped (async) operation တွေကို ထောက်ပံ့တယ်။ Malware တွေက ဒါကို သုံးပြီး C2 connection အများကြီးကို တစ်ပြိုင်နက် ကိုင်တွယ်နိုင်သလို၊ တချို့က socket ကို တခြား process ထဲ မျှဝေဖို့ (socket sharing) လည်း သုံးတတ်တယ်။ ရွေးချယ်စရာ flag တွေထဲမှာ packet ကို အကုန်ဖမ်းတဲ့ raw socket လို အရာတွေလည်း ပါလို့ sniffing ဘက်မှာလည်း အသုံးဝင်တယ်။
 
 **Defender detection:** Sysmon Event ID 3 (NetworkConnect) နဲ့ WFP Event ID 5156 မှာ connection တွေကို process အလိုက် မြင်ရတယ်။ ပုံမှန် network မသုံးသင့်တဲ့ process က connection ဖွင့်တာ၊ raw socket သုံးဖို့ admin အခွင့်အရေး တောင်းတာတွေက အချက်ပြပါ။
 
-ကာကွယ်ရန် — least privilege နဲ့ run ပြီး outbound connection တွေကို process အလိုက် firewall မှာ ကန့်သတ်ထားပါ။
+Defense — least privilege နဲ့ run ပြီး outbound connection တွေကို process အလိုက် firewall မှာ ကန့်သတ်ထားပါ။

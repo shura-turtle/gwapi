@@ -61,10 +61,10 @@ Handle ဆိုတာ Windows ကပေးတဲ့ လက်မှတ်နံ
 | 0xC0000022 STATUS_ACCESS_DENIED | Access မလောက်ဘူး။ Protected process / privilege လိုတာ ဖြစ်နိုင်တယ် |
 | 0xC000000D STATUS_INVALID_PARAMETER | Parameter တစ်ခုခု မှားနေတယ် |
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Map လုပ်ထားတဲ့ section ကို memory ကနေ ဖြုတ်ချတဲ့ NT API ကို process hollowing မှာ သုံးတယ် — ပစ်မှတ် process ရဲ့ မူရင်း image ကို unmap လုပ်ပြီး နေရာလွတ်မှာ ကိုယ့် payload ကို အစားထိုး တင်တဲ့ သဘောပါ (Process Hollowing, T1055.012)။ ဒါကြောင့် process နာမည်က ပုံမှန်လိုထင်ရပေမယ့် အထဲမှာ run နေတာက malware ဖြစ်နေတတ်တယ်။
 
 ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 25 (ProcessTampering)၊ process ရဲ့ disk ပေါ်က image နဲ့ memory ထဲက image မတူတာ၊ parent-child ဆက်ဆံရေး ထူးဆန်းတာမျိုးပါ။
 
-ကာကွယ်ရန် — Sysmon 25 နဲ့ EDR hollow detection ကို ဖွင့်ထားပါ။
+Defense — Sysmon 25 နဲ့ EDR hollow detection ကို ဖွင့်ထားပါ။

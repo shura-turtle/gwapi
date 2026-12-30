@@ -78,10 +78,10 @@ HINTERNET c = WinHttpConnect(h, L"example.com",
 
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — C2 server ချိတ်ဆက်ခြင်း (MITRE ATT&CK T1071.001)။** `WinHttpConnect` က WinHTTP session ကနေ တိုက်ခိုက်သူရဲ့ C2 server ကို ချိတ်တဲ့ အဆင့်ပါ။ Domain ကို hardcode လုပ်ထားနိုင်သလို DGA နဲ့ ထုတ်ထားတဲ့ domain စာရင်းကို တစ်ခုချင်း စမ်းချိတ်တာလည်း ဖြစ်နိုင်တယ်။ IP address ကို တိုက်ရိုက်သုံးရင် DNS log မှာ ဘာမှ မပေါ်ဘဲ proxy စစ်ဆေးမှုကိုလည်း ကျော်နိုင်လို့ defender အတွက် ပိုခက်တယ်။
 
 **Defender detection:** Sysmon Event ID 22 (DNSQuery) မှာ DGA လို ကျပန်း domain အများကြီး fail ဖြစ်နေတာ၊ Event ID 3 (NetworkConnect) မှာ DNS မပါဘဲ IP ကို တိုက်ရိုက်ချိတ်နေတာ။ Firewall log မှာ မသိတဲ့ IP နဲ့ နိုင်ငံခြား hosting တွေကို စစ်ပါ။
 
-ကာကွယ်ရန် — IP တိုက်ရိုက် egress ကို ကန့်သတ်ပြီး DNS filtering နဲ့ domain reputation စစ်ဆေးမှုကို ဖွင့်ထားပါ။
+Defense — IP တိုက်ရိုက် egress ကို ကန့်သတ်ပြီး DNS filtering နဲ့ domain reputation စစ်ဆေးမှုကို ဖွင့်ထားပါ။

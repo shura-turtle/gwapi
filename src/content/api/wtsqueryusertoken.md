@@ -91,10 +91,10 @@ CloseHandle(hToken);
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 Token Theft (T1134.001) ရဲ့ လမ်းကြောင်းတစ်ခုဖြစ်တယ်။ သဘောတရားအရ SYSTEM အဆင့်ရှိတဲ့ တိုက်ခိုက်သူက ဒီ API နဲ့ logon ဝင်ထားတဲ့ user ရဲ့ token ကို တိုက်ရိုက်ယူပြီး အဲဒီ user အဖြစ် process ဖွင့်နိုင်တယ် — ဥပမာ SYSTEM service ကနေ user ရဲ့ desktop ပေါ်မှာ program ပြတာ၊ user ရဲ့ credential တွေကို ဝင်ယူတာမျိုးပါ။ Session hijacking ပုံစံ တိုက်ခိုက်မှုတွေမှာ တွေ့ရတယ်။
 
 စစ်ဆေးရန် — Security 4624/4672 နဲ့ Sysmon 1 (ProcessCreate) မှာ SYSTEM parent ကနေ user အဖြစ် process ထွက်လာတာကို ကြည့်ပါ။ ဒီ API က SYSTEM ပဲ ခေါ်နိုင်တာမို့ ခေါ်တဲ့ process ကိုယ်တိုင်က အဆင့်မြင့်နေပြီ ဆိုတာ သတိပြုပါ။
 
-ကာကွယ်ရန် — SYSTEM/admin အဆင့် မရအောင် ကာကွယ်တာက အဓိကပါ — patch တင်ထားပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ service တွေကို အခွင့်အရေးအနည်းဆုံးနဲ့ run ပါ။
+Defense — SYSTEM/admin အဆင့် မရအောင် ကာကွယ်တာက အဓိကပါ — patch တင်ထားပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ service တွေကို အခွင့်အရေးအနည်းဆုံးနဲ့ run ပါ။

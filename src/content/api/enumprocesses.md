@@ -77,10 +77,10 @@ for (DWORD i = 0; i < count; i++)
 ```
 
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 **Technique — Process Discovery (MITRE ATT&CK T1057)။** `EnumProcesses` က run နေတဲ့ process ID စာရင်းကို ပြန်ပေးတဲ့ PSAPI function ဖြစ်ပြီး malware က စက်ပေါ်က process တွေကို စစ်တဲ့ နောက်တစ်နည်းပါ။ Snapshot နည်းနဲ့ မတူတဲ့ API ကို သုံးတာက တချို့ detection rule တွေကို ရှောင်ဖို့ ဖြစ်နိုင်တယ်။ ရလာတဲ့ PID စာရင်းကနေ process နာမည်တွေ ဆက်ရှာပြီး security tool ရှိမရှိ၊ inject လုပ်မယ့် target ရှိမရှိ ဆုံးဖြတ်တယ်။
 
 **Defender detection:** သီးသန့် event log မရှိလို့ EDR API telemetry နဲ့ behavior ကို ကြည့်ရတယ် — enumeration ပြီးနောက် Sysmon Event ID 10 (ProcessAccess)၊ Event ID 8 (CreateRemoteThread) လို injection အဆင့်တွေ ဆက်ဖြစ်ရင် chain တစ်ခုလုံးကို alert လုပ်သင့်တယ်။
 
-ကာကွယ်ရန် — EDR မှာ discovery ကနေ injection အထိ ဆက်စပ်တဲ့ behavior chain ကို detect လုပ်အောင် ပြင်ဆင်ထားပါ။
+Defense — EDR မှာ discovery ကနေ injection အထိ ဆက်စပ်တဲ့ behavior chain ကို detect လုပ်အောင် ပြင်ဆင်ထားပါ။

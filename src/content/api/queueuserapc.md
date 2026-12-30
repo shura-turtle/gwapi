@@ -80,10 +80,10 @@ QueueUserAPC((PAPCFUNC)loadLibraryAddr, pi.hThread,
 ResumeThread(pi.hThread);
 ```
 
-## တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ (Malicious usage)
+## Malicious usage
 
 APC injection (T1055.004) ရဲ့ အဓိက API — target thread ရဲ့ APC queue ထဲကို function တစ်ခု တန်းစီထည့်ထားပြီး thread က alertable wait ဝင်တဲ့အခါ အဲဒီ function ကို run စေတယ်။ CreateRemoteThread လို thread အသစ် မဖွင့်လို့ Sysmon 8 မှာ မပေါ်ဘဲ ရှောင်နိုင်တဲ့ နည်းလမ်းအဖြစ် သုံးကြတယ်။ Early-bird APC ဆိုရင် suspend ထားတဲ့ process ရဲ့ main thread မှာ queue လုပ်ပြီး resume လုပ်လိုက်တာမျိုး။
 
 ကာကွယ်သူတွေ ကြည့်တာ — Sysmon 10 မှာ THREAD_SET_CONTEXT / VM_WRITE ပါတဲ့ access၊ EDR ရဲ့ APC queue telemetry၊ ETW Threat Intelligence ရဲ့ queue-APC event တွေ။ Thread အသစ်မပေါ်ဘဲ target ထဲမှာ private memory က code run သွားတာကလည်း signal ပဲ။
 
-ကာကွယ်ရန် — ETW Threat Intelligence / EDR APC telemetry ကို ဖွင့်ပြီး cross-process APC queue လုပ်တာကို alert ထားပါ။
+Defense — ETW Threat Intelligence / EDR APC telemetry ကို ဖွင့်ပြီး cross-process APC queue လုပ်တာကို alert ထားပါ။
