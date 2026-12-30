@@ -256,7 +256,7 @@ export async function GET() {
     search: 'address va rva base aslr offset pointer beginner guide',
   });
   items.push({
-    name: 'တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ (Malicious Techniques)',
+    name: 'Malicious Techniques',
     dll: 'guide',
     category: 'Guides',
     aliases: ['malicious', 'malware'],

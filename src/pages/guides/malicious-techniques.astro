@@ -24,9 +24,9 @@ const rows = [
   ['Direct NT Syscalls (EDR ရှောင်)', 'T1106', 'NtAllocateVirtualMemory, NtWriteVirtualMemory, NtCreateThreadEx', 'User-mode hook ကျော်တာ; ETW-TI / kernel callback နဲ့ ဖမ်းရတယ်'],
 ];
 ---
-<Base title="တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ" current="malicious-techniques">
+<Base title="Malicious Techniques" current="malicious-techniques">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / malicious-techniques</div>
-  <h1 class="plain">တိုက်ခိုက်သူတွေ API ဘယ်လိုသုံးလဲ (Malicious Techniques)</h1>
+  <h1 class="plain">Malicious Techniques</h1>
 
   <p><b>API တွေကိုယ်တိုင်က မကောင်းတာ မဟုတ်ဘူး။</b> Debugger, antivirus, Task Manager သုံးတဲ့ API တွေကိုပဲ malware ကလည်း သုံးတယ်။ ကွာတာက <b>ဘယ်သူက၊ ဘယ် process ကို၊ ဘာအစီအစဉ်နဲ့</b> သုံးလဲ ဆိုတာပဲ။ ဒီ guide က technique တွေကို <b>မှတ်မိဖို့နဲ့ ကာကွယ်ဖို့</b> အတွက် ရှင်းပြထားတာ — defender မျက်လုံးနဲ့ ဖတ်ပါ။</p>
   <p>API page တစ်ခုချင်းစီရဲ့ အောက်ဆုံးမှာ <b>“တိုက်ခိုက်သူတွေ ဘယ်လိုသုံးလဲ”</b> ဆိုတဲ့ အပိုင်းရှိတယ် — အဲ့ဒီ API ကို ဘယ် technique မှာ သုံးလဲ၊ ဘယ်လို detect လုပ်လဲ ဆိုတာ အဲ့မှာ အသေးစိတ်ရှိတယ်။</p>
