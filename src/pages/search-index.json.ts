@@ -269,10 +269,10 @@ export async function GET() {
     name: 'Playground',
     dll: 'playground',
     category: 'Playground',
-    aliases: ['playground', 'try', 'run'],
+    aliases: ['playground', 'try', 'run', 'lessons', 'lesson', 'checker', 'wasm', 'easy', 'advanced'],
     written: true,
     href: url('/playground/'),
-    search: 'playground try run code browser example စမ်းရေး',
+    search: 'playground lessons lesson checker wasm easy intermediate advanced write code declare handle openprocess try run browser example စမ်းရေး သင်ခန်းစာ',
   });
   items.push({
     name: 'Structures',

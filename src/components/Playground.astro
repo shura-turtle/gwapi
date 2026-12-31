@@ -1,4 +1,5 @@
 ---
+import PlaygroundLessons from './PlaygroundLessons.astro';
 interface Props { lang?: 'my' | 'en' }
 const { lang = 'my' } = Astro.props;
 const en = lang === 'en';
@@ -14,12 +15,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
 
   <div class="pg-mode" role="tablist" aria-label="Playground mode">
+    <button type="button" class="pg-mode-btn" id="pg-mode-lessons">✎ {en ? 'Lessons' : 'Lessons (ကိုယ်တိုင်ရေး)'}</button>
     <button type="button" class="pg-mode-btn on" id="pg-mode-scenario">▶ {en ? 'Scenarios' : 'Scenario များ'}</button>
     <button type="button" class="pg-mode-btn" id="pg-mode-challenge">★ {en ? 'Challenge mode' : 'Challenge mode (အမှတ်ယူ)'}</button>
     <span class="pg-mode-score" id="pg-mode-score"></span>
   </div>
 
   <div id="pg-challenge" hidden></div>
+  <div id="pg-lessons" hidden><PlaygroundLessons lang={lang} /></div>
 
   <div id="pg-scenario-wrap">
   <div class="pg-tabs" role="tablist" id="pg-tabs"></div>
@@ -1173,7 +1176,7 @@ $('pg-tabs').addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
-  if (!$('pg-challenge').hidden) return;
+  if (!$('pg-challenge').hidden || !$('pg-lessons').hidden) return;
   if (e.key === 'ArrowRight') $('pg-next').click();
   if (e.key === 'ArrowLeft') $('pg-back').click();
 });
@@ -1367,15 +1370,21 @@ function renderChallenge() {
     renderChallenge();
   });
 }
-function setMode(challenge) {
-  $('pg-mode-scenario').classList.toggle('on', !challenge);
-  $('pg-mode-challenge').classList.toggle('on', challenge);
-  $('pg-challenge').hidden = !challenge;
-  $('pg-scenario-wrap').hidden = challenge;
-  if (challenge) renderChallenge();
+function setMode(mode) {
+  if (mode === true) mode = 'challenge';
+  if (mode === false) mode = 'scenario';
+  $('pg-mode-lessons').classList.toggle('on', mode === 'lessons');
+  $('pg-mode-scenario').classList.toggle('on', mode === 'scenario');
+  $('pg-mode-challenge').classList.toggle('on', mode === 'challenge');
+  $('pg-lessons').hidden = mode !== 'lessons';
+  $('pg-challenge').hidden = mode !== 'challenge';
+  $('pg-scenario-wrap').hidden = mode !== 'scenario';
+  $('pg-wasm').hidden = mode === 'lessons';
+  if (mode === 'challenge') renderChallenge();
 }
-$('pg-mode-scenario').addEventListener('click', () => setMode(false));
-$('pg-mode-challenge').addEventListener('click', () => setMode(true));
+$('pg-mode-lessons').addEventListener('click', () => setMode('lessons'));
+$('pg-mode-scenario').addEventListener('click', () => setMode('scenario'));
+$('pg-mode-challenge').addEventListener('click', () => setMode('challenge'));
 
 renderTabs(); renderParams(); rebuild(false);
 
