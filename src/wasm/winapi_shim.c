@@ -49,3 +49,29 @@ EXPORT u32 CreateRemoteThread(u32 h, u32 startVa, u32 param){
 EXPORT int CloseHandle(u32 h){ if(!h){ last_error=6; return 0; } last_error=0; return 1; }
 EXPORT u8* scratch(void){ static u8 buf[8192]; return buf; }
 EXPORT u32 target_base(void){ init(); return 0; }
+
+// ---- Games missions: target process (game.exe, PID 4141) memory cells.
+// Real wasm linear memory: writes here really change the numbers the
+// mission memory view reads back.
+static u32 cell_hp, cell_ammo, cell_coins, cell_score;
+static char cell_name[32];
+EXPORT void mission_reset(void){
+  cell_hp = 100; cell_ammo = 30; cell_coins = 500; cell_score = 0;
+  const char *n = "PLAYER1";
+  for(int i=0;i<32;i++) cell_name[i] = n[i] ? n[i] : 0;
+}
+EXPORT int mission_get(u32 addr){
+  if(addr==0x401000) return (int)cell_hp;
+  if(addr==0x401004) return (int)cell_ammo;
+  if(addr==0x401008) return (int)cell_coins;
+  if(addr==0x401030) return (int)cell_score;
+  return -1;
+}
+EXPORT int mission_set(u32 addr, int value){
+  if(addr==0x401000){ cell_hp = (u32)value; return 1; }
+  if(addr==0x401004){ cell_ammo = (u32)value; return 1; }
+  if(addr==0x401008){ cell_coins = (u32)value; return 1; }
+  if(addr==0x401030){ cell_score = (u32)value; return 1; }
+  return 0;
+}
+EXPORT char* mission_name(void){ return cell_name; }

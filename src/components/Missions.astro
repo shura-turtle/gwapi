@@ -1,0 +1,281 @@
+---
+// gwapi Games — Missions: attach to game.exe (PID 4141), read/change memory.
+// Dynamic checker + simulation in src/lib/missions.mjs; cell writes are
+// mirrored into winapi_shim.wasm (mission_set) and read back for display.
+interface Props { lang?: 'my' | 'en' }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="ms" id="gwapi-missions" data-lang={lang} data-base={base}>
+  <div class="ms-head">
+    <div>
+      <div class="ms-kicker">MISSIONS · game.exe · PID 4141</div>
+      <h1>{en ? 'Missions' : 'Missions'}</h1>
+      <p>{en ? 'Attach. Read. Change the number.' : 'Attach လုပ်။ ဖတ်။ နံပါတ်ပြောင်း။'}</p>
+    </div>
+    <div class="ms-total" id="ms-total" aria-live="polite"></div>
+  </div>
+  <div class="ms-cards" id="ms-cards"></div>
+  <section class="ms-detail" id="ms-detail" aria-live="polite"></section>
+</div>
+
+<style is:global>
+  /* global: cards/detail are built in JS */
+  .ms-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:start;margin-bottom:14px}
+  .ms-kicker{color:var(--faint,#6d6d7a);font-size:11px;letter-spacing:.14em;font-weight:700}
+  .ms-head h1{margin:4px 0;font-size:24px}
+  .ms-head p{margin:0;color:var(--muted,#9aa);font-size:13.5px}
+  .ms-total{font-family:ui-monospace,monospace;text-align:center;border:1px solid rgba(224,170,62,.55);
+    background:rgba(224,170,62,.08);padding:10px 16px;min-width:120px;border-radius:8px}
+  .ms-total b{display:block;font-size:22px;color:#e0aa3e}
+  .ms-total span{font-size:11.5px;color:var(--muted,#9aa)}
+  .ms-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+  .ms-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;
+    border:1px solid #262633;border-left:3px solid #262633;background:#101017;color:#d8d8e0;
+    padding:11px 13px;border-radius:8px;font:inherit;box-sizing:border-box;
+    transition:border-color .15s ease,background .15s ease,transform .12s ease}
+  .ms-card:hover:not(:disabled){border-color:#4cc3ff;background:#14141e;transform:translateY(-1px)}
+  .ms-card:focus-visible{outline:2px solid #4cc3ff;outline-offset:2px}
+  .ms-card.on{border-color:#e5484d;border-left-color:#e5484d;
+    background:linear-gradient(100deg,rgba(229,72,77,.16),rgba(76,195,255,.08));box-shadow:0 0 12px rgba(229,72,77,.22)}
+  .ms-card:disabled{opacity:.45;cursor:not-allowed}
+  .ms-card-top{display:flex;align-items:center;gap:8px;width:100%}
+  .ms-lvl{flex:none;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:99px;border:1px solid rgba(76,195,255,.5);color:#7dd3fc;background:rgba(76,195,255,.08)}
+  .ms-lvl.intermediate{border-color:rgba(224,170,62,.55);color:#e0aa3e;background:rgba(224,170,62,.08)}
+  .ms-lvl.advanced{border-color:rgba(229,72,77,.6);color:#ff8589;background:rgba(229,72,77,.10)}
+  .ms-stars{margin-left:auto;color:#e0aa3e;font-size:13px;letter-spacing:2px}
+  .ms-card b{font-size:13.5px;line-height:1.4;color:#f0f0f5}
+  .ms-detail{border:1px solid var(--line,#262633);background:var(--panel,#121218);border-radius:10px;padding:16px 18px}
+  .ms-detail h2{margin:2px 0 8px;font-size:19px}
+  .ms-goal{border-left:3px solid #e0aa3e;background:rgba(224,170,62,.07);padding:9px 13px;margin:10px 0;font-size:14px}
+  .ms-goal code,.ms-req code{font-family:ui-monospace,monospace;color:#7dd3fc;font-size:12.5px}
+  .ms-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:14px;align-items:start;margin-top:12px}
+  @media(max-width:900px){.ms-grid{grid-template-columns:minmax(0,1fr)}}
+  .ms-editor{width:100%;box-sizing:border-box;min-height:300px;background:#0a0a10;color:#d8d8e0;
+    border:1px solid #262633;border-radius:8px;padding:13px 15px;resize:vertical;
+    font:13.5px/1.65 ui-monospace,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}
+  .ms-editor:focus{outline:none;border-color:#4cc3ff;box-shadow:0 0 0 1px rgba(76,195,255,.35)}
+  .ms-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .ms-btn{padding:8px 16px;border-radius:999px;border:1px solid #333344;background:#17171f;color:#d8d8e0;
+    font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:border-color .15s ease,transform .12s ease}
+  .ms-btn:hover{border-color:#4cc3ff;color:#fff;transform:translateY(-1px)}
+  .ms-btn:focus-visible{outline:2px solid #4cc3ff;outline-offset:2px}
+  .ms-btn-main{border-color:#e5484d;background:linear-gradient(90deg,rgba(229,72,77,.28),rgba(76,195,255,.18));color:#fff}
+  .ms-mem{border:1px solid #262633;border-radius:8px;background:#0a0a10;overflow:hidden}
+  .ms-mem-head{padding:9px 13px;background:#14141e;border-bottom:1px solid #262633;
+    font-family:ui-monospace,monospace;font-size:12px;color:#9aa}
+  .ms-mem-head b{color:#7dd3fc}
+  .ms-cell{display:flex;align-items:baseline;gap:10px;padding:9px 13px;border-bottom:1px solid #1b1b26;
+    font-family:ui-monospace,monospace;font-size:13px}
+  .ms-cell:last-child{border-bottom:0}
+  .ms-cell .addr{color:#6d6d7a;font-size:11.5px;flex:none}
+  .ms-cell .label{color:#9aa;flex:none;min-width:64px}
+  .ms-cell .val{margin-left:auto;font-size:17px;font-weight:800;color:#f0f0f5}
+  .ms-cell.changed{background:rgba(143,214,148,.10)}
+  .ms-cell.changed .val{color:#8fd694;text-shadow:0 0 12px rgba(143,214,148,.5)}
+  .ms-cell .was{color:#6d6d7a;font-size:11.5px;text-decoration:line-through}
+  .ms-console{margin-top:12px;border:1px solid #262633;background:#07070b;color:#a9d69a;border-radius:8px;
+    padding:12px 14px;min-height:70px;max-height:280px;overflow:auto;
+    font:12.5px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+  .ms-console .err{color:#ff8589}.ms-console .dim{color:#6d6d7a}.ms-console .wasm{color:#8fe3ff}
+  .ms-score{display:flex;align-items:baseline;gap:12px;margin-top:14px;font-family:ui-monospace,monospace}
+  .ms-score b{font-size:26px;color:#e0aa3e}
+  .ms-score .pass{color:#8fd694;font-weight:800}
+  .ms-score .stars{color:#e0aa3e;font-size:20px;letter-spacing:3px}
+  .ms-reqs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+  .ms-req{border:1px solid #262633;background:#101017;padding:8px 12px;font-size:13.5px;border-radius:6px}
+  .ms-req.ok{border-color:rgba(143,214,148,.55);background:rgba(143,214,148,.07)}
+  .ms-req .mark{font-family:ui-monospace,monospace;font-weight:800;margin-right:8px}
+  .ms-req.ok .mark{color:#8fd694}.ms-req:not(.ok) .mark{color:#e5484d}
+  .ms-req .detail{font-family:ui-monospace,monospace;font-size:12px;color:#7dd3fc;margin-left:10px}
+  .ms-req .hint{display:block;color:var(--muted,#9aa);font-size:12.5px;margin:3px 0 0 24px}
+  .ms-solution{margin-top:12px;border:1px dashed rgba(76,195,255,.55);background:rgba(76,195,255,.06);
+    padding:11px 13px;border-radius:8px;font-size:13px}
+  .ms-solution pre{margin:8px 0 0;background:#0a0a10;padding:12px;overflow:auto;font-size:13px;line-height:1.6;border-radius:6px}
+  @media(prefers-reduced-motion:reduce){.ms-card,.ms-btn{transition:none}.ms-card:hover:not(:disabled),.ms-btn:hover{transform:none}}
+</style>
+
+<script>
+  // @ts-nocheck — plain JS mission engine UI
+  import { MISSIONS, TARGET, checkMission, hex } from '../lib/missions.mjs';
+
+  const root = document.getElementById('gwapi-missions');
+  if (root) {
+    const EN = root.dataset.lang === 'en';
+    const BASE = root.dataset.base || '';
+    const L = (pair) => EN ? pair[1] : pair[0];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const KEY = 'gwapi:missions:v1';
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+    let state = load(); state.best = state.best || {}; state.drafts = state.drafts || {};
+    let current = MISSIONS[0];
+    let wasm = null, wasmTried = false;
+
+    const unlocked = (i) => i === 0 || (state.best[MISSIONS[i - 1].id]?.score >= 80);
+    const starsOf = (id) => state.best[id]?.stars || 0;
+
+    function renderTotal() {
+      const done = MISSIONS.filter((m) => state.best[m.id]?.score >= 80).length;
+      const stars = MISSIONS.reduce((s, m) => s + starsOf(m.id), 0);
+      document.getElementById('ms-total').innerHTML =
+        '<b>' + stars + ' ★</b><span>' + done + '/' + MISSIONS.length + ' ' +
+        (EN ? 'missions done' : 'mission ပြီးပြီ') + '</span>';
+    }
+    function renderCards() {
+      const wrap = document.getElementById('ms-cards');
+      wrap.innerHTML = '';
+      MISSIONS.forEach((m, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ms-card' + (m.id === current.id ? ' on' : '');
+        b.disabled = !unlocked(i);
+        const st = starsOf(m.id);
+        b.innerHTML =
+          '<span class="ms-card-top"><span class="ms-lvl ' + m.level + '">' + m.level + '</span>' +
+          '<span class="ms-stars">' + (unlocked(i) ? '★'.repeat(st) + '☆'.repeat(3 - st) : '🔒') + '</span></span>' +
+          '<b>' + m.icon + ' ' + esc(L(m.title)) + '</b>';
+        b.onclick = () => { current = m; renderCards(); renderDetail(); };
+        wrap.appendChild(b);
+      });
+      renderTotal();
+    }
+    function memHtml(cells) {
+      return '<div class="ms-mem"><div class="ms-mem-head">🎮 <b>game.exe</b> · PID 4141 · ' +
+        (EN ? 'memory' : 'memory') + '</div>' +
+        cells.map((c) =>
+          '<div class="ms-cell' + (c.changed ? ' changed' : '') + '">' +
+          '<span class="addr">' + hex(c.addr) + '</span><span class="label">' + esc(c.label) + '</span>' +
+          (c.changed && c.was !== undefined ? '<span class="was">' + esc(String(c.was)) + '</span>' : '') +
+          '<span class="val">' + esc(String(c.value)) + '</span></div>').join('') + '</div>';
+    }
+    function renderDetail(result) {
+      const m = current;
+      const cells = result ? result.sim.cells.map((c) => ({
+        ...c, was: TARGET.cells.find((t) => t.addr === c.addr)?.value,
+      })) : TARGET.cells;
+      const el = document.getElementById('ms-detail');
+      el.innerHTML =
+        '<h2>' + m.icon + ' ' + esc(L(m.title)) + '</h2>' +
+        '<div class="ms-goal">' + esc(L(m.goal)) + '</div>' +
+        '<div class="ms-grid"><div>' +
+          '<textarea class="ms-editor" id="ms-code" spellcheck="false" autocomplete="off" ' +
+            'aria-label="C code"></textarea>' +
+          '<div class="ms-actions">' +
+            '<button type="button" class="ms-btn ms-btn-main" id="ms-run">▶ Run</button>' +
+            '<button type="button" class="ms-btn" id="ms-hint">' + (EN ? 'Hint' : 'Hint') + '</button>' +
+            '<button type="button" class="ms-btn" id="ms-solution-btn">' + (EN ? 'Solution' : 'အဖြေ') + '</button>' +
+            '<button type="button" class="ms-btn" id="ms-reset">Reset</button>' +
+            '<button type="button" class="ms-btn" id="ms-next" hidden>' + (EN ? 'Next mission →' : 'နောက် mission →') + '</button>' +
+          '</div>' +
+          '<div id="ms-feedback"></div>' +
+        '</div><div>' +
+          '<div id="ms-mem">' + memHtml(cells) + '</div>' +
+          '<div class="ms-console" id="ms-console">' +
+            (EN ? 'Press Run. Watch the memory →' : 'Run နှိပ်။ Memory ကို ကြည့် →') + '</div>' +
+        '</div></div>';
+      const codeEl = document.getElementById('ms-code');
+      codeEl.value = state.drafts[m.id] ?? m.starter;
+      codeEl.addEventListener('input', () => { state.drafts[m.id] = codeEl.value; save(state); });
+      codeEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = codeEl.selectionStart;
+          codeEl.setRangeText('    ', s, codeEl.selectionEnd, 'end');
+          codeEl.dispatchEvent(new Event('input'));
+        }
+      });
+      document.getElementById('ms-run').onclick = () => run(codeEl.value);
+      document.getElementById('ms-reset').onclick = () => {
+        delete state.drafts[m.id]; save(state); renderDetail();
+      };
+      document.getElementById('ms-hint').onclick = () => {
+        const r = checkMission(m, codeEl.value);
+        const miss = r.missing[0];
+        document.getElementById('ms-console').innerHTML = miss
+          ? '💡 ' + esc(L(miss.hint))
+          : (EN ? '💡 Looks complete — press Run.' : '💡 ပြည့်စုံပုံရတယ် — Run နှိပ်။');
+      };
+      document.getElementById('ms-solution-btn').onclick = () => {
+        const fb = document.getElementById('ms-feedback');
+        fb.innerHTML = '<div class="ms-solution">' +
+          (EN ? 'One valid style — yours can differ:' : 'ရေးနည်းတစ်ခုပဲ — မင်းရေးပုံ မတူလည်း ရတယ်:') +
+          '<pre>' + esc(m.solution) + '</pre></div>';
+      };
+      const idx = MISSIONS.indexOf(m);
+      const nextBtn = document.getElementById('ms-next');
+      if (result?.passed && idx + 1 < MISSIONS.length) {
+        nextBtn.hidden = false;
+        nextBtn.onclick = () => { current = MISSIONS[idx + 1]; renderCards(); renderDetail(); };
+      }
+      if (result) showResult(result);
+    }
+    function showResult(r) {
+      const fb = document.getElementById('ms-feedback');
+      fb.innerHTML =
+        '<div class="ms-score"><b>' + r.score + '</b>' +
+        '<span class="stars">' + '★'.repeat(r.stars) + '☆'.repeat(3 - r.stars) + '</span>' +
+        (r.passed ? '<span class="pass">' + (EN ? 'MISSION CLEAR 🎉' : 'MISSION CLEAR 🎉') + '</span>' : '') +
+        '</div><ul class="ms-reqs">' +
+        r.results.map((x) =>
+          '<li class="ms-req' + (x.ok ? ' ok' : '') + '"><span class="mark">' + (x.ok ? '✓' : '✗') + '</span>' +
+          esc(L(x.label)) +
+          (x.detail ? '<span class="detail">' + esc(x.detail) + '</span>' : '') +
+          (!x.ok ? '<span class="hint">💡 ' + esc(L(x.hint)) + '</span>' : '') +
+          '</li>').join('') + '</ul>';
+    }
+    async function loadWasm() {
+      if (wasmTried) return wasm;
+      wasmTried = true;
+      try {
+        const res = await fetch(BASE + '/winapi_shim.wasm');
+        const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), {});
+        wasm = instance.exports;
+      } catch { wasm = null; }
+      return wasm;
+    }
+    async function run(code) {
+      const r = checkMission(current, code);
+      // mirror final cells into real wasm memory, read back for display
+      const w = await loadWasm();
+      let wasmNote = '';
+      if (w && w.mission_reset) {
+        w.mission_reset();
+        for (const c of r.sim.cells) {
+          if (typeof c.value === 'number') w.mission_set(c.addr, c.value | 0);
+          else if (c.addr === 0x40100c) {
+            const p = w.mission_name();
+            const mem = new Uint8Array(w.memory.buffer);
+            const bytes = new TextEncoder().encode(String(c.value));
+            mem.set(bytes, p); mem[p + bytes.length] = 0;
+          }
+        }
+        const hp = w.mission_get(0x401000);
+        wasmNote = '\n⚡ winapi_shim.wasm memory: HP=' + hp +
+          ' Ammo=' + w.mission_get(0x401004) + ' Coins=' + w.mission_get(0x401008);
+      }
+      if (r.passed) {
+        const prev = state.best[current.id];
+        if (!prev || r.score > prev.score) state.best[current.id] = { score: r.score, stars: r.stars };
+        save(state);
+      }
+      renderCards();
+      renderDetail(r);
+      const con = document.getElementById('ms-console');
+      con.innerHTML = r.sim.log.map((l) =>
+        '<span class="' + esc(l.kind) + '">' + esc(l.text) + '</span>').join('\n') +
+        (wasmNote ? '\n<span class="wasm">' + esc(wasmNote.trim()) + '</span>' : '') +
+        (r.sim.openHandles > 0
+          ? '\n<span class="err">⚠ ' + r.sim.openHandles + (EN ? ' handle(s) still open — leak!' : ' handle ပိတ်ဖို့ ကျန်သေးတယ် — leak!') + '</span>'
+          : '');
+      con.scrollTop = con.scrollHeight;
+    }
+    const wanted = new URLSearchParams(location.search).get('mission');
+    const wi = MISSIONS.findIndex((m) => m.id === wanted);
+    if (wi >= 0 && unlocked(wi)) current = MISSIONS[wi];
+    renderCards();
+    renderDetail();
+  }
+</script>

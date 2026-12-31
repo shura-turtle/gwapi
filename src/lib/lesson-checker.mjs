@@ -41,6 +41,10 @@ export const CONSTANTS = {
   TOKEN_ALL_ACCESS: 0x000f01ff, MAXIMUM_ALLOWED: 0x02000000,
   SecurityAnonymous: 0, SecurityIdentification: 1, SecurityImpersonation: 2, SecurityDelegation: 3,
   TokenPrimary: 1, TokenImpersonation: 2,
+  // Toolhelp / protection
+  TH32CS_SNAPHEAPLIST: 0x00000001, TH32CS_SNAPPROCESS: 0x00000002,
+  TH32CS_SNAPTHREAD: 0x00000004, TH32CS_SNAPMODULE: 0x00000008,
+  TH32CS_SNAPALL: 0x0000000f, TH32CS_INHERIT: 0x80000000,
   // Errors learners may name
   ERROR_SUCCESS: 0, ERROR_FILE_NOT_FOUND: 2, ERROR_ACCESS_DENIED: 5,
   ERROR_INVALID_HANDLE: 6, ERROR_INVALID_PARAMETER: 87, ERROR_MORE_DATA: 234,
@@ -56,6 +60,7 @@ const TYPE_WORDS = new Set([
   'STARTUPINFOW', 'STARTUPINFOA', 'STARTUPINFO', 'PROCESS_INFORMATION',
   'SECURITY_ATTRIBUTES', 'OVERLAPPED', 'WSADATA', 'SYSTEM_INFO', 'FILETIME',
   'LARGE_INTEGER', 'ULARGE_INTEGER', 'CONTEXT', 'TOKEN_PRIVILEGES', 'LUID',
+  'PROCESSENTRY32W', 'PROCESSENTRY32', 'MODULEENTRY32W', 'THREADENTRY32',
 ]);
 const QUALIFIERS = new Set(['const', 'static', 'volatile', 'unsigned', 'signed', 'long', 'short', 'struct', 'enum', 'mutable', 'register', 'extern']);
 const KEYWORDS = new Set(['if', 'else', 'while', 'for', 'do', 'switch', 'case', 'return', 'sizeof', 'goto', 'break', 'continue', 'typedef', 'struct', 'enum', 'union', 'namespace', 'class', 'template', 'new', 'delete', 'throw', 'try', 'catch']);

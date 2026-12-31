@@ -49,6 +49,7 @@ const tabs = [
   { mode: 'quiz', href: L('/games/quiz/'), label: 'Quiz' },
   { mode: 'typing', href: L('/games/typing/'), label: en ? 'Typing' : 'Typing (စာရိုက်)' },
   { mode: 'memory', href: L('/games/memory/'), label: en ? 'Memory match' : 'Memory match (မှတ်ဉာဏ်)' },
+  { mode: 'missions', href: L('/games/missions/'), label: '🎯 Missions' },
 ];
 const heads = {
   hub: {
@@ -111,6 +112,15 @@ const heads = {
         <span class="gwg-card-best" data-best="memory"></span>
         <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
       </a>
+      <a class="gwg-card" href={L('/games/missions/')}>
+        <span class="gwg-card-tag">MISSIONS · 12</span>
+        <strong>{en ? 'Attach to process 4141' : 'Process 4141 ကို attach လုပ်'}</strong>
+        <span>{en
+          ? 'Write code. Change HP, ammo, coins in memory.'
+          : 'Code ရေး။ HP၊ ammo၊ coins နံပါတ်တွေ ပြောင်း။'}</span>
+        <span class="gwg-card-best"></span>
+        <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
+      </a>
     </div>
     <section class="gwg-panel">
       <h2>{en ? 'How scoring works' : 'Score ဘယ်လို တွက်လဲ'}</h2>
@@ -118,6 +128,7 @@ const heads = {
         <li>{en ? 'Quiz: 100 per correct, +10 per streak, up to 50 time bonus.' : 'Quiz: မှန်တစ်ပုဒ် ၁၀၀၊ streak +၁၀၊ time bonus ၅၀ အထိ။'}</li>
         <li>{en ? 'Typing: correct chars score, finished names bonus. CPM + WPM shown.' : 'Typing: မှန်စာလုံး point၊ နာမည်ပြီးရင် bonus။ CPM + WPM ပြမယ်။'}</li>
         <li>{en ? 'Memory: pairs score; extra moves/seconds cost. Peek −50.' : 'Memory: အစုံတွဲ point၊ move/အချိန်ပို လျော့။ Peek −၅၀။'}</li>
+        <li>{en ? 'Missions: score 80+ clears, 100 = 3 stars. Next mission unlocks.' : 'Missions: 80+ ဆို clear၊ 100 = ကြယ် ၃ လုံး။ နောက် mission ပွင့်မယ်။'}</li>
       </ul>
       <button type="button" class="gwg-btn gwg-btn-ghost" id="gwg-reset-best">{en ? 'Reset best scores' : 'Best score ရှင်း'}</button>
       <span class="gwg-note" id="gwg-reset-note" aria-live="polite"></span>
