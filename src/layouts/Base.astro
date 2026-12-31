@@ -256,7 +256,7 @@ const shortcutRows: [string, string][] = [
     </footer>
     <script define:vars={{ indexUrl: L('/search-index.json'), lang, homeHref: L('/'), playgroundHref: L('/playground/'), gamesHref: L('/games/'), apiListHref: L('/api-list/'), otherLangHref: en ? myHref : enHref, apiPrefix: L('/api/') }}>
       // ===== UX round: command palette actions, keyboard shortcuts,
-      // favorites, per-API notes, font size, accent picker.
+      // favorites, font size, accent picker.
       // All state is localStorage-only; nothing leaves the browser.
       const input = document.getElementById('q');
       const box = document.getElementById('results');
@@ -269,8 +269,6 @@ const shortcutRows: [string, string][] = [
         bookmark: 'Bookmark API', unbookmark: 'Remove bookmark',
         fav: 'Favorite', noResults: 'No results.',
         notWritten: 'Not yet', cycle: 'click',
-        notesTitle: 'My notes', notesHint: 'Browser only.',
-        notesPh: 'Note…', saved: 'Saved ✓', clearNote: 'Clear note',
         remove: 'Remove',
       } : {
         actions: 'Action များ', favorites: 'အကြိုက်ဆုံးများ', random: 'ကျပန်း API',
@@ -280,8 +278,6 @@ const shortcutRows: [string, string][] = [
         bookmark: 'ဒီ API မှတ်ရန်', unbookmark: 'မှတ်ထားတာ ထုတ်ရန်',
         fav: 'အကြိုက်ဆုံး', noResults: 'မတွေ့ပါ။',
         notWritten: 'မရေးရသေးပါ', cycle: 'နှိပ်ပြောင်း',
-        notesTitle: 'ကိုယ်ပိုင်မှတ်စု', notesHint: 'Browser ထဲမှာပဲ သိမ်း။',
-        notesPh: 'မှတ်စု…', saved: 'သိမ်းပြီးပြီ ✓', clearNote: 'မှတ်စု ဖျက်ရန်',
         remove: 'ထုတ်ရန်',
       };
       const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -370,7 +366,7 @@ const shortcutRows: [string, string][] = [
       });
       renderSidebarFavs();
 
-      // ---- star button + notes, injected on API detail pages ----
+      // ---- star button, injected on API detail pages ----
       if (apiSlug) {
         const main = document.getElementById('main');
         const h1 = main && main.querySelector('h1');
@@ -381,34 +377,6 @@ const shortcutRows: [string, string][] = [
           const slot = main.querySelector('.ux-star-slot');
           if (slot) slot.appendChild(starBtn); else h1.after(starBtn);
           syncStar();
-        }
-        if (main) {
-          const notes = store.get('gwapi:notes', {});
-          const sec = document.createElement('section');
-          sec.className = 'ux-notes';
-          sec.innerHTML = `<h2>${esc(T.notesTitle)}</h2><p class="ux-hint">${esc(T.notesHint)}</p>` +
-            `<textarea aria-label="${esc(T.notesTitle)}" placeholder="${esc(T.notesPh)}"></textarea>` +
-            `<div class="ux-notes-bar"><span class="ux-saved" aria-live="polite"></span>` +
-            `<button type="button" class="ux-clear-note">${esc(T.clearNote)}</button></div>`;
-          const prevNext = main.querySelector('.prevnext');
-          if (prevNext) prevNext.before(sec); else main.appendChild(sec);
-          const ta = sec.querySelector('textarea');
-          const savedEl = sec.querySelector('.ux-saved');
-          ta.value = notes[apiSlug] || '';
-          let timer = 0;
-          ta.addEventListener('input', () => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-              const all = store.get('gwapi:notes', {});
-              if (ta.value.trim()) all[apiSlug] = ta.value; else delete all[apiSlug];
-              store.set('gwapi:notes', all);
-              savedEl.textContent = T.saved;
-              setTimeout(() => { savedEl.textContent = ''; }, 1800);
-            }, 400);
-          });
-          sec.querySelector('.ux-clear-note').addEventListener('click', () => {
-            ta.value = ''; ta.dispatchEvent(new Event('input')); ta.focus();
-          });
         }
       }
 

@@ -629,32 +629,15 @@ kbd {
 }
 .ux-fav-row button:hover { color: var(--red-bright); }
 
-/* per-API notes */
-.ux-notes { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 14px; }
-.ux-notes h2 { border-bottom: 0; margin-top: 0; }
-.ux-notes textarea {
-  width: 100%; box-sizing: border-box; min-height: 92px; resize: vertical;
-  background: var(--panel); border: 1px solid var(--line2); color: var(--text);
-  font: inherit; font-size: .95em; padding: 10px 12px; outline: none;
-}
-.ux-notes textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(76,195,255,.3); }
-.ux-notes .ux-notes-bar { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
-.ux-notes .ux-saved { color: var(--faint); font-size: 12px; }
-.ux-notes .ux-clear-note {
-  margin-left: auto; background: none; border: 1px solid var(--line2); color: var(--muted);
-  font-size: 12px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
-}
-.ux-notes .ux-clear-note:hover { color: var(--red-bright); border-color: var(--red); }
 
 @media (max-width: 720px) {
   .ux-settings-btn { padding: 8px 10px; margin-left: 4px; }
   .ux-panel { top: 58px; right: 8px; }
   .ux-star { padding: 6px 0; }
   .ux-fav-row button { padding: 8px 10px; }
-  .ux-notes textarea { font-size: 16px; /* stops iOS focus zoom */ }
 }
 @media (max-width: 560px) { .brand { display: none; } /* keep search usable */ }
-@media print { .ux-panel, .ux-modal, .ux-star, .ux-notes, .ux-settings-btn { display: none !important; } }
+@media print { .ux-panel, .ux-modal, .ux-star, .ux-settings-btn { display: none !important; } }
 
 /* number inputs: no native spinners, monospace, focus glow */
 input[type="number"] { -moz-appearance:textfield; appearance:textfield; font-family:ui-monospace,Consolas,monospace; }
