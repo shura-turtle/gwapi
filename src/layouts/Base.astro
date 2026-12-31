@@ -378,7 +378,9 @@ const shortcutRows: [string, string][] = [
           starBtn = document.createElement('button');
           starBtn.type = 'button'; starBtn.className = 'ux-star';
           starBtn.addEventListener('click', () => toggleFav(apiSlug, apiName));
-          h1.after(starBtn); syncStar();
+          const slot = main.querySelector('.ux-star-slot');
+          if (slot) slot.appendChild(starBtn); else h1.after(starBtn);
+          syncStar();
         }
         if (main) {
           const notes = store.get('gwapi:notes', {});

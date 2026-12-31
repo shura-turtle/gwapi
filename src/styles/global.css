@@ -660,3 +660,25 @@ kbd {
 input[type="number"] { -moz-appearance:textfield; appearance:textfield; font-family:ui-monospace,Consolas,monospace; }
 input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
 input[type="number"]:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 1px rgba(76,195,255,.35), 0 0 14px rgba(76,195,255,.22); }
+
+/* API/structure/enum header: spread editorial layout, not clustered.
+   Name left, dll/status/level right; header meta left, actions right. */
+.api-head { margin: 2px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.api-head-top { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.api-head-top h1 { margin: 4px 0 0; }
+.api-head-side { display: flex; align-items: baseline; gap: 18px; margin-left: auto; text-align: right; }
+.api-head-side .badge { margin-left: 0; }
+.api-head-side .badge:first-of-type { color: var(--gold); }
+.api-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 10px; }
+.api-head-row .meta { margin-bottom: 0; }
+.api-head-row .ux-actions { margin: 0 0 0 auto; justify-content: flex-end; text-align: right; }
+.ux-star-slot .ux-star { margin: 0; }
+main > .api-head + p {
+  background: rgba(76,195,255,.06); border: 1px solid rgba(76,195,255,.22);
+  border-left: 3px solid var(--cyan); padding: 10px 14px; margin: 14px 0;
+}
+@media (max-width: 720px) {
+  .api-head-top, .api-head-row { gap: 6px 16px; }
+  .api-head-side { margin-left: 0; text-align: left; }
+  .api-head-row .ux-actions { margin-left: 0; justify-content: flex-start; text-align: left; }
+}

@@ -99,16 +99,22 @@ function relatedLabel(name: string): string {
   <div class="crumb">
     <a href={lurl('en','/')}>gwapi</a> / {cat && <a href={lurl('en',`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
   </div>
-  <h1>
-    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Level (heuristic)">{levelLabel}</span>
-  </h1>
-  <div class="meta">Header: <button type="button" class="meta-file" data-copy-file={d.header} title="Copy">{d.header}</button> <span>· {d.min_windows} · Updated: {d.last_updated}</span></div>
-  <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
+  <div class="api-head">
+    <div class="api-head-top">
+      <h1>{d.name}</h1>
+      <div class="api-head-side"><span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Level (heuristic)">{levelLabel}</span></div>
+    </div>
+    <div class="api-head-row">
+      <div class="meta">Header: <button type="button" class="meta-file" data-copy-file={d.header} title="Copy">{d.header}</button> <span>· {d.min_windows} · Updated: {d.last_updated}</span></div>
+      <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
+        <span class="ux-star-slot"></span>
     <button type="button" class="ux-copy" data-copy={d.name}>Copy name</button>
     {prototype && <button type="button" class="ux-copy" data-copy={prototype}>Copy prototype</button>}
     {usedBy.length > 0 && (
       <span class="ux-usedby"><span class="ux-usedby-label">Used by:</span>{usedBy.map((t) => <span class="ux-tag">{t}</span>)}</span>
     )}
+      </div>
+    </div>
   </div>
 
   <p><span set:html={codeify(d.summary)} /></p>
