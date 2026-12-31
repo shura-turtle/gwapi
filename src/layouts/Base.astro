@@ -86,7 +86,7 @@ const shortcutRows: [string, string][] = [
     <a class="skip" href="#main">Skip to content</a>
     {/* Original decoration: segmented canvas dragon (script at end of body)
         swimming in the background + embers/energy lines in the empty
-        margins beyond the 1440px layout. */}
+        margins beyond the 1720px layout. */}
     <canvas id="dragon-canvas" aria-hidden="true"></canvas>
     {['left', 'right'].map((side) => (
       <div class={`side-decor ${side}`} aria-hidden="true">
@@ -596,7 +596,7 @@ const shortcutRows: [string, string][] = [
         }
         const ctx = canvas.getContext('2d');
         const SEGMENTS = 42;
-        const LAYOUT = 1440; // content column width, matches .wrap max-width
+        const LAYOUT = 1720; // content column width, matches .wrap max-width
         let W = 0, H = 0, raf = 0, running = false, last = 0;
 
         function resize() {
