@@ -29,10 +29,10 @@ HGDIOBJ SelectObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဆွဲမယ့် DC |
-| h | HGDIOBJ | ထည့်မယ့် pen/brush/font/bitmap/region |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဆွဲမယ့် DC |
+| h | <span class="sal sal-in">[in]</span> | HGDIOBJ | ထည့်မယ့် pen/brush/font/bitmap/region |
 
 ## Values
 

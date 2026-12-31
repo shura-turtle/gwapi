@@ -27,9 +27,9 @@ DWORD ResumeThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | Handle of the thread to run again. `THREAD_SUSPEND_RESUME` access is required |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread to run again. `THREAD_SUSPEND_RESUME` access is required |
 
 ## Values
 

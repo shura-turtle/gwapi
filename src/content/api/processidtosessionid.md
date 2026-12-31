@@ -31,10 +31,10 @@ BOOL ProcessIdToSessionId(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | မေးချင်တဲ့ process ရဲ့ PID နံပါတ် |
-| pSessionId | DWORD* | အဖြေ session နံပါတ် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&sid`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | မေးချင်တဲ့ process ရဲ့ PID နံပါတ် |
+| pSessionId | <span class="sal sal-out">[out]</span> | DWORD* | အဖြေ session နံပါတ် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&sid`) |
 
 ## Values
 

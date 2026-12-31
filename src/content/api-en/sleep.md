@@ -29,9 +29,9 @@ VOID Sleep(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwMilliseconds | DWORD | How long to stop (milliseconds). `0` = yield the CPU, `INFINITE` = stop forever |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | How long to stop (milliseconds). `0` = yield the CPU, `INFINITE` = stop forever |
 
 ## Values
 

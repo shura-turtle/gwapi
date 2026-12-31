@@ -32,13 +32,13 @@ NTSTATUS NtQueryInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the file/folder |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result — Information is the number of bytes actually written (or required) |
-| FileInformation | PVOID | Buffer where the answer is placed — the struct layout differs by class |
-| Length | ULONG | Buffer size (bytes) |
-| FileInformationClass | FILE_INFORMATION_CLASS | What to ask — see the values below |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file/folder |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result — Information is the number of bytes actually written (or required) |
+| FileInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer where the answer is placed — the struct layout differs by class |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | What to ask — see the values below |
 
 ## Values
 

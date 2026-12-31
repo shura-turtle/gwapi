@@ -28,11 +28,11 @@ HANDLE HeapCreate(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| flOptions | 0 ပုံမှန်။ `HEAP_CREATE_ENABLE_EXECUTE` = execute ရတဲ့ heap၊ `HEAP_NO_SERIALIZE` = lock မသုံး (thread တစ်ခုတည်းအတွက်ပဲ) |
-| dwInitialSize | အစ commit အရွယ်အစား။ 0 ဆိုရင် page တစ်ခု |
-| dwMaximumSize | အကြီးဆုံး အရွယ်အစား။ 0 ဆိုရင် လိုသလောက် ကြီးလို့ရတယ် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| flOptions | <span class="sal sal-in">[in]</span> | 0 ပုံမှန်။ `HEAP_CREATE_ENABLE_EXECUTE` = execute ရတဲ့ heap၊ `HEAP_NO_SERIALIZE` = lock မသုံး (thread တစ်ခုတည်းအတွက်ပဲ) |
+| dwInitialSize | <span class="sal sal-in">[in]</span> | အစ commit အရွယ်အစား။ 0 ဆိုရင် page တစ်ခု |
+| dwMaximumSize | <span class="sal sal-in">[in]</span> | အကြီးဆုံး အရွယ်အစား။ 0 ဆိုရင် လိုသလောက် ကြီးလို့ရတယ် |
 
 ## Values
 

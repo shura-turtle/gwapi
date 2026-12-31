@@ -2239,7 +2239,31 @@ export const catalog: CatalogEntry[] = [
   {"name": "StretchBlt", "slug": "stretchblt", "dll": "gdi32.dll", "category": "gdi", "status": "documented"},
   {"name": "SystemTimeToFileTime", "slug": "systemtimetofiletime", "dll": "kernel32.dll", "category": "system-info", "status": "documented"},
   {"name": "TextOutW", "slug": "textoutw", "dll": "gdi32.dll", "category": "gdi", "status": "documented"},
-  {"name": "WriteFileEx", "slug": "writefileex", "dll": "kernel32.dll", "category": "file-io", "status": "documented"}
+  {"name": "WriteFileEx", "slug": "writefileex", "dll": "kernel32.dll", "category": "file-io", "status": "documented"},
+  {"name": "WinHttpOpenRequest", "slug": "winhttpopenrequest", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpReceiveResponse", "slug": "winhttpreceiveresponse", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpReadData", "slug": "winhttpreaddata", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpReadDataEx", "slug": "winhttpreaddataex", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpWriteData", "slug": "winhttpwritedata", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpQueryHeaders", "slug": "winhttpqueryheaders", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpQueryDataAvailable", "slug": "winhttpquerydataavailable", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpSetOption", "slug": "winhttpsetoption", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpQueryOption", "slug": "winhttpqueryoption", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpSetCredentials", "slug": "winhttpsetcredentials", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpAddRequestHeaders", "slug": "winhttpaddrequestheaders", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpCloseHandle", "slug": "winhttpclosehandle", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpCheckPlatform", "slug": "winhttpcheckplatform", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpCrackUrl", "slug": "winhttpcrackurl", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpCreateUrl", "slug": "winhttpcreateurl", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpGetProxyForUrl", "slug": "winhttpgetproxyforurl", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpGetIEProxyConfigForCurrentUser", "slug": "winhttpgetieproxyconfigforcurrentuser", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpSetTimeouts", "slug": "winhttpsettimeouts", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpSetStatusCallback", "slug": "winhttpsetstatuscallback", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpTimeFromSystemTime", "slug": "winhttptimefromsystemtime", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpTimeToSystemTime", "slug": "winhttptimetosystemtime", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpDetectAutoProxyConfigUrl", "slug": "winhttpdetectautoproxyconfigurl", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpGetDefaultProxyConfiguration", "slug": "winhttpgetdefaultproxyconfiguration", "dll": "winhttp.dll", "category": "network", "status": "documented"},
+  {"name": "WinHttpResetAutoProxy", "slug": "winhttpresetautoproxy", "dll": "winhttp.dll", "category": "network", "status": "documented"}
 ];
 
 export const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));

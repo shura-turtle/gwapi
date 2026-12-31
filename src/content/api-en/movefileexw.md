@@ -31,11 +31,11 @@ BOOL MoveFileExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpExistingFileName | LPCWSTR | Current file/folder path |
-| lpNewFileName | LPCWSTR | New destination path/name |
-| dwFlags | DWORD | `MOVEFILE_REPLACE_EXISTING` replaces an existing file, `MOVEFILE_COPY_ALLOWED` moves across drives, `MOVEFILE_WRITE_THROUGH` returns only once it is safely on disk |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpExistingFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Current file/folder path |
+| lpNewFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | New destination path/name |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `MOVEFILE_REPLACE_EXISTING` replaces an existing file, `MOVEFILE_COPY_ALLOWED` moves across drives, `MOVEFILE_WRITE_THROUGH` returns only once it is safely on disk |
 
 ## Values
 

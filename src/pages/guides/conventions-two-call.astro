@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// ပုံစံ: အရွယ်မေး -> တောင်း -> ထပ်ခေါ် (ကြီးလာရင် loop ပတ်)
+DWORD cbData = 0;
+LSTATUS st = RegQueryValueExW(hk, L"Path", NULL, NULL,
+                              NULL, &cbData);   // 1) အရွယ်မေး
+if (st == ERROR_SUCCESS) {
+    BYTE *buf = (BYTE *)malloc(cbData);
+    st = RegQueryValueExW(hk, L"Path", NULL, NULL,
+                          buf, &cbData);        // 2) တကယ်ယူ
+    if (st == ERROR_MORE_DATA) {
+        // ကြားမှာ တန်ဖိုး ကြီးသွားပြီ — cbData အသစ်နဲ့ ပြန်တောင်း
+    }
+    free(buf);
+}
+
+// EnumProcesses — cbNeeded က buffer ပြည့်သွားလား ပြောတယ်
+DWORD cbNeeded = 0;
+DWORD *pids = NULL;
+DWORD cbPids = 0;
+do {
+    cbPids = cbNeeded ? cbNeeded * 2 : 1024 * sizeof(DWORD);
+    pids = (DWORD *)realloc(pids, cbPids);
+    if (!EnumProcesses(pids, cbPids, &cbNeeded)) break;
+} while (cbNeeded >= cbPids);   // ပြည့်နေသေးရင် အကြီးနဲ့ ထပ်ခေါ်`;
+---
+
+<Base title="Conventions: Two-Call Buffer Pattern" current="conventions-two-call"
+  description="NULL/0 နဲ့ အရွယ်မေး -> allocate -> ထပ်ခေါ် ပုံစံ၊ ERROR_MORE_DATA နဲ့ အရွယ်ကြီးလာတဲ့ race မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-two-call</div>
+  <h1 class="plain">Conventions: Two-Call Buffer Pattern</h1>
+  <p>
+    <b>API က စာသား ဒါမှမဟုတ် စာရင်း ပြန်ပေးမယ်ဆိုရင် အရွယ်ကို ကြိုမသိရဘူး။
+    ဒါကြောင့် နှစ်ခါခေါ်ရတယ် — ပထမတစ်ခါ “ဘယ်လောက်ကြီးတဲ့ buffer လိုလဲ” မေး၊
+    အဲဒီအရွယ် တောင်းပြီး ဒုတိယတစ်ခါ တကယ်ယူ။</b>
+    WinAPI မှာ အတွေ့ရဆုံး ပုံစံတွေထဲက တစ်ခု။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    ပစ္စည်းပို့ဖို့ သေတ္တာဝယ်သလိုပဲ — ပစ္စည်းအရွယ် အရင်တိုင်းပြီးမှ သေတ္တာ ရွေးရတယ်။
+    မှန်းပြီး သေးတာဝယ်ရင် မဆန့်ဘူး။ Windows က buffer ကျော်ရေးမပေးဘူး
+    (ကျော်ရေးရင် program ပျက်မှာမို့) — အစား “ဒီလောက်လိုတယ်” လို့ ပြောပြတယ်။
+    (<a href={url('/guides/what-is-a-pointer/')}>Pointer/buffer guide</a> မှာ buffer အခြေခံ ရှိတယ်။)
+  </p>
+
+  <h2>ပုံစံ သုံးမျိုး</h2>
+  <table>
+    <thead><tr><th>ပုံစံ</th><th>ဘယ်လိုသိရလဲ</th><th>ဥပမာ API</th></tr></thead>
+    <tbody>
+      <tr><td class="plain">NULL/0 နဲ့ ခေါ်ရင် လိုတဲ့အရွယ် ပြန်လာတယ်</td><td class="plain">Return value က အရွယ်</td><td><a href={url('/api/expandenvironmentstringsw/')}>ExpandEnvironmentStringsW</a>၊ <a href={url('/api/getenvironmentvariablew/')}>GetEnvironmentVariableW</a></td></tr>
+      <tr><td class="plain">Buffer သေးရင် ERROR_MORE_DATA + လိုတဲ့အရွယ်</td><td class="plain">Error code နဲ့ out parameter</td><td><a href={url('/api/regqueryvalueexw/')}>RegQueryValueExW</a></td></tr>
+      <tr><td class="plain">“ဘယ်လောက် ရေးလိုက်တယ်” ဆိုတာ ပြန်ပြောတယ်</td><td class="plain">cbNeeded == buffer အရွယ် ဆိုရင် ပြည့်သွားတာ ဖြစ်နိုင်တယ်</td><td><a href={url('/api/enumprocesses/')}>EnumProcesses</a></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <a href={url('/api/getwindowtextw/')}>GetWindowTextW</a> လို API တွေကတော့
+    buffer ထဲ ဆန့်သလောက်ပဲ ထည့်ပေးပြီး ဖြတ်ပစ်တယ် — အရွယ်မေးတဲ့ API သီးသန့်
+    ရှိတတ်တယ်။ ဘယ်ပုံစံလဲဆိုတာ API page မှာ ရေးထားတယ်။
+  </p>
+
+  <h2>Code မှာ ကြည့်ရအောင်</h2>
+  <pre><code>{code}</code></pre>
+
+  <h2>Race — အရွယ်က ကြားမှာ ကြီးလာနိုင်တယ်</h2>
+  <p>
+    အရေးအကြီးဆုံး သတိထားရမှာ — အရွယ်မေးပြီးတာနဲ့ တကယ်ယူတဲ့အကြားမှာ
+    အခြေအနေက ပြောင်းနိုင်တယ်။ Registry တန်ဖိုး ကြီးလာတာ၊ process အသစ်တွေ
+    စလာတာမျိုး။ ဒါကြောင့် ဒုတိယအခေါ်မှာလည်း <code>ERROR_MORE_DATA</code> /
+    <code>ERROR_INSUFFICIENT_BUFFER</code> ပြန်လာနိုင်တယ် —
+    <b>loop ပတ်ပြီး အရွယ်အသစ်နဲ့ ပြန်ခေါ်တဲ့ ပုံစံက အမှန်ပဲ</b>၊ နှစ်ခါခေါ်ပြီး
+    အောင်မြင်မယ်လို့ အတပ်မယူနဲ့။ Buffer ကို လိုတာထက် နည်းနည်း ပိုတောင်းထားရင်
+    (ဥပမာ ၂ ဆ) loop ပတ်ရတာ နည်းတယ်။
+  </p>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li><code>cch</code> (စာလုံးအရေအတွက်) လား <code>cb</code> (byte အရေအတွက်) လား သေချာကြည့် — Unicode စာသားမှာ စာလုံး ၁ လုံး = 2 byte။ <a href={url('/guides/conventions-hungarian/')}>Hungarian guide</a> ကြည့်။</li>
+    <li>စာသားဆိုရင် အဆုံးသတ် 0 အတွက် +1 ထည့်တွက်ရတာ များတယ် — API page မှာ “0 အပါအဝင်လား” ရေးထားတယ်။</li>
+    <li>အရွယ်မေးတဲ့ အခေါ်က “ကျရှုံး” သလို ဖြစ်နေတတ်တယ် (ERROR_MORE_DATA) — ဒါ ပုံမှန်ပဲ၊ <a href={url('/guides/conventions-errors/')}>error guide</a> ကြည့်။</li>
+    <li>တောင်းထားတဲ့ buffer ကို သုံးပြီးရင် ပြန်လွှတ်ဖို့ မမေ့နဲ့ — <a href={url('/guides/conventions-ownership/')}>ownership guide</a>။</li>
+    <li><a href={url('/api/formatmessagew/')}>FormatMessageW</a> ရဲ့ <code>FORMAT_MESSAGE_ALLOCATE_BUFFER</code> က ပြောင်းပြန်ပုံစံ — Windows ကိုယ်တိုင် တောင်းပေးတယ်၊ ကိုယ်က LocalFree လုပ်ရတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/api/regqueryvalueexw/')}>RegQueryValueExW</a> ·
+    <a href={url('/api/enumprocesses/')}>EnumProcesses</a> ·
+    <a href={url('/api/getwindowtextw/')}>GetWindowTextW</a> ·
+    <a href={url('/api/expandenvironmentstringsw/')}>ExpandEnvironmentStringsW</a> ·
+    <a href={url('/guides/what-is-a-pointer/')}>What is Pointer / Buffer</a> ·
+    <a href={url('/guides/conventions-errors/')}>Conventions: Error Handling</a>
+  </p>
+</Base>

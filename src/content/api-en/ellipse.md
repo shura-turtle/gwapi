@@ -31,11 +31,11 @@ BOOL Ellipse(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to draw on |
-| left, top | int | The top-left of the bounding rectangle |
-| right, bottom | int | The rectangle's bottom-right (not included) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to draw on |
+| left, top | <span class="sal sal-in">[in]</span> | int | The top-left of the bounding rectangle |
+| right, bottom | <span class="sal sal-in">[in]</span> | int | The rectangle's bottom-right (not included) |
 
 ## Terms
 

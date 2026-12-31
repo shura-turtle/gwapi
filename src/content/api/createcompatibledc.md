@@ -28,9 +28,9 @@ HDC CreateCompatibleDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဘယ် device နဲ့ အမျိုးအစားတူချင်လဲ။ Screen ဆို window DC ပေး၊ `NULL` ဆို screen နဲ့ တူတာ ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HDC | ဘယ် device နဲ့ အမျိုးအစားတူချင်လဲ။ Screen ဆို window DC ပေး၊ `NULL` ဆို screen နဲ့ တူတာ ရတယ် |
 
 ## Terms
 

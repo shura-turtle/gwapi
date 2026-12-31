@@ -32,9 +32,9 @@ No parameters. Call it and the answer comes straight back.
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (none) | — | Nothing to pass |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (none) | — | — | Nothing to pass |
 
 ## Values
 

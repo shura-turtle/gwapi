@@ -31,11 +31,11 @@ DWORD GetModuleFileNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hModule | HMODULE | module ရဲ့ handle။ `NULL` ဆိုရင် ကိုယ့် exe |
-| lpFilename | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer |
-| nSize | DWORD | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hModule | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HMODULE | module ရဲ့ handle။ `NULL` ဆိုရင် ကိုယ့် exe |
+| lpFilename | <span class="sal sal-out">[out]</span> | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) |
 
 ## Values
 

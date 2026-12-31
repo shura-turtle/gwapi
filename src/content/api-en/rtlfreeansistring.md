@@ -27,9 +27,9 @@ VOID RtlFreeAnsiString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| AnsiString | PANSI_STRING | Address of the ANSI_STRING to free |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| AnsiString | <span class="sal sal-inout">[in, out]</span> | PANSI_STRING | Address of the ANSI_STRING to free |
 
 ## Values
 

@@ -42,18 +42,18 @@ BOOL CreateProcessAsUserW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token။ `TOKEN_QUERY`, `TOKEN_DUPLICATE`, `TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
-| lpApplicationName | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲမှာ ထည့်လို့လည်းရတယ် |
-| lpCommandLine | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် (const မဟုတ်ရ) |
-| lpProcessAttributes / lpThreadAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
-| bInheritHandles | BOOL | handle တွေ child ကို ဆက်ပေးမလား |
-| dwCreationFlags | DWORD | `CREATE_UNICODE_ENVIRONMENT`, `CREATE_NEW_CONSOLE` စသည် |
-| lpEnvironment | LPVOID | Environment block။ User ရဲ့ environment လိုချင်ရင် `CreateEnvironmentBlock` နဲ့ ဆောက်, `NULL` ဆိုရင် ခေါ်တဲ့သူရဲ့ environment ရမယ် |
-| lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
-| lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ်, လိုရင် `lpDesktop` သတ်မှတ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | process/thread ရဲ့ handle နဲ့ PID ပြန်ရမယ့် struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token။ `TOKEN_QUERY`, `TOKEN_DUPLICATE`, `TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲမှာ ထည့်လို့လည်းရတယ် |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် (const မဟုတ်ရ) |
+| lpProcessAttributes / lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
+| bInheritHandles | <span class="sal sal-in">[in]</span> | BOOL | handle တွေ child ကို ဆက်ပေးမလား |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_UNICODE_ENVIRONMENT`, `CREATE_NEW_CONSOLE` စသည် |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment block။ User ရဲ့ environment လိုချင်ရင် `CreateEnvironmentBlock` နဲ့ ဆောက်, `NULL` ဆိုရင် ခေါ်တဲ့သူရဲ့ environment ရမယ် |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ်, လိုရင် `lpDesktop` သတ်မှတ် |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | process/thread ရဲ့ handle နဲ့ PID ပြန်ရမယ့် struct |
 
 ## Values
 

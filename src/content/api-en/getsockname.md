@@ -29,11 +29,11 @@ int getsockname(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket to ask about |
-| name | sockaddr* | Buffer that receives your own address. In practice you pass a `sockaddr_in` and cast it |
-| namelen | int* | On the way in, the buffer size; on the way out, the size actually filled in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket to ask about |
+| name | <span class="sal sal-out">[out]</span> | sockaddr* | Buffer that receives your own address. In practice you pass a `sockaddr_in` and cast it |
+| namelen | <span class="sal sal-inout">[in, out]</span> | int* | On the way in, the buffer size; on the way out, the size actually filled in |
 
 ## Values
 

@@ -30,12 +30,12 @@ PVOID RtlImageDirectoryEntryToData(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Base | PVOID | PE image base လိပ်စာ |
-| MappedAsImage | BOOLEAN | TRUE = memory ထဲ load ထားတာ၊ FALSE = file buffer |
-| DirectoryEntry | USHORT | ဘယ် directory လဲ — အောက်က တန်ဖိုးများ ကြည့် |
-| Size | PULONG | Directory အရွယ်အစား ပြန်ရေးပေးတယ် (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Base | <span class="sal sal-in">[in]</span> | PVOID | PE image base လိပ်စာ |
+| MappedAsImage | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE = memory ထဲ load ထားတာ၊ FALSE = file buffer |
+| DirectoryEntry | <span class="sal sal-in">[in]</span> | USHORT | ဘယ် directory လဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| Size | <span class="sal sal-out">[out]</span> | PULONG | Directory အရွယ်အစား ပြန်ရေးပေးတယ် (OUT) |
 
 ## Values
 

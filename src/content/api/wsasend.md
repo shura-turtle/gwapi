@@ -34,15 +34,15 @@ int WSAAPI WSASend(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ချိတ်ထားတဲ့ socket |
-| lpBuffers | LPWSABUF | ပို့မယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
-| dwBufferCount | DWORD | `WSABUF` အရေအတွက် |
-| lpNumberOfBytesSent | LPDWORD | ပို့ပြီးတဲ့ byte အရေအတွက် ပြန်ပေးတယ်။ Overlapped မှာ `NULL` ထားလို့ရတယ် |
-| dwFlags | DWORD | ပုံမှန် `0` |
-| lpOverlapped | LPWSAOVERLAPPED | Async ပို့ဖို့ overlapped struct။ Blocking ဆို `NULL` |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပို့ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ချိတ်ထားတဲ့ socket |
+| lpBuffers | <span class="sal sal-in">[in]</span> | LPWSABUF | ပို့မယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
+| dwBufferCount | <span class="sal sal-in">[in]</span> | DWORD | `WSABUF` အရေအတွက် |
+| lpNumberOfBytesSent | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ပို့ပြီးတဲ့ byte အရေအတွက် ပြန်ပေးတယ်။ Overlapped မှာ `NULL` ထားလို့ရတယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Async ပို့ဖို့ overlapped struct။ Blocking ဆို `NULL` |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပို့ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
 
 ## Values
 

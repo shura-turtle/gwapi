@@ -36,15 +36,15 @@ BOOL LookupAccountSidW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | Which machine/domain to search. `NULL` for your own machine |
-| Sid | PSID | The SID whose name you want (e.g. the `TokenUser` SID from a token) |
-| Name | LPWSTR | Buffer that receives the account name |
-| cchName | LPDWORD | On input the buffer size (characters), on output the required size |
-| ReferencedDomainName | LPWSTR | Buffer that receives the domain/computer name |
-| cchReferencedDomainName | LPDWORD | Domain buffer size (characters) |
-| peUse | PSID_NAME_USE | Receives the type, such as `SidTypeUser` / `SidTypeGroup` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Which machine/domain to search. `NULL` for your own machine |
+| Sid | <span class="sal sal-in">[in]</span> | PSID | The SID whose name you want (e.g. the `TokenUser` SID from a token) |
+| Name | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Buffer that receives the account name |
+| cchName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | On input the buffer size (characters), on output the required size |
+| ReferencedDomainName | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Buffer that receives the domain/computer name |
+| cchReferencedDomainName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | Domain buffer size (characters) |
+| peUse | <span class="sal sal-out">[out]</span> | PSID_NAME_USE | Receives the type, such as `SidTypeUser` / `SidTypeGroup` |
 
 ## Values
 

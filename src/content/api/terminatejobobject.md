@@ -30,10 +30,10 @@ BOOL TerminateJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_TERMINATE` (`0x0008`) access ပါရမယ် |
-| uExitCode | UINT | ပိတ်ခံရတဲ့ process တွေရဲ့ exit code အဖြစ် ထားမယ့် တန်ဖိုး။ ကိုယ်ကြိုက်တာ ရွေးလို့ရတယ် (ဥပမာ 1) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_TERMINATE` (`0x0008`) access ပါရမယ် |
+| uExitCode | <span class="sal sal-in">[in]</span> | UINT | ပိတ်ခံရတဲ့ process တွေရဲ့ exit code အဖြစ် ထားမယ့် တန်ဖိုး။ ကိုယ်ကြိုက်တာ ရွေးလို့ရတယ် (ဥပမာ 1) |
 
 ## Values
 

@@ -31,13 +31,13 @@ DWORD WSAWaitForMultipleEvents(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| cEvents | DWORD | စောင့်မယ့် event အရေအတွက်။ အများဆုံး `WSA_MAXIMUM_WAIT_EVENTS` (64) |
-| lphEvents | WSAEVENT* | Event တွေရဲ့ array |
-| fWaitAll | BOOL | `TRUE` = အားလုံး signal ဖြစ်မှ ပြန်။ `FALSE` = တစ်ခုခု ဖြစ်တာနဲ့ ပြန် |
-| dwTimeout | DWORD | စောင့်မယ့် အချိန် (millisecond)။ `WSA_INFINITE` ဆိုရင် မဖြစ်မချင်း စောင့် |
-| fAlertable | BOOL | ပုံမှန် `FALSE`။ `TRUE` ဆိုရင် I/O completion routine ကြောင့်လည်း နိုးလာနိုင်တယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| cEvents | <span class="sal sal-in">[in]</span> | DWORD | စောင့်မယ့် event အရေအတွက်။ အများဆုံး `WSA_MAXIMUM_WAIT_EVENTS` (64) |
+| lphEvents | <span class="sal sal-in">[in]</span> | WSAEVENT* | Event တွေရဲ့ array |
+| fWaitAll | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = အားလုံး signal ဖြစ်မှ ပြန်။ `FALSE` = တစ်ခုခု ဖြစ်တာနဲ့ ပြန် |
+| dwTimeout | <span class="sal sal-in">[in]</span> | DWORD | စောင့်မယ့် အချိန် (millisecond)။ `WSA_INFINITE` ဆိုရင် မဖြစ်မချင်း စောင့် |
+| fAlertable | <span class="sal sal-in">[in]</span> | BOOL | ပုံမှန် `FALSE`။ `TRUE` ဆိုရင် I/O completion routine ကြောင့်လည်း နိုးလာနိုင်တယ် |
 
 ## Values
 

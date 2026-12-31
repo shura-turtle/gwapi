@@ -26,9 +26,9 @@ void PostQuitMessage(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nExitCode | int | The program's exit code. Normally 0. You get it back in `msg.wParam` after the GetMessageW loop |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nExitCode | <span class="sal sal-in">[in]</span> | int | The program's exit code. Normally 0. You get it back in `msg.wParam` after the GetMessageW loop |
 
 ## Values
 

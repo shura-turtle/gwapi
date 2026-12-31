@@ -35,12 +35,12 @@ DWORD GetModuleBaseNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | process ရဲ့ handle |
-| hModule | HMODULE | နာမည်သိချင်တဲ့ module ရဲ့ handle (`EnumProcessModules` ကရတာ) |
-| lpBaseName | LPWSTR | နာမည် လက်ခံမယ့် buffer |
-| nSize | DWORD | Buffer အရွယ်အစား (စာလုံး) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | process ရဲ့ handle |
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | နာမည်သိချင်တဲ့ module ရဲ့ handle (`EnumProcessModules` ကရတာ) |
+| lpBaseName | <span class="sal sal-out">[out]</span> | LPWSTR | နာမည် လက်ခံမယ့် buffer |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (စာလုံး) |
 
 ## Values
 

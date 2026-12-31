@@ -31,13 +31,13 @@ NTSTATUS NtProtectVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID* | ပြောင်းမယ့် address (page အစကို ဝိုင်းတယ်) |
-| RegionSize | PSIZE_T | အရွယ်အစား |
-| NewProtect | ULONG | PAGE_EXECUTE_READ စသဖြင့် |
-| OldProtect | PULONG | အရင် protection ပြန်ပြောတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> | PVOID* | ပြောင်းမယ့် address (page အစကို ဝိုင်းတယ်) |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | အရွယ်အစား |
+| NewProtect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_EXECUTE_READ စသဖြင့် |
+| OldProtect | <span class="sal sal-out">[out]</span> | PULONG | အရင် protection ပြန်ပြောတယ် |
 
 ## Values
 

@@ -32,14 +32,14 @@ NTSTATUS NtOpenFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | PHANDLE | The handle of the opened file is placed here (OUT) |
-| DesiredAccess | ACCESS_MASK | FILE_GENERIC_READ etc. |
-| ObjectAttributes | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result details |
-| ShareAccess | ULONG | FILE_SHARE_* |
-| OpenOptions | ULONG | FILE_SYNCHRONOUS_IO_NONALERT etc. |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The handle of the opened file is placed here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | FILE_GENERIC_READ etc. |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result details |
+| ShareAccess | <span class="sal sal-in">[in]</span> | ULONG | FILE_SHARE_* |
+| OpenOptions | <span class="sal sal-in">[in]</span> | ULONG | FILE_SYNCHRONOUS_IO_NONALERT etc. |
 
 ## Values
 

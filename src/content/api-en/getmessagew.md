@@ -29,11 +29,11 @@ BOOL GetMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | LPMSG | The `MSG` struct the received message is put into |
-| hWnd | HWND | Take only this window's messages? Normally `NULL` = all of your thread's messages |
-| wMsgFilterMin / Max | UINT | If you want to filter by message type. Normally 0, 0 = take everything |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-out">[out]</span> | LPMSG | The `MSG` struct the received message is put into |
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Take only this window's messages? Normally `NULL` = all of your thread's messages |
+| wMsgFilterMin / Max | <span class="sal sal-in">[in]</span> | UINT | If you want to filter by message type. Normally 0, 0 = take everything |
 
 ## Values
 

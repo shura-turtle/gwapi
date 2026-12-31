@@ -28,10 +28,10 @@ BOOL SetMailslotInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMailslot | HANDLE | Mailslot handle |
-| lReadTimeout | DWORD | စောင့်မယ့် အချိန် (ms)။ 0 = မစောင့်၊ `MAILSLOT_WAIT_FOREVER` = ထာဝရ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMailslot | <span class="sal sal-in">[in]</span> | HANDLE | Mailslot handle |
+| lReadTimeout | <span class="sal sal-in">[in]</span> | DWORD | စောင့်မယ့် အချိန် (ms)။ 0 = မစောင့်၊ `MAILSLOT_WAIT_FOREVER` = ထာဝရ |
 
 ## Values
 

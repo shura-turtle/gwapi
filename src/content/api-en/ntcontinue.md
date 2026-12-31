@@ -29,10 +29,10 @@ NTSTATUS NtContinue(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Context | PCONTEXT | Register state to restore (CONTEXT struct) |
-| TestAlert | BOOLEAN | If TRUE, execute pending APCs/alerts first, then continue |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | Register state to restore (CONTEXT struct) |
+| TestAlert | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, execute pending APCs/alerts first, then continue |
 
 ## Values
 

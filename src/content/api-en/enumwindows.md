@@ -28,10 +28,10 @@ BOOL EnumWindows(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnumFunc | WNDENUMPROC | The callback function called for each window |
-| lParam | LPARAM | Your own data passed on to the callback |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnumFunc | <span class="sal sal-in">[in]</span> | WNDENUMPROC | The callback function called for each window |
+| lParam | <span class="sal sal-in">[in]</span> | LPARAM | Your own data passed on to the callback |
 
 
 

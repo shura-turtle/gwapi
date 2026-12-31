@@ -29,11 +29,11 @@ NTSTATUS NtCallbackReturn(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Result | PVOID | Address of the answer data to return to the kernel |
-| ResultLength | ULONG | Answer data size (bytes) |
-| Status | NTSTATUS | Callback result status code |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Result | <span class="sal sal-in">[in]</span> | PVOID | Address of the answer data to return to the kernel |
+| ResultLength | <span class="sal sal-in">[in]</span> | ULONG | Answer data size (bytes) |
+| Status | <span class="sal sal-in">[in]</span> | NTSTATUS | Callback result status code |
 
 ## Values
 

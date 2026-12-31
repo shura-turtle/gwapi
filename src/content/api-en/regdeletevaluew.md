@@ -27,10 +27,10 @@ LSTATUS RegDeleteValueW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle opened with KEY_WRITE |
-| lpValueName | Name of the value to delete |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle opened with KEY_WRITE |
+| lpValueName | <span class="sal sal-in">[in]</span> | Name of the value to delete |
 
 ## Values
 

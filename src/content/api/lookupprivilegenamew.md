@@ -35,12 +35,12 @@ BOOL LookupPrivilegeNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | ဘယ်စက်မှာ ရှာမလဲ။ `NULL` ဆိုရင် လက်ရှိစက် |
-| lpLuid | PLUID | နာမည်ရှာမယ့် privilege ရဲ့ LUID struct လိပ်စာ |
-| lpName | LPWSTR | [out] နာမည် ရေးပေးမယ့် buffer |
-| cchName | LPDWORD | [in/out] ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်)၊ ထွက်တဲ့အခါ နာမည်အရှည် (null မပါ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ်စက်မှာ ရှာမလဲ။ `NULL` ဆိုရင် လက်ရှိစက် |
+| lpLuid | <span class="sal sal-in">[in]</span> | PLUID | နာမည်ရှာမယ့် privilege ရဲ့ LUID struct လိပ်စာ |
+| lpName | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | [out] နာမည် ရေးပေးမယ့် buffer |
+| cchName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | [in/out] ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်)၊ ထွက်တဲ့အခါ နာမည်အရှည် (null မပါ) |
 
 ## Values
 

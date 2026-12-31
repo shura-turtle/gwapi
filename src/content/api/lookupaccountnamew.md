@@ -37,15 +37,15 @@ BOOL LookupAccountNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
-| lpAccountName | LPCWSTR | ရှာချင်တဲ့ နာမည်။ ဥပမာ `L"Administrator"` ဒါမှမဟုတ် `L"MYDOMAIN\\alice"` |
-| Sid | PSID | SID ထည့်ပေးမယ့် buffer။ ပထမအခေါက်မှာ `NULL` |
-| cbSid | LPDWORD | ဝင်မှာ buffer အရွယ်, ထွက်မှာ လိုတဲ့အရွယ် |
-| ReferencedDomainName | LPWSTR | Account ပိုင်တဲ့ domain/computer နာမည် ပြန်ရမယ့် buffer |
-| cchReferencedDomainName | LPDWORD | Domain buffer အရွယ် (စာလုံးအရေအတွက်) |
-| peUse | PSID_NAME_USE | Account အမျိုးအစား ပြန်ရမယ် — `SidTypeUser`, `SidTypeGroup`, `SidTypeWellKnownGroup` စသည် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
+| lpAccountName | <span class="sal sal-in">[in]</span> | LPCWSTR | ရှာချင်တဲ့ နာမည်။ ဥပမာ `L"Administrator"` ဒါမှမဟုတ် `L"MYDOMAIN\\alice"` |
+| Sid | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSID | SID ထည့်ပေးမယ့် buffer။ ပထမအခေါက်မှာ `NULL` |
+| cbSid | <span class="sal sal-inout">[in, out]</span> | LPDWORD | ဝင်မှာ buffer အရွယ်, ထွက်မှာ လိုတဲ့အရွယ် |
+| ReferencedDomainName | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Account ပိုင်တဲ့ domain/computer နာမည် ပြန်ရမယ့် buffer |
+| cchReferencedDomainName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | Domain buffer အရွယ် (စာလုံးအရေအတွက်) |
+| peUse | <span class="sal sal-out">[out]</span> | PSID_NAME_USE | Account အမျိုးအစား ပြန်ရမယ် — `SidTypeUser`, `SidTypeGroup`, `SidTypeWellKnownGroup` စသည် |
 
 ## Values
 

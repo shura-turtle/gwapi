@@ -34,16 +34,16 @@ SECURITY_STATUS NCryptSignHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | NCRYPT_KEY_HANDLE | Private key ပါတဲ့ NCrypt key handle |
-| pPaddingInfo | VOID* | RSA ဆို PKCS1/PSS struct၊ ECDSA ဆို `NULL` |
-| pbHashValue | PBYTE | လက်မှတ်ထိုးမယ့် hash |
-| cbHashValue | DWORD | Hash အရွယ် |
-| pbSignature | PBYTE | Signature buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbSignature | DWORD | Buffer အရွယ် |
-| pcbResult | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
-| dwFlags | DWORD | `NCRYPT_PAD_PSS_FLAG` (0x8) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / ECDSA ဆို `0`၊ `NCRYPT_SILENT_FLAG` (0x40) တွဲထည့်လို့ရ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | NCRYPT_KEY_HANDLE | Private key ပါတဲ့ NCrypt key handle |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | RSA ဆို PKCS1/PSS struct၊ ECDSA ဆို `NULL` |
+| pbHashValue | <span class="sal sal-in">[in]</span> | PBYTE | လက်မှတ်ထိုးမယ့် hash |
+| cbHashValue | <span class="sal sal-in">[in]</span> | DWORD | Hash အရွယ် |
+| pbSignature | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PBYTE | Signature buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbSignature | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_PAD_PSS_FLAG` (0x8) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / ECDSA ဆို `0`၊ `NCRYPT_SILENT_FLAG` (0x40) တွဲထည့်လို့ရ |
 
 ## Values
 

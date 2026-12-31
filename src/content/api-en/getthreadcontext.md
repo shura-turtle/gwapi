@@ -31,10 +31,10 @@ BOOL GetThreadContext(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | The thread handle. Needs `THREAD_GET_CONTEXT` access |
-| lpContext | LPCONTEXT | The CONTEXT structure the registers go into. `ContextFlags` must be filled in first |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | The thread handle. Needs `THREAD_GET_CONTEXT` access |
+| lpContext | <span class="sal sal-inout">[in, out]</span> | LPCONTEXT | The CONTEXT structure the registers go into. `ContextFlags` must be filled in first |
 
 ## Values
 

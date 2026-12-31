@@ -32,12 +32,12 @@ BOOL TextOutW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဆွဲမယ့် DC |
-| x, y | int | စဆွဲမယ့် နေရာ (ပုံမှန် အပေါ်ဘယ်) |
-| lpString | LPCWSTR | စာသား |
-| cch | int | စာလုံး အရေအတွက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဆွဲမယ့် DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | စဆွဲမယ့် နေရာ (ပုံမှန် အပေါ်ဘယ်) |
+| lpString | <span class="sal sal-in">[in]</span> | LPCWSTR | စာသား |
+| cch | <span class="sal sal-in">[in]</span> | int | စာလုံး အရေအတွက် |
 
 ## Values
 

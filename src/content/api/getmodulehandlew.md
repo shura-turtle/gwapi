@@ -30,9 +30,9 @@ HMODULE GetModuleHandleW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpModuleName | LPCWSTR | DLL နာမည် ဥပမာ `L"kernel32.dll"`။ `NULL` ဆိုရင် ကိုယ့် exe |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpModuleName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | DLL နာမည် ဥပမာ `L"kernel32.dll"`။ `NULL` ဆိုရင် ကိုယ့် exe |
 
 
 

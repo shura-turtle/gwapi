@@ -31,11 +31,11 @@ DWORD GetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Variable name, for example `L"PATH"` (without `%`) |
-| lpBuffer | LPWSTR | Buffer that receives the value |
-| nSize | DWORD | Buffer size (in characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Variable name, for example `L"PATH"` (without `%`) |
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Buffer that receives the value |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (in characters) |
 
 
 

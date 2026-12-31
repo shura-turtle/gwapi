@@ -32,13 +32,13 @@ HCERTSTORE CertOpenStore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszStoreProvider | LPCSTR | Store type — `CERT_STORE_PROV_SYSTEM_W` ((LPCSTR)10) is the system store, `CERT_STORE_PROV_MEMORY` is an empty in-memory store |
-| dwEncodingType | DWORD | `0` for a system store. Normally `X509_ASN_ENCODING \| PKCS_7_ASN_ENCODING` |
-| hCryptProv | HCRYPTPROV | Normally `NULL` (default provider) |
-| dwFlags | DWORD | `CERT_SYSTEM_STORE_CURRENT_USER` (1<<16) / `CERT_SYSTEM_STORE_LOCAL_MACHINE` (2<<16); add `CERT_STORE_OPEN_EXISTING_FLAG` / `CERT_STORE_READONLY_FLAG` if needed |
-| pvPara | const void* | For a system store, the store name as a wide string — e.g. L"MY" |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszStoreProvider | <span class="sal sal-in">[in]</span> | LPCSTR | Store type — `CERT_STORE_PROV_SYSTEM_W` ((LPCSTR)10) is the system store, `CERT_STORE_PROV_MEMORY` is an empty in-memory store |
+| dwEncodingType | <span class="sal sal-in">[in]</span> | DWORD | `0` for a system store. Normally `X509_ASN_ENCODING \| PKCS_7_ASN_ENCODING` |
+| hCryptProv | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HCRYPTPROV | Normally `NULL` (default provider) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `CERT_SYSTEM_STORE_CURRENT_USER` (1<<16) / `CERT_SYSTEM_STORE_LOCAL_MACHINE` (2<<16); add `CERT_STORE_OPEN_EXISTING_FLAG` / `CERT_STORE_READONLY_FLAG` if needed |
+| pvPara | <span class="sal sal-in">[in]</span> | const void* | For a system store, the store name as a wide string — e.g. L"MY" |
 
 ### Store names and flags
 

@@ -32,9 +32,9 @@ BOOL DebugActiveProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | တွဲမယ့် process ရဲ့ PID (နံပါတ်)။ Handle မဟုတ်ဘူး — နံပါတ်ပဲ ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | တွဲမယ့် process ရဲ့ PID (နံပါတ်)။ Handle မဟုတ်ဘူး — နံပါတ်ပဲ ပေးရတယ် |
 
 ## Values
 

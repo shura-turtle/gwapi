@@ -27,9 +27,9 @@ NTSTATUS NtTestAlert(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (none) | VOID | No parameters — it only checks the current thread |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (none) | — | VOID | No parameters — it only checks the current thread |
 
 ## Values
 

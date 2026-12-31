@@ -33,15 +33,15 @@ BOOL WinHttpSendRequest(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hRequest | HINTERNET | HTTP request ရဲ့ handle — WinHttpOpenRequest ကရတာ |
-| lpszHeaders | LPCWSTR | အပို header။ မရှိရင် `WINHTTP_NO_ADDITIONAL_HEADERS` |
-| dwHeadersLength | DWORD | Header အရှည်။ -1 = null-terminated |
-| lpOptional | LPVOID | POST body။ မရှိရင် `WINHTTP_NO_REQUEST_DATA` |
-| dwOptionalLength | DWORD | ဒီတစ်ခါ ပို့တဲ့ body အရွယ်အစား |
-| dwTotalLength | DWORD | Body စုစုပေါင်း အရွယ်အစား |
-| dwContext | DWORD_PTR | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hRequest | <span class="sal sal-in">[in]</span> | HINTERNET | HTTP request ရဲ့ handle — WinHttpOpenRequest ကရတာ |
+| lpszHeaders | <span class="sal sal-in">[in]</span> | LPCWSTR | အပို header။ မရှိရင် `WINHTTP_NO_ADDITIONAL_HEADERS` |
+| dwHeadersLength | <span class="sal sal-in">[in]</span> | DWORD | Header အရှည်။ -1 = null-terminated |
+| lpOptional | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | POST body။ မရှိရင် `WINHTTP_NO_REQUEST_DATA` |
+| dwOptionalLength | <span class="sal sal-in">[in]</span> | DWORD | ဒီတစ်ခါ ပို့တဲ့ body အရွယ်အစား |
+| dwTotalLength | <span class="sal sal-in">[in]</span> | DWORD | Body စုစုပေါင်း အရွယ်အစား |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | ပုံမှန် `0` |
 
 ## Values
 

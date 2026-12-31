@@ -30,11 +30,11 @@ BOOL IsProcessInJob(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle to the process to check. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
-| JobHandle | HANDLE | Handle to the job to check (needs `JOB_OBJECT_QUERY` `0x0004` access). Passing `NULL` asks "is it in any job at all?" |
-| Result | PBOOL | Address of the BOOL variable the answer is written into. `TRUE` if in the job, `FALSE` if not |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the process to check. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
+| JobHandle | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Handle to the job to check (needs `JOB_OBJECT_QUERY` `0x0004` access). Passing `NULL` asks "is it in any job at all?" |
+| Result | <span class="sal sal-in">[in]</span> | PBOOL | Address of the BOOL variable the answer is written into. `TRUE` if in the job, `FALSE` if not |
 
 ## Values
 

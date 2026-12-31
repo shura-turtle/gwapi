@@ -30,10 +30,10 @@ BOOL CheckRemoteDebuggerPresent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle of the process to check. For yourself, pass `GetCurrentProcess()` |
-| pbDebuggerPresent | PBOOL | Address of a `BOOL` to receive the answer. Becomes `TRUE` if a debugger is present |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to check. For yourself, pass `GetCurrentProcess()` |
+| pbDebuggerPresent | <span class="sal sal-out">[out]</span> | PBOOL | Address of a `BOOL` to receive the answer. Becomes `TRUE` if a debugger is present |
 
 ## Values
 

@@ -38,13 +38,13 @@ BOOL CryptAcquireContextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phProv | HCRYPTPROV* | ရလာမယ့် context ရဲ့ handle (OUT) |
-| szContainer | LPCWSTR | Key container နာမည်။ ခဏတာသုံးဆို `NULL` |
-| szProvider | LPCWSTR | Provider နာမည် (ဥပမာ `MS_ENH_RSA_AES_PROV_W`)။ `NULL` ဆို default |
-| dwProvType | DWORD | Provider အမျိုးအစား — AES လိုချင်ရင် `PROV_RSA_AES` |
-| dwFlags | DWORD | `CRYPT_VERIFYCONTEXT` (သိမ်းစရာမလို)၊ `CRYPT_NEWKEYSET` (container အသစ်ဆောက်) စသဖြင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phProv | <span class="sal sal-out">[out]</span> | HCRYPTPROV* | ရလာမယ့် context ရဲ့ handle (OUT) |
+| szContainer | <span class="sal sal-in">[in]</span> | LPCWSTR | Key container နာမည်။ ခဏတာသုံးဆို `NULL` |
+| szProvider | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Provider နာမည် (ဥပမာ `MS_ENH_RSA_AES_PROV_W`)။ `NULL` ဆို default |
+| dwProvType | <span class="sal sal-in">[in]</span> | DWORD | Provider အမျိုးအစား — AES လိုချင်ရင် `PROV_RSA_AES` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `CRYPT_VERIFYCONTEXT` (သိမ်းစရာမလို)၊ `CRYPT_NEWKEYSET` (container အသစ်ဆောက်) စသဖြင့် |
 
 ## Values
 

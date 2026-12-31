@@ -34,10 +34,10 @@ FARPROC GetProcAddress(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hModule | HMODULE | DLL ရဲ့ handle။ `LoadLibraryW` ဒါမှမဟုတ် `GetModuleHandleW` က ရတာ |
-| lpProcName | LPCSTR | Function နာမည် (ANSI string)။ ဒါမှမဟုတ် ordinal နံပါတ်နဲ့ ရှာချင်ရင် `MAKEINTRESOURCEA(နံပါတ်)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | DLL ရဲ့ handle။ `LoadLibraryW` ဒါမှမဟုတ် `GetModuleHandleW` က ရတာ |
+| lpProcName | <span class="sal sal-in">[in]</span> | LPCSTR | Function နာမည် (ANSI string)။ ဒါမှမဟုတ် ordinal နံပါတ်နဲ့ ရှာချင်ရင် `MAKEINTRESOURCEA(နံပါတ်)` |
 
 Ordinal ဆိုတာ function ကို နာမည်အစား နံပါတ်နဲ့ export လုပ်ထားတာ။ နံပါတ်နဲ့ ရှာရင် `lpProcName` ရဲ့ အပေါ် word က သုညဖြစ်နေရပြီး အောက် word က နံပါတ်ဖြစ်ရတယ် — `MAKEINTRESOURCEA` က အဲဒီပုံစံ လုပ်ပေးတယ်။
 

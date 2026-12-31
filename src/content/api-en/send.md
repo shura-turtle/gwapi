@@ -30,12 +30,12 @@ int send(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | Connected socket |
-| buf | const char* | Data to send |
-| len | int | Number of bytes |
-| flags | int | Usually `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | Connected socket |
+| buf | <span class="sal sal-in">[in]</span> | const char* | Data to send |
+| len | <span class="sal sal-in">[in]</span> | int | Number of bytes |
+| flags | <span class="sal sal-in">[in]</span> | int | Usually `0` |
 
 ## Values
 

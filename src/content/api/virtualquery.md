@@ -28,11 +28,11 @@ SIZE_T VirtualQuery(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | မေးချင်တဲ့ address |
-| lpBuffer | အဖြေထည့်မယ့် `MEMORY_BASIC_INFORMATION` struct |
-| dwLength | Struct အရွယ်အစား — `sizeof(MEMORY_BASIC_INFORMATION)` |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | မေးချင်တဲ့ address |
+| lpBuffer | <span class="sal sal-out">[out]</span> | အဖြေထည့်မယ့် `MEMORY_BASIC_INFORMATION` struct |
+| dwLength | <span class="sal sal-in">[in]</span> | Struct အရွယ်အစား — `sizeof(MEMORY_BASIC_INFORMATION)` |
 
 ## MEMORY_BASIC_INFORMATION ထဲက အရေးကြီးတာတွေ
 

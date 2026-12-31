@@ -31,13 +31,13 @@ NTSTATUS NtQueryObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | Handle of the object to query — file/process/thread, anything works |
-| ObjectInformationClass | OBJECT_INFORMATION_CLASS | 0 = basic, 1 = name, 2 = type |
-| ObjectInformation | PVOID | Result buffer |
-| ObjectInformationLength | ULONG | Buffer size |
-| ReturnLength | PULONG | The size actually needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the object to query — file/process/thread, anything works |
+| ObjectInformationClass | <span class="sal sal-in">[in]</span> | OBJECT_INFORMATION_CLASS | 0 = basic, 1 = name, 2 = type |
+| ObjectInformation | <span class="sal sal-out">[out]</span> | PVOID | Result buffer |
+| ObjectInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | The size actually needed |
 
 ## Values
 

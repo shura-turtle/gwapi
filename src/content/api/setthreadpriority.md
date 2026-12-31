@@ -30,10 +30,10 @@ BOOL SetThreadPriority(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | thread ရဲ့ handle။ `THREAD_SET_INFORMATION` access လိုတယ် |
-| nPriority | int | `THREAD_PRIORITY_LOWEST` (-2) ကနေ `THREAD_PRIORITY_TIME_CRITICAL` (15) ထိ။ ပုံမှန် `THREAD_PRIORITY_NORMAL` (0) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | thread ရဲ့ handle။ `THREAD_SET_INFORMATION` access လိုတယ် |
+| nPriority | <span class="sal sal-in">[in]</span> | int | `THREAD_PRIORITY_LOWEST` (-2) ကနေ `THREAD_PRIORITY_TIME_CRITICAL` (15) ထိ။ ပုံမှန် `THREAD_PRIORITY_NORMAL` (0) |
 
 ## Values
 

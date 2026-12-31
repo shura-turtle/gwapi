@@ -33,13 +33,13 @@ NTSTATUS NtSetInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the file/folder — must be opened with the needed access (DELETE to delete, FILE_WRITE_DATA to write, etc.) |
-| IoStatusBlock | PIO_STATUS_BLOCK | Writes back the result details |
-| FileInformation | PVOID | Address of the struct holding the value to set — the layout differs by class |
-| Length | ULONG | Struct size (bytes) |
-| FileInformationClass | FILE_INFORMATION_CLASS | What to change — see the values below |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file/folder — must be opened with the needed access (DELETE to delete, FILE_WRITE_DATA to write, etc.) |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Writes back the result details |
+| FileInformation | <span class="sal sal-in">[in]</span> | PVOID | Address of the struct holding the value to set — the layout differs by class |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Struct size (bytes) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | What to change — see the values below |
 
 ## Values
 

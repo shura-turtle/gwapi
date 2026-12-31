@@ -31,11 +31,11 @@ BOOL Rectangle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဆွဲမယ့် DC |
-| left, top | int | အပေါ်ဘယ် ထောင့် |
-| right, bottom | int | အောက်ညာ ထောင့် (မပါ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဆွဲမယ့် DC |
+| left, top | <span class="sal sal-in">[in]</span> | int | အပေါ်ဘယ် ထောင့် |
+| right, bottom | <span class="sal sal-in">[in]</span> | int | အောက်ညာ ထောင့် (မပါ) |
 
 ## Terms
 

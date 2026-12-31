@@ -29,11 +29,11 @@ int GetWindowTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | စာသားယူမယ့် window / control |
-| lpString | LPWSTR | စာသား ထည့်ပေးမယ့် buffer |
-| nMaxCount | int | Buffer ထဲ ထည့်နိုင်တဲ့ အများဆုံး စာလုံးရေ (null အပါအဝင်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | စာသားယူမယ့် window / control |
+| lpString | <span class="sal sal-out">[out]</span> | LPWSTR | စာသား ထည့်ပေးမယ့် buffer |
+| nMaxCount | <span class="sal sal-in">[in]</span> | int | Buffer ထဲ ထည့်နိုင်တဲ့ အများဆုံး စာလုံးရေ (null အပါအဝင်) |
 
 
 

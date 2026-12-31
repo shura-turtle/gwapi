@@ -33,13 +33,13 @@ BOOL WriteFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ (GENERIC_WRITE နဲ့ ဖွင့်ထားရမယ်) |
-| lpBuffer | LPCVOID | ရေးမယ့် data ရှိတဲ့ buffer |
-| nNumberOfBytesToWrite | DWORD | ဘယ်နှစ် byte ရေးမလဲ |
-| lpNumberOfBytesWritten | LPDWORD | တကယ်ရေးရတဲ့ byte အရေအတွက် ပြန်ပြောတယ် |
-| lpOverlapped | LPOVERLAPPED | Async I/O အတွက်။ ပုံမှန်ဆို `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ (GENERIC_WRITE နဲ့ ဖွင့်ထားရမယ်) |
+| lpBuffer | <span class="sal sal-in">[in]</span> | LPCVOID | ရေးမယ့် data ရှိတဲ့ buffer |
+| nNumberOfBytesToWrite | <span class="sal sal-in">[in]</span> | DWORD | ဘယ်နှစ် byte ရေးမလဲ |
+| lpNumberOfBytesWritten | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | တကယ်ရေးရတဲ့ byte အရေအတွက် ပြန်ပြောတယ် |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Async I/O အတွက်။ ပုံမှန်ဆို `NULL` |
 
 ## Values
 

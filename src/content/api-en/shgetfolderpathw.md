@@ -36,13 +36,13 @@ HRESULT SHGetFolderPathW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hwnd | HWND | Owner window. Normally `NULL` |
-| csidl | int | Number saying which folder — `CSIDL_APPDATA` (0x001A), `CSIDL_DESKTOP` (0x0000), `CSIDL_PERSONAL` (Documents, 0x0005), `CSIDL_PROGRAM_FILES` (0x0026), etc. |
-| hToken | HANDLE | Give a token handle only if getting it for another user. Normally `NULL` (your own user) |
-| dwFlags | DWORD | `SHGFP_TYPE_CURRENT` (0) = current path, `SHGFP_TYPE_DEFAULT` (1) = default path |
-| pszPath | LPWSTR | Buffer that receives the path. Give it `MAX_PATH` size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hwnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Owner window. Normally `NULL` |
+| csidl | <span class="sal sal-in">[in]</span> | int | Number saying which folder — `CSIDL_APPDATA` (0x001A), `CSIDL_DESKTOP` (0x0000), `CSIDL_PERSONAL` (Documents, 0x0005), `CSIDL_PROGRAM_FILES` (0x0026), etc. |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Give a token handle only if getting it for another user. Normally `NULL` (your own user) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `SHGFP_TYPE_CURRENT` (0) = current path, `SHGFP_TYPE_DEFAULT` (1) = default path |
+| pszPath | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the path. Give it `MAX_PATH` size |
 
 ## Values
 

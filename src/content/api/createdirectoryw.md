@@ -30,10 +30,10 @@ BOOL CreateDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | ဆောက်မယ့် folder လမ်းကြောင်း |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဆောက်မယ့် folder လမ်းကြောင်း |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` |
 
 ## Values
 

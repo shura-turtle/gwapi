@@ -29,9 +29,9 @@ BOOL QueryPerformanceFrequency(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFrequency | LARGE_INTEGER* | တစ်စက္ကန့်စာ tick အရေအတွက် လက်ခံမယ့် variable ရဲ့ လိပ်စာ။ တန်ဖိုးအစစ်က `.QuadPart` ထဲမှာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFrequency | <span class="sal sal-out">[out]</span> | LARGE_INTEGER* | တစ်စက္ကန့်စာ tick အရေအတွက် လက်ခံမယ့် variable ရဲ့ လိပ်စာ။ တန်ဖိုးအစစ်က `.QuadPart` ထဲမှာ |
 
 
 

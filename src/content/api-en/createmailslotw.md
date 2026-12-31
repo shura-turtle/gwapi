@@ -34,12 +34,12 @@ HANDLE CreateMailslotW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Mailslot name. Form `\\.\mailslot\name` |
-| nMaxMessageSize | DWORD | Maximum size of one message (bytes). 0 = unlimited |
-| lReadTimeout | DWORD | How long ReadFile waits (ms). `MAILSLOT_WAIT_FOREVER` = forever, 0 = do not wait |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Mailslot name. Form `\\.\mailslot\name` |
+| nMaxMessageSize | <span class="sal sal-in">[in]</span> | DWORD | Maximum size of one message (bytes). 0 = unlimited |
+| lReadTimeout | <span class="sal sal-in">[in]</span> | DWORD | How long ReadFile waits (ms). `MAILSLOT_WAIT_FOREVER` = forever, 0 = do not wait |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
 
 ## Values
 

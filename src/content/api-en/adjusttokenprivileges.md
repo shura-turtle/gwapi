@@ -37,14 +37,14 @@ BOOL AdjustTokenPrivileges(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of a token opened with `TOKEN_ADJUST_PRIVILEGES` access |
-| DisableAllPrivileges | BOOL | If `TRUE`, all privileges are disabled and `NewState` is ignored. Normally `FALSE` |
-| NewState | PTOKEN_PRIVILEGES | List of which privileges to enable (`SE_PRIVILEGE_ENABLED`) / disable (0). Look up the LUID first with `LookupPrivilegeValueW` |
-| BufferLength | DWORD | Size of the `PreviousState` buffer. 0 if not needed |
-| PreviousState | PTOKEN_PRIVILEGES | Buffer if you want to save the previous state, otherwise `NULL` |
-| ReturnLength | PDWORD | Size written to `PreviousState`. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of a token opened with `TOKEN_ADJUST_PRIVILEGES` access |
+| DisableAllPrivileges | <span class="sal sal-in">[in]</span> | BOOL | If `TRUE`, all privileges are disabled and `NewState` is ignored. Normally `FALSE` |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_PRIVILEGES | List of which privileges to enable (`SE_PRIVILEGE_ENABLED`) / disable (0). Look up the LUID first with `LookupPrivilegeValueW` |
+| BufferLength | <span class="sal sal-in">[in]</span> | DWORD | Size of the `PreviousState` buffer. 0 if not needed |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_PRIVILEGES | Buffer if you want to save the previous state, otherwise `NULL` |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PDWORD | Size written to `PreviousState`. `NULL` if not needed |
 
 ## Values
 

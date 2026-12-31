@@ -32,13 +32,13 @@ NTSTATUS NtQueryVolumeInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of any file/folder on that volume (opening the volume itself also works) |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result details |
-| FsInformation | PVOID | Buffer where the answer is placed — the struct differs by class |
-| Length | ULONG | Buffer size (bytes) |
-| FsInformationClass | FS_INFORMATION_CLASS | What to ask — see the values below |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of any file/folder on that volume (opening the volume itself also works) |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result details |
+| FsInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer where the answer is placed — the struct differs by class |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
+| FsInformationClass | <span class="sal sal-in">[in]</span> | FS_INFORMATION_CLASS | What to ask — see the values below |
 
 ## Values
 

@@ -28,10 +28,10 @@ NTSTATUS NtTerminateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the thread to stop |
-| ExitStatus | NTSTATUS | Exit code |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread to stop |
+| ExitStatus | <span class="sal sal-in">[in]</span> | NTSTATUS | Exit code |
 
 ## Values
 

@@ -27,9 +27,9 @@ u_short ntohs(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| netshort | u_short | Network အစီအစဉ်နဲ့ ရှိနေတဲ့ 16-bit တန်ဖိုး၊ ပုံမှန် port နံပါတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| netshort | <span class="sal sal-in">[in]</span> | u_short | Network အစီအစဉ်နဲ့ ရှိနေတဲ့ 16-bit တန်ဖိုး၊ ပုံမှန် port နံပါတ် |
 
 
 

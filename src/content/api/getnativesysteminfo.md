@@ -29,9 +29,9 @@ VOID GetNativeSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemInfo | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemInfo | <span class="sal sal-out">[out]</span> | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
 
 Field တွေက `GetSystemInfo` နဲ့ အတူတူပဲ။ ကွာတာက `wProcessorArchitecture` လို field တွေမှာ emulated တန်ဖိုး မဟုတ်ဘဲ native (အစစ်) တန်ဖိုး ရတာ။
 

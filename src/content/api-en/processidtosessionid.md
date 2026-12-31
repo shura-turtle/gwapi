@@ -30,10 +30,10 @@ BOOL ProcessIdToSessionId(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | PID number of the process to ask about |
-| pSessionId | DWORD* | Address of the DWORD variable the answer session number will be written into (`&sid`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | PID number of the process to ask about |
+| pSessionId | <span class="sal sal-out">[out]</span> | DWORD* | Address of the DWORD variable the answer session number will be written into (`&sid`) |
 
 ## Values
 

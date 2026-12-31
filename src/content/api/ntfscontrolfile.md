@@ -37,15 +37,15 @@ NTSTATUS NtFsControlFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder/volume ရဲ့ handle |
-| Event | HANDLE | Async ပြီးရင် signal လုပ်မယ့် event၊ ပုံမှန် NULL |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Callback နဲ့ သူ့အချက်အလက်၊ ပုံမှန် NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် — Information က output byte အရေအတွက် |
-| FsControlCode | ULONG | FSCTL_* အမိန့်ကုဒ် — အောက်က တန်ဖိုးများ ကြည့် |
-| InputBuffer / InputBufferLength | PVOID / ULONG | အမိန့်နဲ့အတူ ပို့မယ့် data နဲ့ အရွယ်၊ မလိုရင် NULL / 0 |
-| OutputBuffer / OutputBufferLength | PVOID / ULONG | အဖြေ ထည့်ပေးမယ့် buffer နဲ့ အရွယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | ဖိုင်/folder/volume ရဲ့ handle |
+| Event | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Async ပြီးရင် signal လုပ်မယ့် event၊ ပုံမှန် NULL |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | Callback နဲ့ သူ့အချက်အလက်၊ ပုံမှန် NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် — Information က output byte အရေအတွက် |
+| FsControlCode | <span class="sal sal-in">[in]</span> | ULONG | FSCTL_* အမိန့်ကုဒ် — အောက်က တန်ဖိုးများ ကြည့် |
+| InputBuffer / InputBufferLength | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID / ULONG | အမိန့်နဲ့အတူ ပို့မယ့် data နဲ့ အရွယ်၊ မလိုရင် NULL / 0 |
+| OutputBuffer / OutputBufferLength | <span class="sal sal-inout">[in, out]</span> | PVOID / ULONG | အဖြေ ထည့်ပေးမယ့် buffer နဲ့ အရွယ် |
 
 ## Values
 

@@ -31,12 +31,12 @@ BOOL SetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Open file handle |
-| FileInformationClass | FILE_INFO_BY_HANDLE_CLASS | Chooses what to modify (table below) |
-| lpFileInformation | LPVOID | Address of the struct matching the class |
-| dwBufferSize | DWORD | Size of the struct (bytes) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Open file handle |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFO_BY_HANDLE_CLASS | Chooses what to modify (table below) |
+| lpFileInformation | <span class="sal sal-in">[in]</span> | LPVOID | Address of the struct matching the class |
+| dwBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Size of the struct (bytes) |
 
 ## Values
 

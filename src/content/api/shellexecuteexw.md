@@ -32,9 +32,9 @@ BOOL ShellExecuteExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pExecInfo | SHELLEXECUTEINFOW* | အချက်အလက် ထည့်ပေးရတဲ့ struct ရဲ့ လိပ်စာ။ အဖြေလည်း ဒီထဲပဲ ပြန်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pExecInfo | <span class="sal sal-inout">[in, out]</span> | SHELLEXECUTEINFOW* | အချက်အလက် ထည့်ပေးရတဲ့ struct ရဲ့ လိပ်စာ။ အဖြေလည်း ဒီထဲပဲ ပြန်ရတယ် |
 
 ## SHELLEXECUTEINFOW ရဲ့ အရေးကြီး field များ
 

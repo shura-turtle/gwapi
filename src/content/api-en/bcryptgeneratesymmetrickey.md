@@ -38,15 +38,15 @@ NTSTATUS BCryptGenerateSymmetricKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Handle from BCryptOpenAlgorithmProvider (e.g. AES) |
-| phKey | BCRYPT_KEY_HANDLE* | Handle of the resulting key (OUT) |
-| pbKeyObject | PUCHAR | Buffer you supply to hold the key object |
-| cbKeyObject | ULONG | That buffer's size — obtained via `BCRYPT_OBJECT_LENGTH` |
-| pbSecret | PUCHAR | The actual key bytes (32 bytes for AES-256) |
-| cbSecret | ULONG | Key bytes size |
-| dwFlags | ULONG | Must be `0` (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Handle from BCryptOpenAlgorithmProvider (e.g. AES) |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | Handle of the resulting key (OUT) |
+| pbKeyObject | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer you supply to hold the key object |
+| cbKeyObject | <span class="sal sal-in">[in]</span> | ULONG | That buffer's size — obtained via `BCRYPT_OBJECT_LENGTH` |
+| pbSecret | <span class="sal sal-in">[in]</span> | PUCHAR | The actual key bytes (32 bytes for AES-256) |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | Key bytes size |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Must be `0` (reserved) |
 
 ## Values
 

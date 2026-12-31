@@ -36,17 +36,17 @@ int WSAAPI WSAIoctl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ထိန်းချင်တဲ့ socket |
-| dwIoControlCode | DWORD | Control code။ ဥပမာ `FIONBIO`၊ `SIO_RCVALL`၊ `SIO_KEEPALIVE_VALS` |
-| lpvInBuffer | LPVOID | Code ကို ပေးမယ့် input data။ မလိုရင် `NULL` |
-| cbInBuffer | DWORD | Input buffer အရွယ်အစား (byte) |
-| lpvOutBuffer | LPVOID | အဖြေ လက်ခံမယ့် buffer။ မလိုရင် `NULL` |
-| cbOutBuffer | DWORD | Output buffer အရွယ်အစား (byte) |
-| lpcbBytesReturned | LPDWORD | Output မှာ တကယ်ရတဲ့ byte အရေအတွက် ပြန်ပေးတယ် |
-| lpOverlapped | LPWSAOVERLAPPED | Async လုပ်ဖို့ overlapped struct။ Blocking ဆို `NULL` |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ထိန်းချင်တဲ့ socket |
+| dwIoControlCode | <span class="sal sal-in">[in]</span> | DWORD | Control code။ ဥပမာ `FIONBIO`၊ `SIO_RCVALL`၊ `SIO_KEEPALIVE_VALS` |
+| lpvInBuffer | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Code ကို ပေးမယ့် input data။ မလိုရင် `NULL` |
+| cbInBuffer | <span class="sal sal-in">[in]</span> | DWORD | Input buffer အရွယ်အစား (byte) |
+| lpvOutBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | အဖြေ လက်ခံမယ့် buffer။ မလိုရင် `NULL` |
+| cbOutBuffer | <span class="sal sal-in">[in]</span> | DWORD | Output buffer အရွယ်အစား (byte) |
+| lpcbBytesReturned | <span class="sal sal-out">[out]</span> | LPDWORD | Output မှာ တကယ်ရတဲ့ byte အရေအတွက် ပြန်ပေးတယ် |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Async လုပ်ဖို့ overlapped struct။ Blocking ဆို `NULL` |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
 
 ## Values
 

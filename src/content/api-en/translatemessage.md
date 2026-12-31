@@ -26,9 +26,9 @@ BOOL TranslateMessage(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | const MSG * | The message received from GetMessageW / PeekMessageW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-in">[in]</span> | const MSG * | The message received from GetMessageW / PeekMessageW |
 
 
 

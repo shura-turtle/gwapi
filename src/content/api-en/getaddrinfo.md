@@ -30,12 +30,12 @@ int getaddrinfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nodename | const char* | Hostname or IP text. For a server, `NULL` + `AI_PASSIVE` |
-| servname | const char* | Port number as text (`"8080"`) or a service name (`"http"`) |
-| hints | ADDRINFOA* | The form you want — family, socktype, etc. |
-| res | PADDRINFOA* | Place where the result list is returned |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nodename | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const char* | Hostname or IP text. For a server, `NULL` + `AI_PASSIVE` |
+| servname | <span class="sal sal-in">[in]</span> | const char* | Port number as text (`"8080"`) or a service name (`"http"`) |
+| hints | <span class="sal sal-in">[in]</span> | ADDRINFOA* | The form you want — family, socktype, etc. |
+| res | <span class="sal sal-out">[out]</span> | PADDRINFOA* | Place where the result list is returned |
 
 ## Values
 

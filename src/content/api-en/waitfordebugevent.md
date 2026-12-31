@@ -32,10 +32,10 @@ BOOL WaitForDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpDebugEvent | LPDEBUG_EVENT | Address of the `DEBUG_EVENT` struct that receives the answer. `dwDebugEventCode` says what happened |
-| dwMilliseconds | DWORD | The longest to wait (milliseconds). `INFINITE` waits until an event arrives |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpDebugEvent | <span class="sal sal-out">[out]</span> | LPDEBUG_EVENT | Address of the `DEBUG_EVENT` struct that receives the answer. `dwDebugEventCode` says what happened |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | The longest to wait (milliseconds). `INFINITE` waits until an event arrives |
 
 ## Event types (dwDebugEventCode)
 

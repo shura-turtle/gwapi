@@ -37,14 +37,14 @@ BOOL CryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | HCRYPTKEY | The handle of the key used when encrypting |
-| hHash | HCRYPTHASH | Only include it if you want to hash at the same time; normally `0` |
-| Final | BOOL | `TRUE` for the last part (padding will be removed) |
-| dwFlags | DWORD | Normally `0` |
-| pbData | BYTE* | The buffer holding the ciphertext — it becomes plaintext right here |
-| pdwDataLen | DWORD* | On input the ciphertext size, on output the plaintext size (IN/OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | HCRYPTKEY | The handle of the key used when encrypting |
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | Only include it if you want to hash at the same time; normally `0` |
+| Final | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` for the last part (padding will be removed) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
+| pbData | <span class="sal sal-inout">[in, out]</span> | BYTE* | The buffer holding the ciphertext — it becomes plaintext right here |
+| pdwDataLen | <span class="sal sal-inout">[in, out]</span> | DWORD* | On input the ciphertext size, on output the plaintext size (IN/OUT) |
 
 ## Values
 

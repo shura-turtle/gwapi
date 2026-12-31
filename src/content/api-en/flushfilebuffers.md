@@ -30,9 +30,9 @@ BOOL FlushFileBuffers(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of a file opened with CreateFileW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of a file opened with CreateFileW |
 
 ## Values
 

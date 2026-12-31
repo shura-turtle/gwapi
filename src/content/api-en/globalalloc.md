@@ -27,10 +27,10 @@ HGLOBAL GlobalAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| uFlags | `GMEM_FIXED` = give a pointer directly, `GMEM_MOVEABLE` = a movable block (must be locked), `GMEM_ZEROINIT` = fill with zeros |
-| dwBytes | Size (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| uFlags | <span class="sal sal-in">[in]</span> | `GMEM_FIXED` = give a pointer directly, `GMEM_MOVEABLE` = a movable block (must be locked), `GMEM_ZEROINIT` = fill with zeros |
+| dwBytes | <span class="sal sal-in">[in]</span> | Size (bytes) |
 
 ## Values
 

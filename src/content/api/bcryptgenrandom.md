@@ -35,12 +35,12 @@ NTSTATUS BCryptGenRandom(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | RNG algorithm ရဲ့ handle၊ ဒါမှမဟုတ် system RNG သုံးမယ်ဆို `NULL` |
-| pbBuffer | PUCHAR | Random bytes ထည့်ပေးမယ့် buffer |
-| cbBuffer | ULONG | လိုချင်တဲ့ bytes အရေအတွက် |
-| dwFlags | ULONG | handle `NULL` ဆို `BCRYPT_USE_SYSTEM_PREFERRED_RNG` မဖြစ်မနေ ထည့်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_ALG_HANDLE | RNG algorithm ရဲ့ handle၊ ဒါမှမဟုတ် system RNG သုံးမယ်ဆို `NULL` |
+| pbBuffer | <span class="sal sal-out">[out]</span> | PUCHAR | Random bytes ထည့်ပေးမယ့် buffer |
+| cbBuffer | <span class="sal sal-in">[in]</span> | ULONG | လိုချင်တဲ့ bytes အရေအတွက် |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | handle `NULL` ဆို `BCRYPT_USE_SYSTEM_PREFERRED_RNG` မဖြစ်မနေ ထည့်ရတယ် |
 
 ## Values
 

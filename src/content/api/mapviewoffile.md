@@ -34,12 +34,12 @@ LPVOID MapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFileMappingObject | HANDLE | File mapping ရဲ့ handle — CreateFileMappingW ကရတာ |
-| dwDesiredAccess | DWORD | `FILE_MAP_READ` / `FILE_MAP_WRITE` / `FILE_MAP_ALL_ACCESS` |
-| dwFileOffsetHigh / Low | DWORD | ဖိုင်ထဲက စမယ့်နေရာ (64KB အဆဖြစ်ရမယ်) |
-| dwNumberOfBytesToMap | SIZE_T | Map လုပ်မယ့် အရွယ်အစား။ 0 = အဆုံးထိ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFileMappingObject | <span class="sal sal-in">[in]</span> | HANDLE | File mapping ရဲ့ handle — CreateFileMappingW ကရတာ |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | `FILE_MAP_READ` / `FILE_MAP_WRITE` / `FILE_MAP_ALL_ACCESS` |
+| dwFileOffsetHigh / Low | <span class="sal sal-in">[in]</span> | DWORD | ဖိုင်ထဲက စမယ့်နေရာ (64KB အဆဖြစ်ရမယ်) |
+| dwNumberOfBytesToMap | <span class="sal sal-in">[in]</span> | SIZE_T | Map လုပ်မယ့် အရွယ်အစား။ 0 = အဆုံးထိ |
 
 ## Values
 

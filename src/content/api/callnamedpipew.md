@@ -37,15 +37,15 @@ BOOL CallNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpNamedPipeName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` (တခြား စက်ဆိုရင် `\\စက်နာမည်\pipe\နာမည်`) |
-| lpInBuffer | LPVOID | Server ဆီ ပို့မယ့် data (မေးခွန်း) |
-| nInBufferSize | DWORD | ပို့မယ့် data အရွယ် (byte) |
-| lpOutBuffer | LPVOID | အဖြေ လက်ခံမယ့် buffer |
-| nOutBufferSize | DWORD | အဖြေ buffer အရွယ် (byte) |
-| lpBytesRead | LPDWORD | တကယ် ရလိုက်တဲ့ အဖြေ byte အရေအတွက် ပြန်ပေးတယ် |
-| nTimeOut | DWORD | Pipe အားတဲ့အထိ စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` ဆိုရင် server သတ်မှတ်ထားတဲ့ ပုံမှန်အချိန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpNamedPipeName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` (တခြား စက်ဆိုရင် `\\စက်နာမည်\pipe\နာမည်`) |
+| lpInBuffer | <span class="sal sal-in">[in]</span> | LPVOID | Server ဆီ ပို့မယ့် data (မေးခွန်း) |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | ပို့မယ့် data အရွယ် (byte) |
+| lpOutBuffer | <span class="sal sal-out">[out]</span> | LPVOID | အဖြေ လက်ခံမယ့် buffer |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | အဖြေ buffer အရွယ် (byte) |
+| lpBytesRead | <span class="sal sal-out">[out]</span> | LPDWORD | တကယ် ရလိုက်တဲ့ အဖြေ byte အရေအတွက် ပြန်ပေးတယ် |
+| nTimeOut | <span class="sal sal-in">[in]</span> | DWORD | Pipe အားတဲ့အထိ စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` ဆိုရင် server သတ်မှတ်ထားတဲ့ ပုံမှန်အချိန် |
 
 
 ## Values

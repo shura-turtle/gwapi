@@ -33,13 +33,13 @@ NTSTATUS NtSetInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ handle — လိုတဲ့ access နဲ့ ဖွင့်ထားရမယ် (ဖျက်မယ်ဆို DELETE၊ ရေးမယ်ဆို FILE_WRITE_DATA စသည်) |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် ပြန်ရေးပေးတယ် |
-| FileInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ struct ရဲ့ လိပ်စာ — class အလိုက် ပုံစံကွာတယ် |
-| Length | ULONG | Struct အရွယ်အစား (byte) |
-| FileInformationClass | FILE_INFORMATION_CLASS | ဘာကို ပြောင်းမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | ဖိုင်/folder ရဲ့ handle — လိုတဲ့ access နဲ့ ဖွင့်ထားရမယ် (ဖျက်မယ်ဆို DELETE၊ ရေးမယ်ဆို FILE_WRITE_DATA စသည်) |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် ပြန်ရေးပေးတယ် |
+| FileInformation | <span class="sal sal-in">[in]</span> | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ struct ရဲ့ လိပ်စာ — class အလိုက် ပုံစံကွာတယ် |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Struct အရွယ်အစား (byte) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | ဘာကို ပြောင်းမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 
 ## Values
 

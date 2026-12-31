@@ -31,10 +31,10 @@ BOOL Process32FirstW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | The handle obtained from `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` |
-| lppe | LPPROCESSENTRY32W | Struct that receives the process information. `dwSize` must be set before calling |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | The handle obtained from `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` |
+| lppe | <span class="sal sal-inout">[in, out]</span> | LPPROCESSENTRY32W | Struct that receives the process information. `dwSize` must be set before calling |
 
 Important fields — `th32ProcessID` (PID), `th32ParentProcessID` (parent PID), `cntThreads` (thread count), `szExeFile` (exe name), `pcPriClassBase` (priority).
 

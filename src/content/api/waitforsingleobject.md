@@ -31,10 +31,10 @@ DWORD WaitForSingleObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHandle | HANDLE | စောင့်မယ့် ပစ္စည်းရဲ့ handle — process, thread, event, mutex, semaphore စသဖြင့် |
-| dwMilliseconds | DWORD | အများဆုံး စောင့်မယ့် အချိန် (ms)။ `INFINITE` ဆိုရင် မပြီးမချင်း၊ `0` ဆိုရင် ချက်ချင်းစစ်ပြီး ပြန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHandle | <span class="sal sal-in">[in]</span> | HANDLE | စောင့်မယ့် ပစ္စည်းရဲ့ handle — process, thread, event, mutex, semaphore စသဖြင့် |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | အများဆုံး စောင့်မယ့် အချိန် (ms)။ `INFINITE` ဆိုရင် မပြီးမချင်း၊ `0` ဆိုရင် ချက်ချင်းစစ်ပြီး ပြန် |
 
 ## Values
 

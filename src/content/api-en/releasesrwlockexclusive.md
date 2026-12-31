@@ -30,9 +30,9 @@ void ReleaseSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | Pointer to the `SRWLOCK` taken in exclusive mode |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-inout">[in, out]</span> | PSRWLOCK | Pointer to the `SRWLOCK` taken in exclusive mode |
 
 
 

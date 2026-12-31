@@ -30,11 +30,11 @@ BOOL SetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | The handle to modify |
-| dwMask | DWORD | Which flags to modify (bit mask) |
-| dwFlags | DWORD | New values for those flags (on/off) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | The handle to modify |
+| dwMask | <span class="sal sal-in">[in]</span> | DWORD | Which flags to modify (bit mask) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | New values for those flags (on/off) |
 
 ## Values
 

@@ -30,11 +30,11 @@ INT inet_pton(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Family | INT | `AF_INET` for IPv4, `AF_INET6` for IPv6 |
-| pszAddrString | PCSTR | The IP text to convert, for example `"192.168.1.1"` |
-| pAddrBuf | PVOID | Where the binary result goes — `in_addr` or `in6_addr` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Family | <span class="sal sal-in">[in]</span> | INT | `AF_INET` for IPv4, `AF_INET6` for IPv6 |
+| pszAddrString | <span class="sal sal-in">[in]</span> | PCSTR | The IP text to convert, for example `"192.168.1.1"` |
+| pAddrBuf | <span class="sal sal-out">[out]</span> | PVOID | Where the binary result goes — `in_addr` or `in6_addr` |
 
 ## Values
 

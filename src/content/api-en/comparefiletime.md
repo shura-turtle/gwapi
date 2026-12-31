@@ -30,10 +30,10 @@ LONG CompareFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileTime1 | const FILETIME* | The first time |
-| lpFileTime2 | const FILETIME* | The second time |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileTime1 | <span class="sal sal-in">[in]</span> | const FILETIME* | The first time |
+| lpFileTime2 | <span class="sal sal-in">[in]</span> | const FILETIME* | The second time |
 
 ## Values
 

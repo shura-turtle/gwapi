@@ -29,9 +29,9 @@ BOOL ReleaseMutex(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMutex | HANDLE | Handle of the mutex you own |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMutex | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the mutex you own |
 
 ## Values
 

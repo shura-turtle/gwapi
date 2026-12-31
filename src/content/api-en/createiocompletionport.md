@@ -36,12 +36,12 @@ HANDLE CreateIoCompletionPort(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | The file/pipe/socket handle to associate. `INVALID_HANDLE_VALUE` to just create a new port |
-| ExistingCompletionPort | HANDLE | An existing port. `NULL` to create a new one |
-| CompletionKey | ULONG_PTR | Marker value for this handle — it comes back on completion |
-| NumberOfConcurrentThreads | DWORD | Number of threads allowed to run concurrently. 0 = number of CPU cores |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | The file/pipe/socket handle to associate. `INVALID_HANDLE_VALUE` to just create a new port |
+| ExistingCompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | An existing port. `NULL` to create a new one |
+| CompletionKey | <span class="sal sal-in">[in]</span> | ULONG_PTR | Marker value for this handle — it comes back on completion |
+| NumberOfConcurrentThreads | <span class="sal sal-in">[in]</span> | DWORD | Number of threads allowed to run concurrently. 0 = number of CPU cores |
 
 ## Values
 

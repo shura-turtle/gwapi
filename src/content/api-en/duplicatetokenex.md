@@ -38,14 +38,14 @@ BOOL DuplicateTokenEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hExistingToken | HANDLE | The original token to copy (needs `TOKEN_DUPLICATE` access) |
-| dwDesiredAccess | DWORD | Access rights for the new token. With 0, you get the same access as the original token |
-| lpTokenAttributes | LPSECURITY_ATTRIBUTES | Security descriptor / whether to inherit. Normally `NULL` |
-| ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | How much posing to allow. Normally `SecurityImpersonation` |
-| TokenType | TOKEN_TYPE | `TokenPrimary` (for starting a process) or `TokenImpersonation` (for a thread to pose) |
-| phNewToken | PHANDLE | The variable the new token handle is returned in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hExistingToken | <span class="sal sal-in">[in]</span> | HANDLE | The original token to copy (needs `TOKEN_DUPLICATE` access) |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Access rights for the new token. With 0, you get the same access as the original token |
+| lpTokenAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security descriptor / whether to inherit. Normally `NULL` |
+| ImpersonationLevel | <span class="sal sal-in">[in]</span> | SECURITY_IMPERSONATION_LEVEL | How much posing to allow. Normally `SecurityImpersonation` |
+| TokenType | <span class="sal sal-in">[in]</span> | TOKEN_TYPE | `TokenPrimary` (for starting a process) or `TokenImpersonation` (for a thread to pose) |
+| phNewToken | <span class="sal sal-out">[out]</span> | PHANDLE | The variable the new token handle is returned in |
 
 ## Values
 

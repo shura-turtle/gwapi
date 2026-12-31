@@ -29,9 +29,9 @@ BOOL QueryPerformanceFrequency(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFrequency | LARGE_INTEGER* | Address of the variable that receives the tick count per second. The actual value is in `.QuadPart` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFrequency | <span class="sal sal-out">[out]</span> | LARGE_INTEGER* | Address of the variable that receives the tick count per second. The actual value is in `.QuadPart` |
 
 
 

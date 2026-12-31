@@ -32,12 +32,12 @@ BOOL TextOutW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to draw into |
-| x, y | int | Where drawing starts (normally the top-left) |
-| lpString | LPCWSTR | The text |
-| cch | int | Character count |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to draw into |
+| x, y | <span class="sal sal-in">[in]</span> | int | Where drawing starts (normally the top-left) |
+| lpString | <span class="sal sal-in">[in]</span> | LPCWSTR | The text |
+| cch | <span class="sal sal-in">[in]</span> | int | Character count |
 
 ## Values
 

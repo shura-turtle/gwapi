@@ -37,15 +37,15 @@ HANDLE CreateFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | Path of the file to open, as a Unicode string. E.g. `L"C:\\test.txt"` |
-| dwDesiredAccess | DWORD | What you want to do — `GENERIC_READ` to read, `GENERIC_WRITE` to write, combine with `\|` for both |
-| dwShareMode | DWORD | Whether other programs may open it while you have it open. `FILE_SHARE_READ` lets others read |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | Normally just `NULL`. Only used when special security is needed |
-| dwCreationDisposition | DWORD | What to do if the file already exists — `OPEN_EXISTING` opens only if it exists, `CREATE_ALWAYS` recreates it |
-| dwFlagsAndAttributes | DWORD | Normally `FILE_ATTRIBUTE_NORMAL`. `FILE_FLAG_OVERLAPPED` for async I/O |
-| hTemplateFile | HANDLE | Normally just `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the file to open, as a Unicode string. E.g. `L"C:\\test.txt"` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What you want to do — `GENERIC_READ` to read, `GENERIC_WRITE` to write, combine with `\|` for both |
+| dwShareMode | <span class="sal sal-in">[in]</span> | DWORD | Whether other programs may open it while you have it open. `FILE_SHARE_READ` lets others read |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally just `NULL`. Only used when special security is needed |
+| dwCreationDisposition | <span class="sal sal-in">[in]</span> | DWORD | What to do if the file already exists — `OPEN_EXISTING` opens only if it exists, `CREATE_ALWAYS` recreates it |
+| dwFlagsAndAttributes | <span class="sal sal-in">[in]</span> | DWORD | Normally `FILE_ATTRIBUTE_NORMAL`. `FILE_FLAG_OVERLAPPED` for async I/O |
+| hTemplateFile | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Normally just `NULL` |
 
 ## Values
 

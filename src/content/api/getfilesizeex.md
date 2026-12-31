@@ -30,10 +30,10 @@ BOOL GetFileSizeEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
-| lpFileSize | PLARGE_INTEGER | အရွယ်အစား (bytes) ပြန်ထည့်ပေးမယ့် နေရာ။ `QuadPart` field မှာ 64-bit တန်ဖိုးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
+| lpFileSize | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | အရွယ်အစား (bytes) ပြန်ထည့်ပေးမယ့် နေရာ။ `QuadPart` field မှာ 64-bit တန်ဖိုးရတယ် |
 
 
 

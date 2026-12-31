@@ -31,10 +31,10 @@ BOOL IsWow64Process(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | စစ်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION`) access လိုတယ်။ ကိုယ့်ကိုယ်ကို စစ်ရင် `GetCurrentProcess()` |
-| Wow64Process | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ `TRUE` = WOW64 အောက်မှာ run နေတာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | စစ်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION`) access လိုတယ်။ ကိုယ့်ကိုယ်ကို စစ်ရင် `GetCurrentProcess()` |
+| Wow64Process | <span class="sal sal-out">[out]</span> | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ `TRUE` = WOW64 အောက်မှာ run နေတာ |
 
 ## Values
 

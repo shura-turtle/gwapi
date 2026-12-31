@@ -29,10 +29,10 @@ BOOL GetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
-| lpFileInformation | LPBY_HANDLE_FILE_INFORMATION | အဖြေ struct ရေးပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
+| lpFileInformation | <span class="sal sal-out">[out]</span> | LPBY_HANDLE_FILE_INFORMATION | အဖြေ struct ရေးပေးမယ့် နေရာ |
 
 ## Values
 

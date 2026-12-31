@@ -30,11 +30,11 @@ NTSTATUS RtlUpcaseUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PUNICODE_STRING | Result UNICODE_STRING (OUT) |
-| SourceString | PCUNICODE_STRING | Original to convert |
-| AllocateDestinationString | BOOLEAN | TRUE: allocates a buffer (free with RtlFreeUnicodeString); FALSE: your own buffer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-inout">[in, out]</span> | PUNICODE_STRING | Result UNICODE_STRING (OUT) |
+| SourceString | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | Original to convert |
+| AllocateDestinationString | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE: allocates a buffer (free with RtlFreeUnicodeString); FALSE: your own buffer |
 
 ## Values
 

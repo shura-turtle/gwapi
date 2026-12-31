@@ -30,9 +30,9 @@ BOOL QueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPerformanceCount | LARGE_INTEGER* | Counter တန်ဖိုး လက်ခံမယ့် variable ရဲ့ လိပ်စာ။ တန်ဖိုးအစစ်က `.QuadPart` ထဲမှာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPerformanceCount | <span class="sal sal-out">[out]</span> | LARGE_INTEGER* | Counter တန်ဖိုး လက်ခံမယ့် variable ရဲ့ လိပ်စာ။ တန်ဖိုးအစစ်က `.QuadPart` ထဲမှာ |
 
 
 

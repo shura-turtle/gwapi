@@ -29,10 +29,10 @@ BOOL GetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Open file handle |
-| lpFileInformation | LPBY_HANDLE_FILE_INFORMATION | Place where the result struct is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Open file handle |
+| lpFileInformation | <span class="sal sal-out">[out]</span> | LPBY_HANDLE_FILE_INFORMATION | Place where the result struct is written |
 
 ## Values
 

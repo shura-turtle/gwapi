@@ -30,11 +30,11 @@ HANDLE OpenThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | The access requested — e.g. `THREAD_SUSPEND_RESUME \| THREAD_GET_CONTEXT` |
-| bInheritHandle | BOOL | Whether to pass it on to a child process. Normally `FALSE` |
-| dwThreadId | DWORD | TID of the thread to open |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | The access requested — e.g. `THREAD_SUSPEND_RESUME \| THREAD_GET_CONTEXT` |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass it on to a child process. Normally `FALSE` |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | TID of the thread to open |
 
 ## Values
 

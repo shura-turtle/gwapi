@@ -30,12 +30,12 @@ BOOL PeekMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | LPMSG | ရလာတဲ့ message ထည့်ပေးမယ့် `MSG` struct |
-| hWnd | HWND | ပုံမှန် `NULL` = ကိုယ့် thread အကုန် |
-| wMsgFilterMin / Max | UINT | ပုံမှန် 0, 0 = အကုန် |
-| wRemoveMsg | UINT | `PM_REMOVE` = queue ထဲက ထုတ်ပစ်၊ `PM_NOREMOVE` = ကြည့်ရုံပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-out">[out]</span> | LPMSG | ရလာတဲ့ message ထည့်ပေးမယ့် `MSG` struct |
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | ပုံမှန် `NULL` = ကိုယ့် thread အကုန် |
+| wMsgFilterMin / Max | <span class="sal sal-in">[in]</span> | UINT | ပုံမှန် 0, 0 = အကုန် |
+| wRemoveMsg | <span class="sal sal-in">[in]</span> | UINT | `PM_REMOVE` = queue ထဲက ထုတ်ပစ်၊ `PM_NOREMOVE` = ကြည့်ရုံပဲ |
 
 ## Values
 

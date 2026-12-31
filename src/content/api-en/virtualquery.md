@@ -28,11 +28,11 @@ SIZE_T VirtualQuery(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | The address you want to ask about |
-| lpBuffer | The `MEMORY_BASIC_INFORMATION` struct the answer goes into |
-| dwLength | Struct size — `sizeof(MEMORY_BASIC_INFORMATION)` |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | The address you want to ask about |
+| lpBuffer | <span class="sal sal-out">[out]</span> | The `MEMORY_BASIC_INFORMATION` struct the answer goes into |
+| dwLength | <span class="sal sal-in">[in]</span> | Struct size — `sizeof(MEMORY_BASIC_INFORMATION)` |
 
 ## The important parts of MEMORY_BASIC_INFORMATION
 

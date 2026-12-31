@@ -31,12 +31,12 @@ NTSTATUS NtOpenProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | PHANDLE | The resulting handle is placed here (OUT) |
-| DesiredAccess | ACCESS_MASK | The access rights requested — PROCESS_VM_READ etc. |
-| ObjectAttributes | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
-| ClientId | PCLIENT_ID | UniqueProcess = PID; set UniqueThread = 0 for just the process |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The resulting handle is placed here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | The access rights requested — PROCESS_VM_READ etc. |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
+| ClientId | <span class="sal sal-in">[in]</span> | PCLIENT_ID | UniqueProcess = PID; set UniqueThread = 0 for just the process |
 
 ## Values
 

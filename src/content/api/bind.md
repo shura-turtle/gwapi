@@ -29,11 +29,11 @@ int bind(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | socket() ကရတဲ့ socket |
-| name | sockaddr* | IP + port ပါတဲ့ address။ IPv4 ဆို `sockaddr_in` ကို cast လုပ်ပေး |
-| namelen | int | Address struct အရွယ်အစား၊ `sizeof(sockaddr_in)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | socket() ကရတဲ့ socket |
+| name | <span class="sal sal-in">[in]</span> | sockaddr* | IP + port ပါတဲ့ address။ IPv4 ဆို `sockaddr_in` ကို cast လုပ်ပေး |
+| namelen | <span class="sal sal-in">[in]</span> | int | Address struct အရွယ်အစား၊ `sizeof(sockaddr_in)` |
 
 ## Values
 

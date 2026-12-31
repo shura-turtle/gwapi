@@ -33,11 +33,11 @@ BOOL CheckTokenMembership(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle to the token to check. Must be an impersonation token with `TOKEN_QUERY` access. `NULL` means the current thread/process token |
-| SidToCheck | PSID | Address of the group SID to check for. Can be built with CreateWellKnownSid |
-| IsMember | PBOOL | [out] Address of the variable that receives the answer — `TRUE` = member of the group and it is enabled |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Handle to the token to check. Must be an impersonation token with `TOKEN_QUERY` access. `NULL` means the current thread/process token |
+| SidToCheck | <span class="sal sal-in">[in]</span> | PSID | Address of the group SID to check for. Can be built with CreateWellKnownSid |
+| IsMember | <span class="sal sal-out">[out]</span> | PBOOL | [out] Address of the variable that receives the answer — `TRUE` = member of the group and it is enabled |
 
 ## Values
 

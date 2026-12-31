@@ -32,9 +32,9 @@ HDC CreateCompatibleDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | Which device it should match. For the screen pass a window DC; `NULL` gives one matching the screen |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HDC | Which device it should match. For the screen pass a window DC; `NULL` gives one matching the screen |
 
 ## Terms
 

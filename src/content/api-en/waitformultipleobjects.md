@@ -32,12 +32,12 @@ DWORD WaitForMultipleObjects(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nCount | DWORD | How many handles to wait on (at most 64) |
-| lpHandles | const HANDLE* | Array holding the handles to wait on |
-| bWaitAll | BOOL | `TRUE` = return only when all are signaled. `FALSE` = return when one is |
-| dwMilliseconds | DWORD | Timeout (ms). `INFINITE` also works |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nCount | <span class="sal sal-in">[in]</span> | DWORD | How many handles to wait on (at most 64) |
+| lpHandles | <span class="sal sal-in">[in]</span> | const HANDLE* | Array holding the handles to wait on |
+| bWaitAll | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = return only when all are signaled. `FALSE` = return when one is |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | Timeout (ms). `INFINITE` also works |
 
 ## Values
 

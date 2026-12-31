@@ -264,6 +264,60 @@ export async function GET() {
     href: lurl('en','/guides/malicious-techniques/'),
     search: 'malicious malware injection hollowing credential dumping lsass persistence ransomware c2 keylogging mitre att&ck sysmon detection တိုက်ခိုက်',
   });
+  // Playground / Structures / SAL (parallel lanes; linked ahead of landing).
+  items.push({
+    name: 'Playground',
+    dll: 'playground',
+    category: 'Playground',
+    aliases: ['playground', 'try', 'run'],
+    written: true,
+    href: lurl('en','/playground/'),
+    search: 'playground try run code browser example စမ်းရေး',
+  });
+  items.push({
+    name: 'Structures',
+    dll: 'struct',
+    category: 'Structures',
+    aliases: ['structures', 'struct'],
+    written: true,
+    href: lurl('en','/structures/'),
+    search: 'structures struct fields layout size offset alignment',
+  });
+  items.push({
+    name: 'SAL Annotations (guide)',
+    dll: 'guide',
+    category: 'Guides',
+    aliases: ['sal', '_in_', '_out_'],
+    written: true,
+    href: lurl('en','/guides/sal-annotations/'),
+    search: 'sal annotations _in_ _out_ _inout_ _reserved_ _opt_ _success_ parameter annotation guide',
+  });
+  // Individual structure pages, derived from the structures collection
+  // when it lands; silently skipped until then.
+  for (const collName of ['structuresEn', 'structureEn', 'structures-en', 'structures']) {
+    try {
+      const structs = await (getCollection as (n: string) => Promise<any[]>)(collName);
+      if (!structs.length) continue;
+      for (const e of structs) {
+        const d = e.data ?? {};
+        const name = d.name ?? d.title ?? e.id;
+        const extra = [d.summary, d.description, d.header, d.category,
+          ...(Array.isArray(d.keywords) ? d.keywords : []),
+          ...(Array.isArray(d.fields) ? d.fields.map((f: any) => f?.name ?? f) : [])]
+          .filter((x) => typeof x === 'string').join(' ');
+        items.push({
+          name: `${name} (structure)`,
+          dll: d.header ?? 'struct',
+          category: 'Structures',
+          aliases: [String(name).toLowerCase()],
+          written: true,
+          href: lurl('en','/structures/') + e.id + '/',
+          search: `${name} structure struct ${extra}`.replace(/<[^>]+>/g, '').toLowerCase(),
+        });
+      }
+      break;
+    } catch { /* collection not defined yet */ }
+  }
   return new Response(JSON.stringify(items), {
     headers: { 'Content-Type': 'application/json' },
   });

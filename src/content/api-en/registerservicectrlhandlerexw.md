@@ -33,11 +33,11 @@ SERVICE_STATUS_HANDLE RegisterServiceCtrlHandlerExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpServiceName | LPCWSTR | Name of your service |
-| lpHandlerProc | LPHANDLER_FUNCTION_EX | Function to call when a command arrives — in the form `DWORD WINAPI Handler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)` |
-| lpContext | LPVOID | Your own data to pass back to the handler — `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Name of your service |
+| lpHandlerProc | <span class="sal sal-in">[in]</span> | LPHANDLER_FUNCTION_EX | Function to call when a command arrives — in the form `DWORD WINAPI Handler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)` |
+| lpContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Your own data to pass back to the handler — `NULL` if not needed |
 
 ## Values
 

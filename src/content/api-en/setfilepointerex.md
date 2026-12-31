@@ -32,12 +32,12 @@ BOOL SetFilePointerEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of the open file — from CreateFileW |
-| liDistanceToMove | LARGE_INTEGER | How far to move (bytes). Negative means backwards |
-| lpNewFilePointer | PLARGE_INTEGER | Reports the new position after moving. `NULL` if not needed |
-| dwMoveMethod | DWORD | Where to count from — `FILE_BEGIN` from the start, `FILE_CURRENT` from the current position, `FILE_END` from the end |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the open file — from CreateFileW |
+| liDistanceToMove | <span class="sal sal-in">[in]</span> | LARGE_INTEGER | How far to move (bytes). Negative means backwards |
+| lpNewFilePointer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Reports the new position after moving. `NULL` if not needed |
+| dwMoveMethod | <span class="sal sal-in">[in]</span> | DWORD | Where to count from — `FILE_BEGIN` from the start, `FILE_CURRENT` from the current position, `FILE_END` from the end |
 
 ## Values
 

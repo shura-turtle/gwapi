@@ -34,11 +34,11 @@ You need `psapi.lib` when linking.
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) access |
-| lpImageFileName | LPWSTR | Unicode text buffer the answer path is written into |
-| nSize | DWORD | Buffer size (number of characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) access |
+| lpImageFileName | <span class="sal sal-out">[out]</span> | LPWSTR | Unicode text buffer the answer path is written into |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (number of characters) |
 
 ## Values
 

@@ -31,9 +31,9 @@ BOOL GetVersionExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpVersionInfo | LPOSVERSIONINFOW | Version အချက်အလက် လက်ခံမယ့် struct။ မခေါ်ခင် `dwOSVersionInfoSize = sizeof(OSVERSIONINFOW)` လုပ်ထားရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpVersionInfo | <span class="sal sal-inout">[in, out]</span> | LPOSVERSIONINFOW | Version အချက်အလက် လက်ခံမယ့် struct။ မခေါ်ခင် `dwOSVersionInfoSize = sizeof(OSVERSIONINFOW)` လုပ်ထားရမယ် |
 
 အရေးကြီးတဲ့ field တွေ — `dwMajorVersion`, `dwMinorVersion`, `dwBuildNumber`, `dwPlatformId`, `szCSDVersion` (service pack စာသား)။ ပိုအသေးစိတ် လိုရင် `OSVERSIONINFOEXW` သုံးလို့ရတယ်။
 

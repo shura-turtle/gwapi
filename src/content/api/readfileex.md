@@ -32,13 +32,13 @@ BOOL ReadFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ handle |
-| lpBuffer | LPVOID | Data လက်ခံမယ့် buffer |
-| nNumberOfBytesToRead | DWORD | အများဆုံး ဖတ်မယ့် byte |
-| lpOverlapped | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED struct |
-| lpCompletionRoutine | function pointer | ပြီးရင် ခေါ်မယ့် callback |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ handle |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Data လက်ခံမယ့် buffer |
+| nNumberOfBytesToRead | <span class="sal sal-in">[in]</span> | DWORD | အများဆုံး ဖတ်မယ့် byte |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED struct |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> | function pointer | ပြီးရင် ခေါ်မယ့် callback |
 
 ## Values
 

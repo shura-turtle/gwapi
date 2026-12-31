@@ -34,15 +34,15 @@ NTSTATUS NtCreateSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SectionHandle | PHANDLE | ရလာမယ့် section ရဲ့ handle (OUT) |
-| DesiredAccess | ACCESS_MASK | SECTION_MAP_READ / SECTION_MAP_WRITE / SECTION_MAP_EXECUTE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ နာမည်ပေးချင်မှ သုံး |
-| MaximumSize | PLARGE_INTEGER | Section အရွယ်အစား |
-| SectionPageProtection | ULONG | PAGE_READWRITE / PAGE_EXECUTE_READWRITE စသဖြင့် |
-| AllocationAttributes | ULONG | SEC_COMMIT / SEC_IMAGE စသဖြင့် |
-| FileHandle | HANDLE | File-backed ဆိုရင် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ၊ anonymous ဆို NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SectionHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ရလာမယ့် section ရဲ့ handle (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | SECTION_MAP_READ / SECTION_MAP_WRITE / SECTION_MAP_EXECUTE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ နာမည်ပေးချင်မှ သုံး |
+| MaximumSize | <span class="sal sal-in">[in]</span> | PLARGE_INTEGER | Section အရွယ်အစား |
+| SectionPageProtection | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE / PAGE_EXECUTE_READWRITE စသဖြင့် |
+| AllocationAttributes | <span class="sal sal-in">[in]</span> | ULONG | SEC_COMMIT / SEC_IMAGE စသဖြင့် |
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | File-backed ဆိုရင် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ၊ anonymous ဆို NULL |
 
 ## Values
 

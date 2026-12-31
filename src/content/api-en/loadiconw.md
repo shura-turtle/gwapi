@@ -27,10 +27,10 @@ HICON LoadIconW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInstance | HINSTANCE | Module containing the resource. `NULL` for a ready-made icon |
-| lpIconName | LPCWSTR | Icon name. For ready-made ones, `IDI_APPLICATION`, `IDI_ERROR`, `IDI_WARNING` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | Module containing the resource. `NULL` for a ready-made icon |
+| lpIconName | <span class="sal sal-in">[in]</span> | LPCWSTR | Icon name. For ready-made ones, `IDI_APPLICATION`, `IDI_ERROR`, `IDI_WARNING` |
 
 ## Values
 

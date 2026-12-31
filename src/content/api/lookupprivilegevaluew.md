@@ -33,11 +33,11 @@ BOOL LookupPrivilegeValueW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | ဘယ်စက်မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
-| lpName | LPCWSTR | Privilege နာမည်။ ဥပမာ `L"SeDebugPrivilege"` ဒါမှမဟုတ် macro `SE_DEBUG_NAME` |
-| lpLuid | PLUID | LUID ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ်စက်မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Privilege နာမည်။ ဥပမာ `L"SeDebugPrivilege"` ဒါမှမဟုတ် macro `SE_DEBUG_NAME` |
+| lpLuid | <span class="sal sal-out">[out]</span> | PLUID | LUID ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
 
 ## Values
 

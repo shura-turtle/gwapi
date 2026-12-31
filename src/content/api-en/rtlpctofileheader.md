@@ -28,10 +28,10 @@ PVOID RtlPcToFileHeader(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| PcValue | PVOID | Code/data address to check |
-| BaseOfImage | PVOID* | Writes back the module base address (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| PcValue | <span class="sal sal-in">[in]</span> | PVOID | Code/data address to check |
+| BaseOfImage | <span class="sal sal-out">[out]</span> | PVOID* | Writes back the module base address (OUT) |
 
 ## Values
 

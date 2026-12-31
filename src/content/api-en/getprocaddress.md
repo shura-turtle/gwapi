@@ -34,10 +34,10 @@ FARPROC GetProcAddress(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hModule | HMODULE | The DLL handle. From `LoadLibraryW` or `GetModuleHandleW` |
-| lpProcName | LPCSTR | Function name (ANSI string). Or, if you want to look it up by ordinal number, `MAKEINTRESOURCEA(number)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | The DLL handle. From `LoadLibraryW` or `GetModuleHandleW` |
+| lpProcName | <span class="sal sal-in">[in]</span> | LPCSTR | Function name (ANSI string). Or, if you want to look it up by ordinal number, `MAKEINTRESOURCEA(number)` |
 
 An ordinal means the function is exported by number instead of by name. To look it up by number, the high word of `lpProcName` must be zero and the low word must be the number — `MAKEINTRESOURCEA` makes that shape for you.
 

@@ -34,11 +34,11 @@ BOOL CryptGenRandom(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProv | HCRYPTPROV | The context obtained from CryptAcquireContextW |
-| dwLen | DWORD | The number of bytes you want |
-| pbBuffer | BYTE* | The buffer to put the random bytes in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProv | <span class="sal sal-in">[in]</span> | HCRYPTPROV | The context obtained from CryptAcquireContextW |
+| dwLen | <span class="sal sal-in">[in]</span> | DWORD | The number of bytes you want |
+| pbBuffer | <span class="sal sal-out">[out]</span> | BYTE* | The buffer to put the random bytes in |
 
 ## Values
 

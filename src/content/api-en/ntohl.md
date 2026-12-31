@@ -27,9 +27,9 @@ u_long ntohl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| netlong | u_long | A 32-bit value in network byte order. For example `sin_addr.s_addr` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| netlong | <span class="sal sal-in">[in]</span> | u_long | A 32-bit value in network byte order. For example `sin_addr.s_addr` |
 
 
 

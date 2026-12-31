@@ -28,11 +28,11 @@ int GetClassNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | စစ်မယ့် window |
-| lpClassName | LPWSTR | နာမည် ထည့်ပေးမယ့် buffer |
-| nMaxCount | int | Buffer အရွယ်အစား (null အပါအဝင်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | စစ်မယ့် window |
+| lpClassName | <span class="sal sal-out">[out]</span> | LPWSTR | နာမည် ထည့်ပေးမယ့် buffer |
+| nMaxCount | <span class="sal sal-in">[in]</span> | int | Buffer အရွယ်အစား (null အပါအဝင်) |
 
 
 

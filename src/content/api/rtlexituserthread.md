@@ -27,9 +27,9 @@ VOID RtlExitUserThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExitStatus | NTSTATUS | Thread exit code — GetExitCodeThread နဲ့ ပြန်ဖတ်လို့ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExitStatus | <span class="sal sal-in">[in]</span> | NTSTATUS | Thread exit code — GetExitCodeThread နဲ့ ပြန်ဖတ်လို့ရတယ် |
 
 ## Values
 

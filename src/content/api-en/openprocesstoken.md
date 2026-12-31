@@ -33,11 +33,11 @@ BOOL OpenProcessToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process whose token you want. For your own process, `GetCurrentProcess()` |
-| DesiredAccess | DWORD | What permissions you need on the token. `TOKEN_QUERY` = just read information, `TOKEN_ADJUST_PRIVILEGES` = to enable/disable privileges, `TOKEN_DUPLICATE` = to duplicate it |
-| TokenHandle | PHANDLE | Address of the variable the token handle will be put into on success |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process whose token you want. For your own process, `GetCurrentProcess()` |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What permissions you need on the token. `TOKEN_QUERY` = just read information, `TOKEN_ADJUST_PRIVILEGES` = to enable/disable privileges, `TOKEN_DUPLICATE` = to duplicate it |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | Address of the variable the token handle will be put into on success |
 
 ## Values
 

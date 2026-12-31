@@ -32,13 +32,13 @@ BOOL GetMailslotInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMailslot | HANDLE | Mailslot handle |
-| lpMaxMessageSize | LPDWORD | Message အကြီးဆုံး အရွယ် (မလိုရင် NULL) |
-| lpNextSize | LPDWORD | နောက် message ရဲ့ အရွယ်။ မရှိရင် `MAILSLOT_NO_MESSAGE` |
-| lpMessageCount | LPDWORD | စောင့်နေတဲ့ message အရေအတွက် |
-| lpReadTimeout | LPDWORD | လက်ရှိ read timeout (ms) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMailslot | <span class="sal sal-in">[in]</span> | HANDLE | Mailslot handle |
+| lpMaxMessageSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Message အကြီးဆုံး အရွယ် (မလိုရင် NULL) |
+| lpNextSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | နောက် message ရဲ့ အရွယ်။ မရှိရင် `MAILSLOT_NO_MESSAGE` |
+| lpMessageCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | စောင့်နေတဲ့ message အရေအတွက် |
+| lpReadTimeout | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | လက်ရှိ read timeout (ms) |
 
 ## Values
 

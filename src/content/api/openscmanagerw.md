@@ -32,11 +32,11 @@ SC_HANDLE OpenSCManagerW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMachineName | LPCWSTR | ဘယ် computer က SCM လဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
-| lpDatabaseName | LPCWSTR | ပုံမှန် `NULL` (active database ကိုပဲ သုံးတာ) |
-| dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMachineName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ် computer က SCM လဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
+| lpDatabaseName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` (active database ကိုပဲ သုံးတာ) |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
 
 ## Values
 

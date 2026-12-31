@@ -33,11 +33,11 @@ BOOL EnumProcesses(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpidProcess | DWORD* | The array to receive the PIDs |
-| cb | DWORD | The array size (bytes) |
-| lpcbNeeded | LPDWORD | The address where the number of bytes actually written is returned |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpidProcess | <span class="sal sal-out">[out]</span> | DWORD* | The array to receive the PIDs |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | The array size (bytes) |
+| lpcbNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | The address where the number of bytes actually written is returned |
 
 ## Values
 

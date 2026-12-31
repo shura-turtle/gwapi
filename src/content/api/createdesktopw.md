@@ -40,14 +40,14 @@ HDESK CreateDesktopW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszDesktop | LPCWSTR | Desktop နာမည် (ဥပမာ `L"MyDesktop"`)။ Case မခွဲဘူး, backslash ပါလို့ မရဘူး |
-| lpszDevice | LPCWSTR | ပုံမှန် `NULL`။ Display device နာမည် သတ်မှတ်ချင်မှသာ ပေးတယ် |
-| pDevmode | DEVMODEW* | ပုံမှန် `NULL`။ Display mode (resolution စသည်) သတ်မှတ်ချင်မှသာ ပေးတယ် |
-| dwFlags | DWORD | `0` ဒါမှမဟုတ် `DF_ALLOWOTHERACCOUNTHOOK` |
-| dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
-| lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို handle ဆက်ပေးမလား။ ပုံမှန် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszDesktop | <span class="sal sal-in">[in]</span> | LPCWSTR | Desktop နာမည် (ဥပမာ `L"MyDesktop"`)။ Case မခွဲဘူး, backslash ပါလို့ မရဘူး |
+| lpszDevice | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL`။ Display device နာမည် သတ်မှတ်ချင်မှသာ ပေးတယ် |
+| pDevmode | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | DEVMODEW* | ပုံမှန် `NULL`။ Display mode (resolution စသည်) သတ်မှတ်ချင်မှသာ ပေးတယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` ဒါမှမဟုတ် `DF_ALLOWOTHERACCOUNTHOOK` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
+| lpsa | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို handle ဆက်ပေးမလား။ ပုံမှန် `NULL` |
 
 ## Values
 

@@ -28,10 +28,10 @@ int SetBkMode(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| mode | int | TRANSPARENT သို့ OPAQUE |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| mode | <span class="sal sal-in">[in]</span> | int | TRANSPARENT သို့ OPAQUE |
 
 ## Values
 

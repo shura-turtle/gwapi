@@ -35,12 +35,12 @@ NTSTATUS LdrGetProcedureAddress(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| BaseAddress | PVOID | Base address of the DLL. From `LdrLoadDll`, or an `HMODULE` cast to it |
-| Name | PANSI_STRING | Function name. Must be given in `ANSI_STRING` form. `NULL` if looking up by ordinal |
-| Ordinal | ULONG | Ordinal number. Only used when `Name` is `NULL` |
-| ProcedureAddress | PVOID* | Where the function address is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Base address of the DLL. From `LdrLoadDll`, or an `HMODULE` cast to it |
+| Name | <span class="sal sal-in">[in]</span> | PANSI_STRING | Function name. Must be given in `ANSI_STRING` form. `NULL` if looking up by ordinal |
+| Ordinal | <span class="sal sal-in">[in]</span> | ULONG | Ordinal number. Only used when `Name` is `NULL` |
+| ProcedureAddress | <span class="sal sal-out">[out]</span> | PVOID* | Where the function address is written |
 
 If the export is forwarded to another DLL, the loader follows it to the end and returns the real address — the same as `GetProcAddress`.
 

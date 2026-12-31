@@ -31,13 +31,13 @@ LPVOID VirtualAllocEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | Handle of the target process — from OpenProcess |
-| lpAddress | The address you want. Normally pass NULL — Windows picks |
-| dwSize | Size to request (bytes) |
-| flAllocationType | Normally `MEM_COMMIT \| MEM_RESERVE` |
-| flProtect | Page protection — `PAGE_READWRITE` for data, `PAGE_EXECUTE_READWRITE` if you will run code (most suspicious to antivirus) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | Handle of the target process — from OpenProcess |
+| lpAddress | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | The address you want. Normally pass NULL — Windows picks |
+| dwSize | <span class="sal sal-in">[in]</span> | Size to request (bytes) |
+| flAllocationType | <span class="sal sal-in">[in]</span> | Normally `MEM_COMMIT \| MEM_RESERVE` |
+| flProtect | <span class="sal sal-in">[in]</span> | Page protection — `PAGE_READWRITE` for data, `PAGE_EXECUTE_READWRITE` if you will run code (most suspicious to antivirus) |
 
 ## Values
 

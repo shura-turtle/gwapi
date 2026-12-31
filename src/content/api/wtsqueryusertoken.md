@@ -37,10 +37,10 @@ BOOL WTSQueryUserToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SessionId | ULONG | Token ယူချင်တဲ့ session ရဲ့ နံပါတ်။ ရှာတဲ့နည်း: `WTSGetActiveConsoleSessionId()` (လက်ရှိ console user) ဒါမှမဟုတ် `WTSEnumerateSessionsW` (session အကုန် စာရင်း) |
-| phToken | PHANDLE | Token handle ပြန်ရေးပေးမယ့် HANDLE variable ရဲ့ လိပ်စာ။ အောင်မြင်ရင် primary token ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SessionId | <span class="sal sal-in">[in]</span> | ULONG | Token ယူချင်တဲ့ session ရဲ့ နံပါတ်။ ရှာတဲ့နည်း: `WTSGetActiveConsoleSessionId()` (လက်ရှိ console user) ဒါမှမဟုတ် `WTSEnumerateSessionsW` (session အကုန် စာရင်း) |
+| phToken | <span class="sal sal-out">[out]</span> | PHANDLE | Token handle ပြန်ရေးပေးမယ့် HANDLE variable ရဲ့ လိပ်စာ။ အောင်မြင်ရင် primary token ရတယ် |
 
 ## Values
 

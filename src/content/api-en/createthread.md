@@ -36,14 +36,14 @@ HANDLE CreateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpThreadAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
-| dwStackSize | SIZE_T | Stack size. `0` means default (1 MB) |
-| lpStartAddress | LPTHREAD_START_ROUTINE | Function where the thread starts — in `DWORD WINAPI Func(LPVOID)` form |
-| lpParameter | LPVOID | One argument to give the function |
-| dwCreationFlags | DWORD | `0` = run immediately. `CREATE_SUSPENDED` = starts paused |
-| lpThreadId | LPDWORD | Receives the thread ID. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| dwStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Stack size. `0` means default (1 MB) |
+| lpStartAddress | <span class="sal sal-in">[in]</span> | LPTHREAD_START_ROUTINE | Function where the thread starts — in `DWORD WINAPI Func(LPVOID)` form |
+| lpParameter | <span class="sal sal-in">[in]</span> | LPVOID | One argument to give the function |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` = run immediately. `CREATE_SUSPENDED` = starts paused |
+| lpThreadId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Receives the thread ID. `NULL` if not needed |
 
 ## Values
 

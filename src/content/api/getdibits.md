@@ -34,15 +34,15 @@ int GetDIBits(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ကိုးကား DC |
-| hbm | HBITMAP | ဖတ်မယ့် bitmap |
-| start | UINT | စ scan line |
-| cLines | UINT | scan line အရေအတွက် |
-| lpvBits | LPVOID | pixel ထည့်မယ့် buffer — NULL ဆို အချက်အလက်ပဲ ဖြည့်ပေး |
-| lpbmi | LPBITMAPINFO | လိုချင်တဲ့ format (in) + ပြည့်စုံတဲ့ အချက် (out) |
-| usage | UINT | DIB_RGB_COLORS |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ကိုးကား DC |
+| hbm | <span class="sal sal-in">[in]</span> | HBITMAP | ဖတ်မယ့် bitmap |
+| start | <span class="sal sal-in">[in]</span> | UINT | စ scan line |
+| cLines | <span class="sal sal-in">[in]</span> | UINT | scan line အရေအတွက် |
+| lpvBits | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | pixel ထည့်မယ့် buffer — NULL ဆို အချက်အလက်ပဲ ဖြည့်ပေး |
+| lpbmi | <span class="sal sal-inout">[in, out]</span> | LPBITMAPINFO | လိုချင်တဲ့ format (in) + ပြည့်စုံတဲ့ အချက် (out) |
+| usage | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS |
 
 ## Values
 

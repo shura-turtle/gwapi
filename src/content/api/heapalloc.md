@@ -29,11 +29,11 @@ LPVOID HeapAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hHeap | heap ရဲ့ handle — ပုံမှန် `GetProcessHeap()` |
-| dwFlags | `HEAP_ZERO_MEMORY` = 0 တွေနဲ့ ဖြည့်ပေး။ 0 ဆိုရင် ဒီအတိုင်းပေး |
-| dwBytes | လိုချင်တဲ့ အရွယ်အစား (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hHeap | <span class="sal sal-in">[in]</span> | heap ရဲ့ handle — ပုံမှန် `GetProcessHeap()` |
+| dwFlags | <span class="sal sal-in">[in]</span> | `HEAP_ZERO_MEMORY` = 0 တွေနဲ့ ဖြည့်ပေး။ 0 ဆိုရင် ဒီအတိုင်းပေး |
+| dwBytes | <span class="sal sal-in">[in]</span> | လိုချင်တဲ့ အရွယ်အစား (bytes) |
 
 ## Values
 

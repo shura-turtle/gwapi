@@ -35,11 +35,11 @@ HANDLE CreateMutexW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMutexAttributes | LPSECURITY_ATTRIBUTES | Security နဲ့ handle ကို child process ဆက်ပေးတာ သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
-| bInitialOwner | BOOL | `TRUE` ဆိုရင် ဖန်တီးတဲ့ thread က mutex ကို တန်းပိုင်တယ်။ `FALSE` ဆိုရင် ဘယ်သူမှ မပိုင်သေးဘူး |
-| lpName | LPCWSTR | Mutex နာမည်။ Process အချင်းချင်း မျှသုံးချင်ရင် နာမည်ပေးရတယ်၊ ကိုယ့် process ထဲပဲဆိုရင် `NULL`။ `Global\` ရှေ့ဆက်ရင် session အားလုံးက မြင်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMutexAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security နဲ့ handle ကို child process ဆက်ပေးတာ သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
+| bInitialOwner | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် ဖန်တီးတဲ့ thread က mutex ကို တန်းပိုင်တယ်။ `FALSE` ဆိုရင် ဘယ်သူမှ မပိုင်သေးဘူး |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Mutex နာမည်။ Process အချင်းချင်း မျှသုံးချင်ရင် နာမည်ပေးရတယ်၊ ကိုယ့် process ထဲပဲဆိုရင် `NULL`။ `Global\` ရှေ့ဆက်ရင် session အားလုံးက မြင်ရတယ် |
 
 ## Values
 

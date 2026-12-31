@@ -34,9 +34,9 @@ void InitializeSRWLock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | Pointer to the `SRWLOCK` structure to prepare |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-out">[out]</span> | PSRWLOCK | Pointer to the `SRWLOCK` structure to prepare |
 
 
 

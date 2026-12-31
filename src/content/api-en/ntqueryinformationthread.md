@@ -31,13 +31,13 @@ NTSTATUS NtQueryInformationThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the thread to query |
-| ThreadInformationClass | THREADINFOCLASS | 0 = basic, 9 = start address (ThreadQuerySetWin32StartAddress) |
-| ThreadInformation | PVOID | Buffer where the answer is placed |
-| ThreadInformationLength | ULONG | Buffer size |
-| ReturnLength | PULONG | The size actually needed; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread to query |
+| ThreadInformationClass | <span class="sal sal-in">[in]</span> | THREADINFOCLASS | 0 = basic, 9 = start address (ThreadQuerySetWin32StartAddress) |
+| ThreadInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer where the answer is placed |
+| ThreadInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | The size actually needed; NULL if you do not need it |
 
 ## Values
 

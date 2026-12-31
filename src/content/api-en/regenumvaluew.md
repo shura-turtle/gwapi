@@ -33,14 +33,14 @@ LSTATUS RegEnumValueW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Open handle |
-| dwIndex | Starting from 0 |
-| lpValueName / lpcchValueName | Name buffer and its size |
-| lpReserved | NULL |
-| lpType | Returns the type |
-| lpData / lpcbData | Data buffer and its size. If NULL, only the name is taken |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Open handle |
+| dwIndex | <span class="sal sal-in">[in]</span> | Starting from 0 |
+| lpValueName / lpcchValueName | <span class="sal sal-inout">[in, out]</span> | Name buffer and its size |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | NULL |
+| lpType | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Returns the type |
+| lpData / lpcbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | Data buffer and its size. If NULL, only the name is taken |
 
 ## Values
 

@@ -27,9 +27,9 @@ ATOM RegisterClassExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpwcx | const WNDCLASSEXW * | ပုံစံအချက်အလက်တွေ ထည့်ထားတဲ့ struct။ အရေးကြီးဆုံးက `lpfnWndProc` (message ကိုင်မယ့် function) နဲ့ `lpszClassName` (နာမည်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpwcx | <span class="sal sal-in">[in]</span> | const WNDCLASSEXW * | ပုံစံအချက်အလက်တွေ ထည့်ထားတဲ့ struct။ အရေးကြီးဆုံးက `lpfnWndProc` (message ကိုင်မယ့် function) နဲ့ `lpszClassName` (နာမည်) |
 
 ## Values
 

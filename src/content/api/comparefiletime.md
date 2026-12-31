@@ -28,10 +28,10 @@ LONG CompareFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileTime1 | const FILETIME* | ပထမ အချိန် |
-| lpFileTime2 | const FILETIME* | ဒုတိယ အချိန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileTime1 | <span class="sal sal-in">[in]</span> | const FILETIME* | ပထမ အချိန် |
+| lpFileTime2 | <span class="sal sal-in">[in]</span> | const FILETIME* | ဒုတိယ အချိန် |
 
 ## Values
 

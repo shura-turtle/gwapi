@@ -31,13 +31,13 @@ int getsockopt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket to read from |
-| level | int | The layer, such as `SOL_SOCKET` or `IPPROTO_TCP` |
-| optname | int | The option to read. For example `SO_REUSEADDR`, `SO_ERROR` |
-| optval | char* | Address of the buffer that receives the value |
-| optlen | int* | On the way in, the buffer size; on the way out, the size of the value actually received |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket to read from |
+| level | <span class="sal sal-in">[in]</span> | int | The layer, such as `SOL_SOCKET` or `IPPROTO_TCP` |
+| optname | <span class="sal sal-in">[in]</span> | int | The option to read. For example `SO_REUSEADDR`, `SO_ERROR` |
+| optval | <span class="sal sal-out">[out]</span> | char* | Address of the buffer that receives the value |
+| optlen | <span class="sal sal-inout">[in, out]</span> | int* | On the way in, the buffer size; on the way out, the size of the value actually received |
 
 ## Values
 

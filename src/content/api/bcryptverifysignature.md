@@ -33,15 +33,15 @@ NTSTATUS BCryptVerifySignature(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Public key ပါတဲ့ key handle (private ပါလည်း ရတယ်) |
-| pPaddingInfo | VOID* | Sign တုန်းကအတိုင်း — PKCS1/PSS struct၊ ECDSA ဆို `NULL` |
-| pbHash | PUCHAR | ကိုယ်တိုင် ပြန်တွက်ထားတဲ့ hash |
-| cbHash | ULONG | Hash အရွယ် (SHA-256 ဆို 32) |
-| pbSignature | PUCHAR | စစ်မယ့် signature |
-| cbSignature | ULONG | Signature အရွယ် |
-| dwFlags | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / ECDSA ဆို `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Public key ပါတဲ့ key handle (private ပါလည်း ရတယ်) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | Sign တုန်းကအတိုင်း — PKCS1/PSS struct၊ ECDSA ဆို `NULL` |
+| pbHash | <span class="sal sal-in">[in]</span> | PUCHAR | ကိုယ်တိုင် ပြန်တွက်ထားတဲ့ hash |
+| cbHash | <span class="sal sal-in">[in]</span> | ULONG | Hash အရွယ် (SHA-256 ဆို 32) |
+| pbSignature | <span class="sal sal-in">[in]</span> | PUCHAR | စစ်မယ့် signature |
+| cbSignature | <span class="sal sal-in">[in]</span> | ULONG | Signature အရွယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / ECDSA ဆို `0` |
 
 ## Values
 

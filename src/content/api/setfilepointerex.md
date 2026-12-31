@@ -32,12 +32,12 @@ BOOL SetFilePointerEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
-| liDistanceToMove | LARGE_INTEGER | ဘယ်လောက် ရွှေ့မလဲ (bytes)။ အနှုတ်ဆို နောက်ပြန် |
-| lpNewFilePointer | PLARGE_INTEGER | ရွှေ့ပြီးတဲ့ နေရာအသစ် ပြန်ပြောတယ်။ မလိုရင် `NULL` |
-| dwMoveMethod | DWORD | ဘယ်ကစရေမလဲ — `FILE_BEGIN` အစက၊ `FILE_CURRENT` လက်ရှိနေရာက၊ `FILE_END` အဆုံးက |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
+| liDistanceToMove | <span class="sal sal-in">[in]</span> | LARGE_INTEGER | ဘယ်လောက် ရွှေ့မလဲ (bytes)။ အနှုတ်ဆို နောက်ပြန် |
+| lpNewFilePointer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | ရွှေ့ပြီးတဲ့ နေရာအသစ် ပြန်ပြောတယ်။ မလိုရင် `NULL` |
+| dwMoveMethod | <span class="sal sal-in">[in]</span> | DWORD | ဘယ်ကစရေမလဲ — `FILE_BEGIN` အစက၊ `FILE_CURRENT` လက်ရှိနေရာက၊ `FILE_END` အဆုံးက |
 
 ## Values
 

@@ -37,15 +37,15 @@ DWORD FormatMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | ဘယ်လိုရှာမလဲ။ ပုံမှန် `FORMAT_MESSAGE_FROM_SYSTEM \| FORMAT_MESSAGE_IGNORE_INSERTS`၊ buffer ကို Windows ခွဲပေးစေချင်ရင် `FORMAT_MESSAGE_ALLOCATE_BUFFER` ပါ ထည့် |
-| lpSource | LPCVOID | `FROM_SYSTEM` သုံးရင် `NULL` |
-| dwMessageId | DWORD | Error code နံပါတ်၊ ပုံမှန် `GetLastError()` ကရတာ |
-| dwLanguageId | DWORD | ဘာသာစကား။ `0` ဆိုရင် system ရဲ့ ပုံမှန်ဘာသာ |
-| lpBuffer | LPWSTR | စာသား လက်ခံမယ့် buffer။ `ALLOCATE_BUFFER` ဆိုရင် `(LPWSTR)&buf` လို့ လိပ်စာရဲ့ လိပ်စာ ပေးရတယ် |
-| nSize | DWORD | Buffer အရွယ်အစား (စာလုံး)။ `ALLOCATE_BUFFER` ဆိုရင် အနည်းဆုံး အရွယ်အစား၊ ပုံမှန် `0` |
-| Arguments | va_list* | စာသားထဲ ဖြည့်စရာ တန်ဖိုးတွေ။ `IGNORE_INSERTS` သုံးရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ဘယ်လိုရှာမလဲ။ ပုံမှန် `FORMAT_MESSAGE_FROM_SYSTEM \| FORMAT_MESSAGE_IGNORE_INSERTS`၊ buffer ကို Windows ခွဲပေးစေချင်ရင် `FORMAT_MESSAGE_ALLOCATE_BUFFER` ပါ ထည့် |
+| lpSource | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCVOID | `FROM_SYSTEM` သုံးရင် `NULL` |
+| dwMessageId | <span class="sal sal-in">[in]</span> | DWORD | Error code နံပါတ်၊ ပုံမှန် `GetLastError()` ကရတာ |
+| dwLanguageId | <span class="sal sal-in">[in]</span> | DWORD | ဘာသာစကား။ `0` ဆိုရင် system ရဲ့ ပုံမှန်ဘာသာ |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | စာသား လက်ခံမယ့် buffer။ `ALLOCATE_BUFFER` ဆိုရင် `(LPWSTR)&buf` လို့ လိပ်စာရဲ့ လိပ်စာ ပေးရတယ် |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (စာလုံး)။ `ALLOCATE_BUFFER` ဆိုရင် အနည်းဆုံး အရွယ်အစား၊ ပုံမှန် `0` |
+| Arguments | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | va_list* | စာသားထဲ ဖြည့်စရာ တန်ဖိုးတွေ။ `IGNORE_INSERTS` သုံးရင် `NULL` |
 
 ## Values
 

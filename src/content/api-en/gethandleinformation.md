@@ -28,10 +28,10 @@ BOOL GetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | Handle to check |
-| lpdwFlags | LPDWORD | Place where the resulting flags are written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | Handle to check |
+| lpdwFlags | <span class="sal sal-out">[out]</span> | LPDWORD | Place where the resulting flags are written |
 
 ## Values
 

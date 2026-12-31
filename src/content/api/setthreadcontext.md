@@ -30,10 +30,10 @@ BOOL SetThreadContext(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | thread ရဲ့ handle။ `THREAD_SET_CONTEXT` access လိုတယ် |
-| lpContext | const CONTEXT* | ပြင်မယ့် register တန်ဖိုးတွေ။ GetThreadContext နဲ့ အရင်ဖတ်၊ ပြင်ချင်တာပြင်၊ ပြန်ရေး ပုံစံသုံးကြ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | thread ရဲ့ handle။ `THREAD_SET_CONTEXT` access လိုတယ် |
+| lpContext | <span class="sal sal-in">[in]</span> | const CONTEXT* | ပြင်မယ့် register တန်ဖိုးတွေ။ GetThreadContext နဲ့ အရင်ဖတ်၊ ပြင်ချင်တာပြင်၊ ပြန်ရေး ပုံစံသုံးကြ |
 
 ## Values
 

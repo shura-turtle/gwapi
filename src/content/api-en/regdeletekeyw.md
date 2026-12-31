@@ -27,10 +27,10 @@ LSTATUS RegDeleteKeyW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle of the starting key |
-| lpSubKey | Path of the subkey to delete |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle of the starting key |
+| lpSubKey | <span class="sal sal-in">[in]</span> | Path of the subkey to delete |
 
 ## Values
 

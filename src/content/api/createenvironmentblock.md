@@ -35,11 +35,11 @@ BOOL CreateEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnvironment | LPVOID* | [out] ဆောက်ပြီးသား environment block ရဲ့ လိပ်စာ ပြန်ထည့်ပေးမယ့် variable။ `LPVOID env = NULL;` လို့ ကြေညာပြီး `&env` ပေးရတယ် |
-| hToken | HANDLE | ဘယ် user ရဲ့ environment ဆောက်မလဲ ဆိုတဲ့ token ရဲ့ handle။ `NULL` ဆိုရင် လက်ရှိ user |
-| bInherit | BOOL | `TRUE` ဆိုရင် လက်ရှိ process ရဲ့ environment ကိုပါ အခြေခံပြီး ပေါင်းထည့်တယ်။ ပုံမှန် `FALSE` (user ရဲ့ မူလ environment သီးသန့်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnvironment | <span class="sal sal-out">[out]</span> | LPVOID* | [out] ဆောက်ပြီးသား environment block ရဲ့ လိပ်စာ ပြန်ထည့်ပေးမယ့် variable။ `LPVOID env = NULL;` လို့ ကြေညာပြီး `&env` ပေးရတယ် |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | ဘယ် user ရဲ့ environment ဆောက်မလဲ ဆိုတဲ့ token ရဲ့ handle။ `NULL` ဆိုရင် လက်ရှိ user |
+| bInherit | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် လက်ရှိ process ရဲ့ environment ကိုပါ အခြေခံပြီး ပေါင်းထည့်တယ်။ ပုံမှန် `FALSE` (user ရဲ့ မူလ environment သီးသန့်) |
 
 ## Values
 

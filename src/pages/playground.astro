@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Playground from '../components/Playground.astro';
+import { url } from '../lib/url';
+---
+<Base title="Playground" current="playground"
+  description="WinAPI Playground — OpenProcess, CreateFileW, socket, MessageBoxW, registry တို့ကို browser ထဲမှာ ကိုယ်တိုင် run ကြည့်ပြီး သင်ယူပါ။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / playground</div>
+  <Playground lang="my" />
+</Base>

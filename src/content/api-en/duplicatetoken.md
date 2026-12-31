@@ -36,11 +36,11 @@ BOOL DuplicateToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExistingTokenHandle | HANDLE | The handle of the original token to duplicate. Needs `TOKEN_DUPLICATE` access |
-| ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | The trust level of the duplicated token — see the enum table below |
-| DuplicateTokenHandle | PHANDLE | [out] The address of the variable the new token's handle is put into (`&hNew`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExistingTokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | The handle of the original token to duplicate. Needs `TOKEN_DUPLICATE` access |
+| ImpersonationLevel | <span class="sal sal-in">[in]</span> | SECURITY_IMPERSONATION_LEVEL | The trust level of the duplicated token — see the enum table below |
+| DuplicateTokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | [out] The address of the variable the new token's handle is put into (`&hNew`) |
 
 ## Values
 

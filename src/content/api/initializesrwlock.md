@@ -34,9 +34,9 @@ void InitializeSRWLock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | ပြင်ဆင်မယ့် `SRWLOCK` structure ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-out">[out]</span> | PSRWLOCK | ပြင်ဆင်မယ့် `SRWLOCK` structure ရဲ့ pointer |
 
 
 

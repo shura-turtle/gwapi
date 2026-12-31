@@ -30,12 +30,12 @@ int getaddrinfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nodename | const char* | Hostname ဒါမှမဟုတ် IP စာသား။ Server အတွက်ဆို `NULL` + `AI_PASSIVE` |
-| servname | const char* | Port နံပါတ် စာသား (`"8080"`) ဒါမှမဟုတ် service နာမည် (`"http"`) |
-| hints | ADDRINFOA* | လိုချင်တဲ့ ပုံစံ — family, socktype စသည် |
-| res | PADDRINFOA* | ရလဒ် list ပြန်ပေးမယ့်နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nodename | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const char* | Hostname ဒါမှမဟုတ် IP စာသား။ Server အတွက်ဆို `NULL` + `AI_PASSIVE` |
+| servname | <span class="sal sal-in">[in]</span> | const char* | Port နံပါတ် စာသား (`"8080"`) ဒါမှမဟုတ် service နာမည် (`"http"`) |
+| hints | <span class="sal sal-in">[in]</span> | ADDRINFOA* | လိုချင်တဲ့ ပုံစံ — family, socktype စသည် |
+| res | <span class="sal sal-out">[out]</span> | PADDRINFOA* | ရလဒ် list ပြန်ပေးမယ့်နေရာ |
 
 ## Values
 

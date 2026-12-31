@@ -28,11 +28,11 @@ BOOL VirtualFree(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | The address to release |
-| dwSize | Size. With `MEM_RELEASE` you must pass only 0 |
-| dwFreeType | `MEM_RELEASE` = release everything, `MEM_DECOMMIT` = undo only the commit; the reserve stays |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | The address to release |
+| dwSize | <span class="sal sal-in">[in]</span> | Size. With `MEM_RELEASE` you must pass only 0 |
+| dwFreeType | <span class="sal sal-in">[in]</span> | `MEM_RELEASE` = release everything, `MEM_DECOMMIT` = undo only the commit; the reserve stays |
 
 ## Values
 

@@ -34,15 +34,15 @@ BOOL CryptStringToBinaryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pszString | LPCWSTR | Decode လုပ်မယ့် စာသား (wide) |
-| cchString | DWORD | စာသားအရှည် (စာလုံးရေ)။ `0` ဆို \0 အထိ |
-| dwFlags | DWORD | စာသားပုံစံ (အောက်ဇယား) |
-| pbBinary | BYTE* | Byte တွေ ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| pcbBinary | DWORD* | ဝင်မှာ buffer အရွယ်၊ ထွက်မှာ လိုတဲ့/ရတဲ့ အရွယ် (IN/OUT) |
-| pdwSkip | DWORD* | Header ကျော်ခဲ့တဲ့ စာလုံးရေ (မလိုရင် `NULL`) |
-| pdwFlags | DWORD* | တကယ်သုံးခဲ့တဲ့ ပုံစံ (မလိုရင် `NULL`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pszString | <span class="sal sal-in">[in]</span> | LPCWSTR | Decode လုပ်မယ့် စာသား (wide) |
+| cchString | <span class="sal sal-in">[in]</span> | DWORD | စာသားအရှည် (စာလုံးရေ)။ `0` ဆို \0 အထိ |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | စာသားပုံစံ (အောက်ဇယား) |
+| pbBinary | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | BYTE* | Byte တွေ ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| pcbBinary | <span class="sal sal-inout">[in, out]</span> | DWORD* | ဝင်မှာ buffer အရွယ်၊ ထွက်မှာ လိုတဲ့/ရတဲ့ အရွယ် (IN/OUT) |
+| pdwSkip | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | DWORD* | Header ကျော်ခဲ့တဲ့ စာလုံးရေ (မလိုရင် `NULL`) |
+| pdwFlags | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | DWORD* | တကယ်သုံးခဲ့တဲ့ ပုံစံ (မလိုရင် `NULL`) |
 
 ### dwFlags ပုံစံတွေ
 

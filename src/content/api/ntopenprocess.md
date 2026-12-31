@@ -31,12 +31,12 @@ NTSTATUS NtOpenProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | PHANDLE | ရလာမယ့် handle ကို ဒီနေရာမှာ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | တောင်းတဲ့ access rights — PROCESS_VM_READ စသဖြင့် |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ် |
-| ClientId | PCLIENT_ID | UniqueProcess = PID, UniqueThread = 0 ထားရင် process ပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ရလာမယ့် handle ကို ဒီနေရာမှာ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | တောင်းတဲ့ access rights — PROCESS_VM_READ စသဖြင့် |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ် |
+| ClientId | <span class="sal sal-in">[in]</span> | PCLIENT_ID | UniqueProcess = PID, UniqueThread = 0 ထားရင် process ပဲ |
 
 ## Values
 

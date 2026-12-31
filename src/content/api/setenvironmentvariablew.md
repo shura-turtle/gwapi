@@ -30,10 +30,10 @@ BOOL SetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Variable နာမည်။ `=` စာလုံး ပါလို့ မရဘူး |
-| lpValue | LPCWSTR | တန်ဖိုးအသစ်။ `NULL` ဆိုရင် variable ကို ဖျက်တယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Variable နာမည်။ `=` စာလုံး ပါလို့ မရဘူး |
+| lpValue | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | တန်ဖိုးအသစ်။ `NULL` ဆိုရင် variable ကို ဖျက်တယ် |
 
 
 

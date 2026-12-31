@@ -28,10 +28,10 @@ int WSAStartup(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| wVersionRequired | WORD | လိုချင်တဲ့ Winsock version။ ပုံမှန် `MAKEWORD(2,2)` |
-| lpWSAData | LPWSADATA | Version အချက်အလက် ပြန်ထည့်ပေးမယ့် struct။ ပုံမှန် ကြည့်စရာ မလိုဘူး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| wVersionRequired | <span class="sal sal-in">[in]</span> | WORD | လိုချင်တဲ့ Winsock version။ ပုံမှန် `MAKEWORD(2,2)` |
+| lpWSAData | <span class="sal sal-out">[out]</span> | LPWSADATA | Version အချက်အလက် ပြန်ထည့်ပေးမယ့် struct။ ပုံမှန် ကြည့်စရာ မလိုဘူး |
 
 ## Values
 

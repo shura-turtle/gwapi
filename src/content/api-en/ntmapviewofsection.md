@@ -36,18 +36,18 @@ NTSTATUS NtMapViewOfSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SectionHandle | HANDLE | Section to map |
-| ProcessHandle | HANDLE | Which process to map into — that process's handle (GetCurrentProcess() for yourself) |
-| BaseAddress | PVOID* | IN: desired address (normally NULL), OUT: the address obtained |
-| ZeroBits | ULONG_PTR | Normally 0 |
-| CommitSize | SIZE_T | Normally 0 |
-| SectionOffset | PLARGE_INTEGER | Starting position within the section; normally NULL |
-| ViewSize | PSIZE_T | IN: 0 = everything, OUT: actual mapped size |
-| InheritDisposition | SECTION_INHERIT | ViewShare (1) / ViewUnmap (2) |
-| AllocationType | ULONG | Normally 0 |
-| Win32Protect | ULONG | PAGE_READWRITE, etc. |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SectionHandle | <span class="sal sal-in">[in]</span> | HANDLE | Section to map |
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Which process to map into — that process's handle (GetCurrentProcess() for yourself) |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | PVOID* | IN: desired address (normally NULL), OUT: the address obtained |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG_PTR | Normally 0 |
+| CommitSize | <span class="sal sal-in">[in]</span> | SIZE_T | Normally 0 |
+| SectionOffset | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Starting position within the section; normally NULL |
+| ViewSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | IN: 0 = everything, OUT: actual mapped size |
+| InheritDisposition | <span class="sal sal-in">[in]</span> | SECTION_INHERIT | ViewShare (1) / ViewUnmap (2) |
+| AllocationType | <span class="sal sal-in">[in]</span> | ULONG | Normally 0 |
+| Win32Protect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE, etc. |
 
 ## Values
 

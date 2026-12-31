@@ -31,10 +31,10 @@ BOOL SetFileAttributesW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | ဖိုင်/folder လမ်းကြောင်း |
-| dwFileAttributes | DWORD | ထားချင်တဲ့ attribute flag တွေ။ ဥပမာ `FILE_ATTRIBUTE_READONLY` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖိုင်/folder လမ်းကြောင်း |
+| dwFileAttributes | <span class="sal sal-in">[in]</span> | DWORD | ထားချင်တဲ့ attribute flag တွေ။ ဥပမာ `FILE_ATTRIBUTE_READONLY` |
 
 ## Values
 

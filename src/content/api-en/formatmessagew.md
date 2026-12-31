@@ -37,15 +37,15 @@ DWORD FormatMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | How to look it up. Normally `FORMAT_MESSAGE_FROM_SYSTEM \| FORMAT_MESSAGE_IGNORE_INSERTS`; add `FORMAT_MESSAGE_ALLOCATE_BUFFER` if you want Windows to allocate the buffer |
-| lpSource | LPCVOID | `NULL` when using `FROM_SYSTEM` |
-| dwMessageId | DWORD | The error code number, normally from `GetLastError()` |
-| dwLanguageId | DWORD | Language. `0` means the system's default language |
-| lpBuffer | LPWSTR | Buffer that receives the text. With `ALLOCATE_BUFFER`, pass the address of the address, like `(LPWSTR)&buf` |
-| nSize | DWORD | Buffer size (in characters). With `ALLOCATE_BUFFER`, the minimum size, normally `0` |
-| Arguments | va_list* | Values to fill into the text. `NULL` when using `IGNORE_INSERTS` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | How to look it up. Normally `FORMAT_MESSAGE_FROM_SYSTEM \| FORMAT_MESSAGE_IGNORE_INSERTS`; add `FORMAT_MESSAGE_ALLOCATE_BUFFER` if you want Windows to allocate the buffer |
+| lpSource | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCVOID | `NULL` when using `FROM_SYSTEM` |
+| dwMessageId | <span class="sal sal-in">[in]</span> | DWORD | The error code number, normally from `GetLastError()` |
+| dwLanguageId | <span class="sal sal-in">[in]</span> | DWORD | Language. `0` means the system's default language |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the text. With `ALLOCATE_BUFFER`, pass the address of the address, like `(LPWSTR)&buf` |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (in characters). With `ALLOCATE_BUFFER`, the minimum size, normally `0` |
+| Arguments | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | va_list* | Values to fill into the text. `NULL` when using `IGNORE_INSERTS` |
 
 ## Values
 

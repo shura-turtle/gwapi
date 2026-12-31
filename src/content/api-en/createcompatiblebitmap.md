@@ -33,11 +33,11 @@ HBITMAP CreateCompatibleBitmap(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to take the color format from — pass a screen/window DC |
-| cx | int | Width in pixels |
-| cy | int | Height in pixels |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to take the color format from — pass a screen/window DC |
+| cx | <span class="sal sal-in">[in]</span> | int | Width in pixels |
+| cy | <span class="sal sal-in">[in]</span> | int | Height in pixels |
 
 ## Terms
 

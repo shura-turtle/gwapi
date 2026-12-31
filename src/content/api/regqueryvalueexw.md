@@ -32,14 +32,14 @@ LSTATUS RegQueryValueExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | ဖွင့်ထားတဲ့ key ရဲ့ handle |
-| lpValueName | Value နာမည်။ NULL/"" ဆိုရင် default value |
-| lpReserved | NULL ပဲပေး |
-| lpType | အမျိုးအစား ပြန်ပြောတယ် — `REG_SZ`, `REG_DWORD`, `REG_BINARY` |
-| lpData | Data ထည့်မယ့် buffer။ NULL ဆိုရင် size ပဲ မေးတာ |
-| lpcbData | Buffer အရွယ်အစား ဝင်၊ တကယ်လိုတဲ့/ရေးတဲ့ အရွယ်အစား ထွက် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | ဖွင့်ထားတဲ့ key ရဲ့ handle |
+| lpValueName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | Value နာမည်။ NULL/"" ဆိုရင် default value |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | NULL ပဲပေး |
+| lpType | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | အမျိုးအစား ပြန်ပြောတယ် — `REG_SZ`, `REG_DWORD`, `REG_BINARY` |
+| lpData | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Data ထည့်မယ့် buffer။ NULL ဆိုရင် size ပဲ မေးတာ |
+| lpcbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | Buffer အရွယ်အစား ဝင်၊ တကယ်လိုတဲ့/ရေးတဲ့ အရွယ်အစား ထွက် |
 
 ## Values
 

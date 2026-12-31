@@ -33,13 +33,13 @@ BOOL GetProcessTimes(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | The process handle. Needs `PROCESS_QUERY_INFORMATION` (or LIMITED) |
-| lpCreationTime | LPFILETIME | The time the process started |
-| lpExitTime | LPFILETIME | The time it closed (no meaning if it hasn't died yet) |
-| lpKernelTime | LPFILETIME | CPU time used in kernel mode |
-| lpUserTime | LPFILETIME | CPU time used in user mode |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | The process handle. Needs `PROCESS_QUERY_INFORMATION` (or LIMITED) |
+| lpCreationTime | <span class="sal sal-out">[out]</span> | LPFILETIME | The time the process started |
+| lpExitTime | <span class="sal sal-out">[out]</span> | LPFILETIME | The time it closed (no meaning if it hasn't died yet) |
+| lpKernelTime | <span class="sal sal-out">[out]</span> | LPFILETIME | CPU time used in kernel mode |
+| lpUserTime | <span class="sal sal-out">[out]</span> | LPFILETIME | CPU time used in user mode |
 
 ## Terms
 

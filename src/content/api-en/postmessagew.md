@@ -30,11 +30,11 @@ BOOL PostMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The receiving window. `HWND_BROADCAST` sends to all of them |
-| Msg | UINT | Message type. For your own, start from `WM_APP` |
-| wParam / lParam | WPARAM / LPARAM | Two pieces of data to send along with it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The receiving window. `HWND_BROADCAST` sends to all of them |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | Message type. For your own, start from `WM_APP` |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | Two pieces of data to send along with it |
 
 ## Values
 

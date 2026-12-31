@@ -28,10 +28,10 @@ BOOL GetWindowRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | window |
-| lpRect | LPRECT | Where the screen-coordinate RECT is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | window |
+| lpRect | <span class="sal sal-out">[out]</span> | LPRECT | Where the screen-coordinate RECT is written |
 
 ## Terms
 

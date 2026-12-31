@@ -26,9 +26,9 @@ BOOL SetForegroundWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | အရှေ့တင်မယ့် window |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | အရှေ့တင်မယ့် window |
 
 
 

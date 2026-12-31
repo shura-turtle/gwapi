@@ -27,9 +27,9 @@ HDC GetDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | ဆွဲမယ့် window။ `NULL` ဆို screen တစ်ခုလုံး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | ဆွဲမယ့် window။ `NULL` ဆို screen တစ်ခုလုံး |
 
 
 

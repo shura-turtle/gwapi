@@ -31,10 +31,10 @@ BOOL WaitNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpNamedPipeName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
-| nTimeOut | DWORD | အများဆုံး စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` = server ပုံမှန်အချိန်၊ `NMPWAIT_WAIT_FOREVER` = အကန့်အသတ်မရှိ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpNamedPipeName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
+| nTimeOut | <span class="sal sal-in">[in]</span> | DWORD | အများဆုံး စောင့်မယ့် အချိန် (millisecond)။ `NMPWAIT_USE_DEFAULT_WAIT` = server ပုံမှန်အချိန်၊ `NMPWAIT_WAIT_FOREVER` = အကန့်အသတ်မရှိ |
 
 ## Values
 

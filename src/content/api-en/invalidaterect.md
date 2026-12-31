@@ -30,11 +30,11 @@ BOOL InvalidateRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | window |
-| lpRect | const RECT* | The region to repaint (client coordinates) — NULL means the whole thing |
-| bErase | BOOL | Whether to clear the background |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | window |
+| lpRect | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const RECT* | The region to repaint (client coordinates) — NULL means the whole thing |
+| bErase | <span class="sal sal-in">[in]</span> | BOOL | Whether to clear the background |
 
 ## Terms
 

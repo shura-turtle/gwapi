@@ -32,13 +32,13 @@ BOOL WriteProcessMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | Handle of the target process — from OpenProcess |
-| lpBaseAddress | The address inside the target where you want to write. Often a place taken with VirtualAllocEx |
-| lpBuffer | The data to write (on your side) |
-| nSize | Number of bytes |
-| lpNumberOfBytesWritten | How many were actually written. NULL if you do not need it |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | Handle of the target process — from OpenProcess |
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | The address inside the target where you want to write. Often a place taken with VirtualAllocEx |
+| lpBuffer | <span class="sal sal-in">[in]</span> | The data to write (on your side) |
+| nSize | <span class="sal sal-in">[in]</span> | Number of bytes |
+| lpNumberOfBytesWritten | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | How many were actually written. NULL if you do not need it |
 
 ## Values
 

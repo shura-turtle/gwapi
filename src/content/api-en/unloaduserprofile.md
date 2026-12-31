@@ -32,10 +32,10 @@ BOOL UnloadUserProfile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | The user token handle used when the profile was loaded. Must include `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access |
-| hProfile | HANDLE | The registry hive handle LoadUserProfileW returned in `PROFILEINFO.hProfile`. This API closes it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | The user token handle used when the profile was loaded. Must include `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access |
+| hProfile | <span class="sal sal-in">[in]</span> | HANDLE | The registry hive handle LoadUserProfileW returned in `PROFILEINFO.hProfile`. This API closes it |
 
 ## Values
 

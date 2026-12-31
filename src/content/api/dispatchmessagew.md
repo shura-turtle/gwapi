@@ -26,9 +26,9 @@ LRESULT DispatchMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | const MSG * | ပို့ရမယ့် message (GetMessageW က ရလာတာ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-in">[in]</span> | const MSG * | ပို့ရမယ့် message (GetMessageW က ရလာတာ) |
 
 
 

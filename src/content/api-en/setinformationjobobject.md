@@ -34,12 +34,12 @@ BOOL SetInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Handle of the job. Must include `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access |
-| JobObjectInformationClass | JOBOBJECTINFOCLASS | Chooses which kind to set. See the enum table below |
-| lpJobObjectInformation | LPVOID | Address of the struct filled with the settings. The struct type differs per class |
-| cbJobObjectInformationLength | DWORD | Size of the struct — just pass `sizeof(...)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the job. Must include `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access |
+| JobObjectInformationClass | <span class="sal sal-in">[in]</span> | JOBOBJECTINFOCLASS | Chooses which kind to set. See the enum table below |
+| lpJobObjectInformation | <span class="sal sal-in">[in]</span> | LPVOID | Address of the struct filled with the settings. The struct type differs per class |
+| cbJobObjectInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Size of the struct — just pass `sizeof(...)` |
 
 ## Values
 

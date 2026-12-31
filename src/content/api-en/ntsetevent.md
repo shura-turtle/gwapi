@@ -28,10 +28,10 @@ NTSTATUS NtSetEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| EventHandle | HANDLE | Handle of the event |
-| PreviousState | PLONG | Writes back whether it was already signaled (1/0); NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| EventHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the event |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | Writes back whether it was already signaled (1/0); NULL if you do not need it |
 
 ## Values
 

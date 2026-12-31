@@ -34,16 +34,16 @@ SECURITY_STATUS NCryptSignHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | NCRYPT_KEY_HANDLE | NCrypt key handle containing the private key |
-| pPaddingInfo | VOID* | PKCS1/PSS struct for RSA, `NULL` for ECDSA |
-| pbHashValue | PBYTE | Hash to sign |
-| cbHashValue | DWORD | Hash size |
-| pbSignature | PBYTE | Signature buffer. `NULL` to ask for the size |
-| cbSignature | DWORD | Buffer size |
-| pcbResult | DWORD* | Required / actual size (OUT) |
-| dwFlags | DWORD | `NCRYPT_PAD_PSS_FLAG` (0x8) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `0` for ECDSA; `NCRYPT_SILENT_FLAG` (0x40) can be combined |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | NCRYPT_KEY_HANDLE | NCrypt key handle containing the private key |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | PKCS1/PSS struct for RSA, `NULL` for ECDSA |
+| pbHashValue | <span class="sal sal-in">[in]</span> | PBYTE | Hash to sign |
+| cbHashValue | <span class="sal sal-in">[in]</span> | DWORD | Hash size |
+| pbSignature | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PBYTE | Signature buffer. `NULL` to ask for the size |
+| cbSignature | <span class="sal sal-in">[in]</span> | DWORD | Buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | DWORD* | Required / actual size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_PAD_PSS_FLAG` (0x8) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `0` for ECDSA; `NCRYPT_SILENT_FLAG` (0x40) can be combined |
 
 ## Values
 

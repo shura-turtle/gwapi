@@ -28,10 +28,10 @@ BOOL EnumWindows(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnumFunc | WNDENUMPROC | Window တစ်ခုချင်းစီအတွက် ခေါ်ပေးမယ့် callback function |
-| lParam | LPARAM | Callback ဆီ ဆက်ပို့ပေးမယ့် ကိုယ့် data |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnumFunc | <span class="sal sal-in">[in]</span> | WNDENUMPROC | Window တစ်ခုချင်းစီအတွက် ခေါ်ပေးမယ့် callback function |
+| lParam | <span class="sal sal-in">[in]</span> | LPARAM | Callback ဆီ ဆက်ပို့ပေးမယ့် ကိုယ့် data |
 
 
 

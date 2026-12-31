@@ -38,18 +38,18 @@ BOOL EnumServicesStatusExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | The handle obtained from OpenSCManagerW (must include SC_MANAGER_ENUMERATE_SERVICE) |
-| InfoLevel | SC_ENUM_TYPE | Normally `SC_ENUM_PROCESS_INFO` — information including the PID |
-| dwServiceType | DWORD | `SERVICE_WIN32` = normal services, `SERVICE_DRIVER` = drivers |
-| dwServiceState | DWORD | `SERVICE_STATE_ALL` = all, `SERVICE_ACTIVE` = only running, `SERVICE_INACTIVE` = only stopped |
-| lpServices | LPBYTE | The buffer to put the result in — read as an `ENUM_SERVICE_STATUS_PROCESSW` array |
-| cbBufSize | DWORD | The buffer size (bytes) |
-| pcbBytesNeeded | LPDWORD | If the buffer is insufficient, the needed size is put in here |
-| lpServicesReturned | LPDWORD | The number of services returned |
-| lpResumeHandle | LPDWORD | The marker for continuing the calls — set to 0 on the first call |
-| pszGroupName | LPCWSTR | Normally `NULL` (do not split by group) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | The handle obtained from OpenSCManagerW (must include SC_MANAGER_ENUMERATE_SERVICE) |
+| InfoLevel | <span class="sal sal-in">[in]</span> | SC_ENUM_TYPE | Normally `SC_ENUM_PROCESS_INFO` — information including the PID |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_WIN32` = normal services, `SERVICE_DRIVER` = drivers |
+| dwServiceState | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_STATE_ALL` = all, `SERVICE_ACTIVE` = only running, `SERVICE_INACTIVE` = only stopped |
+| lpServices | <span class="sal sal-out">[out]</span> | LPBYTE | The buffer to put the result in — read as an `ENUM_SERVICE_STATUS_PROCESSW` array |
+| cbBufSize | <span class="sal sal-in">[in]</span> | DWORD | The buffer size (bytes) |
+| pcbBytesNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | If the buffer is insufficient, the needed size is put in here |
+| lpServicesReturned | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | The number of services returned |
+| lpResumeHandle | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | The marker for continuing the calls — set to 0 on the first call |
+| pszGroupName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` (do not split by group) |
 
 ## Values
 

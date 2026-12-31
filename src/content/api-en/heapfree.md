@@ -28,11 +28,11 @@ BOOL HeapFree(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hHeap | Handle to the heap the block was allocated from |
-| dwFlags | Normally 0 |
-| lpMem | Address of the block to free |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hHeap | <span class="sal sal-in">[in]</span> | Handle to the heap the block was allocated from |
+| dwFlags | <span class="sal sal-in">[in]</span> | Normally 0 |
+| lpMem | <span class="sal sal-in">[in]</span> | Address of the block to free |
 
 ## Values
 

@@ -27,9 +27,9 @@ SHORT GetAsyncKeyState(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| vKey | int | Virtual-key code. For example `VK_SPACE`, `VK_SHIFT`, `'A'` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| vKey | <span class="sal sal-in">[in]</span> | int | Virtual-key code. For example `VK_SPACE`, `VK_SHIFT`, `'A'` |
 
 ## Values
 

@@ -41,18 +41,18 @@ NTSTATUS BCryptEncrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | BCryptGenerateSymmetricKey က ရတဲ့ key ရဲ့ handle |
-| pbInput | PUCHAR | Encrypt လုပ်မယ့် plaintext |
-| cbInput | ULONG | Plaintext အရွယ် (bytes) |
-| pPaddingInfo | VOID* | CBC/ECB ဆို `NULL`။ GCM/CCM ဆို BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO struct |
-| pbIV | PUCHAR | IV (CBC ဆို 16 bytes)။ **API က ဒီ buffer ကို ပြင်ပစ်တယ်** — copy ပေးပါ |
-| cbIV | ULONG | IV အရွယ် |
-| pbOutput | PUCHAR | Ciphertext ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbOutput | ULONG | Output buffer အရွယ် |
-| pcbResult | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ output အရွယ် (OUT) |
-| dwFlags | ULONG | `BCRYPT_BLOCK_PADDING` ထည့်ရင် padding ထည့်ပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | BCryptGenerateSymmetricKey က ရတဲ့ key ရဲ့ handle |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Encrypt လုပ်မယ့် plaintext |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Plaintext အရွယ် (bytes) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | CBC/ECB ဆို `NULL`။ GCM/CCM ဆို BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO struct |
+| pbIV | <span class="sal sal-inout">[in, out]</span> | PUCHAR | IV (CBC ဆို 16 bytes)။ **API က ဒီ buffer ကို ပြင်ပစ်တယ်** — copy ပေးပါ |
+| cbIV | <span class="sal sal-in">[in]</span> | ULONG | IV အရွယ် |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Ciphertext ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ output အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_BLOCK_PADDING` ထည့်ရင် padding ထည့်ပေးတယ် |
 
 ## Values
 

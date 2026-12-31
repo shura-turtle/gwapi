@@ -32,10 +32,10 @@ BOOL Process32NextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | The handle obtained from `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` |
-| lppe | LPPROCESSENTRY32W | Struct that receives the next process's information (`dwSize` must already be set) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | The handle obtained from `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` |
+| lppe | <span class="sal sal-inout">[in, out]</span> | LPPROCESSENTRY32W | Struct that receives the next process's information (`dwSize` must already be set) |
 
 The fields are the same as `Process32FirstW` — `th32ProcessID`, `th32ParentProcessID`, `cntThreads`, `szExeFile`.
 

@@ -36,13 +36,13 @@ HRESULT SHGetFolderPathW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hwnd | HWND | ပိုင်ရှင် window။ ပုံမှန် `NULL` |
-| csidl | int | ဘယ် folder လဲ ဆိုတဲ့ နံပါတ် — `CSIDL_APPDATA` (0x001A)၊ `CSIDL_DESKTOP` (0x0000)၊ `CSIDL_PERSONAL` (Documents, 0x0005)၊ `CSIDL_PROGRAM_FILES` (0x0026) စသဖြင့် |
-| hToken | HANDLE | တခြား user အတွက် ယူချင်မှ token handle ပေး။ ပုံမှန် `NULL` (ကိုယ့် user) |
-| dwFlags | DWORD | `SHGFP_TYPE_CURRENT` (0) = လက်ရှိ လမ်းကြောင်း၊ `SHGFP_TYPE_DEFAULT` (1) = ပုံမှန် လမ်းကြောင်း |
-| pszPath | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer။ `MAX_PATH` အရွယ် ပေးထား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hwnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | ပိုင်ရှင် window။ ပုံမှန် `NULL` |
+| csidl | <span class="sal sal-in">[in]</span> | int | ဘယ် folder လဲ ဆိုတဲ့ နံပါတ် — `CSIDL_APPDATA` (0x001A)၊ `CSIDL_DESKTOP` (0x0000)၊ `CSIDL_PERSONAL` (Documents, 0x0005)၊ `CSIDL_PROGRAM_FILES` (0x0026) စသဖြင့် |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | တခြား user အတွက် ယူချင်မှ token handle ပေး။ ပုံမှန် `NULL` (ကိုယ့် user) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `SHGFP_TYPE_CURRENT` (0) = လက်ရှိ လမ်းကြောင်း၊ `SHGFP_TYPE_DEFAULT` (1) = ပုံမှန် လမ်းကြောင်း |
+| pszPath | <span class="sal sal-out">[out]</span> | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer။ `MAX_PATH` အရွယ် ပေးထား |
 
 ## Values
 

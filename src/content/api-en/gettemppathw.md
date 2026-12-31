@@ -30,10 +30,10 @@ DWORD GetTempPathW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nBufferLength | DWORD | Buffer size (number of WCHARs) |
-| lpBuffer | LPWSTR | Buffer the path is put back into |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nBufferLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (number of WCHARs) |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer the path is put back into |
 
 ## Values
 

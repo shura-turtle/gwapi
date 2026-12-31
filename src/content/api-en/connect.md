@@ -31,11 +31,11 @@ int connect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket from socket() |
-| name | sockaddr* | The server's IP + port |
-| namelen | int | Size of the address struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket from socket() |
+| name | <span class="sal sal-in">[in]</span> | sockaddr* | The server's IP + port |
+| namelen | <span class="sal sal-in">[in]</span> | int | Size of the address struct |
 
 ## Values
 

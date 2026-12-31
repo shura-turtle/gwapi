@@ -33,12 +33,12 @@ BOOL QueryFullProcessImageNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
-| dwFlags | DWORD | လမ်းကြောင်း ပုံစံ ရွေးတာ။ အောက်က တန်ဖိုးများ table ကြည့် |
-| lpExeName | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
-| lpdwSize | PDWORD | ဝင်တုန်း — buffer အရွယ်အစား (စာလုံးအရေအတွက်)။ ထွက်လာတော့ — ရေးထည့်လိုက်တဲ့ စာလုံးအရေအတွက် (နောက်ဆုံး null စာလုံး မပါ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | လမ်းကြောင်း ပုံစံ ရွေးတာ။ အောက်က တန်ဖိုးများ table ကြည့် |
+| lpExeName | <span class="sal sal-out">[out]</span> | LPWSTR | အဖြေ လမ်းကြောင်း ရေးထည့်ပေးမယ့် Unicode စာသား buffer |
+| lpdwSize | <span class="sal sal-inout">[in, out]</span> | PDWORD | ဝင်တုန်း — buffer အရွယ်အစား (စာလုံးအရေအတွက်)။ ထွက်လာတော့ — ရေးထည့်လိုက်တဲ့ စာလုံးအရေအတွက် (နောက်ဆုံး null စာလုံး မပါ) |
 
 ## Values
 

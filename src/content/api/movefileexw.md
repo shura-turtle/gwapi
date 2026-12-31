@@ -31,11 +31,11 @@ BOOL MoveFileExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpExistingFileName | LPCWSTR | လက်ရှိ ဖိုင်/folder လမ်းကြောင်း |
-| lpNewFileName | LPCWSTR | အသစ်သွားမယ့် လမ်းကြောင်း/နာမည် |
-| dwFlags | DWORD | `MOVEFILE_REPLACE_EXISTING` ရှိပြီးသားကို အစားထိုး၊ `MOVEFILE_COPY_ALLOWED` drive မတူလည်း ရွှေ့၊ `MOVEFILE_WRITE_THROUGH` disk ပေါ် သေချာရောက်မှ ပြန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpExistingFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | လက်ရှိ ဖိုင်/folder လမ်းကြောင်း |
+| lpNewFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | အသစ်သွားမယ့် လမ်းကြောင်း/နာမည် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `MOVEFILE_REPLACE_EXISTING` ရှိပြီးသားကို အစားထိုး၊ `MOVEFILE_COPY_ALLOWED` drive မတူလည်း ရွှေ့၊ `MOVEFILE_WRITE_THROUGH` disk ပေါ် သေချာရောက်မှ ပြန် |
 
 ## Values
 

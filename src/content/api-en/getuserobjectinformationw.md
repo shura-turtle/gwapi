@@ -42,13 +42,13 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObj | HANDLE | A desktop (`HDESK`) or window station (`HWINSTA`) handle |
-| nIndex | int | What you're asking — a `UOI_*` value (table below) |
-| pvInfo | PVOID | Buffer the answer is written into. The type depends on nIndex |
-| nLength | DWORD | Buffer size (bytes) |
-| lpnLengthNeeded | LPDWORD | Where the size needed/written (bytes) is written back. Can be `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObj | <span class="sal sal-in">[in]</span> | HANDLE | A desktop (`HDESK`) or window station (`HWINSTA`) handle |
+| nIndex | <span class="sal sal-in">[in]</span> | int | What you're asking — a `UOI_*` value (table below) |
+| pvInfo | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PVOID | Buffer the answer is written into. The type depends on nIndex |
+| nLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (bytes) |
+| lpnLengthNeeded | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Where the size needed/written (bytes) is written back. Can be `NULL` if not needed |
 
 ## Values
 

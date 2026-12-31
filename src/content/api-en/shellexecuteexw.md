@@ -32,9 +32,9 @@ BOOL ShellExecuteExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pExecInfo | SHELLEXECUTEINFOW* | Address of the struct to fill with information. The result is also returned in it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pExecInfo | <span class="sal sal-inout">[in, out]</span> | SHELLEXECUTEINFOW* | Address of the struct to fill with information. The result is also returned in it |
 
 ## Important fields of SHELLEXECUTEINFOW
 

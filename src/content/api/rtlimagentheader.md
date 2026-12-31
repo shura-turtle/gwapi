@@ -27,9 +27,9 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Base | PVOID | PE image ရဲ့ base လိပ်စာ (ဥပမာ HMODULE) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Base | <span class="sal sal-in">[in]</span> | PVOID | PE image ရဲ့ base လိပ်စာ (ဥပမာ HMODULE) |
 
 ## Values
 

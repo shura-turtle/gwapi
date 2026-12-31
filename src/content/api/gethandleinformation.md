@@ -28,10 +28,10 @@ BOOL GetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | စစ်မယ့် handle |
-| lpdwFlags | LPDWORD | အဖြေ flag တွေ ရေးပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် handle |
+| lpdwFlags | <span class="sal sal-out">[out]</span> | LPDWORD | အဖြေ flag တွေ ရေးပေးမယ့် နေရာ |
 
 ## Values
 

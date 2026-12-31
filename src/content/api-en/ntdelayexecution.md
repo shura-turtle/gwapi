@@ -30,10 +30,10 @@ NTSTATUS NtDelayExecution(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Alertable | BOOLEAN | If TRUE, an arriving APC/alert wakes it interruptingly; if FALSE, it wakes only when the time is up |
-| DelayInterval | PLARGE_INTEGER | Sleep duration (100-ns units) — negative = relative, positive = absolute |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Alertable | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, an arriving APC/alert wakes it interruptingly; if FALSE, it wakes only when the time is up |
+| DelayInterval | <span class="sal sal-in">[in]</span> | PLARGE_INTEGER | Sleep duration (100-ns units) — negative = relative, positive = absolute |
 
 ## Values
 

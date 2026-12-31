@@ -36,18 +36,18 @@ NTSTATUS NtMapViewOfSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SectionHandle | HANDLE | Map လုပ်မယ့် section |
-| ProcessHandle | HANDLE | ဘယ် process ထဲ map မလဲ — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) |
-| BaseAddress | PVOID* | IN: လိုချင်တဲ့ address (ပုံမှန် NULL), OUT: ရတဲ့ address |
-| ZeroBits | ULONG_PTR | ပုံမှန် 0 |
-| CommitSize | SIZE_T | ပုံမှန် 0 |
-| SectionOffset | PLARGE_INTEGER | Section ထဲက စမယ့်နေရာ၊ ပုံမှန် NULL |
-| ViewSize | PSIZE_T | IN: 0 = အကုန်, OUT: တကယ် map ရတဲ့ အရွယ်အစား |
-| InheritDisposition | SECTION_INHERIT | ViewShare (1) / ViewUnmap (2) |
-| AllocationType | ULONG | ပုံမှန် 0 |
-| Win32Protect | ULONG | PAGE_READWRITE စသဖြင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SectionHandle | <span class="sal sal-in">[in]</span> | HANDLE | Map လုပ်မယ့် section |
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ဘယ် process ထဲ map မလဲ — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) — အဲဒီ process ရဲ့ handle (ကိုယ့်ကိုယ်ဆို GetCurrentProcess()) |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | PVOID* | IN: လိုချင်တဲ့ address (ပုံမှန် NULL), OUT: ရတဲ့ address |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG_PTR | ပုံမှန် 0 |
+| CommitSize | <span class="sal sal-in">[in]</span> | SIZE_T | ပုံမှန် 0 |
+| SectionOffset | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Section ထဲက စမယ့်နေရာ၊ ပုံမှန် NULL |
+| ViewSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | IN: 0 = အကုန်, OUT: တကယ် map ရတဲ့ အရွယ်အစား |
+| InheritDisposition | <span class="sal sal-in">[in]</span> | SECTION_INHERIT | ViewShare (1) / ViewUnmap (2) |
+| AllocationType | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် 0 |
+| Win32Protect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE စသဖြင့် |
 
 ## Values
 

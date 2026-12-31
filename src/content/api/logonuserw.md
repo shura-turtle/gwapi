@@ -36,14 +36,14 @@ BOOL LogonUserW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszUsername | LPCWSTR | User နာမည်။ UPN ပုံစံ (`alice@example.com`) ဆိုရင် domain ကို `NULL` ထားရတယ် |
-| lpszDomain | LPCWSTR | Domain နာမည်။ Local account ဆိုရင် `L"."` |
-| lpszPassword | LPCWSTR | Password စာသား |
-| dwLogonType | DWORD | Logon အမျိုးအစား — အောက်မှာကြည့် |
-| dwLogonProvider | DWORD | ပုံမှန် `LOGON32_PROVIDER_DEFAULT` |
-| phToken | PHANDLE | Primary token ရဲ့ handle ပြန်ရမယ့် variable |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszUsername | <span class="sal sal-in">[in]</span> | LPCWSTR | User နာမည်။ UPN ပုံစံ (`alice@example.com`) ဆိုရင် domain ကို `NULL` ထားရတယ် |
+| lpszDomain | <span class="sal sal-in">[in]</span> | LPCWSTR | Domain နာမည်။ Local account ဆိုရင် `L"."` |
+| lpszPassword | <span class="sal sal-in">[in]</span> | LPCWSTR | Password စာသား |
+| dwLogonType | <span class="sal sal-in">[in]</span> | DWORD | Logon အမျိုးအစား — အောက်မှာကြည့် |
+| dwLogonProvider | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `LOGON32_PROVIDER_DEFAULT` |
+| phToken | <span class="sal sal-out">[out]</span> | PHANDLE | Primary token ရဲ့ handle ပြန်ရမယ့် variable |
 
 Logon type အဓိကတွေ:
 

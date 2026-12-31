@@ -29,9 +29,9 @@ void DeleteCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | ဖျက်မယ့် `CRITICAL_SECTION` ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | ဖျက်မယ့် `CRITICAL_SECTION` ရဲ့ pointer |
 
 
 

@@ -29,10 +29,10 @@ int gethostname(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| name | char* | Buffer that receives the machine name |
-| namelen | int | Buffer size (bytes) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| name | <span class="sal sal-out">[out]</span> | char* | Buffer that receives the machine name |
+| namelen | <span class="sal sal-in">[in]</span> | int | Buffer size (bytes) |
 
 
 

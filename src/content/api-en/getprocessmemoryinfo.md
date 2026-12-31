@@ -34,11 +34,11 @@ you have to cast the struct when passing it (see the example below).
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Process | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`), and `PROCESS_VM_READ` (`0x0010`) |
-| ppsmemCounters | PPROCESS_MEMORY_COUNTERS | Address of the struct the answer is written into. `PROCESS_MEMORY_COUNTERS` or the more complete `PROCESS_MEMORY_COUNTERS_EX` |
-| cb | DWORD | Size of the struct — give exactly `sizeof(...)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Process | <span class="sal sal-in">[in]</span> | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`), and `PROCESS_VM_READ` (`0x0010`) |
+| ppsmemCounters | <span class="sal sal-out">[out]</span> | PPROCESS_MEMORY_COUNTERS | Address of the struct the answer is written into. `PROCESS_MEMORY_COUNTERS` or the more complete `PROCESS_MEMORY_COUNTERS_EX` |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | Size of the struct — give exactly `sizeof(...)` |
 
 ## Values
 

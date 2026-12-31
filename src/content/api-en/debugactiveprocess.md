@@ -33,9 +33,9 @@ BOOL DebugActiveProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | The PID (number) of the process to attach to. Not a handle — you give just the number |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | The PID (number) of the process to attach to. Not a handle — you give just the number |
 
 ## Values
 

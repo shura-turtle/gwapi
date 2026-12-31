@@ -38,15 +38,15 @@ BOOL TransactNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | Connected pipe handle (works on both the server and client side) |
-| lpInBuffer | LPVOID | Data to send |
-| nInBufferSize | DWORD | Size of the data to send (bytes) |
-| lpOutBuffer | LPVOID | Buffer that receives the reply |
-| nOutBufferSize | DWORD | Size of the reply buffer (bytes) |
-| lpBytesRead | LPDWORD | Returns how many reply bytes were actually received |
-| lpOverlapped | LPOVERLAPPED | Struct address if you want async, otherwise `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | Connected pipe handle (works on both the server and client side) |
+| lpInBuffer | <span class="sal sal-in">[in]</span> | LPVOID | Data to send |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Size of the data to send (bytes) |
+| lpOutBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Buffer that receives the reply |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Size of the reply buffer (bytes) |
+| lpBytesRead | <span class="sal sal-out">[out]</span> | LPDWORD | Returns how many reply bytes were actually received |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Struct address if you want async, otherwise `NULL` |
 
 ## Values
 

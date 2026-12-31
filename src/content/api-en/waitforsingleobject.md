@@ -31,10 +31,10 @@ DWORD WaitForSingleObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHandle | HANDLE | Handle of the object to wait on — process, thread, event, mutex, semaphore, etc. |
-| dwMilliseconds | DWORD | Longest time to wait (ms). `INFINITE` waits until it finishes, `0` checks immediately and returns |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the object to wait on — process, thread, event, mutex, semaphore, etc. |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | Longest time to wait (ms). `INFINITE` waits until it finishes, `0` checks immediately and returns |
 
 ## Values
 

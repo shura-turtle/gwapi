@@ -33,13 +33,13 @@ NTSTATUS NtQueryInformationProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | မေးချင်တဲ့ process ရဲ့ handle။ `OpenProcess` ကရတာ၊ ဒါမှမဟုတ် ကိုယ့်ကိုယ်ကို ဆိုရင် `(HANDLE)-1` |
-| ProcessInformationClass | PROCESSINFOCLASS | ဘာမေးချင်လဲ ဆိုတဲ့ နံပါတ်။ `0` = basic info, `7` = debug port, `0x1B` = image file name |
-| ProcessInformation | PVOID | အဖြေထည့်ပေးမယ့် buffer။ ကိုယ်က နေရာပေးရတယ် |
-| ProcessInformationLength | ULONG | Buffer အရွယ်အစား (bytes) |
-| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ပြောပေးတယ်။ မလိုရင် `NULL` ပေး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | မေးချင်တဲ့ process ရဲ့ handle။ `OpenProcess` ကရတာ၊ ဒါမှမဟုတ် ကိုယ့်ကိုယ်ကို ဆိုရင် `(HANDLE)-1` |
+| ProcessInformationClass | <span class="sal sal-in">[in]</span> | PROCESSINFOCLASS | ဘာမေးချင်လဲ ဆိုတဲ့ နံပါတ်။ `0` = basic info, `7` = debug port, `0x1B` = image file name |
+| ProcessInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေထည့်ပေးမယ့် buffer။ ကိုယ်က နေရာပေးရတယ် |
+| ProcessInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (bytes) |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ပြောပေးတယ်။ မလိုရင် `NULL` ပေး |
 
 ## Values
 

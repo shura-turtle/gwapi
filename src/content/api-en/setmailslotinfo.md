@@ -28,10 +28,10 @@ BOOL SetMailslotInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMailslot | HANDLE | Mailslot handle |
-| lReadTimeout | DWORD | Time to wait (ms). 0 = do not wait, `MAILSLOT_WAIT_FOREVER` = forever |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMailslot | <span class="sal sal-in">[in]</span> | HANDLE | Mailslot handle |
+| lReadTimeout | <span class="sal sal-in">[in]</span> | DWORD | Time to wait (ms). 0 = do not wait, `MAILSLOT_WAIT_FOREVER` = forever |
 
 ## Values
 

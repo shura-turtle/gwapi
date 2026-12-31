@@ -93,7 +93,8 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         <a href={L('/category/process-thread/')} class:list={['navbtn', { on: currentCat && !currentCat.startsWith('nt-') }]}>Win32</a>
         <a href={L('/category/nt-process-thread/')} class:list={['navbtn', { on: currentCat?.startsWith('nt-') }]}>NT</a>
         <a href={L('/api-list/')} class:list={['navbtn', { on: current === 'api-list' }]}>API List</a>
-        <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') }]}>Guides</a>
+        <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') || current.startsWith('conventions-') || current === 'sal-annotations' }]}>Guides</a>
+        <a href={L('/playground/')} class:list={['navbtn', { on: current === 'playground' }]}>Playground</a>
       </nav>
       <div class="langtoggle" role="group" aria-label="Language">
         <a href={enHref} class:list={['langbtn', { on: lang === 'en' }]} hreflang="en">EN</a>
@@ -140,6 +141,17 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
           <a href={L('/guides/process-access/')} class:list={['guide', { on: current === 'process-access' }]}>Process Access</a>
           <a href={L('/guides/malicious-techniques/')} class:list={['guide', { on: current === 'malicious-techniques' }]}>Malicious Techniques</a>
           <a href={L('/guides/aes-encryption/')} class:list={['guide', { on: current === 'aes-encryption' }]}>AES Encryption</a>
+          <a href={L('/playground/')} class:list={['guide', { on: current === 'playground' }]}>Playground</a>
+          <a href={L('/structures/')} class:list={['guide', { on: current === 'structures' || current.startsWith('structure-') }]}>Structures</a>
+          <a href={L('/guides/sal-annotations/')} class:list={['guide', { on: current === 'sal-annotations' }]}>What is [in] / [out] / [optional]</a>
+          <a href={L('/guides/conventions-hungarian/')} class:list={['guide', { on: current === 'conventions-hungarian' }]}>Conventions: Hungarian Notation</a>
+          <a href={L('/guides/conventions-calling/')} class:list={['guide', { on: current === 'conventions-calling' }]}>Conventions: Calling Conventions</a>
+          <a href={L('/guides/conventions-null-bool/')} class:list={['guide', { on: current === 'conventions-null-bool' }]}>Conventions: NULL / BOOL</a>
+          <a href={L('/guides/conventions-ownership/')} class:list={['guide', { on: current === 'conventions-ownership' }]}>Conventions: Ownership</a>
+          <a href={L('/guides/conventions-errors/')} class:list={['guide', { on: current === 'conventions-errors' }]}>Conventions: Error Handling</a>
+          <a href={L('/guides/conventions-struct-size/')} class:list={['guide', { on: current === 'conventions-struct-size' }]}>Conventions: Struct Size (cbSize)</a>
+          <a href={L('/guides/conventions-two-call/')} class:list={['guide', { on: current === 'conventions-two-call' }]}>Conventions: Two-Call Buffer</a>
+          <a href={L('/guides/conventions-flags/')} class:list={['guide', { on: current === 'conventions-flags' }]}>Conventions: Bit Flags</a>
           <a href={L('/api-list/')} class:list={['guide', { on: current === 'api-list' }]}>API List</a>
         </details>
       </aside>
@@ -152,7 +164,7 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
           <h4>Status</h4>
           Catalog: {catalog.length} API<br />
           Written: {written.size}<br />
-          Guide: 3<br />
+          Guide: 35<br />
           Theme: gwapi original
         </div>
       </aside>

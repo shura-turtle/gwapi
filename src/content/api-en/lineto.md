@@ -29,10 +29,10 @@ BOOL LineTo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| x, y | int | Line endpoint (this pixel itself is not included) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | Line endpoint (this pixel itself is not included) |
 
 ## Terms
 

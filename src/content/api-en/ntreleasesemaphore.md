@@ -29,11 +29,11 @@ NTSTATUS NtReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SemaphoreHandle | HANDLE | Handle of the semaphore |
-| ReleaseCount | LONG | Number of tickets to return (normally 1) |
-| PreviousCount | PLONG | Writes back the count before returning them; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SemaphoreHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the semaphore |
+| ReleaseCount | <span class="sal sal-in">[in]</span> | LONG | Number of tickets to return (normally 1) |
+| PreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | Writes back the count before returning them; NULL if you do not need it |
 
 ## Values
 

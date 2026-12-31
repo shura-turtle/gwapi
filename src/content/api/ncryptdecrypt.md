@@ -34,16 +34,16 @@ SECURITY_STATUS NCryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | NCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle |
-| pbInput | PBYTE | Ciphertext |
-| cbInput | DWORD | Ciphertext အရွယ် |
-| pPaddingInfo | VOID* | Encrypt တုန်းကအတိုင်း — OAEP struct / PKCS1 ဆို `NULL` |
-| pbOutput | PBYTE | Plaintext buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbOutput | DWORD | Buffer အရွယ် |
-| pcbResult | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
-| dwFlags | DWORD | `NCRYPT_PAD_OAEP_FLAG` (0x4) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `NCRYPT_SILENT_FLAG` (0x40) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | NCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle |
+| pbInput | <span class="sal sal-in">[in]</span> | PBYTE | Ciphertext |
+| cbInput | <span class="sal sal-in">[in]</span> | DWORD | Ciphertext အရွယ် |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | Encrypt တုန်းကအတိုင်း — OAEP struct / PKCS1 ဆို `NULL` |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PBYTE | Plaintext buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbOutput | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | DWORD* | လိုတဲ့ / တကယ်ရတဲ့ အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_PAD_OAEP_FLAG` (0x4) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `NCRYPT_SILENT_FLAG` (0x40) |
 
 ## Values
 

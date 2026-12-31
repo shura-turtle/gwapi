@@ -35,12 +35,12 @@ NTSTATUS BCryptOpenAlgorithmProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phAlgorithm | BCRYPT_ALG_HANDLE* | The resulting algorithm handle is placed here (OUT) |
-| pszAlgId | LPCWSTR | Algorithm name — `BCRYPT_AES_ALGORITHM`, `BCRYPT_SHA256_ALGORITHM`, `BCRYPT_RNG_ALGORITHM`, etc. |
-| pszImplementation | LPCWSTR | Provider name. Normally `NULL` to use the Windows default provider |
-| dwFlags | ULONG | Normally `0`. For HMAC, add `BCRYPT_ALG_HANDLE_HMAC_FLAG` when opening a hash algorithm |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phAlgorithm | <span class="sal sal-out">[out]</span> | BCRYPT_ALG_HANDLE* | The resulting algorithm handle is placed here (OUT) |
+| pszAlgId | <span class="sal sal-in">[in]</span> | LPCWSTR | Algorithm name — `BCRYPT_AES_ALGORITHM`, `BCRYPT_SHA256_ALGORITHM`, `BCRYPT_RNG_ALGORITHM`, etc. |
+| pszImplementation | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Provider name. Normally `NULL` to use the Windows default provider |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0`. For HMAC, add `BCRYPT_ALG_HANDLE_HMAC_FLAG` when opening a hash algorithm |
 
 ## Values
 

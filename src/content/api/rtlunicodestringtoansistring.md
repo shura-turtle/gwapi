@@ -30,11 +30,11 @@ NTSTATUS RtlUnicodeStringToAnsiString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PANSI_STRING | အဖြေ ANSI_STRING (OUT) — FALSE ဆိုရင် Buffer/MaximumLength ကြိုဖြည့်ထား |
-| SourceString | PCUNICODE_STRING | ပြောင်းမယ့် UNICODE_STRING |
-| AllocateDestinationString | BOOLEAN | TRUE ဆို buffer သူ ခွဲပေး (RtlFreeAnsiString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer သုံး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-inout">[in, out]</span> | PANSI_STRING | အဖြေ ANSI_STRING (OUT) — FALSE ဆိုရင် Buffer/MaximumLength ကြိုဖြည့်ထား |
+| SourceString | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | ပြောင်းမယ့် UNICODE_STRING |
+| AllocateDestinationString | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို buffer သူ ခွဲပေး (RtlFreeAnsiString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer သုံး |
 
 ## Values
 

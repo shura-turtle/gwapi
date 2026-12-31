@@ -31,13 +31,13 @@ NTSTATUS NtQueryInformationThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | မေးချင်တဲ့ thread ရဲ့ handle |
-| ThreadInformationClass | THREADINFOCLASS | 0 = basic, 9 = start address (ThreadQuerySetWin32StartAddress) |
-| ThreadInformation | PVOID | အဖြေထည့်မယ့် buffer |
-| ThreadInformationLength | ULONG | Buffer အရွယ်အစား |
-| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | မေးချင်တဲ့ thread ရဲ့ handle |
+| ThreadInformationClass | <span class="sal sal-in">[in]</span> | THREADINFOCLASS | 0 = basic, 9 = start address (ThreadQuerySetWin32StartAddress) |
+| ThreadInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေထည့်မယ့် buffer |
+| ThreadInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
 ## Values
 

@@ -32,10 +32,10 @@ BOOL Module32NextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | Handle from `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` |
-| lpme | LPMODULEENTRY32W | Struct that receives the next module's information (`dwSize` must already be set) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | Handle from `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` |
+| lpme | <span class="sal sal-inout">[in, out]</span> | LPMODULEENTRY32W | Struct that receives the next module's information (`dwSize` must already be set) |
 
 The fields are the same as in `Module32FirstW` — `szModule`, `szExePath`, `modBaseAddr`, `modBaseSize`, `hModule`.
 

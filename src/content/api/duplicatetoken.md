@@ -35,11 +35,11 @@ BOOL DuplicateToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExistingTokenHandle | HANDLE | ပွားမယ့် မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
-| ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | ပွားလာမယ့် token ရဲ့ ယုံကြည်ခွင့် အဆင့် — အောက်က enum table ကြည့် |
-| DuplicateTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExistingTokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပွားမယ့် မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
+| ImpersonationLevel | <span class="sal sal-in">[in]</span> | SECURITY_IMPERSONATION_LEVEL | ပွားလာမယ့် token ရဲ့ ယုံကြည်ခွင့် အဆင့် — အောက်က enum table ကြည့် |
+| DuplicateTokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ (`&hNew`) |
 
 ## Values
 

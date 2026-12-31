@@ -30,9 +30,9 @@ VOID SetLastError(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwErrCode | DWORD | သတ်မှတ်ချင်တဲ့ error code။ ပုံမှန် `ERROR_...` ကိန်းသေတွေ သုံးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwErrCode | <span class="sal sal-in">[in]</span> | DWORD | သတ်မှတ်ချင်တဲ့ error code။ ပုံမှန် `ERROR_...` ကိန်းသေတွေ သုံးတယ် |
 
 ## Values
 

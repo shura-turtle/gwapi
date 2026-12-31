@@ -27,9 +27,9 @@ NTSTATUS NtAlertThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the thread to alert (must have THREAD_ALERT access) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread to alert (must have THREAD_ALERT access) |
 
 ## Values
 

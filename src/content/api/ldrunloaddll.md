@@ -33,9 +33,9 @@ NTSTATUS LdrUnloadDll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| BaseAddress | PVOID | Unload လုပ်ချင်တဲ့ DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Unload လုပ်ချင်တဲ့ DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
 
 `LdrLoadDll` တစ်ခါခေါ်ရင် count တစ်ခု တိုးပြီး ဒီ API တစ်ခါခေါ်ရင် တစ်ခု လျှော့တယ်။ အတွဲညီအောင် ထိန်းရတယ် — ပိုလျှော့မိရင် သူများသုံးနေတဲ့ DLL ကို ဖြုတ်ချမိသလို ဖြစ်နိုင်တယ်။
 

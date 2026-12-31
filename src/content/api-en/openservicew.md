@@ -31,11 +31,11 @@ SC_HANDLE OpenServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | The handle obtained from OpenSCManagerW |
-| lpServiceName | LPCWSTR | The service name (not the display name) — e.g. `L"wuauserv"` |
-| dwDesiredAccess | DWORD | What permissions you are requesting — `SERVICE_START`, `SERVICE_STOP`, `SERVICE_QUERY_STATUS`, `SERVICE_CHANGE_CONFIG`, `DELETE`, `SERVICE_ALL_ACCESS` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | The handle obtained from OpenSCManagerW |
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | The service name (not the display name) — e.g. `L"wuauserv"` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What permissions you are requesting — `SERVICE_START`, `SERVICE_STOP`, `SERVICE_QUERY_STATUS`, `SERVICE_CHANGE_CONFIG`, `DELETE`, `SERVICE_ALL_ACCESS` |
 
 ## Values
 

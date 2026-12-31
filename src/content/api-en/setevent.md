@@ -29,9 +29,9 @@ BOOL SetEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hEvent | HANDLE | Handle of the event to signal |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hEvent | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the event to signal |
 
 ## Values
 

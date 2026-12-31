@@ -33,14 +33,14 @@ LSTATUS RegEnumValueW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | ဖွင့်ထားတဲ့ handle |
-| dwIndex | 0 ကနေစ |
-| lpValueName / lpcchValueName | နာမည် buffer နဲ့ အရွယ်အစား |
-| lpReserved | NULL |
-| lpType | အမျိုးအစား ပြန်ပြောတယ် |
-| lpData / lpcbData | Data buffer နဲ့ အရွယ်အစား။ NULL ဆိုရင် နာမည်ပဲ ယူတာ |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | ဖွင့်ထားတဲ့ handle |
+| dwIndex | <span class="sal sal-in">[in]</span> | 0 ကနေစ |
+| lpValueName / lpcchValueName | <span class="sal sal-inout">[in, out]</span> | နာမည် buffer နဲ့ အရွယ်အစား |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | NULL |
+| lpType | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | အမျိုးအစား ပြန်ပြောတယ် |
+| lpData / lpcbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | Data buffer နဲ့ အရွယ်အစား။ NULL ဆိုရင် နာမည်ပဲ ယူတာ |
 
 ## Values
 

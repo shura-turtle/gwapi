@@ -26,9 +26,9 @@ BOOL IsWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | စစ်မယ့် handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | စစ်မယ့် handle |
 
 
 

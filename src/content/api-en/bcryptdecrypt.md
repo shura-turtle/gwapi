@@ -42,18 +42,18 @@ NTSTATUS BCryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Handle of the key used to encrypt (or one built from the same key bytes) |
-| pbInput | PUCHAR | The ciphertext |
-| cbInput | ULONG | Ciphertext size |
-| pPaddingInfo | VOID* | `NULL` for CBC/ECB. Auth info struct for GCM/CCM |
-| pbIV | PUCHAR | The IV from encryption — **pass a copy, the API modifies it** |
-| cbIV | ULONG | IV size |
-| pbOutput | PUCHAR | Buffer for the plaintext. `NULL` to ask the required size |
-| cbOutput | ULONG | Output buffer size |
-| pcbResult | ULONG* | Required / actual output size (OUT) |
-| dwFlags | ULONG | `BCRYPT_BLOCK_PADDING` if padding was used |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Handle of the key used to encrypt (or one built from the same key bytes) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | The ciphertext |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Ciphertext size |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | `NULL` for CBC/ECB. Auth info struct for GCM/CCM |
+| pbIV | <span class="sal sal-inout">[in, out]</span> | PUCHAR | The IV from encryption — **pass a copy, the API modifies it** |
+| cbIV | <span class="sal sal-in">[in]</span> | ULONG | IV size |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer for the plaintext. `NULL` to ask the required size |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Required / actual output size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_BLOCK_PADDING` if padding was used |
 
 ## Values
 

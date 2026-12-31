@@ -28,10 +28,10 @@ NTSTATUS NtSetContextThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread — it must be suspended |
-| Context | PCONTEXT | The register values to set |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread — it must be suspended |
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | The register values to set |
 
 ## Values
 

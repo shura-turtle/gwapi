@@ -42,18 +42,18 @@ BOOL CreateProcessAsUserW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | The <b>primary</b> token of the user to start the process as. Needs `TOKEN_QUERY`, `TOKEN_DUPLICATE`, `TOKEN_ASSIGN_PRIMARY` access |
-| lpApplicationName | LPCWSTR | EXE path. Can be left `NULL` and put in the command line instead |
-| lpCommandLine | LPWSTR | Command-line string. Must be a writable buffer (not const) |
-| lpProcessAttributes / lpThreadAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
-| bInheritHandles | BOOL | Whether handles are inherited by the child |
-| dwCreationFlags | DWORD | `CREATE_UNICODE_ENVIRONMENT`, `CREATE_NEW_CONSOLE`, etc. |
-| lpEnvironment | LPVOID | Environment block. Build it with `CreateEnvironmentBlock` for the user's environment; `NULL` gives the caller's environment |
-| lpCurrentDirectory | LPCWSTR | Starting folder. `NULL` means the current folder |
-| lpStartupInfo | LPSTARTUPINFOW | Window/desktop information. Fill in `cb` first; set `lpDesktop` if needed |
-| lpProcessInformation | LPPROCESS_INFORMATION | Struct that receives the process/thread handles and PID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | The <b>primary</b> token of the user to start the process as. Needs `TOKEN_QUERY`, `TOKEN_DUPLICATE`, `TOKEN_ASSIGN_PRIMARY` access |
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | EXE path. Can be left `NULL` and put in the command line instead |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command-line string. Must be a writable buffer (not const) |
+| lpProcessAttributes / lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| bInheritHandles | <span class="sal sal-in">[in]</span> | BOOL | Whether handles are inherited by the child |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_UNICODE_ENVIRONMENT`, `CREATE_NEW_CONSOLE`, etc. |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment block. Build it with `CreateEnvironmentBlock` for the user's environment; `NULL` gives the caller's environment |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Starting folder. `NULL` means the current folder |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window/desktop information. Fill in `cb` first; set `lpDesktop` if needed |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | Struct that receives the process/thread handles and PID |
 
 ## Values
 

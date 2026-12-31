@@ -32,13 +32,13 @@ NTSTATUS NtQueryInformationToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Token ရဲ့ handle (TOKEN_QUERY ပါရမယ်) |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
-| TokenInformation | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ကွာတယ် |
-| TokenInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
-| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ရေးပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Token ရဲ့ handle (TOKEN_QUERY ပါရမယ်) |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| TokenInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ကွာတယ် |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (byte) |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | တကယ်လိုတဲ့ အရွယ်အစား ပြန်ရေးပေးတယ် |
 
 ## Values
 

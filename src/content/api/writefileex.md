@@ -32,13 +32,13 @@ BOOL WriteFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ handle |
-| lpBuffer | LPCVOID | ရေးမယ့် data ရှိတဲ့ buffer |
-| nNumberOfBytesToWrite | DWORD | ရေးမယ့် byte အရေအတွက် |
-| lpOverlapped | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED |
-| lpCompletionRoutine | function pointer | ပြီးရင် ခေါ်မယ့် callback |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ handle |
+| lpBuffer | <span class="sal sal-in">[in]</span> | LPCVOID | ရေးမယ့် data ရှိတဲ့ buffer |
+| nNumberOfBytesToWrite | <span class="sal sal-in">[in]</span> | DWORD | ရေးမယ့် byte အရေအတွက် |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> | LPOVERLAPPED | Offset ပါတဲ့ OVERLAPPED |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> | function pointer | ပြီးရင် ခေါ်မယ့် callback |
 
 ## Values
 

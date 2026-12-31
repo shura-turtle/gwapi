@@ -31,10 +31,10 @@ HANDLE CreateJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpJobAttributes | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ။ ပုံမှန် `NULL` (default security၊ ဆက်မပေး) |
-| lpName | LPCWSTR | Job ရဲ့ နာမည်။ `NULL` ဆိုရင် နာမည်မဲ့ job — ကိုယ့် program ထဲမှာပဲ သုံးလို့ရတယ်။ နာမည်ပေးထားရင် တခြား program က OpenJobObjectW နဲ့ ဖွင့်လို့ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpJobAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက်နဲ့ handle ကို child process ဆက်ပေးမလား ဆိုတာ။ ပုံမှန် `NULL` (default security၊ ဆက်မပေး) |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Job ရဲ့ နာမည်။ `NULL` ဆိုရင် နာမည်မဲ့ job — ကိုယ့် program ထဲမှာပဲ သုံးလို့ရတယ်။ နာမည်ပေးထားရင် တခြား program က OpenJobObjectW နဲ့ ဖွင့်လို့ရတယ် |
 
 ## Values
 

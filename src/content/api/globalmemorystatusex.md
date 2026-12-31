@@ -30,9 +30,9 @@ BOOL GlobalMemoryStatusEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPMEMORYSTATUSEX | အချက်အလက် လက်ခံမယ့် struct ရဲ့ လိပ်စာ။ မခေါ်ခင် `dwLength = sizeof(MEMORYSTATUSEX)` လုပ်ထားရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-inout">[in, out]</span> | LPMEMORYSTATUSEX | အချက်အလက် လက်ခံမယ့် struct ရဲ့ လိပ်စာ။ မခေါ်ခင် `dwLength = sizeof(MEMORYSTATUSEX)` လုပ်ထားရမယ် |
 
 အရေးကြီးတဲ့ field တွေ — `dwMemoryLoad` (RAM သုံးနှုန်း ရာခိုင်နှုန်း 0–100), `ullTotalPhys` (RAM စုစုပေါင်း byte), `ullAvailPhys` (လွတ်နေတဲ့ RAM), `ullTotalPageFile` / `ullAvailPageFile`, `ullTotalVirtual` / `ullAvailVirtual` (ကိုယ့် process ရဲ့ address space)။
 

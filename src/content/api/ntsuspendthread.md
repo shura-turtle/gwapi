@@ -29,10 +29,10 @@ NTSTATUS NtSuspendThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ |
-| PreviousSuspendCount | PULONG | အရင် suspend count၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ |
+| PreviousSuspendCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | အရင် suspend count၊ မလိုရင် NULL |
 
 ## Values
 

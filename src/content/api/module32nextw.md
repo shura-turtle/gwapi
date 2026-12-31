@@ -32,10 +32,10 @@ BOOL Module32NextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` ကရတဲ့ handle |
-| lpme | LPMODULEENTRY32W | နောက် module အချက်အလက် လက်ခံမယ့် struct (`dwSize` သတ်မှတ်ပြီး ဖြစ်ရမယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` ကရတဲ့ handle |
+| lpme | <span class="sal sal-inout">[in, out]</span> | LPMODULEENTRY32W | နောက် module အချက်အလက် လက်ခံမယ့် struct (`dwSize` သတ်မှတ်ပြီး ဖြစ်ရမယ်) |
 
 Field တွေက `Module32FirstW` နဲ့ အတူတူပဲ — `szModule`, `szExePath`, `modBaseAddr`, `modBaseSize`, `hModule`။
 

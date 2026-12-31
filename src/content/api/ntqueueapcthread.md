@@ -32,11 +32,11 @@ NTSTATUS NtQueueApcThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ |
-| ApcRoutine | PPS_APC_ROUTINE | Run မယ့် function address — target process ထဲက ဖြစ်ရတယ် |
-| ApcArgument1-3 | PVOID | Argument သုံးခု |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ |
+| ApcRoutine | <span class="sal sal-in">[in]</span> | PPS_APC_ROUTINE | Run မယ့် function address — target process ထဲက ဖြစ်ရတယ် |
+| ApcArgument1-3 | <span class="sal sal-in">[in]</span> | PVOID | Argument သုံးခု |
 
 ## Values
 

@@ -32,11 +32,11 @@ HANDLE OpenProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | What permissions you are requesting. E.g. `PROCESS_VM_READ` = permission to read memory, `PROCESS_ALL_ACCESS` = ask for everything (do not ask if you do not need it; it often fails) |
-| bInheritHandle | BOOL | Whether to pass this handle on to a child process you spawn. Normally `FALSE` |
-| dwProcessId | DWORD | PID number of the process to open |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What permissions you are requesting. E.g. `PROCESS_VM_READ` = permission to read memory, `PROCESS_ALL_ACCESS` = ask for everything (do not ask if you do not need it; it often fails) |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass this handle on to a child process you spawn. Normally `FALSE` |
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | PID number of the process to open |
 
 ## Values
 

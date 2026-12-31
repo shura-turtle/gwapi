@@ -32,11 +32,11 @@ HANDLE OpenMutexW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | The access requested. Normally `SYNCHRONIZE` (permission to wait on it); `MUTEX_ALL_ACCESS` if you need everything |
-| bInheritHandle | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
-| lpName | LPCWSTR | Name of the mutex to open. It must match exactly the name given in CreateMutexW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | The access requested. Normally `SYNCHRONIZE` (permission to wait on it); `MUTEX_ALL_ACCESS` if you need everything |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Name of the mutex to open. It must match exactly the name given in CreateMutexW |
 
 ## Values
 

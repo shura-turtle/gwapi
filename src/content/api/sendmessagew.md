@@ -29,11 +29,11 @@ LRESULT SendMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | လက်ခံမယ့် window |
-| Msg | UINT | Message အမျိုးအစား။ ဥပမာ `WM_SETTEXT`၊ `BM_CLICK` |
-| wParam / lParam | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | လက်ခံမယ့် window |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | Message အမျိုးအစား။ ဥပမာ `WM_SETTEXT`၊ `BM_CLICK` |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
 
 ## Values
 

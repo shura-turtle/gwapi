@@ -31,9 +31,9 @@ void AcquireSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | Pointer to an initialized `SRWLOCK` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-inout">[in, out]</span> | PSRWLOCK | Pointer to an initialized `SRWLOCK` |
 
 ## Terms
 

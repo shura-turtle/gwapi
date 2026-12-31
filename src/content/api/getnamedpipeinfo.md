@@ -32,13 +32,13 @@ BOOL GetNamedPipeInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | Pipe handle |
-| lpFlags | LPDWORD | PIPE_* flag တွေ (အောက်ဇယား) |
-| lpOutBufferSize | LPDWORD | ပို့ဖို့ buffer အရွယ် |
-| lpInBufferSize | LPDWORD | လက်ခံဖို့ buffer အရွယ် |
-| lpMaxInstances | LPDWORD | Instance အများဆုံး အရေအတွက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | Pipe handle |
+| lpFlags | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | PIPE_* flag တွေ (အောက်ဇယား) |
+| lpOutBufferSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ပို့ဖို့ buffer အရွယ် |
+| lpInBufferSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | လက်ခံဖို့ buffer အရွယ် |
+| lpMaxInstances | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Instance အများဆုံး အရေအတွက် |
 
 ## Values
 

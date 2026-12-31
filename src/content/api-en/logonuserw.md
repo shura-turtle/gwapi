@@ -37,14 +37,14 @@ BOOL LogonUserW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszUsername | LPCWSTR | User name. If it is in UPN form (`alice@example.com`), the domain must be `NULL` |
-| lpszDomain | LPCWSTR | Domain name. For a local account, `L"."` |
-| lpszPassword | LPCWSTR | The password text |
-| dwLogonType | DWORD | The logon type — see below |
-| dwLogonProvider | DWORD | Normally `LOGON32_PROVIDER_DEFAULT` |
-| phToken | PHANDLE | Variable that receives the primary token handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszUsername | <span class="sal sal-in">[in]</span> | LPCWSTR | User name. If it is in UPN form (`alice@example.com`), the domain must be `NULL` |
+| lpszDomain | <span class="sal sal-in">[in]</span> | LPCWSTR | Domain name. For a local account, `L"."` |
+| lpszPassword | <span class="sal sal-in">[in]</span> | LPCWSTR | The password text |
+| dwLogonType | <span class="sal sal-in">[in]</span> | DWORD | The logon type — see below |
+| dwLogonProvider | <span class="sal sal-in">[in]</span> | DWORD | Normally `LOGON32_PROVIDER_DEFAULT` |
+| phToken | <span class="sal sal-out">[out]</span> | PHANDLE | Variable that receives the primary token handle |
 
 The main logon types:
 

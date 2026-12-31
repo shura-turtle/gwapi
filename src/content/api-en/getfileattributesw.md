@@ -29,9 +29,9 @@ DWORD GetFileAttributesW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | Path of the file/folder to check |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the file/folder to check |
 
 ## Values
 

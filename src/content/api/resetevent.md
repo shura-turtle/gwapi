@@ -30,9 +30,9 @@ BOOL ResetEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hEvent | HANDLE | Non-signaled လုပ်မယ့် event ရဲ့ handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hEvent | <span class="sal sal-in">[in]</span> | HANDLE | Non-signaled လုပ်မယ့် event ရဲ့ handle |
 
 ## Values
 

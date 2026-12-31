@@ -30,9 +30,9 @@ DLL_DIRECTORY_COOKIE AddDllDirectory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| NewDirectory | PCWSTR | Full path of the folder to add |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| NewDirectory | <span class="sal sal-in">[in]</span> | PCWSTR | Full path of the folder to add |
 
 ## Values
 

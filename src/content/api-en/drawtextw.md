@@ -33,13 +33,13 @@ int DrawTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to draw on |
-| lpchText | LPCWSTR | The text |
-| cchText | int | The character count — -1 means up to NULL |
-| lprc | LPRECT | The rectangle to draw in |
-| format | UINT | DT_* flags combined with \| |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to draw on |
+| lpchText | <span class="sal sal-in">[in]</span> | LPCWSTR | The text |
+| cchText | <span class="sal sal-in">[in]</span> | int | The character count — -1 means up to NULL |
+| lprc | <span class="sal sal-inout">[in, out]</span> | LPRECT | The rectangle to draw in |
+| format | <span class="sal sal-in">[in]</span> | UINT | DT_* flags combined with \| |
 
 ## Values
 

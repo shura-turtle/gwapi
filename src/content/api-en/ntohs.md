@@ -27,9 +27,9 @@ u_short ntohs(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| netshort | u_short | A 16-bit value in network order, normally a port number |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| netshort | <span class="sal sal-in">[in]</span> | u_short | A 16-bit value in network order, normally a port number |
 
 
 

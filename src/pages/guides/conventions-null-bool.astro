@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// ဖိုင် API — ကျရှုံးရင် INVALID_HANDLE_VALUE
+HANDLE hFile = CreateFileW(L"data.txt", GENERIC_READ,
+                           0, NULL, OPEN_EXISTING, 0, NULL);
+if (hFile == INVALID_HANDLE_VALUE) { /* GetLastError() ကြည့် */ }
+
+// ကျန် handle API အများစု — ကျရှုံးရင် NULL
+HANDLE hProc = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, pid);
+if (hProc == NULL) { /* GetLastError() ကြည့် */ }
+
+// BOOL — == TRUE လို့ မစစ်နဲ့၊ 0 မဟုတ်ရင် အောင်မြင်
+if (!WriteFile(hFile, buf, len, &written, NULL)) { /* ကျရှုံး */ }
+
+// HRESULT — SUCCEEDED / FAILED macro သုံး (S_FALSE လည်း success)
+HRESULT hr = SomeComCall();
+if (FAILED(hr)) { /* ကျရှုံး */ }
+
+// NTSTATUS — NT_SUCCESS macro (0 နဲ့ အပေါင်းတန်ဖိုးတွေက success/warning)
+NTSTATUS st = NtSomeCall();
+if (!NT_SUCCESS(st)) { /* ကျရှုံး */ }`;
+---
+
+<Base title="Conventions: NULL, BOOL and Success Values" current="conventions-null-bool"
+  description="NULL vs 0 vs nullptr, INVALID_HANDLE_VALUE, TRUE/FALSE/BOOL, S_OK/HRESULT, NTSTATUS — ဘယ်ဟာကို ဘယ်လိုစစ်ရမလဲ မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-null-bool</div>
+  <h1 class="plain">Conventions: NULL, BOOL and Success Values</h1>
+  <p>
+    <b>“မရှိဘူး” နဲ့ “အောင်မြင်တယ်” ကို ပြောတဲ့ ပုံစံက WinAPI မှာ တစ်မျိုးတည်း မဟုတ်ဘူး။</b>
+    <code>NULL</code>၊ <code>INVALID_HANDLE_VALUE</code>၊ <code>TRUE/FALSE</code>၊
+    <code>S_OK</code>၊ <code>NTSTATUS</code> — API မိသားစုတစ်ခုချင်းစီက ကိုယ့်ပုံစံနဲ့ ကိုယ်။
+    မှားစစ်ရင် ကျရှုံးနေတာကို အောင်မြင်တယ်ထင်ပြီး ဆက်သွားလို့ crash တယ်။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    နိုင်ငံမတူရင် “ဟုတ်တယ်” လို့ ခေါင်းညိတ်ပုံ မတူသလိုပဲ — တချို့နေရာမှာ ခေါင်းညိတ်တာက
+    “မဟုတ်ဘူး” ဖြစ်နေတယ်။ API တစ်ခုခေါ်တိုင်း “ဒီ API က အောင်မြင်/ကျရှုံးကို ဘယ်လိုပြောလဲ”
+    အရင်ကြည့်ရတယ်။ gwapi page တိုင်းမှာ return value အပိုင်းမှာ ရေးထားတယ်။
+  </p>
+
+  <h2>NULL vs 0 vs nullptr</h2>
+  <table>
+    <thead><tr><th>တန်ဖိုး</th><th>ဘာလဲ</th><th>ဘယ်လိုသုံးလဲ</th></tr></thead>
+    <tbody>
+      <tr><td>NULL</td><td class="plain">Macro — C မှာ <code>((void*)0)</code>၊ C++ မှာ <code>0</code> ဖြစ်တတ်တယ်</td><td class="plain">Pointer/handle “မရှိဘူး” လို့ ပြောတာ။ WinAPI code မှာ အတွေ့ရဆုံး</td></tr>
+      <tr><td>0</td><td class="plain">နံပါတ် သုည</td><td class="plain">နံပါတ် parameter တွေအတွက်။ Pointer နေရာမှာ 0 ရေးလည်း ရပေမဲ့ မရှင်းဘူး</td></tr>
+      <tr><td>nullptr</td><td class="plain">C++ ရဲ့ pointer သီးသန့် “မရှိဘူး”</td><td class="plain">ကိုယ့် C++ code မှာ ဒါကို သုံး — type စစ်တာ ပိုကောင်းတယ်။ WinAPI ကိုပေးလည်း ရတယ်</td></tr>
+      <tr><td>INVALID_HANDLE_VALUE</td><td class="plain"><code>(HANDLE)-1</code></td><td class="plain"><a href={url('/api/createfilew/')}>CreateFileW</a>၊ <a href={url('/api/findfirstfilew/')}>FindFirstFileW</a> လို ဖိုင် API တွေ ကျရှုံးရင် ဒါပြန်တယ် — NULL မဟုတ်ဘူး!</td></tr>
+      <tr><td>INVALID_SOCKET</td><td class="plain">အကုန် 1 ဖြစ်နေတဲ့ တန်ဖိုး (~0)</td><td class="plain">Winsock <a href={url('/api/socket/')}>socket</a> ကျရှုံးရင်</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>အဖြစ်အများဆုံး အမှား:</b> <code>CreateFileW</code> ရလဒ်ကို <code>== NULL</code> လို့ စစ်တာ။
+    ကျရှုံးရင် ပြန်လာတာက <code>INVALID_HANDLE_VALUE</code> (-1) မို့ စစ်ဆေးမှုက လွတ်သွားပြီး
+    -1 handle ကို ဆက်သုံးလို့ နောက်မှ ပျက်တယ်။ <a href={url('/guides/what-is-a-handle/')}>Handle guide</a> မှာလည်း ရှိတယ်။
+  </div>
+
+  <h2>BOOL vs bool — TRUE နဲ့ မနှိုင်းနဲ့</h2>
+  <p>
+    <code>BOOL</code> က C++ <code>bool</code> မဟုတ်ဘူး — <code>int</code> ပဲ။
+    <code>FALSE</code> = 0၊ <code>TRUE</code> = 1 လို့ သတ်မှတ်ထားပေမဲ့
+    <b>0 မဟုတ်တဲ့ တန်ဖိုးမှန်သမျှ “ဟုတ်တယ်” လို့ ယူရတယ်</b>။
+    တချို့ API က အောင်မြင်ရင် 1 မဟုတ်တဲ့ တန်ဖိုး (ဥပမာ 2၊ ဒါမှမဟုတ် -1) ပြန်ပေးတတ်လို့
+    <code>if (result == TRUE)</code> လို့ စစ်ရင် အောင်မြင်နေတာကို ကျရှုံးတယ်ထင်သွားမယ်။
+    <code>if (result)</code> / <code>if (!result)</code> လို့ပဲ စစ်။
+  </p>
+  <p>
+    သတိထားရမယ့် ဥပမာ — <a href={url('/api/getmessagew/')}>GetMessageW</a> က
+    message ရရင် 0 ထက်ကြီးတာ၊ <code>WM_QUIT</code> ဆိုရင် 0၊ ကျရှုံးရင် -1 ပြန်တယ်။
+    -1 က “0 မဟုတ်ဘူး” မို့ <code>while (GetMessageW(...))</code> လို့ ရေးရင်
+    ကျရှုံးတဲ့အခါ loop က မရပ်ဘဲ လည်နေမယ်။ သုံးမျိုးလုံး ခွဲစစ်ရတယ်။
+  </p>
+
+  <h2>HRESULT နဲ့ NTSTATUS — အပေါင်း/အနှုတ်နဲ့ ဆုံးဖြတ်တာ</h2>
+  <table>
+    <thead><tr><th>စနစ်</th><th>ဘယ်နေရာ</th><th>အောင်မြင်တာ</th><th>စစ်နည်း</th></tr></thead>
+    <tbody>
+      <tr><td>HRESULT</td><td class="plain">COM API တွေ</td><td class="plain"><code>S_OK</code> (0)၊ <code>S_FALSE</code> (1) လည်း success — “အောင်မြင်ပေမဲ့ ထူးခြားချက် ရှိတယ်”</td><td><code>SUCCEEDED(hr)</code> / <code>FAILED(hr)</code></td></tr>
+      <tr><td>NTSTATUS</td><td class="plain">NT / kernel ဘက် API တွေ (Nt*, Zw*, BCrypt)</td><td class="plain">0 နဲ့ အပေါင်းတန်ဖိုး (0x4... က warning)</td><td><code>NT_SUCCESS(st)</code></td></tr>
+      <tr><td>LSTATUS</td><td class="plain">Registry API တွေ</td><td class="plain"><code>ERROR_SUCCESS</code> (0) ကိုယ်တိုင် ပြန်လာတာ</td><td><code>if (status != ERROR_SUCCESS)</code></td></tr>
+      <tr><td>BOOL + GetLastError</td><td class="plain">WinAPI အများစု</td><td class="plain">0 မဟုတ်တာ / NULL မဟုတ်တာ</td><td class="plain">Return အရင်စစ်၊ ကျရှုံးမှ <a href={url('/api/getlasterror/')}>GetLastError</a></td></tr>
+    </tbody>
+  </table>
+  <p>
+    <code>S_FALSE</code> ကို ကျရှုံးတယ်လို့ ယူမိတာ၊ NTSTATUS warning (အပေါင်း) ကို
+    အမှားလို့ ယူမိတာ ဖြစ်တတ်တယ်။ Macro တွေက ဒီခွဲခြားမှုကို မှန်အောင် လုပ်ပေးလို့
+    ကိုယ်တိုင် <code>== 0</code> လို့ မစစ်နဲ့ — macro သုံး။
+  </p>
+
+  <h2>Code မှာ ကြည့်ရအောင်</h2>
+  <pre><code>{code}</code></pre>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>API တစ်ခုချင်းစီရဲ့ “ကျရှုံးရင် ဘာပြန်လဲ” ကို page မှာ အရင်ဖတ် — မှန်းမစစ်နဲ့။</li>
+    <li><code>== TRUE</code>၊ <code>== S_OK</code>၊ <code>== 0</code> (NTSTATUS) လို တိတိကျကျ နှိုင်းတာတွေ ရှောင် — macro / 0-မဟုတ် စစ်နည်းသုံး။</li>
+    <li>Handle ကို NULL နဲ့ရော INVALID_HANDLE_VALUE နဲ့ပါ နှစ်မျိုးလုံး စစ်ချင်ရင် နှစ်ခုလုံး ရေးလို့ရတယ်၊ ဒါပေမဲ့ ဘယ် API က ဘာပြန်လဲ သိတာက ပိုကောင်းတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/guides/what-is-a-handle/')}>What is a Handle</a> ·
+    <a href={url('/guides/what-is-an-error-code/')}>What is Error Code</a> ·
+    <a href={url('/guides/conventions-errors/')}>Conventions: Error Handling</a> ·
+    <a href={url('/api/createfilew/')}>CreateFileW</a> · <a href={url('/api/openprocess/')}>OpenProcess</a> ·
+    <a href={url('/api/getmessagew/')}>GetMessageW</a>
+  </p>
+</Base>

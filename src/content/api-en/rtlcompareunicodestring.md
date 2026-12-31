@@ -29,11 +29,11 @@ LONG RtlCompareUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| String1 | PCUNICODE_STRING | First string |
-| String2 | PCUNICODE_STRING | Second string |
-| CaseInSensitive | BOOLEAN | If TRUE, compare without distinguishing upper/lower case |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| String1 | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | First string |
+| String2 | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | Second string |
+| CaseInSensitive | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, compare without distinguishing upper/lower case |
 
 ## Values
 

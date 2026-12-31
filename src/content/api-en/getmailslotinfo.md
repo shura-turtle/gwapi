@@ -32,13 +32,13 @@ BOOL GetMailslotInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMailslot | HANDLE | Mailslot handle |
-| lpMaxMessageSize | LPDWORD | Maximum message size (NULL if not needed) |
-| lpNextSize | LPDWORD | Size of the next message. `MAILSLOT_NO_MESSAGE` if there is none |
-| lpMessageCount | LPDWORD | Number of waiting messages |
-| lpReadTimeout | LPDWORD | Current read timeout (ms) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMailslot | <span class="sal sal-in">[in]</span> | HANDLE | Mailslot handle |
+| lpMaxMessageSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Maximum message size (NULL if not needed) |
+| lpNextSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Size of the next message. `MAILSLOT_NO_MESSAGE` if there is none |
+| lpMessageCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Number of waiting messages |
+| lpReadTimeout | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Current read timeout (ms) |
 
 ## Values
 

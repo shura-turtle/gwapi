@@ -30,12 +30,12 @@ UINT_PTR SetTimer(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Window that receives `WM_TIMER`. If `NULL`, only a callback can be used |
-| nIDEvent | UINT_PTR | Timer ID. Choose your own (e.g. 1) |
-| uElapse | UINT | Every how many milliseconds to send. 1000 = 1 second |
-| lpTimerFunc | TIMERPROC | Callback function. `NULL` if you only want `WM_TIMER` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Window that receives `WM_TIMER`. If `NULL`, only a callback can be used |
+| nIDEvent | <span class="sal sal-in">[in]</span> | UINT_PTR | Timer ID. Choose your own (e.g. 1) |
+| uElapse | <span class="sal sal-in">[in]</span> | UINT | Every how many milliseconds to send. 1000 = 1 second |
+| lpTimerFunc | <span class="sal sal-in">[in]</span> | TIMERPROC | Callback function. `NULL` if you only want `WM_TIMER` |
 
 ## Values
 

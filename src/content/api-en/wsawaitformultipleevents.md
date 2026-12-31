@@ -31,13 +31,13 @@ DWORD WSAWaitForMultipleEvents(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| cEvents | DWORD | Number of events to wait on. At most `WSA_MAXIMUM_WAIT_EVENTS` (64) |
-| lphEvents | WSAEVENT* | Array of events |
-| fWaitAll | BOOL | `TRUE` = return only when all signal. `FALSE` = return as soon as one does |
-| dwTimeout | DWORD | Time to wait (milliseconds). `WSA_INFINITE` waits until it happens |
-| fAlertable | BOOL | Normally `FALSE`. With `TRUE` it can also wake because of an I/O completion routine |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| cEvents | <span class="sal sal-in">[in]</span> | DWORD | Number of events to wait on. At most `WSA_MAXIMUM_WAIT_EVENTS` (64) |
+| lphEvents | <span class="sal sal-in">[in]</span> | WSAEVENT* | Array of events |
+| fWaitAll | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = return only when all signal. `FALSE` = return as soon as one does |
+| dwTimeout | <span class="sal sal-in">[in]</span> | DWORD | Time to wait (milliseconds). `WSA_INFINITE` waits until it happens |
+| fAlertable | <span class="sal sal-in">[in]</span> | BOOL | Normally `FALSE`. With `TRUE` it can also wake because of an I/O completion routine |
 
 ## Values
 

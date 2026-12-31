@@ -33,9 +33,9 @@ void InitializeCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | Pointer to the `CRITICAL_SECTION` structure to prepare. Your program provides the memory |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-out">[out]</span> | LPCRITICAL_SECTION | Pointer to the `CRITICAL_SECTION` structure to prepare. Your program provides the memory |
 
 ## Values
 

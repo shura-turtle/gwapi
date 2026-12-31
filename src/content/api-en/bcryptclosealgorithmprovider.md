@@ -32,10 +32,10 @@ NTSTATUS BCryptCloseAlgorithmProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Handle of the algorithm to close |
-| dwFlags | ULONG | Must be `0` (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Handle of the algorithm to close |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Must be `0` (reserved) |
 
 ## Values
 

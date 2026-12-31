@@ -29,10 +29,10 @@ NTSTATUS NtSetSystemTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemTime | PLARGE_INTEGER | သတ်မှတ်မယ့် UTC အချိန် (1601 ကနေ 100-ns unit)၊ NULL ဆို မပြောင်းဘဲ အရင်အချိန်ပဲ ယူ |
-| PreviousTime | PLARGE_INTEGER | မပြောင်းခင် အချိန် ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemTime | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | သတ်မှတ်မယ့် UTC အချိန် (1601 ကနေ 100-ns unit)၊ NULL ဆို မပြောင်းဘဲ အရင်အချိန်ပဲ ယူ |
+| PreviousTime | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | မပြောင်းခင် အချိန် ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
 

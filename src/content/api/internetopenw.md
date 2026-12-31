@@ -31,13 +31,13 @@ HINTERNET InternetOpenW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszAgent | LPCWSTR | User-Agent စာသား။ ဥပမာ `L"gwapi/1.0"` |
-| dwAccessType | DWORD | ပုံမှန် `INTERNET_OPEN_TYPE_PRECONFIG` — system proxy setting သုံး |
-| lpszProxy | LPCWSTR | Proxy သီးသန့်ပေးချင်မှ။ ပုံမှန် `NULL` |
-| lpszProxyBypass | LPCWSTR | ပုံမှန် `NULL` |
-| dwFlags | DWORD | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszAgent | <span class="sal sal-in">[in]</span> | LPCWSTR | User-Agent စာသား။ ဥပမာ `L"gwapi/1.0"` |
+| dwAccessType | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `INTERNET_OPEN_TYPE_PRECONFIG` — system proxy setting သုံး |
+| lpszProxy | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Proxy သီးသန့်ပေးချင်မှ။ ပုံမှန် `NULL` |
+| lpszProxyBypass | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
 
 ## Values
 

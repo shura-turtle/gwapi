@@ -29,12 +29,12 @@ LRESULT DefWindowProcW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window that received the message |
-| Msg | UINT | The message type. For example `WM_CLOSE`, `WM_PAINT` |
-| wParam | WPARAM | The first data that comes with the message |
-| lParam | LPARAM | The second data that comes with the message |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window that received the message |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | The message type. For example `WM_CLOSE`, `WM_PAINT` |
+| wParam | <span class="sal sal-in">[in]</span> | WPARAM | The first data that comes with the message |
+| lParam | <span class="sal sal-in">[in]</span> | LPARAM | The second data that comes with the message |
 
 
 

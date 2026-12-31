@@ -34,13 +34,13 @@ BOOL QueryServiceStatusEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | OpenServiceW က ရတဲ့ handle (SERVICE_QUERY_STATUS ပါရမယ်) |
-| InfoLevel | SC_STATUS_TYPE | ပုံမှန် `SC_STATUS_PROCESS_INFO` — PID ပါ ပါတဲ့ အချက်အလက် |
-| lpBuffer | LPBYTE | ရလဒ်ထည့်မယ့် buffer — ပုံမှန် `SERVICE_STATUS_PROCESS` တစ်ခု |
-| cbBufSize | DWORD | Buffer အရွယ် (byte) |
-| pcbBytesNeeded | LPDWORD | Buffer မလုံလောက်ရင် လိုတဲ့အရွယ်ကို ဒီထဲ ထည့်ပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenServiceW က ရတဲ့ handle (SERVICE_QUERY_STATUS ပါရမယ်) |
+| InfoLevel | <span class="sal sal-in">[in]</span> | SC_STATUS_TYPE | ပုံမှန် `SC_STATUS_PROCESS_INFO` — PID ပါ ပါတဲ့ အချက်အလက် |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPBYTE | ရလဒ်ထည့်မယ့် buffer — ပုံမှန် `SERVICE_STATUS_PROCESS` တစ်ခု |
+| cbBufSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် (byte) |
+| pcbBytesNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | Buffer မလုံလောက်ရင် လိုတဲ့အရွယ်ကို ဒီထဲ ထည့်ပေးတယ် |
 
 ## Values
 

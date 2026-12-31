@@ -34,12 +34,12 @@ BOOL OpenThreadToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Token ယူချင်တဲ့ thread ရဲ့ handle။ ကိုယ့် thread ဆိုရင် `GetCurrentThread()` |
-| DesiredAccess | DWORD | `TOKEN_QUERY` စတဲ့ token access rights။ OpenProcessToken နဲ့ အတူတူပဲ |
-| OpenAsSelf | BOOL | `TRUE` = process ရဲ့ အခွင့်နဲ့ ဖွင့်၊ `FALSE` = thread impersonate လုပ်ထားတဲ့ user ရဲ့ အခွင့်နဲ့ ဖွင့်။ ပုံမှန် `TRUE` ထားတာ ပိုစိတ်ချရတယ် |
-| TokenHandle | PHANDLE | token ရဲ့ handle ပြန်ရမယ့် variable ရဲ့ address |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Token ယူချင်တဲ့ thread ရဲ့ handle။ ကိုယ့် thread ဆိုရင် `GetCurrentThread()` |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | `TOKEN_QUERY` စတဲ့ token access rights။ OpenProcessToken နဲ့ အတူတူပဲ |
+| OpenAsSelf | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = process ရဲ့ အခွင့်နဲ့ ဖွင့်၊ `FALSE` = thread impersonate လုပ်ထားတဲ့ user ရဲ့ အခွင့်နဲ့ ဖွင့်။ ပုံမှန် `TRUE` ထားတာ ပိုစိတ်ချရတယ် |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | token ရဲ့ handle ပြန်ရမယ့် variable ရဲ့ address |
 
 ## Values
 

@@ -30,9 +30,9 @@ BOOL GlobalMemoryStatusEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPMEMORYSTATUSEX | Address of the struct that receives the information. Before calling, you must set `dwLength = sizeof(MEMORYSTATUSEX)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-inout">[in, out]</span> | LPMEMORYSTATUSEX | Address of the struct that receives the information. Before calling, you must set `dwLength = sizeof(MEMORYSTATUSEX)` |
 
 The important fields are `dwMemoryLoad` (RAM usage percentage, 0–100), `ullTotalPhys` (total RAM in bytes), `ullAvailPhys` (free RAM), `ullTotalPageFile` / `ullAvailPageFile`, and `ullTotalVirtual` / `ullAvailVirtual` (your process's address space).
 

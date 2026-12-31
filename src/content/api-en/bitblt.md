@@ -40,14 +40,14 @@ BOOL BitBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | Destination DC |
-| x, y | int | Top-left corner on the destination side |
-| cx, cy | int | Width/height to copy |
-| hdcSrc | HDC | Source DC |
-| x1, y1 | int | Top-left corner on the source side |
-| rop | DWORD | Combine method — normally SRCCOPY |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | Destination DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | Top-left corner on the destination side |
+| cx, cy | <span class="sal sal-in">[in]</span> | int | Width/height to copy |
+| hdcSrc | <span class="sal sal-in">[in]</span> | HDC | Source DC |
+| x1, y1 | <span class="sal sal-in">[in]</span> | int | Top-left corner on the source side |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | Combine method — normally SRCCOPY |
 
 ## Values
 

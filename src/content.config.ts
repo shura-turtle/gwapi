@@ -43,4 +43,21 @@ const guidesEn = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides-en' }),
   schema: z.object({ title: z.string(), description: z.string().default('') }),
 });
-export const collections = { api, values, apiEn, valuesEn, guidesEn };
+// One Markdown file per struct in src/content/structures/<slug>.md
+// Body holds Definition / Fields / Pitfalls; `related` lists API names
+// that use the struct (template links the ones already written).
+const structures = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/structures' }),
+  schema: z.object({
+    name: z.string(),
+    header: z.string(),
+    summary: z.string(),
+    related: z.array(z.string()).default([]),
+    last_updated: z.string().default('2026-12-31'),
+  }),
+});
+const structuresEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/structures-en' }),
+  schema: structures.schema,
+});
+export const collections = { api, values, apiEn, valuesEn, guidesEn, structures, structuresEn };

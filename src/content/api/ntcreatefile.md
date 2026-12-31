@@ -39,18 +39,18 @@ NTSTATUS NtCreateFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | PHANDLE | ဖွင့်ရတဲ့ ဖိုင်ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | FILE_GENERIC_READ စသဖြင့် + SYNCHRONIZE ထည့်ဖို့ မမေ့နဲ့ |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ ObjectName က UNICODE_STRING NT path |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် — Information field က FILE_CREATED / FILE_OPENED စသဖြင့် ပြောတယ် |
-| AllocationSize | PLARGE_INTEGER | ပုံမှန် NULL |
-| FileAttributes | ULONG | FILE_ATTRIBUTE_NORMAL စသဖြင့် |
-| ShareAccess | ULONG | FILE_SHARE_READ စသဖြင့် |
-| CreateDisposition | ULONG | FILE_OPEN / FILE_CREATE / FILE_OVERWRITE_IF စသဖြင့် |
-| CreateOptions | ULONG | FILE_SYNCHRONOUS_IO_NONALERT စသဖြင့် |
-| EaBuffer / EaLength | PVOID / ULONG | Extended attributes — ပုံမှန် NULL / 0 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ဖွင့်ရတဲ့ ဖိုင်ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | FILE_GENERIC_READ စသဖြင့် + SYNCHRONIZE ထည့်ဖို့ မမေ့နဲ့ |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — နာမည် (UNICODE_STRING), root directory ရဲ့ handle, attributes တွေ စုထားတာ။ Beginner အတွက်: InitializeObjectAttributes() နဲ့ ပြင်ဆင်ရတယ်။ ObjectName က UNICODE_STRING NT path |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် — Information field က FILE_CREATED / FILE_OPENED စသဖြင့် ပြောတယ် |
+| AllocationSize | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | ပုံမှန် NULL |
+| FileAttributes | <span class="sal sal-in">[in]</span> | ULONG | FILE_ATTRIBUTE_NORMAL စသဖြင့် |
+| ShareAccess | <span class="sal sal-in">[in]</span> | ULONG | FILE_SHARE_READ စသဖြင့် |
+| CreateDisposition | <span class="sal sal-in">[in]</span> | ULONG | FILE_OPEN / FILE_CREATE / FILE_OVERWRITE_IF စသဖြင့် |
+| CreateOptions | <span class="sal sal-in">[in]</span> | ULONG | FILE_SYNCHRONOUS_IO_NONALERT စသဖြင့် |
+| EaBuffer / EaLength | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID / ULONG | Extended attributes — ပုံမှန် NULL / 0 |
 
 ## Values
 

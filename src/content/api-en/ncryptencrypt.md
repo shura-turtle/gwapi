@@ -34,16 +34,16 @@ SECURITY_STATUS NCryptEncrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | NCRYPT_KEY_HANDLE | Key handle (having the public key is enough) |
-| pbInput | PBYTE | Data to encrypt |
-| cbInput | DWORD | Data size (bytes) |
-| pPaddingInfo | VOID* | `BCRYPT_OAEP_PADDING_INFO` for OAEP, `NULL` for PKCS1 |
-| pbOutput | PBYTE | Ciphertext buffer. `NULL` to ask for the size |
-| cbOutput | DWORD | Buffer size |
-| pcbResult | DWORD* | Required / actual size (OUT) |
-| dwFlags | DWORD | `NCRYPT_PAD_OAEP_FLAG` (0x4) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `NCRYPT_SILENT_FLAG` (0x40) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | NCRYPT_KEY_HANDLE | Key handle (having the public key is enough) |
+| pbInput | <span class="sal sal-in">[in]</span> | PBYTE | Data to encrypt |
+| cbInput | <span class="sal sal-in">[in]</span> | DWORD | Data size (bytes) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | `BCRYPT_OAEP_PADDING_INFO` for OAEP, `NULL` for PKCS1 |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PBYTE | Ciphertext buffer. `NULL` to ask for the size |
+| cbOutput | <span class="sal sal-in">[in]</span> | DWORD | Buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | DWORD* | Required / actual size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_PAD_OAEP_FLAG` (0x4) / `NCRYPT_PAD_PKCS1_FLAG` (0x2) / `NCRYPT_SILENT_FLAG` (0x40) |
 
 ## Values
 

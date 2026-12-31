@@ -28,9 +28,9 @@ DWORD ResumeThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | ပြန် run မယ့် thread ရဲ့ handle။ `THREAD_SUSPEND_RESUME` access လိုတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | ပြန် run မယ့် thread ရဲ့ handle။ `THREAD_SUSPEND_RESUME` access လိုတယ် |
 
 ## Values
 

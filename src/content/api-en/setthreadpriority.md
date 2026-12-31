@@ -30,10 +30,10 @@ BOOL SetThreadPriority(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | Handle of the thread. `THREAD_SET_INFORMATION` access is required |
-| nPriority | int | From `THREAD_PRIORITY_LOWEST` (-2) to `THREAD_PRIORITY_TIME_CRITICAL` (15). Normally `THREAD_PRIORITY_NORMAL` (0) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread. `THREAD_SET_INFORMATION` access is required |
+| nPriority | <span class="sal sal-in">[in]</span> | int | From `THREAD_PRIORITY_LOWEST` (-2) to `THREAD_PRIORITY_TIME_CRITICAL` (15). Normally `THREAD_PRIORITY_NORMAL` (0) |
 
 ## Values
 

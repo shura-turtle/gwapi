@@ -28,10 +28,10 @@ NTSTATUS NtUnmapViewOfSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process that owns the view — obtained from OpenProcess |
-| BaseAddress | PVOID | The address received when the view was mapped |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process that owns the view — obtained from OpenProcess |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | The address received when the view was mapped |
 
 ## Values
 

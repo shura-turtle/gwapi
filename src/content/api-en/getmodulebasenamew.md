@@ -35,12 +35,12 @@ DWORD GetModuleBaseNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | The process handle |
-| hModule | HMODULE | Handle of the module whose name you want (from `EnumProcessModules`) |
-| lpBaseName | LPWSTR | Buffer that receives the name |
-| nSize | DWORD | Buffer size (in characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | The process handle |
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | Handle of the module whose name you want (from `EnumProcessModules`) |
+| lpBaseName | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the name |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (in characters) |
 
 ## Values
 

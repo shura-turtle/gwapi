@@ -30,9 +30,9 @@ BOOL CloseHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | ပိတ်မယ့် handle — ဖိုင်/process/thread/mutex/event ဘာဖြစ်ဖြစ် ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | ပိတ်မယ့် handle — ဖိုင်/process/thread/mutex/event ဘာဖြစ်ဖြစ် ရတယ် |
 
 ## Values
 

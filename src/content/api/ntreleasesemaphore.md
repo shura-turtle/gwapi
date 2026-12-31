@@ -29,11 +29,11 @@ NTSTATUS NtReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SemaphoreHandle | HANDLE | Semaphore ရဲ့ handle |
-| ReleaseCount | LONG | ပြန်ထည့်မယ့် လက်မှတ် အရေအတွက် (ပုံမှန် 1) |
-| PreviousCount | PLONG | မထည့်ခင် count ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SemaphoreHandle | <span class="sal sal-in">[in]</span> | HANDLE | Semaphore ရဲ့ handle |
+| ReleaseCount | <span class="sal sal-in">[in]</span> | LONG | ပြန်ထည့်မယ့် လက်မှတ် အရေအတွက် (ပုံမှန် 1) |
+| PreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | မထည့်ခင် count ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
 

@@ -27,9 +27,9 @@ VOID GetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTime | LPSYSTEMTIME | Place where the resulting SYSTEMTIME is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTime | <span class="sal sal-out">[out]</span> | LPSYSTEMTIME | Place where the resulting SYSTEMTIME is written |
 
 ## Values
 

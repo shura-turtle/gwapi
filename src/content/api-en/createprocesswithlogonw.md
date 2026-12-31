@@ -42,19 +42,19 @@ BOOL CreateProcessWithLogonW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpUsername | LPCWSTR | Which user to run as — the username. UPN form `user@domain` also works (then leave lpDomain `NULL`) |
-| lpDomain | LPCWSTR | Domain name. For a local account, `.` (a dot) or the machine name |
-| lpPassword | LPCWSTR | That user's password (as plain text) |
-| dwLogonFlags | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — see the table below. 0 if not needed |
-| lpApplicationName | LPCWSTR | EXE path. Can be left `NULL` and put in the command line |
-| lpCommandLine | LPWSTR | Command-line string. Must be a writable buffer |
-| dwCreationFlags | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT`, etc. — see the table below |
-| lpEnvironment | LPVOID | Environment block. With `NULL`, Windows builds that user's environment |
-| lpCurrentDirectory | LPCWSTR | Starting folder. `NULL` means the current folder |
-| lpStartupInfo | LPSTARTUPINFOW | Window information. Fill in `cb` first |
-| lpProcessInformation | LPPROCESS_INFORMATION | Struct that receives the process/thread handles and PID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpUsername | <span class="sal sal-in">[in]</span> | LPCWSTR | Which user to run as — the username. UPN form `user@domain` also works (then leave lpDomain `NULL`) |
+| lpDomain | <span class="sal sal-in">[in]</span> | LPCWSTR | Domain name. For a local account, `.` (a dot) or the machine name |
+| lpPassword | <span class="sal sal-in">[in]</span> | LPCWSTR | That user's password (as plain text) |
+| dwLogonFlags | <span class="sal sal-in">[in]</span> | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — see the table below. 0 if not needed |
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | EXE path. Can be left `NULL` and put in the command line |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command-line string. Must be a writable buffer |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT`, etc. — see the table below |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment block. With `NULL`, Windows builds that user's environment |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Starting folder. `NULL` means the current folder |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window information. Fill in `cb` first |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | Struct that receives the process/thread handles and PID |
 
 ## Values
 

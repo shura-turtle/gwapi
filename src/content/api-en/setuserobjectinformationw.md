@@ -43,12 +43,12 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObj | HANDLE | Desktop (`HDESK`) / window station (`HWINSTA`) handle. For `UOI_TIMERPROC_EXCEPTION_SUPPRESSION`, the `GetCurrentProcess()` pseudo handle |
-| nIndex | int | What to set — only `UOI_FLAGS` (1) or `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` (7) work |
-| pvInfo | PVOID | Buffer holding the value to set. A `USEROBJECTFLAGS` struct for UOI_FLAGS, a `BOOL` for TIMERPROC |
-| nLength | DWORD | Buffer size (bytes) — e.g. `sizeof(USEROBJECTFLAGS)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObj | <span class="sal sal-in">[in]</span> | HANDLE | Desktop (`HDESK`) / window station (`HWINSTA`) handle. For `UOI_TIMERPROC_EXCEPTION_SUPPRESSION`, the `GetCurrentProcess()` pseudo handle |
+| nIndex | <span class="sal sal-in">[in]</span> | int | What to set — only `UOI_FLAGS` (1) or `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` (7) work |
+| pvInfo | <span class="sal sal-in">[in]</span> | PVOID | Buffer holding the value to set. A `USEROBJECTFLAGS` struct for UOI_FLAGS, a `BOOL` for TIMERPROC |
+| nLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (bytes) — e.g. `sizeof(USEROBJECTFLAGS)` |
 
 ## Values
 

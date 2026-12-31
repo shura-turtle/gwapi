@@ -30,10 +30,10 @@ BOOL TerminateJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Handle of the job. Must include `JOB_OBJECT_TERMINATE` (`0x0008`) access |
-| uExitCode | UINT | Value to set as the exit code of the terminated processes. Choose your own (e.g. 1) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the job. Must include `JOB_OBJECT_TERMINATE` (`0x0008`) access |
+| uExitCode | <span class="sal sal-in">[in]</span> | UINT | Value to set as the exit code of the terminated processes. Choose your own (e.g. 1) |
 
 ## Values
 

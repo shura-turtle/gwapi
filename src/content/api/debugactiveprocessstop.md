@@ -29,9 +29,9 @@ BOOL DebugActiveProcessStop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | ဖြုတ်မယ့် process ရဲ့ PID။ DebugActiveProcess မှာ ပေးခဲ့တဲ့ နံပါတ်ပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | ဖြုတ်မယ့် process ရဲ့ PID။ DebugActiveProcess မှာ ပေးခဲ့တဲ့ နံပါတ်ပဲ |
 
 ## Values
 

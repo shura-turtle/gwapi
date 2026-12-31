@@ -32,13 +32,13 @@ HCERTSTORE CertOpenStore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszStoreProvider | LPCSTR | Store အမျိုးအစား — `CERT_STORE_PROV_SYSTEM_W` ((LPCSTR)10) က system store၊ `CERT_STORE_PROV_MEMORY` က memory ထဲက အလွတ် store |
-| dwEncodingType | DWORD | System store ဆို `0`။ ပုံမှန် `X509_ASN_ENCODING | PKCS_7_ASN_ENCODING` |
-| hCryptProv | HCRYPTPROV | ပုံမှန် `NULL` (default provider) |
-| dwFlags | DWORD | `CERT_SYSTEM_STORE_CURRENT_USER` (1<<16) / `CERT_SYSTEM_STORE_LOCAL_MACHINE` (2<<16)၊ လိုရင် `CERT_STORE_OPEN_EXISTING_FLAG` / `CERT_STORE_READONLY_FLAG` တွဲထည့် |
-| pvPara | const void* | System store ဆို store နာမည် wide string — L"MY" စသဖြင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszStoreProvider | <span class="sal sal-in">[in]</span> | LPCSTR | Store အမျိုးအစား — `CERT_STORE_PROV_SYSTEM_W` ((LPCSTR)10) က system store၊ `CERT_STORE_PROV_MEMORY` က memory ထဲက အလွတ် store |
+| dwEncodingType | <span class="sal sal-in">[in]</span> | DWORD | System store ဆို `0`။ ပုံမှန် `X509_ASN_ENCODING | PKCS_7_ASN_ENCODING` |
+| hCryptProv | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HCRYPTPROV | ပုံမှန် `NULL` (default provider) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `CERT_SYSTEM_STORE_CURRENT_USER` (1<<16) / `CERT_SYSTEM_STORE_LOCAL_MACHINE` (2<<16)၊ လိုရင် `CERT_STORE_OPEN_EXISTING_FLAG` / `CERT_STORE_READONLY_FLAG` တွဲထည့် |
+| pvPara | <span class="sal sal-in">[in]</span> | const void* | System store ဆို store နာမည် wide string — L"MY" စသဖြင့် |
 
 ### Store နာမည်နဲ့ flag တွေ
 

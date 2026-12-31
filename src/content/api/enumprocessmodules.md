@@ -34,12 +34,12 @@ BOOL EnumProcessModules(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION \| PROCESS_VM_READ` access လိုတယ် |
-| lphModule | HMODULE* | module ရဲ့ handle တွေ လက်ခံမယ့် array |
-| cb | DWORD | Array အရွယ်အစား (byte) |
-| lpcbNeeded | LPDWORD | လိုအပ်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION \| PROCESS_VM_READ` access လိုတယ် |
+| lphModule | <span class="sal sal-out">[out]</span> | HMODULE* | module ရဲ့ handle တွေ လက်ခံမယ့် array |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | Array အရွယ်အစား (byte) |
+| lpcbNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | လိုအပ်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
 
 ## Values
 

@@ -31,11 +31,11 @@ DWORD GetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Variable နာမည်၊ ဥပမာ `L"PATH"` (`%` မပါဘူး) |
-| lpBuffer | LPWSTR | တန်ဖိုး လက်ခံမယ့် buffer |
-| nSize | DWORD | Buffer အရွယ်အစား (စာလုံး) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Variable နာမည်၊ ဥပမာ `L"PATH"` (`%` မပါဘူး) |
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | တန်ဖိုး လက်ခံမယ့် buffer |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (စာလုံး) |
 
 
 

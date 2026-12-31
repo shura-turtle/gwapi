@@ -31,12 +31,12 @@ NTSTATUS NtCreateMutant(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| MutantHandle | PHANDLE | The created mutex's handle is put here (OUT) |
-| DesiredAccess | ACCESS_MASK | Requested rights — MUTANT_ALL_ACCESS or SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | Name and attributes; NULL if no name is needed |
-| InitialOwner | BOOLEAN | If TRUE, the creating thread immediately becomes the owner |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| MutantHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The created mutex's handle is put here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Requested rights — MUTANT_ALL_ACCESS or SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | Name and attributes; NULL if no name is needed |
+| InitialOwner | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, the creating thread immediately becomes the owner |
 
 ## Values
 

@@ -30,13 +30,13 @@ BOOL HttpSendRequestW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hRequest | HINTERNET | Handle to the HTTP request — from HttpOpenRequestW |
-| lpszHeaders | LPCWSTR | Extra headers. `NULL` if none |
-| dwHeadersLength | DWORD | Header length. -1 means treat it as null-terminated |
-| lpOptional | LPVOID | POST body data. `NULL` for GET |
-| dwOptionalLength | DWORD | Body size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hRequest | <span class="sal sal-in">[in]</span> | HINTERNET | Handle to the HTTP request — from HttpOpenRequestW |
+| lpszHeaders | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Extra headers. `NULL` if none |
+| dwHeadersLength | <span class="sal sal-in">[in]</span> | DWORD | Header length. -1 means treat it as null-terminated |
+| lpOptional | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | POST body data. `NULL` for GET |
+| dwOptionalLength | <span class="sal sal-in">[in]</span> | DWORD | Body size |
 
 ## Values
 

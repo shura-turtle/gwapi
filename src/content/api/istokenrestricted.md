@@ -30,9 +30,9 @@ BOOL IsTokenRestricted(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ handle။ `TOKEN_QUERY` access လိုတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် token ရဲ့ handle။ `TOKEN_QUERY` access လိုတယ် |
 
 ## Values
 

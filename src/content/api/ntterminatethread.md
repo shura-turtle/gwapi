@@ -28,10 +28,10 @@ NTSTATUS NtTerminateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | ရပ်ချင်တဲ့ thread ရဲ့ handle |
-| ExitStatus | NTSTATUS | Exit code |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | ရပ်ချင်တဲ့ thread ရဲ့ handle |
+| ExitStatus | <span class="sal sal-in">[in]</span> | NTSTATUS | Exit code |
 
 ## Values
 

@@ -33,9 +33,9 @@ NTSTATUS LdrUnloadDll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| BaseAddress | PVOID | Base address of the DLL to unload. From `LdrLoadDll`, or an `HMODULE` cast to it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Base address of the DLL to unload. From `LdrLoadDll`, or an `HMODULE` cast to it |
 
 Each `LdrLoadDll` call increments the count by one and each call to this API decrements it by one. Keep them balanced — decrementing too much can remove a DLL someone else is using.
 

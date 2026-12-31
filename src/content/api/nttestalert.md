@@ -27,9 +27,9 @@ NTSTATUS NtTestAlert(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (မရှိ) | VOID | Parameter မပါဘူး — လက်ရှိ thread ကိုပဲ စစ်တယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (မရှိ) | <span class="sal sal-in">[in]</span> | VOID | Parameter မပါဘူး — လက်ရှိ thread ကိုပဲ စစ်တယ် |
 
 ## Values
 

@@ -27,10 +27,10 @@ BOOL SetWindowTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | စာသားပြောင်းမယ့် window / control |
-| lpString | LPCWSTR | စာသားအသစ်။ `NULL` ဆို ဖျက်ပစ်တယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | စာသားပြောင်းမယ့် window / control |
+| lpString | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | စာသားအသစ်။ `NULL` ဆို ဖျက်ပစ်တယ် |
 
 
 

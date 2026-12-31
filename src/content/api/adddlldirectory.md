@@ -28,9 +28,9 @@ DLL_DIRECTORY_COOKIE AddDllDirectory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| NewDirectory | PCWSTR | ထပ်ထည့်မယ့် folder ရဲ့ full path |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| NewDirectory | <span class="sal sal-in">[in]</span> | PCWSTR | ထပ်ထည့်မယ့် folder ရဲ့ full path |
 
 ## Values
 

@@ -33,9 +33,9 @@ VOID OutputDebugStringW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpOutputString | LPCWSTR | The Unicode string to send. E.g. `L"step 1 done\n"` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpOutputString | <span class="sal sal-in">[in]</span> | LPCWSTR | The Unicode string to send. E.g. `L"step 1 done\n"` |
 
 ## Values
 

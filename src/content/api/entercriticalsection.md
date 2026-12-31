@@ -30,9 +30,9 @@ void EnterCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | Initialize လုပ်ထားပြီးသား `CRITICAL_SECTION` ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | Initialize လုပ်ထားပြီးသား `CRITICAL_SECTION` ရဲ့ pointer |
 
 
 

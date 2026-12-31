@@ -29,11 +29,11 @@ LPVOID HeapAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hHeap | Handle to the heap — normally `GetProcessHeap()` |
-| dwFlags | `HEAP_ZERO_MEMORY` = fill with zeros. 0 = give it as-is |
-| dwBytes | The size you want (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hHeap | <span class="sal sal-in">[in]</span> | Handle to the heap — normally `GetProcessHeap()` |
+| dwFlags | <span class="sal sal-in">[in]</span> | `HEAP_ZERO_MEMORY` = fill with zeros. 0 = give it as-is |
+| dwBytes | <span class="sal sal-in">[in]</span> | The size you want (bytes) |
 
 ## Values
 

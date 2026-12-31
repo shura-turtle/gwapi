@@ -27,10 +27,10 @@ int listen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | A socket that has been bound |
-| backlog | int | Number of connections that can wait in the queue before being accepted. Normally `SOMAXCONN` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | A socket that has been bound |
+| backlog | <span class="sal sal-in">[in]</span> | int | Number of connections that can wait in the queue before being accepted. Normally `SOMAXCONN` |
 
 ## Values
 

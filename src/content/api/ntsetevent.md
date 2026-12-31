@@ -28,10 +28,10 @@ NTSTATUS NtSetEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| EventHandle | HANDLE | Event ရဲ့ handle |
-| PreviousState | PLONG | အရင်က signal ဖြစ်နေလား (1/0) ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| EventHandle | <span class="sal sal-in">[in]</span> | HANDLE | Event ရဲ့ handle |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | အရင်က signal ဖြစ်နေလား (1/0) ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
 

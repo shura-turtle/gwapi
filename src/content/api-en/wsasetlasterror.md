@@ -28,9 +28,9 @@ void WSAAPI WSASetLastError(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| iError | int | The error code to set. For example `WSAEINVAL`, `WSAECONNREFUSED` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| iError | <span class="sal sal-in">[in]</span> | int | The error code to set. For example `WSAEINVAL`, `WSAECONNREFUSED` |
 
 ## Values
 

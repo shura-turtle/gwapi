@@ -31,10 +31,10 @@ BOOL ConnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
-| lpOverlapped | LPOVERLAPPED | Async စောင့်ချင်ရင် `OVERLAPPED` struct လိပ်စာ၊ ရပ်စောင့်ချင်ရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Async စောင့်ချင်ရင် `OVERLAPPED` struct လိပ်စာ၊ ရပ်စောင့်ချင်ရင် `NULL` |
 
 
 ## Values

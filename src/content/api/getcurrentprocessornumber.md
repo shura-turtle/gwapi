@@ -29,9 +29,9 @@ Parameter မရှိဘူး။
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (မရှိ) | — | ဘာမှ ပေးစရာမလိုဘူး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (မရှိ) | <span class="sal sal-in">[in]</span> | — | ဘာမှ ပေးစရာမလိုဘူး |
 
 ## Values
 

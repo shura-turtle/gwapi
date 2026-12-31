@@ -30,9 +30,9 @@ VOID SetLastError(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwErrCode | DWORD | The error code to set. Normally the `ERROR_...` constants are used |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwErrCode | <span class="sal sal-in">[in]</span> | DWORD | The error code to set. Normally the `ERROR_...` constants are used |
 
 ## Values
 

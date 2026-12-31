@@ -29,9 +29,9 @@ BOOL DeleteService(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | OpenServiceW က ရတဲ့ handle (DELETE access ပါရမယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenServiceW က ရတဲ့ handle (DELETE access ပါရမယ်) |
 
 ## Values
 

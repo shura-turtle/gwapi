@@ -30,12 +30,12 @@ UINT_PTR SetTimer(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | `WM_TIMER` လက်ခံမယ့် window။ `NULL` ဆိုရင် callback ပဲ သုံးရမယ် |
-| nIDEvent | UINT_PTR | Timer ID။ ကိုယ်ကြိုက်တာ ပေး (ဥပမာ 1) |
-| uElapse | UINT | ဘယ်နှစ်မီလီစက္ကန့်တိုင်း ပို့မလဲ။ 1000 = ၁ စက္ကန့် |
-| lpTimerFunc | TIMERPROC | Callback function။ `WM_TIMER` ပဲ လိုချင်ရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | `WM_TIMER` လက်ခံမယ့် window။ `NULL` ဆိုရင် callback ပဲ သုံးရမယ် |
+| nIDEvent | <span class="sal sal-in">[in]</span> | UINT_PTR | Timer ID။ ကိုယ်ကြိုက်တာ ပေး (ဥပမာ 1) |
+| uElapse | <span class="sal sal-in">[in]</span> | UINT | ဘယ်နှစ်မီလီစက္ကန့်တိုင်း ပို့မလဲ။ 1000 = ၁ စက္ကန့် |
+| lpTimerFunc | <span class="sal sal-in">[in]</span> | TIMERPROC | Callback function။ `WM_TIMER` ပဲ လိုချင်ရင် `NULL` |
 
 ## Values
 

@@ -31,10 +31,10 @@ BOOL Module32FirstW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | Handle from `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` |
-| lpme | LPMODULEENTRY32W | Struct that receives the module information. `dwSize` must be set before calling |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | Handle from `CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)` |
+| lpme | <span class="sal sal-inout">[in, out]</span> | LPMODULEENTRY32W | Struct that receives the module information. `dwSize` must be set before calling |
 
 Important fields — `szModule` (name, e.g. kernel32.dll), `szExePath` (full path), `modBaseAddr` (base address), `modBaseSize` (size in bytes), `hModule`, `th32ProcessID`.
 

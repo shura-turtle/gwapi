@@ -37,14 +37,14 @@ BOOL DeviceIoControl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDevice | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ device ရဲ့ handle။ ဥပမာ `L"\\\\.\\C:"` |
-| dwIoControlCode | DWORD | ဘာလုပ်ခိုင်းမလဲ ဆိုတဲ့ နံပါတ်။ ဥပမာ `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
-| lpInBuffer / nInBufferSize | LPVOID / DWORD | Driver ဆီ ပို့မယ့် data နဲ့ အရွယ်အစား။ မလိုရင် NULL / 0 |
-| lpOutBuffer / nOutBufferSize | LPVOID / DWORD | အဖြေ လက်ခံမယ့် buffer နဲ့ အရွယ်အစား |
-| lpBytesReturned | LPDWORD | တကယ်ပြန်ရတဲ့ byte အရေအတွက် |
-| lpOverlapped | LPOVERLAPPED | Async အတွက်။ ပုံမှန် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDevice | <span class="sal sal-in">[in]</span> | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ device ရဲ့ handle။ ဥပမာ `L"\\\\.\\C:"` |
+| dwIoControlCode | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ခိုင်းမလဲ ဆိုတဲ့ နံပါတ်။ ဥပမာ `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
+| lpInBuffer / nInBufferSize | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID / DWORD | Driver ဆီ ပို့မယ့် data နဲ့ အရွယ်အစား။ မလိုရင် NULL / 0 |
+| lpOutBuffer / nOutBufferSize | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID / DWORD | အဖြေ လက်ခံမယ့် buffer နဲ့ အရွယ်အစား |
+| lpBytesReturned | <span class="sal sal-out">[out]</span> | LPDWORD | တကယ်ပြန်ရတဲ့ byte အရေအတွက် |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Async အတွက်။ ပုံမှန် NULL |
 
 ## Values
 

@@ -30,12 +30,12 @@ PCSTR inet_ntop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Family | INT | `AF_INET` for IPv4, `AF_INET6` for IPv6 |
-| pAddr | PCVOID | The binary address to convert — `in_addr` or `in6_addr` |
-| pStringBuf | PSTR | Buffer the text is written into |
-| StringBufSize | size_t | Buffer size (bytes) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Family | <span class="sal sal-in">[in]</span> | INT | `AF_INET` for IPv4, `AF_INET6` for IPv6 |
+| pAddr | <span class="sal sal-in">[in]</span> | PCVOID | The binary address to convert — `in_addr` or `in6_addr` |
+| pStringBuf | <span class="sal sal-out">[out]</span> | PSTR | Buffer the text is written into |
+| StringBufSize | <span class="sal sal-in">[in]</span> | size_t | Buffer size (bytes) |
 
 ## Values
 

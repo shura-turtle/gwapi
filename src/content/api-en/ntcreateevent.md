@@ -32,13 +32,13 @@ NTSTATUS NtCreateEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| EventHandle | PHANDLE | The created event's handle is put here (OUT) |
-| DesiredAccess | ACCESS_MASK | Requested rights — EVENT_ALL_ACCESS or EVENT_MODIFY_STATE \| SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | Name and attributes — can pass NULL if no name is needed |
-| EventType | EVENT_TYPE | Manual-reset or auto-reset — see the values below |
-| InitialState | BOOLEAN | If TRUE, signaled from the start (a waiter passes through immediately) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| EventHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The created event's handle is put here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Requested rights — EVENT_ALL_ACCESS or EVENT_MODIFY_STATE \| SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | Name and attributes — can pass NULL if no name is needed |
+| EventType | <span class="sal sal-in">[in]</span> | EVENT_TYPE | Manual-reset or auto-reset — see the values below |
+| InitialState | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, signaled from the start (a waiter passes through immediately) |
 
 ## Values
 

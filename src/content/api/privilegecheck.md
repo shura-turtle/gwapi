@@ -34,11 +34,11 @@ BOOL PrivilegeCheck(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ClientToken | HANDLE | စစ်မယ့် client token ရဲ့ handle။ impersonation token + `TOKEN_QUERY` access လိုတယ် |
-| RequiredPrivileges | PPRIVILEGE_SET | လိုအပ်တဲ့ privilege စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
-| pfResult | LPBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = လိုတာ ရှိတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ClientToken | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် client token ရဲ့ handle။ impersonation token + `TOKEN_QUERY` access လိုတယ် |
+| RequiredPrivileges | <span class="sal sal-inout">[in, out]</span> | PPRIVILEGE_SET | လိုအပ်တဲ့ privilege စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
+| pfResult | <span class="sal sal-out">[out]</span> | LPBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = လိုတာ ရှိတယ် |
 
 ## Values
 

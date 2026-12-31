@@ -29,11 +29,11 @@ int GetWindowTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window / control whose text you want |
-| lpString | LPWSTR | Buffer the text is written into |
-| nMaxCount | int | Maximum number of characters that fit in the buffer (including the null) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window / control whose text you want |
+| lpString | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer the text is written into |
+| nMaxCount | <span class="sal sal-in">[in]</span> | int | Maximum number of characters that fit in the buffer (including the null) |
 
 
 

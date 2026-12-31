@@ -39,15 +39,15 @@ NTSTATUS BCryptCreateHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ handle (ဥပမာ SHA256) |
-| phHash | BCRYPT_HASH_HANDLE* | ရလာမယ့် hash ရဲ့ handle (OUT) |
-| pbHashObject | PUCHAR | Hash object ထားဖို့ ကိုယ်ပေးတဲ့ buffer |
-| cbHashObject | ULONG | Buffer အရွယ် — `BCRYPT_OBJECT_LENGTH` နဲ့ မေးထားတာ |
-| pbSecret | PUCHAR | HMAC key။ ပုံမှန် hash ဆို `NULL` |
-| cbSecret | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
-| dwFlags | ULONG | `0`။ hash ရဲ့ handle ကို copy ကူးချင်ရင် `BCRYPT_HASH_REUSABLE_FLAG` (Windows 8+) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ handle (ဥပမာ SHA256) |
+| phHash | <span class="sal sal-out">[out]</span> | BCRYPT_HASH_HANDLE* | ရလာမယ့် hash ရဲ့ handle (OUT) |
+| pbHashObject | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Hash object ထားဖို့ ကိုယ်ပေးတဲ့ buffer |
+| cbHashObject | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ် — `BCRYPT_OBJECT_LENGTH` နဲ့ မေးထားတာ |
+| pbSecret | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | HMAC key။ ပုံမှန် hash ဆို `NULL` |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `0`။ hash ရဲ့ handle ကို copy ကူးချင်ရင် `BCRYPT_HASH_REUSABLE_FLAG` (Windows 8+) |
 
 ## Values
 

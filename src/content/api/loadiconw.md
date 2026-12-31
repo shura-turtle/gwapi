@@ -27,10 +27,10 @@ HICON LoadIconW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInstance | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး icon ဆို `NULL` |
-| lpIconName | LPCWSTR | Icon နာမည်။ အသင့်သုံးဆို `IDI_APPLICATION`၊ `IDI_ERROR`၊ `IDI_WARNING` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး icon ဆို `NULL` |
+| lpIconName | <span class="sal sal-in">[in]</span> | LPCWSTR | Icon နာမည်။ အသင့်သုံးဆို `IDI_APPLICATION`၊ `IDI_ERROR`၊ `IDI_WARNING` |
 
 ## Values
 

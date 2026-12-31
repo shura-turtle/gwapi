@@ -27,10 +27,10 @@ DWORD GetWindowThreadProcessId(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | စစ်မယ့် window |
-| lpdwProcessId | LPDWORD | PID ထည့်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | စစ်မယ့် window |
+| lpdwProcessId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | PID ထည့်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
 
 
 

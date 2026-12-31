@@ -37,18 +37,18 @@ NTSTATUS RtlCreateUserThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Thread ဆောက်မယ့် process ရဲ့ handle (PROCESS_CREATE_THREAD စတဲ့ access လို) |
-| ThreadSecurityDescriptor | PSECURITY_DESCRIPTOR | Security descriptor၊ ပုံမှန် NULL |
-| CreateSuspended | BOOLEAN | TRUE ဆို ရပ်ထားတဲ့ အခြေအနေနဲ့ ဆောက် |
-| ZeroBits | ULONG | Stack လိပ်စာ ကန့်သတ်ချက်၊ ပုံမှန် 0 |
-| MaximumStackSize | SIZE_T | Stack အများဆုံး အရွယ်၊ 0 = default |
-| CommittedStackSize | SIZE_T | Stack အစ commit အရွယ်၊ 0 = default |
-| StartAddress | PUSER_THREAD_START_ROUTINE | Thread စမယ့် function လိပ်စာ (target process ထဲက) |
-| Parameter | PVOID | Start function ကို ပေးမယ့် parameter |
-| ThreadHandle | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
-| ClientId | PCLIENT_ID | Process/thread ID ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Thread ဆောက်မယ့် process ရဲ့ handle (PROCESS_CREATE_THREAD စတဲ့ access လို) |
+| ThreadSecurityDescriptor | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PSECURITY_DESCRIPTOR | Security descriptor၊ ပုံမှန် NULL |
+| CreateSuspended | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို ရပ်ထားတဲ့ အခြေအနေနဲ့ ဆောက် |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG | Stack လိပ်စာ ကန့်သတ်ချက်၊ ပုံမှန် 0 |
+| MaximumStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Stack အများဆုံး အရွယ်၊ 0 = default |
+| CommittedStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Stack အစ commit အရွယ်၊ 0 = default |
+| StartAddress | <span class="sal sal-in">[in]</span> | PUSER_THREAD_START_ROUTINE | Thread စမယ့် function လိပ်စာ (target process ထဲက) |
+| Parameter | <span class="sal sal-in">[in]</span> | PVOID | Start function ကို ပေးမယ့် parameter |
+| ThreadHandle | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PHANDLE | ဆောက်ရတဲ့ thread ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT)၊ မလိုရင် NULL |
+| ClientId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PCLIENT_ID | Process/thread ID ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
 
 ## Values
 

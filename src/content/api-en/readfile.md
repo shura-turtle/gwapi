@@ -33,13 +33,13 @@ BOOL ReadFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of the open file — obtained from CreateFileW |
-| lpBuffer | LPVOID | Your buffer that receives the data |
-| nNumberOfBytesToRead | DWORD | Maximum number of bytes to read |
-| lpNumberOfBytesRead | LPDWORD | Reports the number of bytes actually read. Only by looking at this do you know how much you got |
-| lpOverlapped | LPOVERLAPPED | For async (overlapped) I/O. `NULL` for a normal read |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the open file — obtained from CreateFileW |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Your buffer that receives the data |
+| nNumberOfBytesToRead | <span class="sal sal-in">[in]</span> | DWORD | Maximum number of bytes to read |
+| lpNumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Reports the number of bytes actually read. Only by looking at this do you know how much you got |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | For async (overlapped) I/O. `NULL` for a normal read |
 
 ## Values
 

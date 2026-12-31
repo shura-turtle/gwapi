@@ -34,11 +34,11 @@ HMODULE LoadLibraryExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpLibFileName | LPCWSTR | DLL နာမည် ဒါမှမဟုတ် path အပြည့် |
-| hFile | HANDLE | အမြဲ `NULL` ထားရတယ်။ အနာဂတ်အတွက် reserved |
-| dwFlags | DWORD | အောက်က flag တွေ ပေါင်းပေးတာ။ `0` ဆိုရင် `LoadLibraryW` နဲ့ အတူတူပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpLibFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | DLL နာမည် ဒါမှမဟုတ် path အပြည့် |
+| hFile | <span class="sal sal-reserved">[reserved]</span> | HANDLE | အမြဲ `NULL` ထားရတယ်။ အနာဂတ်အတွက် reserved |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | အောက်က flag တွေ ပေါင်းပေးတာ။ `0` ဆိုရင် `LoadLibraryW` နဲ့ အတူတူပဲ |
 
 အသုံးများတဲ့ flag တွေ —
 

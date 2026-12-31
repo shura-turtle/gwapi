@@ -39,19 +39,19 @@ BOOL ChangeServiceConfigW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | OpenServiceW က ရတဲ့ handle (SERVICE_CHANGE_CONFIG ပါရမယ်) |
-| dwServiceType | DWORD | Service အမျိုးအစား — မပြောင်းရင် `SERVICE_NO_CHANGE` |
-| dwStartType | DWORD | `SERVICE_AUTO_START`, `SERVICE_DEMAND_START`, `SERVICE_DISABLED` — မပြောင်းရင် `SERVICE_NO_CHANGE` |
-| dwErrorControl | DWORD | Error ထိန်းချုပ်ပုံ — မပြောင်းရင် `SERVICE_NO_CHANGE` |
-| lpBinaryPathName | LPCWSTR | Exe path အသစ် — မပြောင်းရင် `NULL` |
-| lpLoadOrderGroup | LPCWSTR | Group — မပြောင်းရင် `NULL` |
-| lpdwTagId | LPDWORD | ပုံမှန် `NULL` |
-| lpDependencies | LPCWSTR | မှီခိုတဲ့ service တွေ — မပြောင်းရင် `NULL`၊ ရှင်းချင်ရင် `L""` |
-| lpServiceStartName | LPCWSTR | Run မယ့် account — မပြောင်းရင် `NULL` |
-| lpPassword | LPCWSTR | Account password — မပြောင်းရင် `NULL` |
-| lpDisplayName | LPCWSTR | မြင်ရတဲ့ နာမည်အသစ် — မပြောင်းရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenServiceW က ရတဲ့ handle (SERVICE_CHANGE_CONFIG ပါရမယ်) |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | Service အမျိုးအစား — မပြောင်းရင် `SERVICE_NO_CHANGE` |
+| dwStartType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_AUTO_START`, `SERVICE_DEMAND_START`, `SERVICE_DISABLED` — မပြောင်းရင် `SERVICE_NO_CHANGE` |
+| dwErrorControl | <span class="sal sal-in">[in]</span> | DWORD | Error ထိန်းချုပ်ပုံ — မပြောင်းရင် `SERVICE_NO_CHANGE` |
+| lpBinaryPathName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Exe path အသစ် — မပြောင်းရင် `NULL` |
+| lpLoadOrderGroup | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Group — မပြောင်းရင် `NULL` |
+| lpdwTagId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ပုံမှန် `NULL` |
+| lpDependencies | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | မှီခိုတဲ့ service တွေ — မပြောင်းရင် `NULL`၊ ရှင်းချင်ရင် `L""` |
+| lpServiceStartName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Run မယ့် account — မပြောင်းရင် `NULL` |
+| lpPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Account password — မပြောင်းရင် `NULL` |
+| lpDisplayName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | မြင်ရတဲ့ နာမည်အသစ် — မပြောင်းရင် `NULL` |
 
 ## Values
 

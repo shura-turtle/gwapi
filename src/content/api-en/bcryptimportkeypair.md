@@ -34,15 +34,15 @@ NTSTATUS BCryptImportKeyPair(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Algorithm handle matching the blob's algorithm |
-| hImportKey | BCRYPT_KEY_HANDLE | Key the blob was wrapped with — normally `NULL` |
-| pszBlobType | LPCWSTR | Blob form name (table below) |
-| phKey | BCRYPT_KEY_HANDLE* | Resulting key handle (OUT) |
-| pbInput | PUCHAR | Blob bytes |
-| cbInput | ULONG | Blob size (bytes) |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Algorithm handle matching the blob's algorithm |
+| hImportKey | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_KEY_HANDLE | Key the blob was wrapped with — normally `NULL` |
+| pszBlobType | <span class="sal sal-in">[in]</span> | LPCWSTR | Blob form name (table below) |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | Resulting key handle (OUT) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Blob bytes |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Blob size (bytes) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ### Blob types (pszBlobType)
 

@@ -34,9 +34,9 @@ BOOL DisableThreadLibraryCalls(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hLibModule | HMODULE | အသိပေးချက် ပိတ်ချင်တဲ့ DLL ရဲ့ handle။ ပုံမှန်အားဖြင့် ကိုယ့် DLL ကိုယ်တိုင် — `DllMain` ရဲ့ ပထမ parameter `hinstDLL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hLibModule | <span class="sal sal-in">[in]</span> | HMODULE | အသိပေးချက် ပိတ်ချင်တဲ့ DLL ရဲ့ handle။ ပုံမှန်အားဖြင့် ကိုယ့် DLL ကိုယ်တိုင် — `DllMain` ရဲ့ ပထမ parameter `hinstDLL` |
 
 ပုံမှန် အသုံးပြုပုံက DLL ရဲ့ `DllMain` ထဲ `DLL_PROCESS_ATTACH` ရတဲ့အချိန်မှာ တစ်ခါခေါ်ထားလိုက်တာပဲ။ အဲဒီနောက်ပိုင်း thread အသစ်တွေအတွက် ဒီ DLL ရဲ့ `DllMain` ကို thread အသိပေးချက်နဲ့ မခေါ်တော့ဘူး။
 

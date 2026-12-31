@@ -26,9 +26,9 @@ LSTATUS RegFlushKey(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle of the key to flush |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle of the key to flush |
 
 ## Values
 

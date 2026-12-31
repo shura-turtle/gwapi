@@ -37,14 +37,14 @@ HINSTANCE ShellExecuteW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hwnd | HWND | ပိုင်ရှင် window။ မရှိရင် `NULL` |
-| lpOperation | LPCWSTR | ဘာလုပ်မလဲ — `L"open"` (ပုံမှန်)၊ `L"edit"`၊ `L"print"`၊ `L"explore"`၊ `L"runas"` (admin အဖြစ် run)။ `NULL` ဆိုရင် ပုံမှန် verb |
-| lpFile | LPCWSTR | ဖွင့်မယ့် ဖိုင် / folder / URL လမ်းကြောင်း |
-| lpParameters | LPCWSTR | exe ဆိုရင် ပေးမယ့် command line argument တွေ။ မလိုရင် `NULL` |
-| lpDirectory | LPCWSTR | Working directory။ မလိုရင် `NULL` |
-| nShowCmd | INT | Window ပြပုံ — ပုံမှန် `SW_SHOWNORMAL` (1) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hwnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | ပိုင်ရှင် window။ မရှိရင် `NULL` |
+| lpOperation | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘာလုပ်မလဲ — `L"open"` (ပုံမှန်)၊ `L"edit"`၊ `L"print"`၊ `L"explore"`၊ `L"runas"` (admin အဖြစ် run)။ `NULL` ဆိုရင် ပုံမှန် verb |
+| lpFile | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်မယ့် ဖိုင် / folder / URL လမ်းကြောင်း |
+| lpParameters | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | exe ဆိုရင် ပေးမယ့် command line argument တွေ။ မလိုရင် `NULL` |
+| lpDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Working directory။ မလိုရင် `NULL` |
+| nShowCmd | <span class="sal sal-in">[in]</span> | INT | Window ပြပုံ — ပုံမှန် `SW_SHOWNORMAL` (1) |
 
 ## Values
 

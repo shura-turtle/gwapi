@@ -28,9 +28,9 @@ void WSAAPI WSASetLastError(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| iError | int | သတ်မှတ်မယ့် error code။ ဥပမာ `WSAEINVAL`၊ `WSAECONNREFUSED` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| iError | <span class="sal sal-in">[in]</span> | int | သတ်မှတ်မယ့် error code။ ဥပမာ `WSAEINVAL`၊ `WSAECONNREFUSED` |
 
 ## Values
 

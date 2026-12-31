@@ -32,13 +32,13 @@ BOOL GetNamedPipeInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | Pipe handle |
-| lpFlags | LPDWORD | PIPE_* flags (table below) |
-| lpOutBufferSize | LPDWORD | Buffer size for sending |
-| lpInBufferSize | LPDWORD | Buffer size for receiving |
-| lpMaxInstances | LPDWORD | Maximum number of instances |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | Pipe handle |
+| lpFlags | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | PIPE_* flags (table below) |
+| lpOutBufferSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Buffer size for sending |
+| lpInBufferSize | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Buffer size for receiving |
+| lpMaxInstances | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Maximum number of instances |
 
 ## Values
 

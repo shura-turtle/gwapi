@@ -30,11 +30,11 @@ BOOL DosDateTimeToFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| wFatDate | WORD | The 16-bit DOS date |
-| wFatTime | WORD | The 16-bit DOS time |
-| lpFileTime | LPFILETIME | Where the resulting FILETIME is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| wFatDate | <span class="sal sal-in">[in]</span> | WORD | The 16-bit DOS date |
+| wFatTime | <span class="sal sal-in">[in]</span> | WORD | The 16-bit DOS time |
+| lpFileTime | <span class="sal sal-out">[out]</span> | LPFILETIME | Where the resulting FILETIME is written |
 
 ## Values
 

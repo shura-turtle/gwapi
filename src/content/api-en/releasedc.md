@@ -27,10 +27,10 @@ int ReleaseDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window given to GetDC |
-| hDC | HDC | The DC to give back |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window given to GetDC |
+| hDC | <span class="sal sal-in">[in]</span> | HDC | The DC to give back |
 
 
 

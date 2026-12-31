@@ -31,9 +31,9 @@ BOOL CloseHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | The handle to close — file/process/thread/mutex/event, any kind works |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | The handle to close — file/process/thread/mutex/event, any kind works |
 
 ## Values
 

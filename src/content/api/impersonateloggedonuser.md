@@ -31,9 +31,9 @@ BOOL ImpersonateLoggedOnUser(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | ဟန်ဆောင်ချင်တဲ့ user ရဲ့ token။ `LogonUserW` က ရတဲ့ primary token ဖြစ်ဖြစ်, impersonation token ဖြစ်ဖြစ် ရတယ်။ `TOKEN_QUERY` နဲ့ `TOKEN_DUPLICATE` access လိုတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | ဟန်ဆောင်ချင်တဲ့ user ရဲ့ token။ `LogonUserW` က ရတဲ့ primary token ဖြစ်ဖြစ်, impersonation token ဖြစ်ဖြစ် ရတယ်။ `TOKEN_QUERY` နဲ့ `TOKEN_DUPLICATE` access လိုတယ် |
 
 ## Values
 

@@ -35,11 +35,11 @@ HWINSTA OpenWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszWinSta | LPCWSTR | Name of the window station to open (e.g. `L"WinSta0"`). Case-insensitive |
-| fInherit | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
-| dwDesiredAccess | ACCESS_MASK | What permissions you are requesting — `WINSTA_*` access rights (table below) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszWinSta | <span class="sal sal-in">[in]</span> | LPCWSTR | Name of the window station to open (e.g. `L"WinSta0"`). Case-insensitive |
+| fInherit | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | What permissions you are requesting — `WINSTA_*` access rights (table below) |
 
 ## Values
 

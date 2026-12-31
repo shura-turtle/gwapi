@@ -29,11 +29,11 @@ SOCKET socket(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| af | int | Address family. `AF_INET` for IPv4, `AF_INET6` for IPv6 |
-| type | int | `SOCK_STREAM` for TCP, `SOCK_DGRAM` for UDP |
-| protocol | int | Normally `IPPROTO_TCP` / `IPPROTO_UDP`, or `0` (guessed from the type) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| af | <span class="sal sal-in">[in]</span> | int | Address family. `AF_INET` for IPv4, `AF_INET6` for IPv6 |
+| type | <span class="sal sal-in">[in]</span> | int | `SOCK_STREAM` for TCP, `SOCK_DGRAM` for UDP |
+| protocol | <span class="sal sal-in">[in]</span> | int | Normally `IPPROTO_TCP` / `IPPROTO_UDP`, or `0` (guessed from the type) |
 
 ## Values
 

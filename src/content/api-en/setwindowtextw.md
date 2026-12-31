@@ -27,10 +27,10 @@ BOOL SetWindowTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window / control whose text changes |
-| lpString | LPCWSTR | The new text. `NULL` clears it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window / control whose text changes |
+| lpString | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The new text. `NULL` clears it |
 
 
 

@@ -29,9 +29,9 @@ DWORD SuspendThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | ရပ်မယ့် thread ရဲ့ handle။ `THREAD_SUSPEND_RESUME` access လိုတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | ရပ်မယ့် thread ရဲ့ handle။ `THREAD_SUSPEND_RESUME` access လိုတယ် |
 
 ## Values
 

@@ -28,11 +28,11 @@ VOID RtlMoveMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| Destination | ကူးထည့်မယ့်နေရာ |
-| Source | ကူးယူမယ့်နေရာ |
-| Length | Byte အရေအတွက် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| Destination | <span class="sal sal-out">[out]</span> | ကူးထည့်မယ့်နေရာ |
+| Source | <span class="sal sal-in">[in]</span> | ကူးယူမယ့်နေရာ |
+| Length | <span class="sal sal-in">[in]</span> | Byte အရေအတွက် |
 
 
 

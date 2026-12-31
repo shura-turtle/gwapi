@@ -31,11 +31,11 @@ SOCKET accept(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket that is listening |
-| addr | sockaddr* | Where the client's IP/port is written back. `NULL` if not needed |
-| addrlen | int* | Size of addr. If addr is NULL, this is NULL too |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket that is listening |
+| addr | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | sockaddr* | Where the client's IP/port is written back. `NULL` if not needed |
+| addrlen | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | int* | Size of addr. If addr is NULL, this is NULL too |
 
 ## Values
 

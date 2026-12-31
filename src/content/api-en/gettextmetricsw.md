@@ -28,10 +28,10 @@ BOOL GetTextMetricsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC with the font in it |
-| lptm | LPTEXTMETRICW | The struct the measurements go into |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC with the font in it |
+| lptm | <span class="sal sal-out">[out]</span> | LPTEXTMETRICW | The struct the measurements go into |
 
 ## Values
 

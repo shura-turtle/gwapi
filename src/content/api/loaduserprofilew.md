@@ -48,10 +48,10 @@ typedef struct _PROFILEINFOW {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Profile load မယ့် user ရဲ့ token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access သုံးခုလုံး ပါရမယ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken, DuplicateToken |
-| lpProfileInfo | LPPROFILEINFOW | PROFILEINFOW struct ရဲ့ လိပ်စာ။ ဝင်တဲ့အခါ `dwSize`, `dwFlags`, `lpUserName` ဖြည့်ပေး၊ အောင်မြင်ရင် `hProfile` ထဲမှာ hive handle ပြန်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Profile load မယ့် user ရဲ့ token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access သုံးခုလုံး ပါရမယ်။ ရတဲ့နေရာ: LogonUserW, OpenProcessToken, DuplicateToken |
+| lpProfileInfo | <span class="sal sal-inout">[in, out]</span> | LPPROFILEINFOW | PROFILEINFOW struct ရဲ့ လိပ်စာ။ ဝင်တဲ့အခါ `dwSize`, `dwFlags`, `lpUserName` ဖြည့်ပေး၊ အောင်မြင်ရင် `hProfile` ထဲမှာ hive handle ပြန်ရတယ် |
 
 ### PROFILEINFOW field များ
 

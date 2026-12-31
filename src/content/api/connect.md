@@ -29,11 +29,11 @@ int connect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | socket() ကရတဲ့ socket |
-| name | sockaddr* | Server ရဲ့ IP + port |
-| namelen | int | Address struct အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | socket() ကရတဲ့ socket |
+| name | <span class="sal sal-in">[in]</span> | sockaddr* | Server ရဲ့ IP + port |
+| namelen | <span class="sal sal-in">[in]</span> | int | Address struct အရွယ်အစား |
 
 ## Values
 

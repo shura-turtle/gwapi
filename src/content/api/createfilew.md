@@ -36,15 +36,15 @@ HANDLE CreateFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | ဖွင့်မယ့် ဖိုင်လမ်းကြောင်း။ Unicode စာလုံးနဲ့ ပေးရတယ်။ ဥပမာ `L"C:\\test.txt"` |
-| dwDesiredAccess | DWORD | ဘာလုပ်ချင်လဲ — `GENERIC_READ` ဖတ်မယ်၊ `GENERIC_WRITE` ရေးမယ်၊ နှစ်ခုလုံးဆို `\|` နဲ့တွဲ |
-| dwShareMode | DWORD | ကိုယ်ဖွင့်ထားတုန်း တခြား program ကို ဖွင့်ခွင့်ပေးမလား။ `FILE_SHARE_READ` ဆိုရင် တခြားသူ ဖတ်လို့ရတယ် |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` ပဲပေး။ Security အထူးလိုမှ သုံးတယ် |
-| dwCreationDisposition | DWORD | ဖိုင်ရှိပြီးသားဆို ဘာလုပ်မလဲ — `OPEN_EXISTING` ရှိမှဖွင့်၊ `CREATE_ALWAYS` အသစ်ပြန်လုပ် |
-| dwFlagsAndAttributes | DWORD | ပုံမှန်ဆို `FILE_ATTRIBUTE_NORMAL`။ Async I/O လိုရင် `FILE_FLAG_OVERLAPPED` |
-| hTemplateFile | HANDLE | ပုံမှန်ဆို `NULL` ပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်မယ့် ဖိုင်လမ်းကြောင်း။ Unicode စာလုံးနဲ့ ပေးရတယ်။ ဥပမာ `L"C:\\test.txt"` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ချင်လဲ — `GENERIC_READ` ဖတ်မယ်၊ `GENERIC_WRITE` ရေးမယ်၊ နှစ်ခုလုံးဆို `\|` နဲ့တွဲ |
+| dwShareMode | <span class="sal sal-in">[in]</span> | DWORD | ကိုယ်ဖွင့်ထားတုန်း တခြား program ကို ဖွင့်ခွင့်ပေးမလား။ `FILE_SHARE_READ` ဆိုရင် တခြားသူ ဖတ်လို့ရတယ် |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန်ဆို `NULL` ပဲပေး။ Security အထူးလိုမှ သုံးတယ် |
+| dwCreationDisposition | <span class="sal sal-in">[in]</span> | DWORD | ဖိုင်ရှိပြီးသားဆို ဘာလုပ်မလဲ — `OPEN_EXISTING` ရှိမှဖွင့်၊ `CREATE_ALWAYS` အသစ်ပြန်လုပ် |
+| dwFlagsAndAttributes | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန်ဆို `FILE_ATTRIBUTE_NORMAL`။ Async I/O လိုရင် `FILE_FLAG_OVERLAPPED` |
+| hTemplateFile | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | ပုံမှန်ဆို `NULL` ပဲ |
 
 ## Values
 

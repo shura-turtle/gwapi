@@ -33,15 +33,15 @@ int SetDIBits(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | Reference DC |
-| hbm | HBITMAP | Bitmap to put into |
-| start | UINT | Starting scan line |
-| cLines | UINT | Number of scan lines |
-| lpBits | const VOID* | Pixel buffer |
-| lpbmi | BITMAPINFO* | Description of the buffer's format |
-| ColorUse | UINT | DIB_RGB_COLORS |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | Reference DC |
+| hbm | <span class="sal sal-in">[in]</span> | HBITMAP | Bitmap to put into |
+| start | <span class="sal sal-in">[in]</span> | UINT | Starting scan line |
+| cLines | <span class="sal sal-in">[in]</span> | UINT | Number of scan lines |
+| lpBits | <span class="sal sal-in">[in]</span> | const VOID* | Pixel buffer |
+| lpbmi | <span class="sal sal-in">[in]</span> | BITMAPINFO* | Description of the buffer's format |
+| ColorUse | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS |
 
 ## Values
 

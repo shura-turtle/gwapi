@@ -31,9 +31,9 @@ HDESK GetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwThreadId | DWORD | Desktop မေးချင်တဲ့ thread ရဲ့ နံပါတ် (TID)။ ကိုယ့် thread ဆိုရင် `GetCurrentThreadId()` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | Desktop မေးချင်တဲ့ thread ရဲ့ နံပါတ် (TID)။ ကိုယ့် thread ဆိုရင် `GetCurrentThreadId()` |
 
 ## Values
 

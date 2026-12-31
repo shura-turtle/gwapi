@@ -37,15 +37,15 @@ BOOL StretchBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdcDest | HDC | လက်ခံမယ့် DC |
-| xDest, yDest | int | လက်ခံဘက် ထောင့် |
-| wDest, hDest | int | လက်ခံဘက် အရွယ် |
-| hdcSrc | HDC | အရင်းအမြစ် DC |
-| xSrc, ySrc | int | အရင်းအမြစ်ဘက် ထောင့် |
-| wSrc, hSrc | int | အရင်းအမြစ် အရွယ် — dest နဲ့ မတူရင် ချဲ့/ကျုံ့တယ် |
-| rop | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdcDest | <span class="sal sal-in">[in]</span> | HDC | လက်ခံမယ့် DC |
+| xDest, yDest | <span class="sal sal-in">[in]</span> | int | လက်ခံဘက် ထောင့် |
+| wDest, hDest | <span class="sal sal-in">[in]</span> | int | လက်ခံဘက် အရွယ် |
+| hdcSrc | <span class="sal sal-in">[in]</span> | HDC | အရင်းအမြစ် DC |
+| xSrc, ySrc | <span class="sal sal-in">[in]</span> | int | အရင်းအမြစ်ဘက် ထောင့် |
+| wSrc, hSrc | <span class="sal sal-in">[in]</span> | int | အရင်းအမြစ် အရွယ် — dest နဲ့ မတူရင် ချဲ့/ကျုံ့တယ် |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
 
 ## Values
 

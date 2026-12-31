@@ -28,9 +28,9 @@ VOID GetSystemTimeAsFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTimeAsFileTime | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် struct ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTimeAsFileTime | <span class="sal sal-out">[out]</span> | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် struct ရဲ့ လိပ်စာ |
 
 ## Values
 

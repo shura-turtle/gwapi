@@ -37,14 +37,14 @@ HINSTANCE ShellExecuteW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hwnd | HWND | Owner window. `NULL` if none |
-| lpOperation | LPCWSTR | What to do — `L"open"` (default), `L"edit"`, `L"print"`, `L"explore"`, `L"runas"` (run as admin). `NULL` means the default verb |
-| lpFile | LPCWSTR | Path of the file / folder / URL to open |
-| lpParameters | LPCWSTR | Command-line arguments to pass if it is an exe. `NULL` if not needed |
-| lpDirectory | LPCWSTR | Working directory. `NULL` if not needed |
-| nShowCmd | INT | How the window is shown — normally `SW_SHOWNORMAL` (1) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hwnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Owner window. `NULL` if none |
+| lpOperation | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | What to do — `L"open"` (default), `L"edit"`, `L"print"`, `L"explore"`, `L"runas"` (run as admin). `NULL` means the default verb |
+| lpFile | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the file / folder / URL to open |
+| lpParameters | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Command-line arguments to pass if it is an exe. `NULL` if not needed |
+| lpDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Working directory. `NULL` if not needed |
+| nShowCmd | <span class="sal sal-in">[in]</span> | INT | How the window is shown — normally `SW_SHOWNORMAL` (1) |
 
 ## Values
 

@@ -41,17 +41,17 @@ BOOL CreateRestrictedToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExistingTokenHandle | HANDLE | Handle to the original token. Needs `TOKEN_DUPLICATE` access |
-| Flags | DWORD | Flags such as `DISABLE_MAX_PRIVILEGE` — see the table below |
-| DisableSidCount | DWORD | Number of group SIDs to disable |
-| SidsToDisable | PSID_AND_ATTRIBUTES | List (array) of group SIDs to disable. `NULL` + count 0 if none |
-| DeletePrivilegeCount | DWORD | Number of privileges to remove |
-| PrivilegesToDelete | PLUID_AND_ATTRIBUTES | List of privileges (LUIDs) to remove. `NULL` + count 0 if none |
-| RestrictedSidCount | DWORD | Number of restricting SIDs |
-| SidsToRestrict | PSID_AND_ATTRIBUTES | List of restricting SIDs — access requires these SIDs to be allowed too |
-| NewTokenHandle | PHANDLE | [out] Address of the variable that receives the new token's handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExistingTokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the original token. Needs `TOKEN_DUPLICATE` access |
+| Flags | <span class="sal sal-in">[in]</span> | DWORD | Flags such as `DISABLE_MAX_PRIVILEGE` — see the table below |
+| DisableSidCount | <span class="sal sal-in">[in]</span> | DWORD | Number of group SIDs to disable |
+| SidsToDisable | <span class="sal sal-in">[in]</span> | PSID_AND_ATTRIBUTES | List (array) of group SIDs to disable. `NULL` + count 0 if none |
+| DeletePrivilegeCount | <span class="sal sal-in">[in]</span> | DWORD | Number of privileges to remove |
+| PrivilegesToDelete | <span class="sal sal-in">[in]</span> | PLUID_AND_ATTRIBUTES | List of privileges (LUIDs) to remove. `NULL` + count 0 if none |
+| RestrictedSidCount | <span class="sal sal-in">[in]</span> | DWORD | Number of restricting SIDs |
+| SidsToRestrict | <span class="sal sal-in">[in]</span> | PSID_AND_ATTRIBUTES | List of restricting SIDs — access requires these SIDs to be allowed too |
+| NewTokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | [out] Address of the variable that receives the new token's handle |
 
 ## Values
 

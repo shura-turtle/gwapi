@@ -30,11 +30,11 @@ BOOL SetHandleInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | HANDLE | ပြင်မယ့် handle |
-| dwMask | DWORD | ဘယ် flag တွေ ပြင်မလဲ (bit mask) |
-| dwFlags | DWORD | အဲဒီ flag တွေရဲ့ တန်ဖိုးအသစ် (ဖွင့်/ပိတ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | HANDLE | ပြင်မယ့် handle |
+| dwMask | <span class="sal sal-in">[in]</span> | DWORD | ဘယ် flag တွေ ပြင်မလဲ (bit mask) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | အဲဒီ flag တွေရဲ့ တန်ဖိုးအသစ် (ဖွင့်/ပိတ်) |
 
 ## Values
 

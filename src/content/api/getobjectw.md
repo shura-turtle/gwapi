@@ -29,11 +29,11 @@ int GetObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| h | HANDLE | GDI object လက်မှတ် |
-| c | int | buffer အရွယ် byte |
-| pv | LPVOID | အချက် ထည့်မယ့် struct — NULL ဆို လိုတဲ့ အရွယ် ပြန်ပေး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| h | <span class="sal sal-in">[in]</span> | HANDLE | GDI object လက်မှတ် |
+| c | <span class="sal sal-in">[in]</span> | int | buffer အရွယ် byte |
+| pv | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | အချက် ထည့်မယ့် struct — NULL ဆို လိုတဲ့ အရွယ် ပြန်ပေး |
 
 ## Values
 

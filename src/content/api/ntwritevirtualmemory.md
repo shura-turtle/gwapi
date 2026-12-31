@@ -31,13 +31,13 @@ NTSTATUS NtWriteVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID | Target ထဲက ရေးမယ့် address |
-| Buffer | PVOID | ရေးမယ့် data |
-| BufferSize | SIZE_T | Byte အရေအတွက် |
-| NumberOfBytesWritten | PSIZE_T | တကယ်ရေးရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Target ထဲက ရေးမယ့် address |
+| Buffer | <span class="sal sal-in">[in]</span> | PVOID | ရေးမယ့် data |
+| BufferSize | <span class="sal sal-in">[in]</span> | SIZE_T | Byte အရေအတွက် |
+| NumberOfBytesWritten | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSIZE_T | တကယ်ရေးရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
 
 ## Values
 

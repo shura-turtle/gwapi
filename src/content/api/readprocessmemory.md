@@ -34,13 +34,13 @@ BOOL ReadProcessMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | OpenProcess ကရတဲ့ handle |
-| lpBaseAddress | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက ဖတ်ချင်တဲ့ address |
-| lpBuffer | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
-| nSize | ဘယ်နှစ် byte ဖတ်မလဲ |
-| lpNumberOfBytesRead | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ မလိုရင် NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | OpenProcess ကရတဲ့ handle |
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက ဖတ်ချင်တဲ့ address |
+| lpBuffer | <span class="sal sal-out">[out]</span> | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
+| nSize | <span class="sal sal-in">[in]</span> | ဘယ်နှစ် byte ဖတ်မလဲ |
+| lpNumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ မလိုရင် NULL |
 
 ## Values
 

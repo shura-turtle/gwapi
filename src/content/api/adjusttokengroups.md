@@ -37,14 +37,14 @@ BOOL AdjustTokenGroups(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ handle။ `TOKEN_ADJUST_GROUPS` access လိုတယ် |
-| ResetToDefault | BOOL | `TRUE` ဆိုရင် group အကုန်လုံးကို မူလအခြေအနေ (enabled by default) ပြန်ထားတယ် — NewState ကို လျစ်လျူရှုတယ် |
-| NewState | PTOKEN_GROUPS | ဖွင့်/ပိတ် လုပ်မယ့် group စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
-| BufferLength | DWORD | PreviousState buffer ရဲ့ အရွယ်အစား (byte) |
-| PreviousState | PTOKEN_GROUPS | [out] မပြင်ခင် အခြေအနေ ပြန်ရမယ့် buffer။ မလိုရင် `NULL` |
-| ReturnLength | PDWORD | [out] PreviousState အတွက် လိုတဲ့/သုံးတဲ့ အရွယ်အစား ပြန်ရမယ့် variable လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပြင်မယ့် token ရဲ့ handle။ `TOKEN_ADJUST_GROUPS` access လိုတယ် |
+| ResetToDefault | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် group အကုန်လုံးကို မူလအခြေအနေ (enabled by default) ပြန်ထားတယ် — NewState ကို လျစ်လျူရှုတယ် |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_GROUPS | ဖွင့်/ပိတ် လုပ်မယ့် group စာရင်း struct — အောက်မှာ ပုံစံကြည့် |
+| BufferLength | <span class="sal sal-in">[in]</span> | DWORD | PreviousState buffer ရဲ့ အရွယ်အစား (byte) |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_GROUPS | [out] မပြင်ခင် အခြေအနေ ပြန်ရမယ့် buffer။ မလိုရင် `NULL` |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PDWORD | [out] PreviousState အတွက် လိုတဲ့/သုံးတဲ့ အရွယ်အစား ပြန်ရမယ့် variable လိပ်စာ |
 
 ## Values
 

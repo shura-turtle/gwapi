@@ -40,17 +40,17 @@ BOOL CreateProcessWithTokenW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token handle။ `TOKEN_QUERY \| TOKEN_DUPLICATE \| TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
-| dwLogonFlags | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
-| lpApplicationName | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
-| lpCommandLine | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
-| dwCreationFlags | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT` စသည် — အောက်က table ကြည့် |
-| lpEnvironment | LPVOID | Environment block။ `NULL` ဆိုရင် token ပိုင်ရှင်ရဲ့ environment ရမယ် |
-| lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
-| lpStartupInfo | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Process စမယ့် user ရဲ့ <b>primary</b> token handle။ `TOKEN_QUERY \| TOKEN_DUPLICATE \| TOKEN_ASSIGN_PRIMARY` access လိုတယ် |
+| dwLogonFlags | <span class="sal sal-in">[in]</span> | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT` စသည် — အောက်က table ကြည့် |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment block။ `NULL` ဆိုရင် token ပိုင်ရှင်ရဲ့ environment ရမယ် |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window/desktop အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
 
 ## Values
 

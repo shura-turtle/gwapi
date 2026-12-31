@@ -30,11 +30,11 @@ BOOL PostMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | လက်ခံမယ့် window။ `HWND_BROADCAST` ဆို အကုန်လုံးဆီ |
-| Msg | UINT | Message အမျိုးအစား။ ကိုယ်ပိုင်ဆို `WM_APP` ကနေ စသုံး |
-| wParam / lParam | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | လက်ခံမယ့် window။ `HWND_BROADCAST` ဆို အကုန်လုံးဆီ |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | Message အမျိုးအစား။ ကိုယ်ပိုင်ဆို `WM_APP` ကနေ စသုံး |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | အတူပို့ချင်တဲ့ data နှစ်ခု |
 
 ## Values
 

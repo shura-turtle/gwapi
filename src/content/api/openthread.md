@@ -30,11 +30,11 @@ HANDLE OpenThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | တောင်းတဲ့ access — ဥပမာ `THREAD_SUSPEND_RESUME \| THREAD_GET_CONTEXT` |
-| bInheritHandle | BOOL | Child process ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| dwThreadId | DWORD | ဖွင့်ချင်တဲ့ thread ရဲ့ TID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | တောင်းတဲ့ access — ဥပမာ `THREAD_SUSPEND_RESUME \| THREAD_GET_CONTEXT` |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Child process ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | ဖွင့်ချင်တဲ့ thread ရဲ့ TID |
 
 ## Values
 

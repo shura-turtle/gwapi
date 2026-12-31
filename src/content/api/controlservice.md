@@ -32,11 +32,11 @@ BOOL ControlService(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | OpenServiceW က ရတဲ့ handle (ရပ်ချင်ရင် SERVICE_STOP ပါရမယ်) |
-| dwControl | DWORD | အမိန့် — `SERVICE_CONTROL_STOP`, `SERVICE_CONTROL_PAUSE`, `SERVICE_CONTROL_CONTINUE`, `SERVICE_CONTROL_INTERROGATE`။ 128–255 က ကိုယ်ပိုင် အမိန့်တွေအတွက် |
-| lpServiceStatus | LPSERVICE_STATUS | Service ရဲ့ နောက်ဆုံးအခြေအနေကို ဒီထဲ ထည့်ပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenServiceW က ရတဲ့ handle (ရပ်ချင်ရင် SERVICE_STOP ပါရမယ်) |
+| dwControl | <span class="sal sal-in">[in]</span> | DWORD | အမိန့် — `SERVICE_CONTROL_STOP`, `SERVICE_CONTROL_PAUSE`, `SERVICE_CONTROL_CONTINUE`, `SERVICE_CONTROL_INTERROGATE`။ 128–255 က ကိုယ်ပိုင် အမိန့်တွေအတွက် |
+| lpServiceStatus | <span class="sal sal-out">[out]</span> | LPSERVICE_STATUS | Service ရဲ့ နောက်ဆုံးအခြေအနေကို ဒီထဲ ထည့်ပေးတယ် |
 
 ## Values
 

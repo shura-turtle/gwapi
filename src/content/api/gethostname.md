@@ -29,10 +29,10 @@ int gethostname(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| name | char* | စက်နာမည် ထည့်ပေးမယ့် buffer |
-| namelen | int | Buffer အရွယ်အစား (byte) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| name | <span class="sal sal-out">[out]</span> | char* | စက်နာမည် ထည့်ပေးမယ့် buffer |
+| namelen | <span class="sal sal-in">[in]</span> | int | Buffer အရွယ်အစား (byte) |
 
 
 

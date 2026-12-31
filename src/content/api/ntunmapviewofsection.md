@@ -28,10 +28,10 @@ NTSTATUS NtUnmapViewOfSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | View ရှိတဲ့ process ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ |
-| BaseAddress | PVOID | Map တုန်းက ရခဲ့တဲ့ address |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | View ရှိတဲ့ process ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Map တုန်းက ရခဲ့တဲ့ address |
 
 ## Values
 

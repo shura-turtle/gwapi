@@ -29,11 +29,11 @@ LRESULT SendMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Window that will receive it |
-| Msg | UINT | Message type. For example `WM_SETTEXT`, `BM_CLICK` |
-| wParam / lParam | WPARAM / LPARAM | Two pieces of data to send along |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | Window that will receive it |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | Message type. For example `WM_SETTEXT`, `BM_CLICK` |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | Two pieces of data to send along |
 
 ## Values
 

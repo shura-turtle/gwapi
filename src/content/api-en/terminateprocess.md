@@ -31,10 +31,10 @@ BOOL TerminateProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle of the process to kill. Needs `PROCESS_TERMINATE` access |
-| uExitCode | UINT | Number recorded as the exit code. You can read it back with GetExitCodeProcess |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to kill. Needs `PROCESS_TERMINATE` access |
+| uExitCode | <span class="sal sal-in">[in]</span> | UINT | Number recorded as the exit code. You can read it back with GetExitCodeProcess |
 
 ## Values
 

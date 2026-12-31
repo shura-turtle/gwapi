@@ -31,10 +31,10 @@ BOOL GetThreadContext(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | thread ရဲ့ handle။ `THREAD_GET_CONTEXT` access လိုတယ် |
-| lpContext | LPCONTEXT | Register တွေ ထည့်ပေးမယ့် CONTEXT structure။ `ContextFlags` အရင် ဖြည့်ရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | thread ရဲ့ handle။ `THREAD_GET_CONTEXT` access လိုတယ် |
+| lpContext | <span class="sal sal-inout">[in, out]</span> | LPCONTEXT | Register တွေ ထည့်ပေးမယ့် CONTEXT structure။ `ContextFlags` အရင် ဖြည့်ရမယ် |
 
 ## Values
 

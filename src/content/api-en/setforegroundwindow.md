@@ -26,9 +26,9 @@ BOOL SetForegroundWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window to bring to the front |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window to bring to the front |
 
 
 

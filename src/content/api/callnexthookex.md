@@ -29,11 +29,11 @@ LRESULT CallNextHookEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hhk | HHOOK | ကိုယ့် hook handle (လက်တွေ့မှာ `NULL` ပေးလည်း ရတယ်) |
-| nCode | int | Callback ကို ရလာတဲ့ nCode အတိုင်း ဆက်ပို့ |
-| wParam / lParam | WPARAM / LPARAM | Callback ကို ရလာတဲ့အတိုင်း ဆက်ပို့ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hhk | <span class="sal sal-in">[in]</span> | HHOOK | ကိုယ့် hook handle (လက်တွေ့မှာ `NULL` ပေးလည်း ရတယ်) |
+| nCode | <span class="sal sal-in">[in]</span> | int | Callback ကို ရလာတဲ့ nCode အတိုင်း ဆက်ပို့ |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | Callback ကို ရလာတဲ့အတိုင်း ဆက်ပို့ |
 
 ## Values
 

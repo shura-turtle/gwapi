@@ -32,12 +32,12 @@ BOOL UnlockFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of the open file — from CreateFileW |
-| dwReserved | DWORD | Just pass 0 |
-| nNumberOfBytesToUnlockLow / High | DWORD | Number of bytes to unlock — must match what you locked |
-| lpOverlapped | LPOVERLAPPED | Struct holding the offset where the lock started |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the open file — from CreateFileW |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | Just pass 0 |
+| nNumberOfBytesToUnlockLow / High | <span class="sal sal-in">[in]</span> | DWORD | Number of bytes to unlock — must match what you locked |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | Struct holding the offset where the lock started |
 
 ## Values
 

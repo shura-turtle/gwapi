@@ -32,13 +32,13 @@ BOOL GetQueuedCompletionStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| CompletionPort | HANDLE | Port handle |
-| lpNumberOfBytesTransferred | LPDWORD | Byte count of the finished I/O |
-| lpCompletionKey | PULONG_PTR | The identifying number given when the handle was attached |
-| lpOverlapped | LPOVERLAPPED* | Address of the OVERLAPPED used when starting the I/O |
-| dwMilliseconds | DWORD | Time to wait (ms). `INFINITE` = forever |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| CompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | Port handle |
+| lpNumberOfBytesTransferred | <span class="sal sal-out">[out]</span> | LPDWORD | Byte count of the finished I/O |
+| lpCompletionKey | <span class="sal sal-out">[out]</span> | PULONG_PTR | The identifying number given when the handle was attached |
+| lpOverlapped | <span class="sal sal-out">[out]</span> | LPOVERLAPPED* | Address of the OVERLAPPED used when starting the I/O |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | Time to wait (ms). `INFINITE` = forever |
 
 ## Values
 

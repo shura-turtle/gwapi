@@ -34,12 +34,12 @@ HANDLE CreateEventW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEventAttributes | LPSECURITY_ATTRIBUTES | Security / inheritance settings. Normally `NULL` |
-| bManualReset | BOOL | `TRUE` = manual-reset (flag stays up until ResetEvent, all waiters released). `FALSE` = auto-reset (flag drops by itself after one waiter is released) |
-| bInitialState | BOOL | `TRUE` starts signaled (flag raised), `FALSE` starts non-signaled |
-| lpName | LPCWSTR | Event name. Name it to use it between processes, otherwise `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEventAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security / inheritance settings. Normally `NULL` |
+| bManualReset | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = manual-reset (flag stays up until ResetEvent, all waiters released). `FALSE` = auto-reset (flag drops by itself after one waiter is released) |
+| bInitialState | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` starts signaled (flag raised), `FALSE` starts non-signaled |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Event name. Name it to use it between processes, otherwise `NULL` |
 
 ## Values
 

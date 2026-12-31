@@ -27,10 +27,10 @@ BOOL EndPaint(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | BeginPaint တုန်းက window |
-| lpPaint | const PAINTSTRUCT * | BeginPaint တုန်းက သုံးခဲ့တဲ့ struct အတိုင်း |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | BeginPaint တုန်းက window |
+| lpPaint | <span class="sal sal-in">[in]</span> | const PAINTSTRUCT * | BeginPaint တုန်းက သုံးခဲ့တဲ့ struct အတိုင်း |
 
 
 

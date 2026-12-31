@@ -32,11 +32,11 @@ HANDLE OpenJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | What permissions you are requesting. See the JOB_OBJECT_* table below. Combine them with `\|` |
-| bInheritHandle | BOOL | Whether to pass this handle on to a child process you spawn. Normally `FALSE` |
-| lpName | LPCWSTR | Name of the job to open. Exactly the name given in CreateJobObjectW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What permissions you are requesting. See the JOB_OBJECT_* table below. Combine them with `\|` |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass this handle on to a child process you spawn. Normally `FALSE` |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Name of the job to open. Exactly the name given in CreateJobObjectW |
 
 ## Values
 

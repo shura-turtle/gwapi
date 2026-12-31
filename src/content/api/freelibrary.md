@@ -32,9 +32,9 @@ BOOL FreeLibrary(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hLibModule | HMODULE | `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` က ရထားတဲ့ handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hLibModule | <span class="sal sal-in">[in]</span> | HMODULE | `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` က ရထားတဲ့ handle |
 
 Reference count ဆိုတာ ဒီလိုအလုပ်လုပ်တယ် — DLL တစ်ခုကို `LoadLibraryW` သုံးခါခေါ်ရင် count က 3 ဖြစ်ပြီး handle သုံးခုလုံးက တန်ဖိုးတူတူပဲ။ `FreeLibrary` တစ်ခါခေါ်ရင် 2 ဖြစ်သွားတယ်၊ DLL က ဆက်ရှိနေသေးတယ်။ သုံးခါလုံး Free ပြီးမှ count သုညဖြစ်ပြီး DLL ရဲ့ `DllMain` ကို `DLL_PROCESS_DETACH` နဲ့ ခေါ်ကာ memory ကနေ ဖြုတ်ချတယ်။
 

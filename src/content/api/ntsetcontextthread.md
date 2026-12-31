@@ -28,10 +28,10 @@ NTSTATUS NtSetContextThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ — suspend လုပ်ထားရမယ် |
-| Context | PCONTEXT | သတ်မှတ်မယ့် register တန်ဖိုးတွေ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် thread ရဲ့ handle — NtOpenThread / OpenThread ကရတာ — suspend လုပ်ထားရမယ် |
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | သတ်မှတ်မယ့် register တန်ဖိုးတွေ |
 
 ## Values
 

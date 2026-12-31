@@ -32,10 +32,10 @@ LPWSTR* CommandLineToArgvW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCmdLine | LPCWSTR | The command-line string to split. Usually the result of `GetCommandLineW()` |
-| pNumArgs | int* | Receives the number of arguments (the same as argc) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCmdLine | <span class="sal sal-in">[in]</span> | LPCWSTR | The command-line string to split. Usually the result of `GetCommandLineW()` |
+| pNumArgs | <span class="sal sal-out">[out]</span> | int* | Receives the number of arguments (the same as argc) |
 
 ## Terms
 

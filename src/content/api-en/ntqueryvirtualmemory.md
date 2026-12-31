@@ -32,14 +32,14 @@ NTSTATUS NtQueryVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
-| BaseAddress | PVOID | The address to query |
-| MemoryInformationClass | MEMORY_INFORMATION_CLASS | 0 = MemoryBasicInformation |
-| MemoryInformation | PVOID | Result buffer (MEMORY_BASIC_INFORMATION) |
-| MemoryInformationLength | SIZE_T | Buffer size |
-| ReturnLength | PSIZE_T | The size actually needed; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | The address to query |
+| MemoryInformationClass | <span class="sal sal-in">[in]</span> | MEMORY_INFORMATION_CLASS | 0 = MemoryBasicInformation |
+| MemoryInformation | <span class="sal sal-out">[out]</span> | PVOID | Result buffer (MEMORY_BASIC_INFORMATION) |
+| MemoryInformationLength | <span class="sal sal-in">[in]</span> | SIZE_T | Buffer size |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSIZE_T | The size actually needed; NULL if you do not need it |
 
 ## Values
 

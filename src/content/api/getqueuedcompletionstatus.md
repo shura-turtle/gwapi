@@ -32,13 +32,13 @@ BOOL GetQueuedCompletionStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| CompletionPort | HANDLE | Port handle |
-| lpNumberOfBytesTransferred | LPDWORD | ပြီးသွားတဲ့ I/O ရဲ့ byte အရေအတွက် |
-| lpCompletionKey | PULONG_PTR | Handle ချိတ်တုန်းက ပေးခဲ့တဲ့ မှတ်သားကိန်း |
-| lpOverlapped | LPOVERLAPPED* | I/O စတုန်းက သုံးခဲ့တဲ့ OVERLAPPED ရဲ့ လိပ်စာ |
-| dwMilliseconds | DWORD | စောင့်မယ့် အချိန် (ms)။ `INFINITE` = ထာဝရ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| CompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | Port handle |
+| lpNumberOfBytesTransferred | <span class="sal sal-out">[out]</span> | LPDWORD | ပြီးသွားတဲ့ I/O ရဲ့ byte အရေအတွက် |
+| lpCompletionKey | <span class="sal sal-out">[out]</span> | PULONG_PTR | Handle ချိတ်တုန်းက ပေးခဲ့တဲ့ မှတ်သားကိန်း |
+| lpOverlapped | <span class="sal sal-out">[out]</span> | LPOVERLAPPED* | I/O စတုန်းက သုံးခဲ့တဲ့ OVERLAPPED ရဲ့ လိပ်စာ |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | စောင့်မယ့် အချိန် (ms)။ `INFINITE` = ထာဝရ |
 
 ## Values
 

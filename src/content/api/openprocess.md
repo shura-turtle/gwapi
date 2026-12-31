@@ -32,11 +32,11 @@ HANDLE OpenProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ။ ဥပမာ `PROCESS_VM_READ` = memory ဖတ်ခွင့်၊ `PROCESS_ALL_ACCESS` = အကုန်တောင်း (မလိုရင် မတောင်းနဲ့၊ ကျဖို့များတယ်) |
-| bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| dwProcessId | DWORD | ဖွင့်ချင်တဲ့ process ရဲ့ PID နံပါတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ။ ဥပမာ `PROCESS_VM_READ` = memory ဖတ်ခွင့်၊ `PROCESS_ALL_ACCESS` = အကုန်တောင်း (မလိုရင် မတောင်းနဲ့၊ ကျဖို့များတယ်) |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | ဖွင့်ချင်တဲ့ process ရဲ့ PID နံပါတ် |
 
 ## Values
 

@@ -30,10 +30,10 @@ BOOL SetServiceStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hServiceStatus | SERVICE_STATUS_HANDLE | Handle obtained from RegisterServiceCtrlHandlerExW |
-| lpServiceStatus | LPSERVICE_STATUS | Status information — fill in the fields below |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hServiceStatus | <span class="sal sal-in">[in]</span> | SERVICE_STATUS_HANDLE | Handle obtained from RegisterServiceCtrlHandlerExW |
+| lpServiceStatus | <span class="sal sal-in">[in]</span> | LPSERVICE_STATUS | Status information — fill in the fields below |
 
 Important fields of `SERVICE_STATUS`:
 

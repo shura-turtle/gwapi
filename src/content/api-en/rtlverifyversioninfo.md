@@ -29,11 +29,11 @@ NTSTATUS RtlVerifyVersionInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| VersionInfo | PRTL_OSVERSIONINFOEXW | Struct filled with the desired version values |
-| TypeMask | ULONG | Which fields to check (VER_MAJORVERSION, etc.) |
-| ConditionMask | ULONGLONG | How to compare (must be greater / must be equal) — build with VER_SET_CONDITION |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| VersionInfo | <span class="sal sal-in">[in]</span> | PRTL_OSVERSIONINFOEXW | Struct filled with the desired version values |
+| TypeMask | <span class="sal sal-in">[in]</span> | ULONG | Which fields to check (VER_MAJORVERSION, etc.) |
+| ConditionMask | <span class="sal sal-in">[in]</span> | ULONGLONG | How to compare (must be greater / must be equal) — build with VER_SET_CONDITION |
 
 ## Values
 

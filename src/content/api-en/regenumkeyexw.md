@@ -34,15 +34,15 @@ LSTATUS RegEnumKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Open handle |
-| dwIndex | Which one — starting from 0 |
-| lpName | Buffer to put the subkey name in |
-| lpcchName | Buffer size (in characters) in, name length out. Reset it on every call |
-| lpReserved | NULL |
-| lpClass / lpcchClass | Usually NULL |
-| lpftLastWriteTime | Last write time. NULL if not needed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Open handle |
+| dwIndex | <span class="sal sal-in">[in]</span> | Which one — starting from 0 |
+| lpName | <span class="sal sal-out">[out]</span> | Buffer to put the subkey name in |
+| lpcchName | <span class="sal sal-inout">[in, out]</span> | Buffer size (in characters) in, name length out. Reset it on every call |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | NULL |
+| lpClass / lpcchClass | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | Usually NULL |
+| lpftLastWriteTime | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Last write time. NULL if not needed |
 
 ## Values
 

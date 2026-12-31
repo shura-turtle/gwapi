@@ -28,10 +28,10 @@ NTSTATUS NtReleaseMutant(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| MutantHandle | HANDLE | Mutex ရဲ့ handle |
-| PreviousCount | PLONG | Release မလုပ်ခင် count ပြန်ရေးပေးတယ် (1 ဆို ဒီတစ်ခါနဲ့ လွတ်ပြီ)၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| MutantHandle | <span class="sal sal-in">[in]</span> | HANDLE | Mutex ရဲ့ handle |
+| PreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | Release မလုပ်ခင် count ပြန်ရေးပေးတယ် (1 ဆို ဒီတစ်ခါနဲ့ လွတ်ပြီ)၊ မလိုရင် NULL |
 
 ## Values
 

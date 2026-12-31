@@ -38,15 +38,15 @@ NTSTATUS BCryptHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Handle of the hash algorithm (e.g. SHA256) |
-| pbSecret | PUCHAR | HMAC key. `NULL` for a plain hash |
-| cbSecret | ULONG | HMAC key size. `0` for a plain hash |
-| pbInput | PUCHAR | Data to hash |
-| cbInput | ULONG | Data size |
-| pbOutput | PUCHAR | Buffer for the hash |
-| cbOutput | ULONG | Buffer size — exactly the hash size (SHA-256 = 32) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Handle of the hash algorithm (e.g. SHA256) |
+| pbSecret | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | HMAC key. `NULL` for a plain hash |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | HMAC key size. `0` for a plain hash |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Data to hash |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Data size |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer for the hash |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer size — exactly the hash size (SHA-256 = 32) |
 
 ## Values
 

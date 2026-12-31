@@ -5,6 +5,33 @@ import { categories, catalog } from '../../data/catalog';
 import { lurl } from '../../lib/url';
 
 const written = new Set((await getCollection('apiEn')).map((e) => e.id));
+
+// --- Beginner-UX heuristics (identical copy in the 4 owned templates;
+// no shared lib in this lane). Deterministic: name+category+status only,
+// so the API page badge and the api-list filter always agree. ---
+type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+const CAT_BASE: Record<string, number> = {
+  'file-io': 0, 'process-thread': 0, 'shell': 0, 'system-info': 0,
+  'registry': 0, 'pipe-ipc': 0, 'synchronization': 0,
+  'memory': 1, 'dll-loader': 1, 'network': 1, 'ui-user32': 1, 'gdi': 1,
+  'services': 1, 'security-token': 2, 'crypto': 2, 'debug': 2,
+  'nt-process-thread': 3, 'nt-memory-file-section': 3,
+};
+// Everyday documented APIs a first-week learner meets: always Beginner.
+const BEGINNER_NAME = /^(CreateFile|ReadFile|WriteFile|CloseHandle|CreateProcess|OpenProcess|TerminateProcess|GetCurrentProcess|GetCurrentThread|Sleep|MessageBox|GetLastError|SetLastError|CreateDirectory|DeleteFile|CopyFile|MoveFile|GetModuleHandle|LoadLibrary|FreeLibrary|GetProcAddress|RegOpenKey|RegQueryValue|RegSetValue|RegCloseKey|CreateMutex|CreateEvent|WaitForSingleObject|GetTickCount|ShellExecute|CreateThread|ExitProcess|GetExitCodeProcess|FindWindow|GetWindowText|SetWindowText|ShowWindow|CreateWindow|RegisterClass|GetMessage|DispatchMessage|TranslateMessage|PostQuitMessage|DefWindowProc|socket|bind|listen|accept|connect|send|recv|closesocket|WSAStartup|GetSystemInfo|GetComputerName|GetUserName|CreatePipe|GetStdHandle|SetStdHandle|GetCommandLine|GetEnvironmentVariable|SetEnvironmentVariable|GetCurrentDirectory|SetCurrentDirectory|FindFirstFile|FindNextFile|GetFileSize|SetFilePointer|FlushFileBuffers|VirtualAlloc$|VirtualFree$|HeapAlloc|HeapFree|GetProcessHeap)/;
+const HARD_NAME = /(RemoteThread|AllocEx|WriteProcessMemory|ReadProcessMemory|QueueUserAPC|SetWindowsHook|UnmapViewOfSection|Impersonate|DuplicateToken|AdjustToken|DeriveKey|CreateService|DebugActiveProcess)/;
+function difficultyOf(name: string, category: string, status: string): Difficulty {
+  if (status === 'documented' && BEGINNER_NAME.test(name)) return 'beginner';
+  let score = CAT_BASE[category] ?? 1;
+  if (status === 'undocumented') score += 3;
+  else if (status === 'semidocumented') score += 2;
+  if (/^(Nt|Zw|Ldr)/.test(name)) score += 2;
+  if (HARD_NAME.test(name)) score += 1;
+  return score >= 3 ? 'advanced' : score >= 1 ? 'intermediate' : 'beginner';
+}
+
+const levelLabel = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
 ---
 
 <Base title="API List" current="api-list" lang="en">
@@ -14,21 +41,61 @@ const written = new Set((await getCollection('apiEn')).map((e) => e.id));
     The full gwapi API catalog. Written pages are linked; not-yet-written entries are shown honestly, not hidden. Written so far: {written.size} / {catalog.length}။
   </p>
 
+  <section class="ux-recent" id="ux-recent" hidden data-api-base={lurl('en','/api/')}>
+    <h2>Recently viewed <button type="button" class="ux-clear" id="ux-recent-clear">Clear</button></h2>
+    <div class="ux-chain" id="ux-recent-list"></div>
+  </section>
+
+  <div class="ux-filters" role="search">
+    <input type="search" id="ux-q" class="ux-input" placeholder="Filter by name… e.g. CreateFile" aria-label="Filter by name… e.g. CreateFile" />
+    <select id="ux-dll" class="ux-select" aria-label="DLL">
+      <option value="">All DLLs</option>
+      {dlls.map((dll) => <option value={dll}>{dll}</option>)}
+    </select>
+    <select id="ux-cat" class="ux-select" aria-label="Category">
+      <option value="">All categories</option>
+      {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
+    </select>
+    <select id="ux-status" class="ux-select" aria-label="Status">
+      <option value="">All statuses</option>
+      <option value="documented">Documented</option>
+      <option value="semidocumented">Semi-documented</option>
+      <option value="undocumented">UNDOCUMENTED</option>
+    </select>
+    <select id="ux-level" class="ux-select" aria-label="Level">
+      <option value="">All levels</option>
+      <option value="beginner">● {levelLabel.beginner}</option>
+      <option value="intermediate">● {levelLabel.intermediate}</option>
+      <option value="advanced">● {levelLabel.advanced}</option>
+    </select>
+    <select id="ux-page" class="ux-select" aria-label="Page">
+      <option value="">Written + not yet</option>
+      <option value="written">Written</option>
+      <option value="todo">Not written yet</option>
+    </select>
+    <button type="button" class="ux-clear" id="ux-reset">Reset filters</button>
+    <span class="ux-count" id="ux-count" aria-live="polite"></span>
+  </div>
+  <p class="ux-none" id="ux-none" hidden>No API matches these filters.</p>
+
   {categories.map((cat) => {
     const entries = catalog.filter((e) => e.category === cat.slug);
     const done = entries.filter((e) => written.has(e.slug)).length;
     return (
-      <>
+      <section class="ux-cat" data-cat={cat.slug}>
         <h2><a href={lurl('en',`/category/${cat.slug}/`)}>{cat.title}</a> ({done}/{entries.length})</h2>
         <table>
-          <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>
+          <thead><tr><th>API</th><th>DLL</th><th>Level</th><th>Status</th><th>Page</th></tr></thead>
           <tbody>
-            {entries.map((e) => (
-              <tr id={e.slug}>
+            {entries.map((e) => {
+              const level = difficultyOf(e.name, e.category, e.status);
+              return (
+              <tr id={e.slug} class="ux-row" data-name={e.name.toLowerCase()} data-dll={e.dll} data-cat={e.category} data-status={e.status} data-level={level} data-page={written.has(e.slug) ? 'written' : 'todo'}>
                 <td>{written.has(e.slug)
                   ? <a href={lurl('en',`/api/${e.slug}/`)}>{e.name}</a>
                   : <span class="status-todo">{e.name}</span>}</td>
                 <td>{e.dll}</td>
+                <td class="plain"><span class:list={['badge', 'ux-level', 'ux-level-' + level]} style="margin:0">● {levelLabel[level]}</span></td>
                 <td class="plain">{e.status === 'undocumented'
                   ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
                   : e.status}</td>
@@ -36,10 +103,69 @@ const written = new Set((await getCollection('apiEn')).map((e) => e.id));
                   ? <span class="status-done">Written</span>
                   : <span class="status-todo">Not written yet</span>}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
-      </>
+      </section>
     );
   })}
+  <script is:inline>
+    (function () {
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.ux-row'));
+      var cats = Array.prototype.slice.call(document.querySelectorAll('.ux-cat'));
+      var q = document.getElementById('ux-q'), dll = document.getElementById('ux-dll'),
+          cat = document.getElementById('ux-cat'), status = document.getElementById('ux-status'),
+          level = document.getElementById('ux-level'), page = document.getElementById('ux-page'),
+          count = document.getElementById('ux-count'), none = document.getElementById('ux-none');
+      function apply() {
+        var needle = q.value.trim().toLowerCase(), shown = 0;
+        rows.forEach(function (r) {
+          var ok = (!needle || r.getAttribute('data-name').indexOf(needle) !== -1)
+            && (!dll.value || r.getAttribute('data-dll') === dll.value)
+            && (!cat.value || r.getAttribute('data-cat') === cat.value)
+            && (!status.value || r.getAttribute('data-status') === status.value)
+            && (!level.value || r.getAttribute('data-level') === level.value)
+            && (!page.value || r.getAttribute('data-page') === page.value);
+          r.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        cats.forEach(function (s) {
+          var any = s.querySelectorAll('.ux-row:not([style*="none"])').length > 0;
+          s.style.display = any ? '' : 'none';
+        });
+        count.textContent = 'Showing ' + shown + ' / ' + rows.length;
+        none.hidden = shown !== 0;
+      }
+      [q, dll, cat, status, level, page].forEach(function (el) {
+        el.addEventListener('input', apply); el.addEventListener('change', apply);
+      });
+      document.getElementById('ux-reset').addEventListener('click', function () {
+        q.value = ''; dll.value = ''; cat.value = ''; status.value = ''; level.value = ''; page.value = '';
+        apply();
+      });
+      apply();
+
+      // Recently viewed (written by API pages; href built in this language).
+      try {
+        var box = document.getElementById('ux-recent');
+        var list = JSON.parse(localStorage.getItem('gwapi-recent') || '[]').slice(0, 8);
+        if (list.length) {
+          var wrap = document.getElementById('ux-recent-list');
+          list.forEach(function (x) {
+            if (!x || !x.slug || !x.name) return;
+            var a = document.createElement('a');
+            a.className = 'ux-chip';
+            a.href = box.getAttribute('data-api-base') + x.slug + '/';
+            a.textContent = x.name;
+            wrap.appendChild(a);
+          });
+          box.hidden = false;
+        }
+        document.getElementById('ux-recent-clear').addEventListener('click', function () {
+          localStorage.removeItem('gwapi-recent'); box.hidden = true;
+        });
+      } catch (e) { /* private mode: skip */ }
+    })();
+  </script>
 </Base>

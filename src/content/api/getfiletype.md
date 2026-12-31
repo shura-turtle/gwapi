@@ -27,9 +27,9 @@ DWORD GetFileType(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | စစ်မယ့် handle (ဖိုင်/pipe/console) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် handle (ဖိုင်/pipe/console) |
 
 ## Values
 

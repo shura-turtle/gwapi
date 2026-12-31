@@ -27,10 +27,10 @@ int listen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | Bind လုပ်ပြီးသား socket |
-| backlog | int | Accept မလုပ်ရသေးဘဲ queue ထဲ စောင့်နေနိုင်တဲ့ connection အရေအတွက်။ ပုံမှန် `SOMAXCONN` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | Bind လုပ်ပြီးသား socket |
+| backlog | <span class="sal sal-in">[in]</span> | int | Accept မလုပ်ရသေးဘဲ queue ထဲ စောင့်နေနိုင်တဲ့ connection အရေအတွက်။ ပုံမှန် `SOMAXCONN` |
 
 ## Values
 

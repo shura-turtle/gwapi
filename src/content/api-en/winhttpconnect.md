@@ -29,12 +29,12 @@ HINTERNET WinHttpConnect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSession | HINTERNET | Handle of the WinHTTP session — from WinHttpOpen |
-| pswzServerName | LPCWSTR | Server name. For example `L"example.com"` |
-| nServerPort | INTERNET_PORT | `INTERNET_DEFAULT_HTTPS_PORT`, etc. |
-| dwReserved | DWORD | Always `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSession | <span class="sal sal-in">[in]</span> | HINTERNET | Handle of the WinHTTP session — from WinHttpOpen |
+| pswzServerName | <span class="sal sal-in">[in]</span> | LPCWSTR | Server name. For example `L"example.com"` |
+| nServerPort | <span class="sal sal-in">[in]</span> | INTERNET_PORT | `INTERNET_DEFAULT_HTTPS_PORT`, etc. |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | Always `0` |
 
 ## Values
 

@@ -34,15 +34,15 @@ int WSAAPI WSASend(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | A connected socket |
-| lpBuffers | LPWSABUF | Array of `WSABUF` to send. Each one has `buf` and `len` |
-| dwBufferCount | DWORD | Number of `WSABUF`s |
-| lpNumberOfBytesSent | LPDWORD | Returns how many bytes were sent. Can be left `NULL` on overlapped |
-| dwFlags | DWORD | Normally `0` |
-| lpOverlapped | LPWSAOVERLAPPED | Overlapped struct for async sending. `NULL` for blocking |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call once sent. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | A connected socket |
+| lpBuffers | <span class="sal sal-in">[in]</span> | LPWSABUF | Array of `WSABUF` to send. Each one has `buf` and `len` |
+| dwBufferCount | <span class="sal sal-in">[in]</span> | DWORD | Number of `WSABUF`s |
+| lpNumberOfBytesSent | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Returns how many bytes were sent. Can be left `NULL` on overlapped |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Overlapped struct for async sending. `NULL` for blocking |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call once sent. `NULL` if not needed |
 
 ## Values
 

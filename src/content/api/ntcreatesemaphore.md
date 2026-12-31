@@ -31,13 +31,13 @@ NTSTATUS NtCreateSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SemaphoreHandle | PHANDLE | ဆောက်ရတဲ့ semaphore ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | တောင်းတဲ့ အခွင့် — SEMAPHORE_ALL_ACCESS ဒါမှမဟုတ် SEMAPHORE_MODIFY_STATE \| SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
-| InitialCount | LONG | အစ လက်မှတ် အရေအတွက် — wait လုပ်လို့ရတဲ့ အကြိမ်ရေ |
-| MaximumCount | LONG | အများဆုံး လက်မှတ် အရေအတွက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SemaphoreHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ဆောက်ရတဲ့ semaphore ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | တောင်းတဲ့ အခွင့် — SEMAPHORE_ALL_ACCESS ဒါမှမဟုတ် SEMAPHORE_MODIFY_STATE \| SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
+| InitialCount | <span class="sal sal-in">[in]</span> | LONG | အစ လက်မှတ် အရေအတွက် — wait လုပ်လို့ရတဲ့ အကြိမ်ရေ |
+| MaximumCount | <span class="sal sal-in">[in]</span> | LONG | အများဆုံး လက်မှတ် အရေအတွက် |
 
 ## Values
 

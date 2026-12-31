@@ -30,11 +30,11 @@ BOOL MoveToEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| x, y | int | နေရာအသစ် |
-| lppt | LPPOINT | အရင်နေရာ ထည့်ပေးမယ့်နေရာ — NULL ဖြစ်နိုင် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | နေရာအသစ် |
+| lppt | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPPOINT | အရင်နေရာ ထည့်ပေးမယ့်နေရာ — NULL ဖြစ်နိုင် |
 
 ## Terms
 

@@ -39,19 +39,19 @@ NTSTATUS NtQueryDirectoryFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the folder — opened with NtCreateFile including FILE_LIST_DIRECTORY |
-| Event | HANDLE | Event to signal when async I/O completes; NULL for synchronous use |
-| ApcRoutine | PIO_APC_ROUTINE | Callback to call on completion; normally NULL |
-| ApcContext | PVOID | Your own data passed back to the callback; normally NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result details — Information is the number of bytes written into the buffer |
-| FileInformation | PVOID | Buffer the entries are placed into (allocated by you) |
-| Length | ULONG | Buffer size (bytes) — the bigger it is, the more you get at once (around 64KB is good) |
-| FileInformationClass | FILE_INFORMATION_CLASS | What entry format you want — see the values below (only directory classes are valid) |
-| ReturnSingleEntry | BOOLEAN | TRUE returns just one entry (FindNextFile style); FALSE returns as many as fit |
-| FileName | PUNICODE_STRING | Pattern to search for (e.g. *.txt); NULL if you want everything |
-| RestartScan | BOOLEAN | TRUE restarts the listing from the beginning; FALSE continues from where it stopped |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the folder — opened with NtCreateFile including FILE_LIST_DIRECTORY |
+| Event | <span class="sal sal-in">[in]</span> | HANDLE | Event to signal when async I/O completes; NULL for synchronous use |
+| ApcRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE | Callback to call on completion; normally NULL |
+| ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID | Your own data passed back to the callback; normally NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result details — Information is the number of bytes written into the buffer |
+| FileInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer the entries are placed into (allocated by you) |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) — the bigger it is, the more you get at once (around 64KB is good) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | What entry format you want — see the values below (only directory classes are valid) |
+| ReturnSingleEntry | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE returns just one entry (FindNextFile style); FALSE returns as many as fit |
+| FileName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUNICODE_STRING | Pattern to search for (e.g. *.txt); NULL if you want everything |
+| RestartScan | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE restarts the listing from the beginning; FALSE continues from where it stopped |
 
 ## Values
 

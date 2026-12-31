@@ -29,9 +29,9 @@ void ExitThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwExitCode | DWORD | Thread exit code။ GetExitCodeThread နဲ့ ပြန်ကြည့်လို့ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwExitCode | <span class="sal sal-in">[in]</span> | DWORD | Thread exit code။ GetExitCodeThread နဲ့ ပြန်ကြည့်လို့ရတယ် |
 
 
 

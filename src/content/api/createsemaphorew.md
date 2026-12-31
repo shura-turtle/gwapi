@@ -35,12 +35,12 @@ HANDLE CreateSemaphoreW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSemaphoreAttributes | LPSECURITY_ATTRIBUTES | Security / inheritance သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
-| lInitialCount | LONG | စစချင်း count။ ဒီအရေအတွက်အထိ thread တွေ တန်းဝင်လို့ရတယ် |
-| lMaximumCount | LONG | Count အများဆုံး တက်နိုင်တဲ့ အရေအတွက် (0 ထက် များရမယ်) |
-| lpName | LPCWSTR | Semaphore နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSemaphoreAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security / inheritance သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
+| lInitialCount | <span class="sal sal-in">[in]</span> | LONG | စစချင်း count။ ဒီအရေအတွက်အထိ thread တွေ တန်းဝင်လို့ရတယ် |
+| lMaximumCount | <span class="sal sal-in">[in]</span> | LONG | Count အများဆုံး တက်နိုင်တဲ့ အရေအတွက် (0 ထက် များရမယ်) |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Semaphore နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
 
 ## Values
 

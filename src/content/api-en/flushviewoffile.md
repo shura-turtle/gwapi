@@ -30,10 +30,10 @@ BOOL FlushViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBaseAddress | LPCVOID | Address inside the view you want to flush |
-| dwNumberOfBytesToFlush | SIZE_T | Number of bytes. 0 means the whole view |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | LPCVOID | Address inside the view you want to flush |
+| dwNumberOfBytesToFlush | <span class="sal sal-in">[in]</span> | SIZE_T | Number of bytes. 0 means the whole view |
 
 ## Values
 

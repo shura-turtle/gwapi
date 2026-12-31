@@ -32,11 +32,11 @@ BOOL CopyFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpExistingFileName | LPCWSTR | Path of the original file |
-| lpNewFileName | LPCWSTR | Path the copy goes to |
-| bFailIfExists | BOOL | `TRUE` = do not copy if the file exists (fails). `FALSE` = overwrite |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpExistingFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the original file |
+| lpNewFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path the copy goes to |
+| bFailIfExists | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = do not copy if the file exists (fails). `FALSE` = overwrite |
 
 ## Values
 

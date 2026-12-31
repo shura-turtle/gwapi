@@ -30,9 +30,9 @@ BOOL StartServiceCtrlDispatcherW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpServiceStartTable | const SERVICE_TABLE_ENTRYW* | Table pairing service names with their ServiceMain functions — must end with `{NULL, NULL}` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpServiceStartTable | <span class="sal sal-in">[in]</span> | const SERVICE_TABLE_ENTRYW* | Table pairing service names with their ServiceMain functions — must end with `{NULL, NULL}` |
 
 ServiceMain has the form `VOID WINAPI ServiceMain(DWORD argc, LPWSTR *argv)`.
 

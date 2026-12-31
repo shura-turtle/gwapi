@@ -30,12 +30,12 @@ NTSTATUS NtSetInformationProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ handle |
-| ProcessInformationClass | PROCESSINFOCLASS | ဘာသတ်မှတ်မလဲ ဆိုတဲ့ နံပါတ် |
-| ProcessInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုးရှိတဲ့ buffer |
-| ProcessInformationLength | ULONG | Buffer အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ handle |
+| ProcessInformationClass | <span class="sal sal-in">[in]</span> | PROCESSINFOCLASS | ဘာသတ်မှတ်မလဲ ဆိုတဲ့ နံပါတ် |
+| ProcessInformation | <span class="sal sal-in">[in]</span> | PVOID | သတ်မှတ်မယ့် တန်ဖိုးရှိတဲ့ buffer |
+| ProcessInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား |
 
 ## Values
 

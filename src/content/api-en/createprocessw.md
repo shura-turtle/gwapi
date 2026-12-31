@@ -40,18 +40,18 @@ BOOL CreateProcessW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpApplicationName | LPCWSTR | Path of the exe to run. With `NULL`, the first word of the command line is taken as the exe |
-| lpCommandLine | LPWSTR | The whole command line. Must be a writable buffer |
-| lpProcessAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
-| lpThreadAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
-| bInheritHandles | BOOL | Whether your handles are inherited by the child. Normally `FALSE` |
-| dwCreationFlags | DWORD | `CREATE_SUSPENDED` starts with the thread paused, `CREATE_NEW_CONSOLE` gives a new console |
-| lpEnvironment | LPVOID | Environment variables. `NULL` inherits the parent's |
-| lpCurrentDirectory | LPCWSTR | The child's working directory. `NULL` means the parent's |
-| lpStartupInfo | LPSTARTUPINFOW | Startup information such as how the window is shown. The `cb` field must be filled in |
-| lpProcessInformation | LPPROCESS_INFORMATION | Receives the results — hProcess, hThread, PID, TID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Path of the exe to run. With `NULL`, the first word of the command line is taken as the exe |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | The whole command line. Must be a writable buffer |
+| lpProcessAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| bInheritHandles | <span class="sal sal-in">[in]</span> | BOOL | Whether your handles are inherited by the child. Normally `FALSE` |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_SUSPENDED` starts with the thread paused, `CREATE_NEW_CONSOLE` gives a new console |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment variables. `NULL` inherits the parent's |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The child's working directory. `NULL` means the parent's |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Startup information such as how the window is shown. The `cb` field must be filled in |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | Receives the results — hProcess, hThread, PID, TID |
 
 ## Values
 

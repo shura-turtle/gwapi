@@ -34,12 +34,12 @@ LPVOID MapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFileMappingObject | HANDLE | Handle of the file mapping — from CreateFileMappingW |
-| dwDesiredAccess | DWORD | `FILE_MAP_READ` / `FILE_MAP_WRITE` / `FILE_MAP_ALL_ACCESS` |
-| dwFileOffsetHigh / Low | DWORD | Starting position in the file (must be a multiple of 64KB) |
-| dwNumberOfBytesToMap | SIZE_T | Size to map. 0 = to the end |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFileMappingObject | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file mapping — from CreateFileMappingW |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | `FILE_MAP_READ` / `FILE_MAP_WRITE` / `FILE_MAP_ALL_ACCESS` |
+| dwFileOffsetHigh / Low | <span class="sal sal-in">[in]</span> | DWORD | Starting position in the file (must be a multiple of 64KB) |
+| dwNumberOfBytesToMap | <span class="sal sal-in">[in]</span> | SIZE_T | Size to map. 0 = to the end |
 
 ## Values
 

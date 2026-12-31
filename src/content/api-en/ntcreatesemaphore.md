@@ -31,13 +31,13 @@ NTSTATUS NtCreateSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SemaphoreHandle | PHANDLE | The created semaphore's handle is put here (OUT) |
-| DesiredAccess | ACCESS_MASK | Requested rights — SEMAPHORE_ALL_ACCESS or SEMAPHORE_MODIFY_STATE \| SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | Name and attributes; NULL if no name is needed |
-| InitialCount | LONG | Starting ticket count — how many times it can be waited on |
-| MaximumCount | LONG | Maximum ticket count |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SemaphoreHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The created semaphore's handle is put here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Requested rights — SEMAPHORE_ALL_ACCESS or SEMAPHORE_MODIFY_STATE \| SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | Name and attributes; NULL if no name is needed |
+| InitialCount | <span class="sal sal-in">[in]</span> | LONG | Starting ticket count — how many times it can be waited on |
+| MaximumCount | <span class="sal sal-in">[in]</span> | LONG | Maximum ticket count |
 
 ## Values
 

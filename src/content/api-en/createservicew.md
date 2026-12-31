@@ -42,21 +42,21 @@ SC_HANDLE CreateServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | Handle from OpenSCManagerW (must include SC_MANAGER_CREATE_SERVICE) |
-| lpServiceName | LPCWSTR | Service name — no spaces; it is opened by this name from now on |
-| lpDisplayName | LPCWSTR | The name shown in Services.msc |
-| dwDesiredAccess | DWORD | Access for the returned handle — for example `SERVICE_ALL_ACCESS` |
-| dwServiceType | DWORD | Normally `SERVICE_WIN32_OWN_PROCESS` (runs in its own process) |
-| dwStartType | DWORD | `SERVICE_AUTO_START` = automatically on every boot, `SERVICE_DEMAND_START` = only when needed, `SERVICE_DISABLED` = disabled |
-| dwErrorControl | DWORD | What to do if it cannot start — normally `SERVICE_ERROR_NORMAL` |
-| lpBinaryPathName | LPCWSTR | Path of the service exe — wrap in `"..."` if it contains spaces |
-| lpLoadOrderGroup | LPCWSTR | Normally `NULL` |
-| lpdwTagId | LPDWORD | Normally `NULL` |
-| lpDependencies | LPCWSTR | Services that must start first — each name separated by a null, ending with two nulls. `NULL` if none |
-| lpServiceStartName | LPCWSTR | Which account to run as — `NULL` means LocalSystem |
-| lpPassword | LPCWSTR | That account's password — `NULL` for LocalSystem |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | Handle from OpenSCManagerW (must include SC_MANAGER_CREATE_SERVICE) |
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Service name — no spaces; it is opened by this name from now on |
+| lpDisplayName | <span class="sal sal-in">[in]</span> | LPCWSTR | The name shown in Services.msc |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Access for the returned handle — for example `SERVICE_ALL_ACCESS` |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | Normally `SERVICE_WIN32_OWN_PROCESS` (runs in its own process) |
+| dwStartType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_AUTO_START` = automatically on every boot, `SERVICE_DEMAND_START` = only when needed, `SERVICE_DISABLED` = disabled |
+| dwErrorControl | <span class="sal sal-in">[in]</span> | DWORD | What to do if it cannot start — normally `SERVICE_ERROR_NORMAL` |
+| lpBinaryPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the service exe — wrap in `"..."` if it contains spaces |
+| lpLoadOrderGroup | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` |
+| lpdwTagId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Normally `NULL` |
+| lpDependencies | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Services that must start first — each name separated by a null, ending with two nulls. `NULL` if none |
+| lpServiceStartName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Which account to run as — `NULL` means LocalSystem |
+| lpPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | That account's password — `NULL` for LocalSystem |
 
 ## Values
 

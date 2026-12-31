@@ -29,9 +29,9 @@ BOOL DeleteFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | The path of the file to delete (Unicode) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | The path of the file to delete (Unicode) |
 
 ## Values
 

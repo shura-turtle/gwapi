@@ -28,9 +28,9 @@ BOOL DeleteObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ho | HGDIOBJ | ဖျက်မယ့် pen/brush/font/bitmap/region/palette |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ho | <span class="sal sal-in">[in]</span> | HGDIOBJ | ဖျက်မယ့် pen/brush/font/bitmap/region/palette |
 
 ## Terms
 

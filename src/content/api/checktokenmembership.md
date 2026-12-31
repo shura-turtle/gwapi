@@ -34,11 +34,11 @@ BOOL CheckTokenMembership(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | စစ်မယ့် token ရဲ့ handle။ impersonation token ဖြစ်ရမယ်၊ `TOKEN_QUERY` access လိုတယ်။ `NULL` ဆိုရင် လက်ရှိ thread/process token |
-| SidToCheck | PSID | စစ်ချင်တဲ့ group ရဲ့ SID လိပ်စာ။ CreateWellKnownSid နဲ့ ဆောက်လို့ရတယ် |
-| IsMember | PBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = group ဝင်ပြီး ဖွင့်ထားတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | စစ်မယ့် token ရဲ့ handle။ impersonation token ဖြစ်ရမယ်၊ `TOKEN_QUERY` access လိုတယ်။ `NULL` ဆိုရင် လက်ရှိ thread/process token |
+| SidToCheck | <span class="sal sal-in">[in]</span> | PSID | စစ်ချင်တဲ့ group ရဲ့ SID လိပ်စာ။ CreateWellKnownSid နဲ့ ဆောက်လို့ရတယ် |
+| IsMember | <span class="sal sal-out">[out]</span> | PBOOL | [out] အဖြေ ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ — `TRUE` = group ဝင်ပြီး ဖွင့်ထားတယ် |
 
 ## Values
 

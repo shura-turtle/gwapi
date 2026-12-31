@@ -30,12 +30,12 @@ BOOL PostQueuedCompletionStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| CompletionPort | HANDLE | Port handle |
-| dwNumberOfBytesTransferred | DWORD | Worker ကို ပြောချင်တဲ့ byte ကိန်း (ကိုယ်သတ်မှတ်) |
-| dwCompletionKey | ULONG_PTR | မှတ်သားကိန်း — ဥပမာ ရပ်ခိုင်းတဲ့ အထူး key |
-| lpOverlapped | LPOVERLAPPED | ပုံမှန်ဆို `NULL` (တကယ့် I/O မဟုတ်ကြောင်း ပြဖို့) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| CompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | Port handle |
+| dwNumberOfBytesTransferred | <span class="sal sal-in">[in]</span> | DWORD | Worker ကို ပြောချင်တဲ့ byte ကိန်း (ကိုယ်သတ်မှတ်) |
+| dwCompletionKey | <span class="sal sal-in">[in]</span> | ULONG_PTR | မှတ်သားကိန်း — ဥပမာ ရပ်ခိုင်းတဲ့ အထူး key |
+| lpOverlapped | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | ပုံမှန်ဆို `NULL` (တကယ့် I/O မဟုတ်ကြောင်း ပြဖို့) |
 
 ## Values
 

@@ -30,11 +30,11 @@ int WSAAPI WSAEventSelect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | စောင့်ကြည့်မယ့် socket |
-| hEventObject | WSAEVENT | အဖြစ်အပျက် ဖြစ်ရင် အချက်ပြမယ့် event (`WSACreateEvent()` နဲ့ ဆောက်) |
-| lNetworkEvents | long | စောင့်ကြည့်မယ့် အဖြစ်အပျက်တွေ။ `FD_READ` (data ရောက်ပြီ)၊ `FD_WRITE` (ပို့လို့ရပြီ)၊ `FD_ACCEPT` (connection လာပြီ)၊ `FD_CONNECT` (ချိတ်ပြီးပြီ)၊ `FD_CLOSE` (တစ်ဖက်က ပိတ်သွားပြီ) ကို `\|` နဲ့ တွဲပေး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | စောင့်ကြည့်မယ့် socket |
+| hEventObject | <span class="sal sal-in">[in]</span> | WSAEVENT | အဖြစ်အပျက် ဖြစ်ရင် အချက်ပြမယ့် event (`WSACreateEvent()` နဲ့ ဆောက်) |
+| lNetworkEvents | <span class="sal sal-in">[in]</span> | long | စောင့်ကြည့်မယ့် အဖြစ်အပျက်တွေ။ `FD_READ` (data ရောက်ပြီ)၊ `FD_WRITE` (ပို့လို့ရပြီ)၊ `FD_ACCEPT` (connection လာပြီ)၊ `FD_CONNECT` (ချိတ်ပြီးပြီ)၊ `FD_CLOSE` (တစ်ဖက်က ပိတ်သွားပြီ) ကို `\|` နဲ့ တွဲပေး |
 
 ## Values
 

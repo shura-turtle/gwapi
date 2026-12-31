@@ -35,12 +35,12 @@ BOOL SetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | ပြင်မယ့် token ရဲ့ handle |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာကို ပြင်မလဲ — အောက်က enum table ထဲက တစ်ခု |
-| TokenInformation | LPVOID | တန်ဖိုးအသစ် ထည့်ထားတဲ့ buffer/struct ရဲ့ လိပ်စာ။ ပုံစံက class ပေါ် မူတည်တယ် |
-| TokenInformationLength | DWORD | အဲဒီ buffer ရဲ့ အရွယ်အစား (byte) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပြင်မယ့် token ရဲ့ handle |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | ဘာကို ပြင်မလဲ — အောက်က enum table ထဲက တစ်ခု |
+| TokenInformation | <span class="sal sal-in">[in]</span> | LPVOID | တန်ဖိုးအသစ် ထည့်ထားတဲ့ buffer/struct ရဲ့ လိပ်စာ။ ပုံစံက class ပေါ် မူတည်တယ် |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | DWORD | အဲဒီ buffer ရဲ့ အရွယ်အစား (byte) |
 
 ## Values
 

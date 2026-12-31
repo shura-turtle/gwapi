@@ -28,10 +28,10 @@ NTSTATUS BCryptFinalizeKeyPair(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Key handle from BCryptGenerateKeyPair / BCryptImportKeyPair |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Key handle from BCryptGenerateKeyPair / BCryptImportKeyPair |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ## Values
 

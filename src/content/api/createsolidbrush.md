@@ -27,9 +27,9 @@ HBRUSH CreateSolidBrush(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| color | COLORREF | brush အရောင် — RGB(r,g,b) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| color | <span class="sal sal-in">[in]</span> | COLORREF | brush အရောင် — RGB(r,g,b) |
 
 ## Values
 

@@ -33,10 +33,10 @@ Link လုပ်ရင် `user32.lib` လိုတယ်။
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ်။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
-| uiFlags | DWORD | ဘယ်အမျိုးအစား ရေတွက်မလဲ ရွေးတာ။ အောက်က table ကြည့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) access ပါရမယ်။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
+| uiFlags | <span class="sal sal-in">[in]</span> | DWORD | ဘယ်အမျိုးအစား ရေတွက်မလဲ ရွေးတာ။ အောက်က table ကြည့် |
 
 ## Values
 

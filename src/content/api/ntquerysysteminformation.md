@@ -31,12 +31,12 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemInformationClass | SYSTEM_INFORMATION_CLASS | 5 = SystemProcessInformation, 16 = SystemHandleInformation, 11 = SystemModuleInformation |
-| SystemInformation | PVOID | အဖြေ buffer |
-| SystemInformationLength | ULONG | Buffer အရွယ်အစား |
-| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemInformationClass | <span class="sal sal-in">[in]</span> | SYSTEM_INFORMATION_CLASS | 5 = SystemProcessInformation, 16 = SystemHandleInformation, 11 = SystemModuleInformation |
+| SystemInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ buffer |
+| SystemInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
 
 ## Values
 

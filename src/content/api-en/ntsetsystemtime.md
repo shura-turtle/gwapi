@@ -29,10 +29,10 @@ NTSTATUS NtSetSystemTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemTime | PLARGE_INTEGER | The UTC time to set (100-ns units since 1601); NULL leaves it unchanged and just retrieves the previous time |
-| PreviousTime | PLARGE_INTEGER | Writes back the time before the change; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemTime | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | The UTC time to set (100-ns units since 1601); NULL leaves it unchanged and just retrieves the previous time |
+| PreviousTime | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Writes back the time before the change; NULL if you do not need it |
 
 ## Values
 

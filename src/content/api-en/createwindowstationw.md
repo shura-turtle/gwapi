@@ -41,12 +41,12 @@ HWINSTA CreateWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpwinsta | LPCWSTR | The window station name. Case-insensitive, and it must not contain a backslash. With `NULL`/empty, Windows builds the name. To give a name you must be an admin |
-| dwFlags | DWORD | `0` or `CWF_CREATE_ONLY` |
-| dwDesiredAccess | ACCESS_MASK | What access you are requesting — the `WINSTA_*` access rights (table below) |
-| lpsa | LPSECURITY_ATTRIBUTES | Security settings + whether the handle is inherited by child processes. With `NULL`, every user gets GENERIC_ALL (be careful) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpwinsta | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The window station name. Case-insensitive, and it must not contain a backslash. With `NULL`/empty, Windows builds the name. To give a name you must be an admin |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` or `CWF_CREATE_ONLY` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | What access you are requesting — the `WINSTA_*` access rights (table below) |
+| lpsa | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security settings + whether the handle is inherited by child processes. With `NULL`, every user gets GENERIC_ALL (be careful) |
 
 ## Values
 

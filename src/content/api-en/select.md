@@ -32,13 +32,13 @@ int select(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nfds | int | Not used on Windows; can be left as `0` |
-| readfds | fd_set* | Sockets to watch for data being readable. `NULL` if not needed |
-| writefds | fd_set* | Sockets to watch for being able to send. `NULL` if not needed |
-| exceptfds | fd_set* | Sockets to watch for errors. `NULL` if not needed |
-| timeout | const timeval* | How long to wait at most. `NULL` waits forever, 0 returns immediately |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nfds | <span class="sal sal-in">[in]</span> | int | Not used on Windows; can be left as `0` |
+| readfds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | Sockets to watch for data being readable. `NULL` if not needed |
+| writefds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | Sockets to watch for being able to send. `NULL` if not needed |
+| exceptfds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | Sockets to watch for errors. `NULL` if not needed |
+| timeout | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const timeval* | How long to wait at most. `NULL` waits forever, 0 returns immediately |
 
 ## Values
 

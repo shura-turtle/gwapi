@@ -32,10 +32,10 @@ HANDLE FindFirstFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | ရှာမယ့် pattern။ ဥပမာ `L"C:\\data\\*.txt"`၊ အကုန်ဆိုရင် `L"C:\\data\\*"` |
-| lpFindFileData | LPWIN32_FIND_DATAW | ပထမဆုံးဖိုင်ရဲ့ အချက်အလက် ပြန်ထည့်ပေးတယ် — နာမည် (`cFileName`)၊ အရွယ်အစား၊ attribute တွေ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | ရှာမယ့် pattern။ ဥပမာ `L"C:\\data\\*.txt"`၊ အကုန်ဆိုရင် `L"C:\\data\\*"` |
+| lpFindFileData | <span class="sal sal-out">[out]</span> | LPWIN32_FIND_DATAW | ပထမဆုံးဖိုင်ရဲ့ အချက်အလက် ပြန်ထည့်ပေးတယ် — နာမည် (`cFileName`)၊ အရွယ်အစား၊ attribute တွေ |
 
 ## Values
 

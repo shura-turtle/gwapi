@@ -30,12 +30,12 @@ LPVOID VirtualAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | လိုချင်တဲ့ address။ ပုံမှန် `NULL` — Windows က ရွေးပေးတယ် |
-| dwSize | တောင်းမယ့် အရွယ်အစား (bytes)။ Page အရွယ် (4096) အထိ round up ဖြစ်တယ် |
-| flAllocationType | `MEM_RESERVE` = နေရာဦးထား၊ `MEM_COMMIT` = တကယ်သုံးလို့ရအောင်လုပ်။ ပုံမှန် နှစ်ခုတွဲ `MEM_COMMIT \| MEM_RESERVE` |
-| flProtect | `PAGE_READWRITE` ပုံမှန်၊ code run မယ်ဆို `PAGE_EXECUTE_READWRITE` |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | လိုချင်တဲ့ address။ ပုံမှန် `NULL` — Windows က ရွေးပေးတယ် |
+| dwSize | <span class="sal sal-in">[in]</span> | တောင်းမယ့် အရွယ်အစား (bytes)။ Page အရွယ် (4096) အထိ round up ဖြစ်တယ် |
+| flAllocationType | <span class="sal sal-in">[in]</span> | `MEM_RESERVE` = နေရာဦးထား၊ `MEM_COMMIT` = တကယ်သုံးလို့ရအောင်လုပ်။ ပုံမှန် နှစ်ခုတွဲ `MEM_COMMIT \| MEM_RESERVE` |
+| flProtect | <span class="sal sal-in">[in]</span> | `PAGE_READWRITE` ပုံမှန်၊ code run မယ်ဆို `PAGE_EXECUTE_READWRITE` |
 
 ## Reserve နဲ့ Commit ဘာကွာလဲ
 

@@ -33,11 +33,11 @@ BOOL EnumProcesses(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpidProcess | DWORD* | PID တွေ လက်ခံမယ့် array |
-| cb | DWORD | Array အရွယ်အစား (byte) |
-| lpcbNeeded | LPDWORD | တကယ်ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpidProcess | <span class="sal sal-out">[out]</span> | DWORD* | PID တွေ လက်ခံမယ့် array |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | Array အရွယ်အစား (byte) |
+| lpcbNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | တကယ်ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် လိပ်စာ |
 
 ## Values
 

@@ -30,10 +30,10 @@ NTSTATUS NtDelayExecution(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Alertable | BOOLEAN | TRUE ဆို APC/alert လာရင် ကြားဖြတ် နိုးတယ်၊ FALSE ဆို အချိန်ပြည့်မှ နိုးတယ် |
-| DelayInterval | PLARGE_INTEGER | အိပ်မယ့် အချိန် (100-ns unit) — အနှုတ် = relative၊ အပေါင်း = absolute |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Alertable | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို APC/alert လာရင် ကြားဖြတ် နိုးတယ်၊ FALSE ဆို အချိန်ပြည့်မှ နိုးတယ် |
+| DelayInterval | <span class="sal sal-in">[in]</span> | PLARGE_INTEGER | အိပ်မယ့် အချိန် (100-ns unit) — အနှုတ် = relative၊ အပေါင်း = absolute |
 
 ## Values
 

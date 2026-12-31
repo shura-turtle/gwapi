@@ -31,13 +31,13 @@ NTSTATUS NtReadVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID | Target ထဲက ဖတ်မယ့် address |
-| Buffer | PVOID | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
-| BufferSize | SIZE_T | ဖတ်မယ့် byte အရေအတွက် |
-| NumberOfBytesRead | PSIZE_T | တကယ်ဖတ်ရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | Target ထဲက ဖတ်မယ့် address |
+| Buffer | <span class="sal sal-out">[out]</span> | PVOID | ကိုယ့်ဘက်က လက်ခံမယ့် buffer |
+| BufferSize | <span class="sal sal-in">[in]</span> | SIZE_T | ဖတ်မယ့် byte အရေအတွက် |
+| NumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSIZE_T | တကယ်ဖတ်ရတဲ့ အရေအတွက်၊ မလိုရင် NULL |
 
 ## Values
 

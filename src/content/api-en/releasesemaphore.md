@@ -31,11 +31,11 @@ BOOL ReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSemaphore | HANDLE | Handle of the semaphore |
-| lReleaseCount | LONG | How much to increase the count by. Must be greater than 0, usually `1` |
-| lpPreviousCount | LPLONG | Place to return the old count from before the increase. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSemaphore | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the semaphore |
+| lReleaseCount | <span class="sal sal-in">[in]</span> | LONG | How much to increase the count by. Must be greater than 0, usually `1` |
+| lpPreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPLONG | Place to return the old count from before the increase. `NULL` if not needed |
 
 ## Values
 

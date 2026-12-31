@@ -27,9 +27,9 @@ BOOL DeleteDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to delete — it must be one you created yourself |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to delete — it must be one you created yourself |
 
 ## Terms
 

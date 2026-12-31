@@ -27,9 +27,9 @@ NTSTATUS RtlGetVersion(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| VersionInformation | PRTL_OSVERSIONINFOW | Version အချက်အလက် ထည့်ပေးမယ့် struct (dwOSVersionInfoSize ကြိုဖြည့်ထား) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| VersionInformation | <span class="sal sal-inout">[in, out]</span> | PRTL_OSVERSIONINFOW | Version အချက်အလက် ထည့်ပေးမယ့် struct (dwOSVersionInfoSize ကြိုဖြည့်ထား) |
 
 ## Values
 

@@ -30,9 +30,9 @@ BOOL DisconnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | The server pipe handle returned by CreateNamedPipeW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | The server pipe handle returned by CreateNamedPipeW |
 
 ## Values
 

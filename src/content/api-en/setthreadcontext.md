@@ -30,10 +30,10 @@ BOOL SetThreadContext(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | Handle of the thread. `THREAD_SET_CONTEXT` access is required |
-| lpContext | const CONTEXT* | The register values to write. The usual pattern: read first with GetThreadContext, modify what you want, write it back |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread. `THREAD_SET_CONTEXT` access is required |
+| lpContext | <span class="sal sal-in">[in]</span> | const CONTEXT* | The register values to write. The usual pattern: read first with GetThreadContext, modify what you want, write it back |
 
 ## Values
 

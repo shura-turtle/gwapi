@@ -38,16 +38,16 @@ NTSTATUS NtCreateThreadEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | PHANDLE | Handle of the thread you get back (OUT) |
-| DesiredAccess | ACCESS_MASK | THREAD_ALL_ACCESS, etc. |
-| ProcessHandle | HANDLE | Process to create the thread in |
-| StartRoutine | PVOID | Address where the thread starts — must be inside the target process |
-| Argument | PVOID | Argument to pass to the start routine |
-| CreateFlags | ULONG | 0 = run immediately, THREAD_CREATE_FLAGS_CREATE_SUSPENDED (0x1) = keep suspended |
-| StackSize / MaximumStackSize | SIZE_T | 0 means default |
-| AttributeList | PPS_ATTRIBUTE_LIST | Normally NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-out">[out]</span> | PHANDLE | Handle of the thread you get back (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | THREAD_ALL_ACCESS, etc. |
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Process to create the thread in |
+| StartRoutine | <span class="sal sal-in">[in]</span> | PVOID | Address where the thread starts — must be inside the target process |
+| Argument | <span class="sal sal-in">[in]</span> | PVOID | Argument to pass to the start routine |
+| CreateFlags | <span class="sal sal-in">[in]</span> | ULONG | 0 = run immediately, THREAD_CREATE_FLAGS_CREATE_SUSPENDED (0x1) = keep suspended |
+| StackSize / MaximumStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | 0 means default |
+| AttributeList | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PPS_ATTRIBUTE_LIST | Normally NULL |
 
 ## Values
 

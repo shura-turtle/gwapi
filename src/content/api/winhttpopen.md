@@ -30,13 +30,13 @@ HINTERNET WinHttpOpen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pszAgentW | LPCWSTR | User-Agent စာသား |
-| dwAccessType | DWORD | ပုံမှန် `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY` ဒါမှမဟုတ် `WINHTTP_ACCESS_TYPE_NO_PROXY` |
-| pszProxyW | LPCWSTR | ပုံမှန် `WINHTTP_NO_PROXY_NAME` (NULL) |
-| pszProxyBypassW | LPCWSTR | ပုံမှန် `WINHTTP_NO_PROXY_BYPASS` (NULL) |
-| dwFlags | DWORD | Async လိုရင် `WINHTTP_FLAG_ASYNC`၊ ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pszAgentW | <span class="sal sal-in">[in]</span> | LPCWSTR | User-Agent စာသား |
+| dwAccessType | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY` ဒါမှမဟုတ် `WINHTTP_ACCESS_TYPE_NO_PROXY` |
+| pszProxyW | <span class="sal sal-in">[in]</span> | LPCWSTR | ပုံမှန် `WINHTTP_NO_PROXY_NAME` (NULL) |
+| pszProxyBypassW | <span class="sal sal-in">[in]</span> | LPCWSTR | ပုံမှန် `WINHTTP_NO_PROXY_BYPASS` (NULL) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Async လိုရင် `WINHTTP_FLAG_ASYNC`၊ ပုံမှန် `0` |
 
 ## Values
 

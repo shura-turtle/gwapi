@@ -38,14 +38,14 @@ NTSTATUS NtCreateUserProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle / ThreadHandle | PHANDLE | ရလာမယ့် process/thread ရဲ့ handle (OUT) |
-| ProcessDesiredAccess / ThreadDesiredAccess | ACCESS_MASK | တောင်းတဲ့ access |
-| ProcessFlags / ThreadFlags | ULONG | PROCESS_CREATE_FLAGS_* / THREAD_CREATE_FLAGS_* |
-| ProcessParameters | PRTL_USER_PROCESS_PARAMETERS | Image path, command line, environment, window title စတဲ့ စတင်မှု အချက်အလက် |
-| CreateInfo | PPS_CREATE_INFO | ဆောက်ပုံ အဆင့်ဆင့် အချက်အလက် ပြန်ပြောတယ် |
-| AttributeList | PPS_ATTRIBUTE_LIST | Parent process, handle list စတဲ့ attribute တွေ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle / ThreadHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ရလာမယ့် process/thread ရဲ့ handle (OUT) |
+| ProcessDesiredAccess / ThreadDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | တောင်းတဲ့ access |
+| ProcessFlags / ThreadFlags | <span class="sal sal-in">[in]</span> | ULONG | PROCESS_CREATE_FLAGS_* / THREAD_CREATE_FLAGS_* |
+| ProcessParameters | <span class="sal sal-in">[in]</span> | PRTL_USER_PROCESS_PARAMETERS | Image path, command line, environment, window title စတဲ့ စတင်မှု အချက်အလက် |
+| CreateInfo | <span class="sal sal-inout">[in, out]</span> | PPS_CREATE_INFO | ဆောက်ပုံ အဆင့်ဆင့် အချက်အလက် ပြန်ပြောတယ် |
+| AttributeList | <span class="sal sal-in">[in]</span> | PPS_ATTRIBUTE_LIST | Parent process, handle list စတဲ့ attribute တွေ |
 
 ## Values
 

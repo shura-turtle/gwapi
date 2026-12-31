@@ -30,11 +30,11 @@ BOOL InvalidateRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | window |
-| lpRect | const RECT* | ပြန်ဆွဲမယ့် ကွက် (client ကိုဩဒိနိတ်) — NULL ဆို တစ်ခုလုံး |
-| bErase | BOOL | နောက်ခံ ရှင်းမလား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | window |
+| lpRect | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const RECT* | ပြန်ဆွဲမယ့် ကွက် (client ကိုဩဒိနိတ်) — NULL ဆို တစ်ခုလုံး |
+| bErase | <span class="sal sal-in">[in]</span> | BOOL | နောက်ခံ ရှင်းမလား |
 
 ## Terms
 

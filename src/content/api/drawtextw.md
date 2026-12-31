@@ -33,13 +33,13 @@ int DrawTextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဆွဲမယ့် DC |
-| lpchText | LPCWSTR | စာသား |
-| cchText | int | စာလုံး အရေအတွက် — -1 ဆို NULL အထိ |
-| lprc | LPRECT | ဆွဲမယ့် ကွက် |
-| format | UINT | DT_* flag တွေ | နဲ့ တွဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဆွဲမယ့် DC |
+| lpchText | <span class="sal sal-in">[in]</span> | LPCWSTR | စာသား |
+| cchText | <span class="sal sal-in">[in]</span> | int | စာလုံး အရေအတွက် — -1 ဆို NULL အထိ |
+| lprc | <span class="sal sal-inout">[in, out]</span> | LPRECT | ဆွဲမယ့် ကွက် |
+| format | <span class="sal sal-in">[in]</span> | UINT | DT_* flag တွေ | နဲ့ တွဲ |
 
 ## Values
 

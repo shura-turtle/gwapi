@@ -33,11 +33,11 @@ SERVICE_STATUS_HANDLE RegisterServiceCtrlHandlerExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpServiceName | LPCWSTR | ကိုယ့် service ရဲ့ နာမည် |
-| lpHandlerProc | LPHANDLER_FUNCTION_EX | အမိန့်လာရင် ခေါ်မယ့် function — `DWORD WINAPI Handler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)` ပုံစံ |
-| lpContext | LPVOID | Handler ကို ပြန်ပေးမယ့် ကိုယ်ပိုင် data — မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | ကိုယ့် service ရဲ့ နာမည် |
+| lpHandlerProc | <span class="sal sal-in">[in]</span> | LPHANDLER_FUNCTION_EX | အမိန့်လာရင် ခေါ်မယ့် function — `DWORD WINAPI Handler(DWORD dwControl, DWORD dwEventType, LPVOID lpEventData, LPVOID lpContext)` ပုံစံ |
+| lpContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Handler ကို ပြန်ပေးမယ့် ကိုယ်ပိုင် data — မလိုရင် `NULL` |
 
 ## Values
 

@@ -27,10 +27,10 @@ HCURSOR LoadCursorW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInstance | HINSTANCE | Module containing the resource. `NULL` for a ready-made cursor |
-| lpCursorName | LPCWSTR | Cursor name. For ready-made ones, `IDC_ARROW`, `IDC_HAND`, `IDC_WAIT` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | Module containing the resource. `NULL` for a ready-made cursor |
+| lpCursorName | <span class="sal sal-in">[in]</span> | LPCWSTR | Cursor name. For ready-made ones, `IDC_ARROW`, `IDC_HAND`, `IDC_WAIT` |
 
 ## Values
 

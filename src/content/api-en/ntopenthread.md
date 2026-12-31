@@ -30,12 +30,12 @@ NTSTATUS NtOpenThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | PHANDLE | The handle of the opened thread is placed here (OUT) |
-| DesiredAccess | ACCESS_MASK | THREAD_* access rights |
-| ObjectAttributes | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
-| ClientId | PCLIENT_ID | UniqueThread = TID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The handle of the opened thread is placed here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | THREAD_* access rights |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | An OBJECT_ATTRIBUTES struct — it bundles the name (UNICODE_STRING), a root-directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes() |
+| ClientId | <span class="sal sal-in">[in]</span> | PCLIENT_ID | UniqueThread = TID |
 
 ## Values
 

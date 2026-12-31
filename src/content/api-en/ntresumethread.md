@@ -28,10 +28,10 @@ NTSTATUS NtResumeThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread |
-| PreviousSuspendCount | PULONG | Reports the previous suspend count; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread |
+| PreviousSuspendCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Reports the previous suspend count; NULL if you do not need it |
 
 ## Values
 

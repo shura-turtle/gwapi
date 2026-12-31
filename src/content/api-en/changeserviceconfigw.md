@@ -39,19 +39,19 @@ BOOL ChangeServiceConfigW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | Handle from OpenServiceW (must include SERVICE_CHANGE_CONFIG) |
-| dwServiceType | DWORD | Service type — `SERVICE_NO_CHANGE` to leave unchanged |
-| dwStartType | DWORD | `SERVICE_AUTO_START`, `SERVICE_DEMAND_START`, `SERVICE_DISABLED` — `SERVICE_NO_CHANGE` to leave unchanged |
-| dwErrorControl | DWORD | Error control — `SERVICE_NO_CHANGE` to leave unchanged |
-| lpBinaryPathName | LPCWSTR | New exe path — `NULL` to leave unchanged |
-| lpLoadOrderGroup | LPCWSTR | Group — `NULL` to leave unchanged |
-| lpdwTagId | LPDWORD | Normally `NULL` |
-| lpDependencies | LPCWSTR | Services it depends on — `NULL` to leave unchanged, `L""` to clear |
-| lpServiceStartName | LPCWSTR | Account to run as — `NULL` to leave unchanged |
-| lpPassword | LPCWSTR | Account password — `NULL` to leave unchanged |
-| lpDisplayName | LPCWSTR | New display name — `NULL` to leave unchanged |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | Handle from OpenServiceW (must include SERVICE_CHANGE_CONFIG) |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | Service type — `SERVICE_NO_CHANGE` to leave unchanged |
+| dwStartType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_AUTO_START`, `SERVICE_DEMAND_START`, `SERVICE_DISABLED` — `SERVICE_NO_CHANGE` to leave unchanged |
+| dwErrorControl | <span class="sal sal-in">[in]</span> | DWORD | Error control — `SERVICE_NO_CHANGE` to leave unchanged |
+| lpBinaryPathName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | New exe path — `NULL` to leave unchanged |
+| lpLoadOrderGroup | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Group — `NULL` to leave unchanged |
+| lpdwTagId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Normally `NULL` |
+| lpDependencies | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Services it depends on — `NULL` to leave unchanged, `L""` to clear |
+| lpServiceStartName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Account to run as — `NULL` to leave unchanged |
+| lpPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Account password — `NULL` to leave unchanged |
+| lpDisplayName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | New display name — `NULL` to leave unchanged |
 
 ## Values
 

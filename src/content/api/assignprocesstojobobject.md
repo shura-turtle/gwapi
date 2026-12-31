@@ -32,10 +32,10 @@ BOOL AssignProcessToJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access ပါရမယ် |
-| hProcess | HANDLE | ထည့်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_SET_QUOTA` (`0x0100`) နဲ့ `PROCESS_TERMINATE` (`0x0001`) နှစ်ခုလုံး ပါရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access ပါရမယ် |
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | ထည့်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_SET_QUOTA` (`0x0100`) နဲ့ `PROCESS_TERMINATE` (`0x0001`) နှစ်ခုလုံး ပါရမယ် |
 
 Job ထဲက process တွေ အကုန်လုံးက session တစ်ခုတည်းထဲမှာ ရှိရတယ်။
 

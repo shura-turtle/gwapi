@@ -28,11 +28,11 @@ HANDLE HeapCreate(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| flOptions | 0 for normal. `HEAP_CREATE_ENABLE_EXECUTE` = executable heap, `HEAP_NO_SERIALIZE` = no locking (single thread only) |
-| dwInitialSize | Initial commit size. 0 means one page |
-| dwMaximumSize | Maximum size. 0 means it can grow as needed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| flOptions | <span class="sal sal-in">[in]</span> | 0 for normal. `HEAP_CREATE_ENABLE_EXECUTE` = executable heap, `HEAP_NO_SERIALIZE` = no locking (single thread only) |
+| dwInitialSize | <span class="sal sal-in">[in]</span> | Initial commit size. 0 means one page |
+| dwMaximumSize | <span class="sal sal-in">[in]</span> | Maximum size. 0 means it can grow as needed |
 
 ## Values
 

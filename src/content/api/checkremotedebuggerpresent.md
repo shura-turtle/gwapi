@@ -31,10 +31,10 @@ BOOL CheckRemoteDebuggerPresent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | စစ်မယ့် process ရဲ့ handle။ ကိုယ့်အတွက်ဆို `GetCurrentProcess()` ပေး |
-| pbDebuggerPresent | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ Debugger ရှိရင် `TRUE` ဖြစ်လာမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် process ရဲ့ handle။ ကိုယ့်အတွက်ဆို `GetCurrentProcess()` ပေး |
+| pbDebuggerPresent | <span class="sal sal-out">[out]</span> | PBOOL | အဖြေ လက်ခံမယ့် `BOOL` ရဲ့ လိပ်စာ။ Debugger ရှိရင် `TRUE` ဖြစ်လာမယ် |
 
 
 ## Values

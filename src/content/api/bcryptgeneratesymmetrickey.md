@@ -40,15 +40,15 @@ NTSTATUS BCryptGenerateSymmetricKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | BCryptOpenAlgorithmProvider က ရတဲ့ handle (ဥပမာ AES) |
-| phKey | BCRYPT_KEY_HANDLE* | ရလာမယ့် key ရဲ့ handle (OUT) |
-| pbKeyObject | PUCHAR | Key object ထားဖို့ ကိုယ်ပေးတဲ့ buffer |
-| cbKeyObject | ULONG | အဲဒီ buffer အရွယ် — `BCRYPT_OBJECT_LENGTH` နဲ့ မေးထားတာ |
-| pbSecret | PUCHAR | တကယ့် key bytes (AES-256 ဆို 32 bytes) |
-| cbSecret | ULONG | Key bytes အရွယ် |
-| dwFlags | ULONG | `0` ထားရတယ် (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | BCryptOpenAlgorithmProvider က ရတဲ့ handle (ဥပမာ AES) |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | ရလာမယ့် key ရဲ့ handle (OUT) |
+| pbKeyObject | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Key object ထားဖို့ ကိုယ်ပေးတဲ့ buffer |
+| cbKeyObject | <span class="sal sal-in">[in]</span> | ULONG | အဲဒီ buffer အရွယ် — `BCRYPT_OBJECT_LENGTH` နဲ့ မေးထားတာ |
+| pbSecret | <span class="sal sal-in">[in]</span> | PUCHAR | တကယ့် key bytes (AES-256 ဆို 32 bytes) |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | Key bytes အရွယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `0` ထားရတယ် (reserved) |
 
 ## Values
 

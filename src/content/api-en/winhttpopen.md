@@ -30,13 +30,13 @@ HINTERNET WinHttpOpen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pszAgentW | LPCWSTR | User-Agent string |
-| dwAccessType | DWORD | Normally `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY` or `WINHTTP_ACCESS_TYPE_NO_PROXY` |
-| pszProxyW | LPCWSTR | Normally `WINHTTP_NO_PROXY_NAME` (NULL) |
-| pszProxyBypassW | LPCWSTR | Normally `WINHTTP_NO_PROXY_BYPASS` (NULL) |
-| dwFlags | DWORD | `WINHTTP_FLAG_ASYNC` if you want async, normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pszAgentW | <span class="sal sal-in">[in]</span> | LPCWSTR | User-Agent string |
+| dwAccessType | <span class="sal sal-in">[in]</span> | DWORD | Normally `WINHTTP_ACCESS_TYPE_DEFAULT_PROXY` or `WINHTTP_ACCESS_TYPE_NO_PROXY` |
+| pszProxyW | <span class="sal sal-in">[in]</span> | LPCWSTR | Normally `WINHTTP_NO_PROXY_NAME` (NULL) |
+| pszProxyBypassW | <span class="sal sal-in">[in]</span> | LPCWSTR | Normally `WINHTTP_NO_PROXY_BYPASS` (NULL) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `WINHTTP_FLAG_ASYNC` if you want async, normally `0` |
 
 ## Values
 

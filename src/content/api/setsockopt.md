@@ -32,13 +32,13 @@ int setsockopt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ချိန်ညှိမယ့် socket |
-| level | int | Option က ဘယ်အလွှာကလဲ။ Socket အဆင့်ဆို `SOL_SOCKET`၊ TCP အဆင့်ဆို `IPPROTO_TCP` |
-| optname | int | Option နာမည်။ ဥပမာ `SO_REUSEADDR`၊ `TCP_NODELAY` (winsock2.h မှာပဲ ပါတယ်) |
-| optval | const char* | သတ်မှတ်မယ့် တန်ဖိုးကို ညွှန်တဲ့ pointer။ အဖွင့်/အပိတ် option တွေမှာ `BOOL` ဒါမှမဟုတ် `int` |
-| optlen | int | optval ညွှန်ထားတဲ့ တန်ဖိုးရဲ့ byte အရွယ်အစား။ ဥပမာ `sizeof(int)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ချိန်ညှိမယ့် socket |
+| level | <span class="sal sal-in">[in]</span> | int | Option က ဘယ်အလွှာကလဲ။ Socket အဆင့်ဆို `SOL_SOCKET`၊ TCP အဆင့်ဆို `IPPROTO_TCP` |
+| optname | <span class="sal sal-in">[in]</span> | int | Option နာမည်။ ဥပမာ `SO_REUSEADDR`၊ `TCP_NODELAY` (winsock2.h မှာပဲ ပါတယ်) |
+| optval | <span class="sal sal-in">[in]</span> | const char* | သတ်မှတ်မယ့် တန်ဖိုးကို ညွှန်တဲ့ pointer။ အဖွင့်/အပိတ် option တွေမှာ `BOOL` ဒါမှမဟုတ် `int` |
+| optlen | <span class="sal sal-in">[in]</span> | int | optval ညွှန်ထားတဲ့ တန်ဖိုးရဲ့ byte အရွယ်အစား။ ဥပမာ `sizeof(int)` |
 
 ## Values
 

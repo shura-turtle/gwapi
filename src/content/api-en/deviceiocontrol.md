@@ -37,14 +37,14 @@ BOOL DeviceIoControl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDevice | HANDLE | The handle of a device opened with CreateFileW. For example `L"\\\\.\\C:"` |
-| dwIoControlCode | DWORD | The number saying what to do. For example `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
-| lpInBuffer / nInBufferSize | LPVOID / DWORD | The data to send to the driver and its size. NULL / 0 if not needed |
-| lpOutBuffer / nOutBufferSize | LPVOID / DWORD | The buffer to receive the answer and its size |
-| lpBytesReturned | LPDWORD | The number of bytes actually returned |
-| lpOverlapped | LPOVERLAPPED | For async. Normally NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDevice | <span class="sal sal-in">[in]</span> | HANDLE | The handle of a device opened with CreateFileW. For example `L"\\\\.\\C:"` |
+| dwIoControlCode | <span class="sal sal-in">[in]</span> | DWORD | The number saying what to do. For example `IOCTL_DISK_GET_DRIVE_GEOMETRY` |
+| lpInBuffer / nInBufferSize | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID / DWORD | The data to send to the driver and its size. NULL / 0 if not needed |
+| lpOutBuffer / nOutBufferSize | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID / DWORD | The buffer to receive the answer and its size |
+| lpBytesReturned | <span class="sal sal-out">[out]</span> | LPDWORD | The number of bytes actually returned |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | For async. Normally NULL |
 
 ## Values
 

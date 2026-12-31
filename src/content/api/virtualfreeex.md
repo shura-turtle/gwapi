@@ -29,12 +29,12 @@ BOOL VirtualFreeEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
-| lpAddress | VirtualAllocEx ပြန်ပေးထားတဲ့ address |
-| dwSize | `MEM_RELEASE` ဆိုရင် 0 |
-| dwFreeType | `MEM_RELEASE` အကုန်လွှတ်၊ `MEM_DECOMMIT` commit ပဲဖြုတ် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
+| lpAddress | <span class="sal sal-in">[in]</span> | VirtualAllocEx ပြန်ပေးထားတဲ့ address |
+| dwSize | <span class="sal sal-in">[in]</span> | `MEM_RELEASE` ဆိုရင် 0 |
+| dwFreeType | <span class="sal sal-in">[in]</span> | `MEM_RELEASE` အကုန်လွှတ်၊ `MEM_DECOMMIT` commit ပဲဖြုတ် |
 
 ## Values
 

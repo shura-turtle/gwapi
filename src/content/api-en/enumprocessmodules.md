@@ -34,12 +34,12 @@ BOOL EnumProcessModules(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | The process handle. Needs `PROCESS_QUERY_INFORMATION \| PROCESS_VM_READ` access |
-| lphModule | HMODULE* | The array to receive the module handles |
-| cb | DWORD | The array size (bytes) |
-| lpcbNeeded | LPDWORD | The address where the needed byte count is returned |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | The process handle. Needs `PROCESS_QUERY_INFORMATION \| PROCESS_VM_READ` access |
+| lphModule | <span class="sal sal-out">[out]</span> | HMODULE* | The array to receive the module handles |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | The array size (bytes) |
+| lpcbNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | The address where the needed byte count is returned |
 
 ## Values
 

@@ -29,9 +29,9 @@ BOOL DeleteService(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | The handle obtained from OpenServiceW (must include DELETE access) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | The handle obtained from OpenServiceW (must include DELETE access) |
 
 ## Values
 

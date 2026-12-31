@@ -28,10 +28,10 @@ BOOL GetWindowRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | window |
-| lpRect | LPRECT | screen ကိုဩဒိနိတ် RECT ထည့်ပေးမယ့်နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | window |
+| lpRect | <span class="sal sal-out">[out]</span> | LPRECT | screen ကိုဩဒိနိတ် RECT ထည့်ပေးမယ့်နေရာ |
 
 ## Terms
 

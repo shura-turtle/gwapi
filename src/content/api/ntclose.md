@@ -28,9 +28,9 @@ NTSTATUS NtClose(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | ပိတ်မယ့် handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | ပိတ်မယ့် handle |
 
 ## Values
 

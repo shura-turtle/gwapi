@@ -32,13 +32,13 @@ NTSTATUS NtCreateEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| EventHandle | PHANDLE | ဆောက်ရတဲ့ event ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | တောင်းတဲ့ အခွင့် — EVENT_ALL_ACCESS ဒါမှမဟုတ် EVENT_MODIFY_STATE \| SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute — နာမည်မလိုရင် NULL ပေးလို့ရတယ် |
-| EventType | EVENT_TYPE | Manual-reset လား auto-reset လား — အောက်က တန်ဖိုးများ ကြည့် |
-| InitialState | BOOLEAN | TRUE ဆို အစမှာတင် signal ဖြစ်နေမယ် (စောင့်တဲ့သူ ချက်ချင်း ဖြတ်သွားမယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| EventHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ဆောက်ရတဲ့ event ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | တောင်းတဲ့ အခွင့် — EVENT_ALL_ACCESS ဒါမှမဟုတ် EVENT_MODIFY_STATE \| SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute — နာမည်မလိုရင် NULL ပေးလို့ရတယ် |
+| EventType | <span class="sal sal-in">[in]</span> | EVENT_TYPE | Manual-reset လား auto-reset လား — အောက်က တန်ဖိုးများ ကြည့် |
+| InitialState | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို အစမှာတင် signal ဖြစ်နေမယ် (စောင့်တဲ့သူ ချက်ချင်း ဖြတ်သွားမယ်) |
 
 ## Values
 

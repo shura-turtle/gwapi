@@ -34,15 +34,15 @@ LSTATUS RegEnumKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | ဖွင့်ထားတဲ့ handle |
-| dwIndex | ဘယ်နှခုမြောက်လဲ — 0 ကနေစ |
-| lpName | Subkey နာမည် ထည့်မယ့် buffer |
-| lpcchName | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) ဝင်၊ နာမည်အရှည် ထွက်။ ခေါ်တိုင်း ပြန်သတ်မှတ်ရတယ် |
-| lpReserved | NULL |
-| lpClass / lpcchClass | ပုံမှန် NULL |
-| lpftLastWriteTime | နောက်ဆုံးပြင်ချိန်။ မလိုရင် NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | ဖွင့်ထားတဲ့ handle |
+| dwIndex | <span class="sal sal-in">[in]</span> | ဘယ်နှခုမြောက်လဲ — 0 ကနေစ |
+| lpName | <span class="sal sal-out">[out]</span> | Subkey နာမည် ထည့်မယ့် buffer |
+| lpcchName | <span class="sal sal-inout">[in, out]</span> | Buffer အရွယ်အစား (စာလုံးအရေအတွက်) ဝင်၊ နာမည်အရှည် ထွက်။ ခေါ်တိုင်း ပြန်သတ်မှတ်ရတယ် |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | NULL |
+| lpClass / lpcchClass | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | ပုံမှန် NULL |
+| lpftLastWriteTime | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | နောက်ဆုံးပြင်ချိန်။ မလိုရင် NULL |
 
 ## Values
 

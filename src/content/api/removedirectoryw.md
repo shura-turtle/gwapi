@@ -30,9 +30,9 @@ BOOL RemoveDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | ဖျက်မယ့် folder လမ်းကြောင်း။ ဥပမာ `L"C:\\data\\temp"` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖျက်မယ့် folder လမ်းကြောင်း။ ဥပမာ `L"C:\\data\\temp"` |
 
 ## Values
 

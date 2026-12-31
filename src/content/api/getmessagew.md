@@ -29,11 +29,11 @@ BOOL GetMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | LPMSG | ရလာတဲ့ message ကို ထည့်ပေးမယ့် `MSG` struct |
-| hWnd | HWND | ဒီ window ရဲ့ message ပဲ ယူမလား။ ပုံမှန် `NULL` = ကိုယ့် thread ရဲ့ message အကုန် |
-| wMsgFilterMin / Max | UINT | Message အမျိုးအစား စစ်ထုတ်ချင်ရင်။ ပုံမှန် 0, 0 = အကုန်ယူ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-out">[out]</span> | LPMSG | ရလာတဲ့ message ကို ထည့်ပေးမယ့် `MSG` struct |
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | ဒီ window ရဲ့ message ပဲ ယူမလား။ ပုံမှန် `NULL` = ကိုယ့် thread ရဲ့ message အကုန် |
+| wMsgFilterMin / Max | <span class="sal sal-in">[in]</span> | UINT | Message အမျိုးအစား စစ်ထုတ်ချင်ရင်။ ပုံမှန် 0, 0 = အကုန်ယူ |
 
 ## Values
 

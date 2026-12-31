@@ -31,13 +31,13 @@ NTSTATUS BCryptSetProperty(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | BCRYPT_HANDLE | An algorithm / key / hash handle |
-| pszProperty | LPCWSTR | Property name (table below) |
-| pbInput | PUCHAR | Buffer holding the value to set |
-| cbInput | ULONG | Value size (bytes) — including \0 for a string |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | BCRYPT_HANDLE | An algorithm / key / hash handle |
+| pszProperty | <span class="sal sal-in">[in]</span> | LPCWSTR | Property name (table below) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Buffer holding the value to set |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Value size (bytes) — including \0 for a string |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ### Common properties
 

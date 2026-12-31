@@ -29,9 +29,9 @@ VOID GetSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemInfo | LPSYSTEM_INFO | Address of the `SYSTEM_INFO` struct that receives the information |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemInfo | <span class="sal sal-out">[out]</span> | LPSYSTEM_INFO | Address of the `SYSTEM_INFO` struct that receives the information |
 
 Important fields — `wProcessorArchitecture` (CPU type, for example `PROCESSOR_ARCHITECTURE_AMD64` = 9), `dwPageSize` (normally 4096), `dwAllocationGranularity` (normally 65536), `dwNumberOfProcessors` (number of logical cores), `lpMinimumApplicationAddress` / `lpMaximumApplicationAddress` (the usable address range).
 

@@ -30,9 +30,9 @@ BOOL QueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPerformanceCount | LARGE_INTEGER* | Address of the variable that receives the counter value. The actual value is in `.QuadPart` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPerformanceCount | <span class="sal sal-out">[out]</span> | LARGE_INTEGER* | Address of the variable that receives the counter value. The actual value is in `.QuadPart` |
 
 
 

@@ -26,9 +26,9 @@ BOOL UnhookWindowsHookEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hhk | HHOOK | SetWindowsHookExW က ပြန်ရတဲ့ hook handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hhk | <span class="sal sal-in">[in]</span> | HHOOK | SetWindowsHookExW က ပြန်ရတဲ့ hook handle |
 
 ## Values
 

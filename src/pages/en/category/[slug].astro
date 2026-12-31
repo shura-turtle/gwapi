@@ -12,12 +12,39 @@ const { cat } = Astro.props;
 const entries = catalog.filter((e) => e.category === cat.slug);
 const written = new Set((await getCollection('apiEn')).map((e) => e.id));
 const done = entries.filter((e) => written.has(e.slug)).length;
+
+// Difficulty is a category-level reading guide (catalog has no per-API
+// difficulty field): NT/undocumented-heavy and security areas read harder.
+const LEVELS: Record<string, string> = {
+  'file-io': 'Beginner', 'process-thread': 'Beginner', 'registry': 'Beginner',
+  'system-info': 'Beginner', 'shell': 'Beginner',
+  'memory': 'Intermediate', 'synchronization': 'Intermediate',
+  'dll-loader': 'Intermediate', 'network': 'Intermediate',
+  'ui-user32': 'Intermediate', 'services': 'Intermediate',
+  'crypto': 'Intermediate', 'pipe-ipc': 'Intermediate', 'gdi': 'Intermediate',
+  'security-token': 'Advanced', 'debug': 'Advanced',
+  'nt-process-thread': 'Advanced', 'nt-memory-file-section': 'Advanced',
+};
+const level = LEVELS[cat.slug] ?? (entries.some((e) => e.status === 'undocumented') ? 'Advanced' : 'Intermediate');
+const undoc = entries.filter((e) => e.status === 'undocumented').length;
+const documented = entries.filter((e) => e.status === 'documented').length;
+const semi = entries.filter((e) => e.status === 'semidocumented').length;
+const dlls = [...new Set(entries.map((e) => e.dll))];
+const pct = entries.length ? Math.round((done / entries.length) * 100) : 0;
 ---
 
 <Base title={cat.title} current="" lang="en">
   <div class="crumb"><a href={lurl('en','/')}>gwapi</a> / category / {cat.title}</div>
   <h1 class="plain">{cat.title}</h1>
-  <p>Main DLL: <code>{cat.dll}</code> · Written {done} / {entries.length}</p>
+  <div class="chip-row cat-chips">
+    <span class={`stat-chip level-${level.toLowerCase()}`}>Level <b>{level}</b></span>
+    <span class="stat-chip"><b>{done}/{entries.length}</b> written ({pct}%)</span>
+    <span class="stat-chip"><b>{documented}</b> documented</span>
+    {semi > 0 && <span class="stat-chip"><b>{semi}</b> semidocumented</span>}
+    {undoc > 0 && <span class="stat-chip gold"><b>{undoc}</b> undocumented</span>}
+    <span class="stat-chip">DLL <b>{dlls.join(' · ')}</b></span>
+  </div>
+  <div class="progress" role="img" aria-label={`Written ${done} of ${entries.length} (${pct}%)`}><span style={`width:${pct}%`}></span></div>
 
   <table>
     <thead><tr><th>API</th><th>DLL</th><th>Category</th><th>Status</th></tr></thead>

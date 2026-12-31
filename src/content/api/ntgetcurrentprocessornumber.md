@@ -28,9 +28,9 @@ ULONG NtGetCurrentProcessorNumber(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (မရှိ) | VOID | Parameter မပါဘူး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (မရှိ) | <span class="sal sal-in">[in]</span> | VOID | Parameter မပါဘူး |
 
 ## Values
 

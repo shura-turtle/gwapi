@@ -42,21 +42,21 @@ SC_HANDLE CreateServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_CREATE_SERVICE ပါရမယ်) |
-| lpServiceName | LPCWSTR | Service နာမည် — space မပါရ၊ နောက်ပိုင်း ဒီနာမည်နဲ့ပဲ ဖွင့်ရတယ် |
-| lpDisplayName | LPCWSTR | Services.msc မှာ မြင်ရတဲ့ နာမည် |
-| dwDesiredAccess | DWORD | ပြန်ရမယ့် handle အတွက် access — ဥပမာ `SERVICE_ALL_ACCESS` |
-| dwServiceType | DWORD | ပုံမှန် `SERVICE_WIN32_OWN_PROCESS` (ကိုယ်ပိုင် process နဲ့ run တာ) |
-| dwStartType | DWORD | `SERVICE_AUTO_START` = စက်ဖွင့်တိုင်း အလိုအလျောက်၊ `SERVICE_DEMAND_START` = လိုမှစတာ၊ `SERVICE_DISABLED` = ပိတ်ထား |
-| dwErrorControl | DWORD | စမရရင် ဘာလုပ်မလဲ — ပုံမှန် `SERVICE_ERROR_NORMAL` |
-| lpBinaryPathName | LPCWSTR | Service exe ရဲ့ path — space ပါရင် `"..."` နဲ့ အုပ်ပါ |
-| lpLoadOrderGroup | LPCWSTR | ပုံမှန် `NULL` |
-| lpdwTagId | LPDWORD | ပုံမှန် `NULL` |
-| lpDependencies | LPCWSTR | အရင်စရမယ့် service တွေ — နာမည်တစ်ခုချင်းကို null နဲ့ခြား၊ အဆုံးမှာ null နှစ်လုံး။ မရှိရင် `NULL` |
-| lpServiceStartName | LPCWSTR | ဘယ် account နဲ့ run မလဲ — `NULL` ဆိုရင် LocalSystem |
-| lpPassword | LPCWSTR | အဲဒီ account ရဲ့ password — LocalSystem ဆိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_CREATE_SERVICE ပါရမယ်) |
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Service နာမည် — space မပါရ၊ နောက်ပိုင်း ဒီနာမည်နဲ့ပဲ ဖွင့်ရတယ် |
+| lpDisplayName | <span class="sal sal-in">[in]</span> | LPCWSTR | Services.msc မှာ မြင်ရတဲ့ နာမည် |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ပြန်ရမယ့် handle အတွက် access — ဥပမာ `SERVICE_ALL_ACCESS` |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `SERVICE_WIN32_OWN_PROCESS` (ကိုယ်ပိုင် process နဲ့ run တာ) |
+| dwStartType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_AUTO_START` = စက်ဖွင့်တိုင်း အလိုအလျောက်၊ `SERVICE_DEMAND_START` = လိုမှစတာ၊ `SERVICE_DISABLED` = ပိတ်ထား |
+| dwErrorControl | <span class="sal sal-in">[in]</span> | DWORD | စမရရင် ဘာလုပ်မလဲ — ပုံမှန် `SERVICE_ERROR_NORMAL` |
+| lpBinaryPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Service exe ရဲ့ path — space ပါရင် `"..."` နဲ့ အုပ်ပါ |
+| lpLoadOrderGroup | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` |
+| lpdwTagId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ပုံမှန် `NULL` |
+| lpDependencies | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | အရင်စရမယ့် service တွေ — နာမည်တစ်ခုချင်းကို null နဲ့ခြား၊ အဆုံးမှာ null နှစ်လုံး။ မရှိရင် `NULL` |
+| lpServiceStartName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ် account နဲ့ run မလဲ — `NULL` ဆိုရင် LocalSystem |
+| lpPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | အဲဒီ account ရဲ့ password — LocalSystem ဆိုရင် `NULL` |
 
 ## Values
 

@@ -32,14 +32,14 @@ NTSTATUS BCryptGetProperty(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | BCRYPT_HANDLE | Algorithm / key / hash handle |
-| pszProperty | LPCWSTR | Property name (same table as the BCryptSetProperty page) |
-| pbOutput | PUCHAR | Buffer for the value |
-| cbOutput | ULONG | Buffer size (bytes) |
-| pcbResult | ULONG* | Size actually written / required (OUT) |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | BCRYPT_HANDLE | Algorithm / key / hash handle |
+| pszProperty | <span class="sal sal-in">[in]</span> | LPCWSTR | Property name (same table as the BCryptSetProperty page) |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer for the value |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Size actually written / required (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ## Values
 

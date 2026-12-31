@@ -33,13 +33,13 @@ BOOL ReadFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
-| lpBuffer | LPVOID | Data လက်ခံမယ့် ကိုယ့်ဘက်က buffer |
-| nNumberOfBytesToRead | DWORD | အများဆုံး ဘယ်နှစ် byte ဖတ်မလဲ |
-| lpNumberOfBytesRead | LPDWORD | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ ဒါကိုကြည့်မှ ဘယ်လောက်ရလဲ သိရတာ |
-| lpOverlapped | LPOVERLAPPED | Async (overlapped) I/O အတွက်။ ပုံမှန်ဖတ်တာဆို `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Data လက်ခံမယ့် ကိုယ့်ဘက်က buffer |
+| nNumberOfBytesToRead | <span class="sal sal-in">[in]</span> | DWORD | အများဆုံး ဘယ်နှစ် byte ဖတ်မလဲ |
+| lpNumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | တကယ်ဖတ်ရတဲ့ byte အရေအတွက် ပြန်ပြောတယ်။ ဒါကိုကြည့်မှ ဘယ်လောက်ရလဲ သိရတာ |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Async (overlapped) I/O အတွက်။ ပုံမှန်ဖတ်တာဆို `NULL` |
 
 ## Values
 

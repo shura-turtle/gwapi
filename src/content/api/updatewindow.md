@@ -26,9 +26,9 @@ BOOL UpdateWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | ပြန်ဆွဲခိုင်းမယ့် window |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | ပြန်ဆွဲခိုင်းမယ့် window |
 
 
 

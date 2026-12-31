@@ -32,10 +32,10 @@ BOOL Process32NextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` ကရတဲ့ handle |
-| lppe | LPPROCESSENTRY32W | နောက် process အချက်အလက် လက်ခံမယ့် struct (`dwSize` သတ်မှတ်ပြီး ဖြစ်ရမယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` ကရတဲ့ handle |
+| lppe | <span class="sal sal-inout">[in, out]</span> | LPPROCESSENTRY32W | နောက် process အချက်အလက် လက်ခံမယ့် struct (`dwSize` သတ်မှတ်ပြီး ဖြစ်ရမယ်) |
 
 Field တွေက `Process32FirstW` နဲ့ အတူတူပဲ — `th32ProcessID`, `th32ParentProcessID`, `cntThreads`, `szExeFile`။
 

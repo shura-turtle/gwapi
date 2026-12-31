@@ -30,9 +30,9 @@ BOOL CloseServiceHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCObject | SC_HANDLE | ပိတ်မယ့် handle — SCM ရဲ့ handle လည်း ရတယ်၊ service ရဲ့ handle လည်း ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCObject | <span class="sal sal-in">[in]</span> | SC_HANDLE | ပိတ်မယ့် handle — SCM ရဲ့ handle လည်း ရတယ်၊ service ရဲ့ handle လည်း ရတယ် |
 
 ## Values
 

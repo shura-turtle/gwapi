@@ -35,12 +35,12 @@ BOOL LookupPrivilegeNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | Which machine to search. `NULL` means the current machine |
-| lpLuid | PLUID | Address of the LUID struct of the privilege to look up |
-| lpName | LPWSTR | [out] Buffer the name will be written into |
-| cchName | LPDWORD | [in/out] On input the buffer size (in characters, not bytes); on output the name length (excluding the null) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Which machine to search. `NULL` means the current machine |
+| lpLuid | <span class="sal sal-in">[in]</span> | PLUID | Address of the LUID struct of the privilege to look up |
+| lpName | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | [out] Buffer the name will be written into |
+| cchName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | [in/out] On input the buffer size (in characters, not bytes); on output the name length (excluding the null) |
 
 ## Values
 

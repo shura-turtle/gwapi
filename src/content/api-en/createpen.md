@@ -33,11 +33,11 @@ HPEN CreatePen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| iStyle | int | Line style PS_* |
-| cWidth | int | Width in pixels — 0 means 1px |
-| color | COLORREF | Pen color |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| iStyle | <span class="sal sal-in">[in]</span> | int | Line style PS_* |
+| cWidth | <span class="sal sal-in">[in]</span> | int | Width in pixels — 0 means 1px |
+| color | <span class="sal sal-in">[in]</span> | COLORREF | Pen color |
 
 ## Values
 

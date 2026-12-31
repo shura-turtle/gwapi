@@ -29,10 +29,10 @@ NTSTATUS NtGetContextThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the target thread — from NtOpenThread / OpenThread — normally suspended |
-| Context | PCONTEXT | Pass with ContextFlags set; the registers are written back here |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target thread — from NtOpenThread / OpenThread — normally suspended |
+| Context | <span class="sal sal-inout">[in, out]</span> | PCONTEXT | Pass with ContextFlags set; the registers are written back here |
 
 ## Values
 

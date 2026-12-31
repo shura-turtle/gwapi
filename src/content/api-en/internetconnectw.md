@@ -33,15 +33,15 @@ HINTERNET InternetConnectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInternet | HINTERNET | Handle to the internet session — from InternetOpenW |
-| lpszServerName | LPCWSTR | Server name. For example `L"example.com"` (without https://) |
-| nServerPort | INTERNET_PORT | HTTP `80` / HTTPS `443`, or `INTERNET_DEFAULT_HTTP_PORT` |
-| lpszUserName / lpszPassword | LPCWSTR | Only if login is needed. Normally `NULL` |
-| dwService | DWORD | `INTERNET_SERVICE_HTTP` for HTTP |
-| dwFlags | DWORD | Normally `0` |
-| dwContext | DWORD_PTR | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInternet | <span class="sal sal-in">[in]</span> | HINTERNET | Handle to the internet session — from InternetOpenW |
+| lpszServerName | <span class="sal sal-in">[in]</span> | LPCWSTR | Server name. For example `L"example.com"` (without https://) |
+| nServerPort | <span class="sal sal-in">[in]</span> | INTERNET_PORT | HTTP `80` / HTTPS `443`, or `INTERNET_DEFAULT_HTTP_PORT` |
+| lpszUserName / lpszPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Only if login is needed. Normally `NULL` |
+| dwService | <span class="sal sal-in">[in]</span> | DWORD | `INTERNET_SERVICE_HTTP` for HTTP |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | Normally `0` |
 
 ## Values
 

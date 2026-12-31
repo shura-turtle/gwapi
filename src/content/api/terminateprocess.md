@@ -30,10 +30,10 @@ BOOL TerminateProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | သတ်မယ့် process ရဲ့ handle။ `PROCESS_TERMINATE` access လိုတယ် |
-| uExitCode | UINT | Exit code အနေနဲ့ မှတ်ထားမယ့် နံပါတ်။ GetExitCodeProcess နဲ့ ပြန်ကြည့်လို့ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | သတ်မယ့် process ရဲ့ handle။ `PROCESS_TERMINATE` access လိုတယ် |
+| uExitCode | <span class="sal sal-in">[in]</span> | UINT | Exit code အနေနဲ့ မှတ်ထားမယ့် နံပါတ်။ GetExitCodeProcess နဲ့ ပြန်ကြည့်လို့ရတယ် |
 
 ## Values
 

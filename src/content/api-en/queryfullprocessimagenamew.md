@@ -33,12 +33,12 @@ BOOL QueryFullProcessImageNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Process handle. It must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
-| dwFlags | DWORD | Chooses the path format. See the values table below |
-| lpExeName | LPWSTR | Unicode string buffer the answer path will be written into |
-| lpdwSize | PDWORD | On the way in — buffer size (number of characters). On the way out — number of characters written (excluding the final null character) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Process handle. It must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Chooses the path format. See the values table below |
+| lpExeName | <span class="sal sal-out">[out]</span> | LPWSTR | Unicode string buffer the answer path will be written into |
+| lpdwSize | <span class="sal sal-inout">[in, out]</span> | PDWORD | On the way in — buffer size (number of characters). On the way out — number of characters written (excluding the final null character) |
 
 ## Values
 

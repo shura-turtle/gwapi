@@ -28,10 +28,10 @@ PVOID RtlPcToFileHeader(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| PcValue | PVOID | စစ်ချင်တဲ့ code/data လိပ်စာ |
-| BaseOfImage | PVOID* | Module base လိပ်စာ ပြန်ရေးပေးတယ် (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| PcValue | <span class="sal sal-in">[in]</span> | PVOID | စစ်ချင်တဲ့ code/data လိပ်စာ |
+| BaseOfImage | <span class="sal sal-out">[out]</span> | PVOID* | Module base လိပ်စာ ပြန်ရေးပေးတယ် (OUT) |
 
 ## Values
 

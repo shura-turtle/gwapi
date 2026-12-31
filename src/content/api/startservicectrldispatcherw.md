@@ -30,9 +30,9 @@ BOOL StartServiceCtrlDispatcherW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpServiceStartTable | const SERVICE_TABLE_ENTRYW* | Service နာမည်နဲ့ သူ့ ServiceMain function တွဲထားတဲ့ table — အဆုံးမှာ `{NULL, NULL}` ပါရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpServiceStartTable | <span class="sal sal-in">[in]</span> | const SERVICE_TABLE_ENTRYW* | Service နာမည်နဲ့ သူ့ ServiceMain function တွဲထားတဲ့ table — အဆုံးမှာ `{NULL, NULL}` ပါရတယ် |
 
 ServiceMain ရဲ့ ပုံစံက `VOID WINAPI ServiceMain(DWORD argc, LPWSTR *argv)` ဖြစ်တယ်။
 

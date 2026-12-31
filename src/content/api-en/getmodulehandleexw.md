@@ -34,11 +34,11 @@ BOOL GetModuleHandleExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | The flags below. `0` means raise the count and give the handle |
-| lpModuleName | LPCWSTR | DLL name. `NULL` means your own .exe's handle. With the `FROM_ADDRESS` flag, this is not a name but an address inside the module |
-| phModule | HMODULE* | Where the handle is put |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | The flags below. `0` means raise the count and give the handle |
+| lpModuleName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | DLL name. `NULL` means your own .exe's handle. With the `FROM_ADDRESS` flag, this is not a name but an address inside the module |
+| phModule | <span class="sal sal-out">[out]</span> | HMODULE* | Where the handle is put |
 
 | Flag | Meaning |
 |---|---|

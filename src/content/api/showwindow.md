@@ -27,10 +27,10 @@ BOOL ShowWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | ပြမယ့် / ဖျောက်မယ့် window |
-| nCmdShow | int | `SW_SHOW` ပြ၊ `SW_HIDE` ဖျောက်၊ `SW_MINIMIZE` အသေးချ၊ `SW_MAXIMIZE` အကြီးချဲ့ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | ပြမယ့် / ဖျောက်မယ့် window |
+| nCmdShow | <span class="sal sal-in">[in]</span> | int | `SW_SHOW` ပြ၊ `SW_HIDE` ဖျောက်၊ `SW_MINIMIZE` အသေးချ၊ `SW_MAXIMIZE` အကြီးချဲ့ |
 
 ## Values
 

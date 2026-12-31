@@ -28,9 +28,9 @@ ULONG NtGetCurrentProcessorNumber(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (none) | VOID | No parameters |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (none) | — | VOID | No parameters |
 
 ## Values
 

@@ -30,13 +30,13 @@ LSTATUS RegOpenKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | အစ key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER` စသည်၊ ဒါမှမဟုတ် ဖွင့်ထားပြီးသား handle |
-| lpSubKey | အောက်က လမ်းကြောင်း — ဥပမာ `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
-| ulOptions | ပုံမှန် 0 |
-| samDesired | ဘာလုပ်ခွင့်တောင်းလဲ — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
-| phkResult | ဖွင့်ရတဲ့ handle ကို ဒီထဲ ထည့်ပေးတယ် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | အစ key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER` စသည်၊ ဒါမှမဟုတ် ဖွင့်ထားပြီးသား handle |
+| lpSubKey | <span class="sal sal-in">[in]</span> | အောက်က လမ်းကြောင်း — ဥပမာ `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
+| ulOptions | <span class="sal sal-in">[in]</span> | ပုံမှန် 0 |
+| samDesired | <span class="sal sal-in">[in]</span> | ဘာလုပ်ခွင့်တောင်းလဲ — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
+| phkResult | <span class="sal sal-out">[out]</span> | ဖွင့်ရတဲ့ handle ကို ဒီထဲ ထည့်ပေးတယ် |
 
 ## Values
 

@@ -29,11 +29,11 @@ NTSTATUS RtlVerifyVersionInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| VersionInfo | PRTL_OSVERSIONINFOEXW | လိုချင်တဲ့ version တန်ဖိုးတွေ ဖြည့်ထားတဲ့ struct |
-| TypeMask | ULONG | ဘယ် field တွေ စစ်မလဲ (VER_MAJORVERSION စသည်) |
-| ConditionMask | ULONGLONG | ဘယ်လို နှိုင်းမလဲ (ကြီးရမယ်/တူရမယ်) — VER_SET_CONDITION နဲ့ ဆောက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| VersionInfo | <span class="sal sal-in">[in]</span> | PRTL_OSVERSIONINFOEXW | လိုချင်တဲ့ version တန်ဖိုးတွေ ဖြည့်ထားတဲ့ struct |
+| TypeMask | <span class="sal sal-in">[in]</span> | ULONG | ဘယ် field တွေ စစ်မလဲ (VER_MAJORVERSION စသည်) |
+| ConditionMask | <span class="sal sal-in">[in]</span> | ULONGLONG | ဘယ်လို နှိုင်းမလဲ (ကြီးရမယ်/တူရမယ်) — VER_SET_CONDITION နဲ့ ဆောက် |
 
 ## Values
 

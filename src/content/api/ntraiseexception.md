@@ -30,11 +30,11 @@ NTSTATUS NtRaiseException(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExceptionRecord | PEXCEPTION_RECORD | Exception အသေးစိတ် — code, flag, parameter တွေ |
-| Context | PCONTEXT | Exception ဖြစ်တဲ့နေရာရဲ့ register အခြေအနေ |
-| FirstChance | BOOLEAN | TRUE ဆို debugger ကို အရင် အသိပေး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExceptionRecord | <span class="sal sal-in">[in]</span> | PEXCEPTION_RECORD | Exception အသေးစိတ် — code, flag, parameter တွေ |
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | Exception ဖြစ်တဲ့နေရာရဲ့ register အခြေအနေ |
+| FirstChance | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို debugger ကို အရင် အသိပေး |
 
 ## Values
 

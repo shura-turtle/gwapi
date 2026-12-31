@@ -29,11 +29,11 @@ NTSTATUS NtCallbackReturn(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Result | PVOID | Kernel ကို ပြန်ပေးမယ့် အဖြေ data ရဲ့ လိပ်စာ |
-| ResultLength | ULONG | အဖြေ data အရွယ်အစား (byte) |
-| Status | NTSTATUS | Callback ရလဒ် အခြေအနေကုဒ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Result | <span class="sal sal-in">[in]</span> | PVOID | Kernel ကို ပြန်ပေးမယ့် အဖြေ data ရဲ့ လိပ်စာ |
+| ResultLength | <span class="sal sal-in">[in]</span> | ULONG | အဖြေ data အရွယ်အစား (byte) |
+| Status | <span class="sal sal-in">[in]</span> | NTSTATUS | Callback ရလဒ် အခြေအနေကုဒ် |
 
 ## Values
 

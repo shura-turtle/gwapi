@@ -28,11 +28,11 @@ BOOL VirtualFree(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | လွှတ်မယ့် address |
-| dwSize | အရွယ်အစား။ `MEM_RELEASE` ဆိုရင် 0 ပဲပေးရတယ် |
-| dwFreeType | `MEM_RELEASE` = အကုန်ပြန်လွှတ်၊ `MEM_DECOMMIT` = commit ပဲဖြုတ်၊ reserve ကျန်တယ် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | လွှတ်မယ့် address |
+| dwSize | <span class="sal sal-in">[in]</span> | အရွယ်အစား။ `MEM_RELEASE` ဆိုရင် 0 ပဲပေးရတယ် |
+| dwFreeType | <span class="sal sal-in">[in]</span> | `MEM_RELEASE` = အကုန်ပြန်လွှတ်၊ `MEM_DECOMMIT` = commit ပဲဖြုတ်၊ reserve ကျန်တယ် |
 
 ## Values
 

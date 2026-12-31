@@ -28,11 +28,11 @@ BOOL HeapFree(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hHeap | Block ယူခဲ့တဲ့ heap ရဲ့ handle |
-| dwFlags | ပုံမှန် 0 |
-| lpMem | လွှတ်မယ့် block address |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hHeap | <span class="sal sal-in">[in]</span> | Block ယူခဲ့တဲ့ heap ရဲ့ handle |
+| dwFlags | <span class="sal sal-in">[in]</span> | ပုံမှန် 0 |
+| lpMem | <span class="sal sal-in">[in]</span> | လွှတ်မယ့် block address |
 
 ## Values
 

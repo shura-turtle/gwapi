@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `HANDLE hFile = CreateFileW(
+    L"data.txt",        // lpFileName  : စာသားလိပ်စာ
+    GENERIC_READ,       // dwDesiredAccess : DWORD flags
+    FILE_SHARE_READ,    // dwShareMode
+    NULL,               // lpSecurityAttributes
+    OPEN_EXISTING,      // dwCreationDisposition
+    0,                  // dwFlagsAndAttributes
+    NULL);              // hTemplateFile : handle
+
+DWORD cbRead = 0;       // cb = byte အရေအတွက်
+BYTE  buffer[256];
+ReadFile(hFile, buffer, sizeof(buffer), &cbRead, NULL);`;
+---
+
+<Base title="Conventions: Hungarian Notation" current="conventions-hungarian"
+  description="dw/lp/h/b/cch/cb စတဲ့ prefix တွေက ဘာဆိုလိုတာလဲ — Hungarian notation ကို beginner အတွက် မြန်မာလို ရှင်းပြချက်။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-hungarian</div>
+  <h1 class="plain">Conventions: Hungarian Notation</h1>
+  <p>
+    <b>WinAPI code ထဲက <code>dwSize</code>၊ <code>lpBuffer</code>၊ <code>hFile</code> ဆိုတဲ့ နာမည်တွေက
+    ရှေ့ဆုံးစာလုံးလေးတွေနဲ့ type ကို ပြောပြထားတာ။</b> ဒါကို Hungarian notation လို့ ခေါ်တယ်။
+    Microsoft က Charles Simonyi (ဟန်ဂေရီလူမျိုး) က စခဲ့လို့ ဒီနာမည် ရတာ။
+    ဖတ်တတ်သွားရင် API signature တစ်ခုကို မြင်တာနဲ့ parameter တစ်ခုချင်းစီ ဘာလဲ မှန်းလို့ရတယ်။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    ဆေးဘူးတွေပေါ်မှာ အရောင်အမှတ်အသား ကပ်ထားသလိုပဲ — ဖွင့်မကြည့်ခင်
+    “ဒါ ဘာအမျိုးအစားလဲ” တန်းသိရတယ်။ <code>dw</code> မြင်ရင် DWORD နံပါတ်၊
+    <code>lp</code> မြင်ရင် လိပ်စာ (pointer)၊ <code>h</code> မြင်ရင် handle လို့ တန်းဖတ်လို့ရတယ်။
+    Editor မှာ mouse တင်ကြည့်ရင် type ပြတဲ့ ခေတ်မဟုတ်ခင်က ဒါက အရမ်းအသုံးဝင်ခဲ့တာ။
+  </p>
+
+  <h2>Prefix ဇယား — အတွေ့ရဆုံးတွေ</h2>
+  <table>
+    <thead><tr><th>Prefix</th><th>Type</th><th>ဥပမာ</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>dw</td><td>DWORD (32-bit)</td><td>dwSize, dwFlags</td><td class="plain">Double word နံပါတ် — flags တွေ၊ အရွယ်တွေ</td></tr>
+      <tr><td>w</td><td>WORD (16-bit)</td><td>wParam အစိတ်အပိုင်း</td><td class="plain">Word နံပါတ်</td></tr>
+      <tr><td>b</td><td>BYTE / BOOL</td><td>bData, bSuccess</td><td class="plain">Byte ဖြစ်တတ်တယ်၊ တချို့နေရာမှာ BOOL — context ကြည့်ရတယ်</td></tr>
+      <tr><td>n</td><td>int</td><td>nCount, nResult</td><td class="plain">အနှုတ်ပါနိုင်တဲ့ နံပါတ်</td></tr>
+      <tr><td>i</td><td>int / index</td><td>iItem</td><td class="plain">Index နံပါတ်</td></tr>
+      <tr><td>u</td><td>UINT</td><td>uMsg, uFlags</td><td class="plain">အနှုတ်မပါတဲ့ နံပါတ်</td></tr>
+      <tr><td>l / ul</td><td>LONG / ULONG</td><td>lResult, ulSize</td><td class="plain">32-bit နံပါတ် (Windows မှာ LONG က 32-bit ပဲ)</td></tr>
+      <tr><td>h</td><td>HANDLE</td><td>hFile, hProcess, hwnd, hdc</td><td class="plain">Handle — <a href={url('/guides/what-is-a-handle/')}>handle guide</a> ကြည့်</td></tr>
+      <tr><td>p</td><td>pointer</td><td>pBuffer, pData</td><td class="plain">လိပ်စာ — <a href={url('/guides/what-is-a-pointer/')}>pointer guide</a> ကြည့်</td></tr>
+      <tr><td>pp</td><td>pointer to pointer</td><td>ppvObject</td><td class="plain">လိပ်စာရဲ့ လိပ်စာ — API က pointer ကို ပြန်ရေးပေးမယ့်နေရာ</td></tr>
+      <tr><td>lp</td><td>long pointer</td><td>lpBuffer, lpName</td><td class="plain">Pointer ပဲ — “long” က 16-bit ခေတ်က ကျန်ခဲ့တာ၊ အခု p နဲ့ အတူတူပဲ</td></tr>
+      <tr><td>sz</td><td>zero-terminated string</td><td>szName[64]</td><td class="plain">အဆုံးမှာ 0 ပါတဲ့ စာသား array (s = string, z = zero)</td></tr>
+      <tr><td>wsz</td><td>wide string</td><td>wszPath[260]</td><td class="plain">Unicode စာသား array — <a href={url('/guides/what-is-unicode/')}>W vs A guide</a> ကြည့်</td></tr>
+      <tr><td>psz / pwsz</td><td>LPSTR / LPWSTR</td><td>pszName, pwszPath</td><td class="plain">စာသားလိပ်စာ (p + sz)၊ pwsz က Unicode</td></tr>
+      <tr><td>lpsz / lpwsz</td><td>LPSTR / LPWSTR</td><td>lpszName, lpwszPath</td><td class="plain">psz/pwsz နဲ့ အတူတူပဲ — lp က အဟောင်းပုံစံ</td></tr>
+      <tr><td>cch</td><td>count of characters</td><td>cchBuffer</td><td class="plain">စာလုံး အရေအတွက် (0 အဆုံးသတ်အပါအဝင် ဖြစ်တတ်တယ်)</td></tr>
+      <tr><td>cb</td><td>count of bytes</td><td>cbSize, cbRead</td><td class="plain">Byte အရေအတွက်</td></tr>
+      <tr><td>f</td><td>BOOL flag</td><td>fSuccess, fInherit</td><td class="plain">ဟုတ်/မဟုတ် flag</td></tr>
+      <tr><td>fn / pfn</td><td>function / function pointer</td><td>pfnCallback</td><td class="plain">Function လိပ်စာ</td></tr>
+      <tr><td>rg / a</td><td>array</td><td>rgItems, aValues</td><td class="plain">Array (rg = range)</td></tr>
+      <tr><td>g_ / s_ / m_</td><td>global / static / member</td><td>g_hInstance, m_dwCount</td><td class="plain">Scope ကို ပြောတာ — type မဟုတ်ဘူး</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Type နာမည်တွေကိုယ်တိုင် ဖတ်နည်း</h2>
+  <p>Prefix က type နာမည်ထဲမှာလည်း ပါတယ်။ အတွေ့ရဆုံးတွေ —</p>
+  <table>
+    <thead><tr><th>Type</th><th>တကယ်တော့</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>LPWSTR / LPCWSTR</td><td>wchar_t* / const wchar_t*</td><td class="plain">Unicode စာသားလိပ်စာ၊ C ပါရင် const (မပြင်ရ)</td></tr>
+      <tr><td>LPSTR / LPCSTR</td><td>char* / const char*</td><td class="plain">ANSI စာသားလိပ်စာ — အဟောင်း</td></tr>
+      <tr><td>LPVOID / PVOID</td><td>void*</td><td class="plain">ဘာအမျိုးအစားမှန်း မသတ်မှတ်ထားတဲ့ လိပ်စာ</td></tr>
+      <tr><td>LPBYTE / PBYTE</td><td>BYTE*</td><td class="plain">Byte တွေရဲ့ လိပ်စာ</td></tr>
+      <tr><td>LPDWORD / PDWORD</td><td>DWORD*</td><td class="plain">DWORD လိပ်စာ — API က နံပါတ် ပြန်ရေးပေးဖို့ များတယ်</td></tr>
+      <tr><td>HWND / HINSTANCE / HMODULE</td><td>handle အမျိုးအစားများ</td><td class="plain">H နဲ့စရင် handle — window / program / DLL</td></tr>
+      <tr><td>WPARAM / LPARAM / LRESULT</td><td>pointer အရွယ် နံပါတ်</td><td class="plain">Message နဲ့အတူ ပို့တဲ့ တန်ဖိုးတွေ (x64 မှာ 64-bit)</td></tr>
+      <tr><td>SIZE_T / UINT_PTR</td><td>pointer အရွယ် နံပါတ်</td><td class="plain">Memory အရွယ် / လိပ်စာထည့်လို့ရတဲ့ နံပါတ်</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>[in] / [out] / [in,out]:</b> Documentation မှာ parameter ရှေ့က ဒီအမှတ်က
+    “ကိုယ်က ပေးရတာ / API က ပြန်ရေးပေးတာ / နှစ်မျိုးလုံး” လို့ ပြောတာ။
+    <code>lp</code>၊ <code>p</code> နဲ့ စပြီး [out] ဆိုရင် ကိုယ့် variable ရဲ့ လိပ်စာ
+    (<code>&amp;variable</code>) ပေးရမယ်လို့ တန်းသိနိုင်တယ်။
+  </div>
+
+  <h2>Code နဲ့ ဖတ်ကြည့်ရအောင်</h2>
+  <pre><code>{code}</code></pre>
+  <p>
+    နာမည်တွေဖတ်လိုက်တာနဲ့ <code>hFile</code> က handle၊ <code>cbRead</code> က byte အရေအတွက်
+    ပြန်ရမယ့်နေရာ ဆိုတာ သိရတယ်။ ဒါက Hungarian ရဲ့ အကျိုးပဲ။
+  </p>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>ကိုယ့် code အသစ်မှာ အတင်းသုံးစရာ မလိုဘူး — နာမည်ကို အဓိပ္ပာယ်ရှိရှိ ပေးတာ ပိုကောင်းတယ် (<code>fileSize</code> က <code>dwSize</code> ထက် ရှင်းတယ်)။ ဒါပေမဲ့ WinAPI code ဖတ်တတ်ဖို့တော့ သိထားရမယ်။</li>
+    <li>Type ပြောင်းလိုက်ပြီး နာမည်မပြောင်းရင် prefix က လိမ်နေတာ ဖြစ်သွားတယ် — ဒါက Hungarian ရဲ့ အားနည်းချက်။</li>
+    <li><code>cch</code> (စာလုံးအရေအတွက်) နဲ့ <code>cb</code> (byte အရေအတွက်) မရောနဲ့ — Unicode မှာ စာလုံး ၁ လုံး = 2 byte မို့ ရောရင် buffer ပြည့်သွားမယ်။</li>
+    <li><code>b</code> က အမြဲတမ်း မရှင်းဘူး — BYTE လား BOOL လား declaration ကြည့်မှ သေချာတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/api/createfilew/')}>CreateFileW</a> · <a href={url('/api/readfile/')}>ReadFile</a> ·
+    <a href={url('/guides/what-is-a-handle/')}>What is a Handle</a> ·
+    <a href={url('/guides/what-is-a-pointer/')}>What is Pointer / Buffer</a> ·
+    <a href={url('/guides/what-is-unicode/')}>What is Unicode / W vs A</a>
+  </p>
+</Base>

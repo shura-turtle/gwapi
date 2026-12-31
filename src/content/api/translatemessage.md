@@ -26,9 +26,9 @@ BOOL TranslateMessage(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | const MSG * | GetMessageW / PeekMessageW က ရလာတဲ့ message |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-in">[in]</span> | const MSG * | GetMessageW / PeekMessageW က ရလာတဲ့ message |
 
 
 

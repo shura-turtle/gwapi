@@ -31,12 +31,12 @@ BOOL GetOverlappedResult(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | The handle the I/O was started on |
-| lpOverlapped | LPOVERLAPPED | The OVERLAPPED used when starting the I/O |
-| lpNumberOfBytesTransferred | LPDWORD | Bytes actually read/written |
-| bWait | BOOL | `TRUE` = wait until finished, `FALSE` = check and return immediately |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | The handle the I/O was started on |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | The OVERLAPPED used when starting the I/O |
+| lpNumberOfBytesTransferred | <span class="sal sal-out">[out]</span> | LPDWORD | Bytes actually read/written |
+| bWait | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = wait until finished, `FALSE` = check and return immediately |
 
 ## Values
 

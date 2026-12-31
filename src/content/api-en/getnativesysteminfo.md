@@ -29,9 +29,9 @@ VOID GetNativeSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemInfo | LPSYSTEM_INFO | Address of the `SYSTEM_INFO` struct that receives the information |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemInfo | <span class="sal sal-out">[out]</span> | LPSYSTEM_INFO | Address of the `SYSTEM_INFO` struct that receives the information |
 
 The fields are the same as `GetSystemInfo`. The difference is that fields like `wProcessorArchitecture` get the native (real) value, not the emulated one.
 

@@ -29,12 +29,12 @@ BOOL VirtualFreeEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | Handle of the target process — from OpenProcess |
-| lpAddress | The address VirtualAllocEx returned |
-| dwSize | 0 with `MEM_RELEASE` |
-| dwFreeType | `MEM_RELEASE` releases everything, `MEM_DECOMMIT` undoes only the commit |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | Handle of the target process — from OpenProcess |
+| lpAddress | <span class="sal sal-in">[in]</span> | The address VirtualAllocEx returned |
+| dwSize | <span class="sal sal-in">[in]</span> | 0 with `MEM_RELEASE` |
+| dwFreeType | <span class="sal sal-in">[in]</span> | `MEM_RELEASE` releases everything, `MEM_DECOMMIT` undoes only the commit |
 
 ## Values
 

@@ -31,10 +31,10 @@ BOOL ConnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | The server pipe handle returned by CreateNamedPipeW |
-| lpOverlapped | LPOVERLAPPED | Address of an `OVERLAPPED` struct to wait asynchronously, or `NULL` to block |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | The server pipe handle returned by CreateNamedPipeW |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Address of an `OVERLAPPED` struct to wait asynchronously, or `NULL` to block |
 
 ## Values
 

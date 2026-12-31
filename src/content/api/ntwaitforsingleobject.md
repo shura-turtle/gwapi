@@ -30,11 +30,11 @@ NTSTATUS NtWaitForSingleObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | စောင့်မယ့် object ရဲ့ handle |
-| Alertable | BOOLEAN | TRUE ဆိုရင် APC ဝင်လာရင် wait ကနေ ထွက်တယ် |
-| Timeout | PLARGE_INTEGER | NULL = အဆုံးမရှိ စောင့်၊ negative = relative (100ns unit), positive = absolute time |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | စောင့်မယ့် object ရဲ့ handle |
+| Alertable | <span class="sal sal-inout">[in, out]</span> | BOOLEAN | TRUE ဆိုရင် APC ဝင်လာရင် wait ကနေ ထွက်တယ် |
+| Timeout | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | NULL = အဆုံးမရှိ စောင့်၊ negative = relative (100ns unit), positive = absolute time |
 
 ## Values
 

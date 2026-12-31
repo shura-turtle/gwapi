@@ -32,11 +32,11 @@ BOOL ContinueDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | Event ဖြစ်တဲ့ process ရဲ့ PID (`DEBUG_EVENT.dwProcessId`) |
-| dwThreadId | DWORD | Event ဖြစ်တဲ့ thread ရဲ့ TID (`DEBUG_EVENT.dwThreadId`) |
-| dwContinueStatus | DWORD | `DBG_CONTINUE` (0x00010002) = ကိုင်တွယ်ပြီးပြီ ဆက်သွား။ `DBG_EXCEPTION_NOT_HANDLED` (0x80010001) = ငါမကိုင်တွယ်ဘူး၊ target ကိုယ်တိုင် ရှင်းပါစေ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | Event ဖြစ်တဲ့ process ရဲ့ PID (`DEBUG_EVENT.dwProcessId`) |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | Event ဖြစ်တဲ့ thread ရဲ့ TID (`DEBUG_EVENT.dwThreadId`) |
+| dwContinueStatus | <span class="sal sal-in">[in]</span> | DWORD | `DBG_CONTINUE` (0x00010002) = ကိုင်တွယ်ပြီးပြီ ဆက်သွား။ `DBG_EXCEPTION_NOT_HANDLED` (0x80010001) = ငါမကိုင်တွယ်ဘူး၊ target ကိုယ်တိုင် ရှင်းပါစေ |
 
 
 ## Values

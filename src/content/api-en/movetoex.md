@@ -30,11 +30,11 @@ BOOL MoveToEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| x, y | int | New position |
-| lppt | LPPOINT | Where the previous position is put — can be NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | New position |
+| lppt | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPPOINT | Where the previous position is put — can be NULL |
 
 ## Terms
 

@@ -29,12 +29,12 @@ int MessageBoxW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The box's owner window. Pass `NULL` if there is none |
-| lpText | LPCWSTR | Text shown inside the box, e.g. `L"Hello"` |
-| lpCaption | LPCWSTR | Title text at the top of the box |
-| uType | UINT | Button and icon type. Combine `MB_OK`, `MB_YESNO`, `MB_ICONERROR`, etc. with `\|` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | The box's owner window. Pass `NULL` if there is none |
+| lpText | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Text shown inside the box, e.g. `L"Hello"` |
+| lpCaption | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Title text at the top of the box |
+| uType | <span class="sal sal-in">[in]</span> | UINT | Button and icon type. Combine `MB_OK`, `MB_YESNO`, `MB_ICONERROR`, etc. with `\|` |
 
 ## Values
 

@@ -32,11 +32,11 @@ HANDLE OpenMutexW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | တောင်းတဲ့ access။ ပုံမှန် `SYNCHRONIZE` (စောင့်ယူခွင့်)၊ အကုန်လိုရင် `MUTEX_ALL_ACCESS` |
-| bInheritHandle | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| lpName | LPCWSTR | ဖွင့်မယ့် mutex ရဲ့ နာမည်။ CreateMutexW မှာ ပေးထားတဲ့ နာမည်နဲ့ အတိအကျ တူရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | တောင်းတဲ့ access။ ပုံမှန် `SYNCHRONIZE` (စောင့်ယူခွင့်)၊ အကုန်လိုရင် `MUTEX_ALL_ACCESS` |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်မယ့် mutex ရဲ့ နာမည်။ CreateMutexW မှာ ပေးထားတဲ့ နာမည်နဲ့ အတိအကျ တူရမယ် |
 
 ## Values
 

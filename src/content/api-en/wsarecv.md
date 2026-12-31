@@ -34,15 +34,15 @@ int WSAAPI WSARecv(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | A connected socket |
-| lpBuffers | LPWSABUF | Array of `WSABUF` to receive into. Each one has `buf` and `len` |
-| dwBufferCount | DWORD | Number of `WSABUF`s |
-| lpNumberOfBytesRecvd | LPDWORD | Returns how many bytes were received. Can be left `NULL` on overlapped |
-| lpFlags | LPDWORD | Pointer to the flags. Normally pass the address of a variable holding `0` |
-| lpOverlapped | LPWSAOVERLAPPED | Overlapped struct for async receiving. `NULL` for blocking |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call once received. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | A connected socket |
+| lpBuffers | <span class="sal sal-inout">[in, out]</span> | LPWSABUF | Array of `WSABUF` to receive into. Each one has `buf` and `len` |
+| dwBufferCount | <span class="sal sal-in">[in]</span> | DWORD | Number of `WSABUF`s |
+| lpNumberOfBytesRecvd | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Returns how many bytes were received. Can be left `NULL` on overlapped |
+| lpFlags | <span class="sal sal-inout">[in, out]</span> | LPDWORD | Pointer to the flags. Normally pass the address of a variable holding `0` |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Overlapped struct for async receiving. `NULL` for blocking |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call once received. `NULL` if not needed |
 
 ## Values
 

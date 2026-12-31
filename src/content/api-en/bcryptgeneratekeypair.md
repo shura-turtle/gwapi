@@ -31,12 +31,12 @@ NTSTATUS BCryptGenerateKeyPair(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Algorithm handle — opened with e.g. `BCRYPT_RSA_ALGORITHM` (L"RSA") for RSA, `BCRYPT_ECDSA_P256_ALGORITHM` (L"ECDSA_P256") for ECDSA |
-| phKey | BCRYPT_KEY_HANDLE* | The resulting key handle is placed here (OUT) |
-| dwLength | ULONG | Key size in **bits** — RSA 2048/3072/4096, 256 for ECDSA P-256 |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Algorithm handle — opened with e.g. `BCRYPT_RSA_ALGORITHM` (L"RSA") for RSA, `BCRYPT_ECDSA_P256_ALGORITHM` (L"ECDSA_P256") for ECDSA |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | The resulting key handle is placed here (OUT) |
+| dwLength | <span class="sal sal-in">[in]</span> | ULONG | Key size in **bits** — RSA 2048/3072/4096, 256 for ECDSA P-256 |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ### Algorithm IDs (passed to BCryptOpenAlgorithmProvider)
 

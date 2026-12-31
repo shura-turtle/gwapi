@@ -26,9 +26,9 @@ LSTATUS RegFlushKey(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Flush လုပ်မယ့် key ရဲ့ handle |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Flush လုပ်မယ့် key ရဲ့ handle |
 
 ## Values
 

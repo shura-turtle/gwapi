@@ -30,12 +30,12 @@ LPVOID VirtualAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | The address you want. Normally `NULL` — Windows picks |
-| dwSize | Size to request (bytes). Rounded up to the page size (4096) |
-| flAllocationType | `MEM_RESERVE` = hold the space, `MEM_COMMIT` = make it actually usable. Normally both together, `MEM_COMMIT \| MEM_RESERVE` |
-| flProtect | `PAGE_READWRITE` normally; `PAGE_EXECUTE_READWRITE` if you will run code |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | The address you want. Normally `NULL` — Windows picks |
+| dwSize | <span class="sal sal-in">[in]</span> | Size to request (bytes). Rounded up to the page size (4096) |
+| flAllocationType | <span class="sal sal-in">[in]</span> | `MEM_RESERVE` = hold the space, `MEM_COMMIT` = make it actually usable. Normally both together, `MEM_COMMIT \| MEM_RESERVE` |
+| flProtect | <span class="sal sal-in">[in]</span> | `PAGE_READWRITE` normally; `PAGE_EXECUTE_READWRITE` if you will run code |
 
 ## What is the difference between Reserve and Commit?
 

@@ -37,15 +37,15 @@ BOOL StretchBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdcDest | HDC | The receiving DC |
-| xDest, yDest | int | Corner on the receiving side |
-| wDest, hDest | int | Size on the receiving side |
-| hdcSrc | HDC | Source DC |
-| xSrc, ySrc | int | Corner on the source side |
-| wSrc, hSrc | int | Source size — if different from dest, it stretches/shrinks |
-| rop | DWORD | Combining method — normally SRCCOPY |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdcDest | <span class="sal sal-in">[in]</span> | HDC | The receiving DC |
+| xDest, yDest | <span class="sal sal-in">[in]</span> | int | Corner on the receiving side |
+| wDest, hDest | <span class="sal sal-in">[in]</span> | int | Size on the receiving side |
+| hdcSrc | <span class="sal sal-in">[in]</span> | HDC | Source DC |
+| xSrc, ySrc | <span class="sal sal-in">[in]</span> | int | Corner on the source side |
+| wSrc, hSrc | <span class="sal sal-in">[in]</span> | int | Source size — if different from dest, it stretches/shrinks |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | Combining method — normally SRCCOPY |
 
 ## Values
 

@@ -31,12 +31,12 @@ BOOL GetOverlappedResult(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | I/O စထားတဲ့ handle |
-| lpOverlapped | LPOVERLAPPED | I/O စတုန်းက သုံးခဲ့တဲ့ OVERLAPPED |
-| lpNumberOfBytesTransferred | LPDWORD | တကယ် ဖတ်/ရေးရတဲ့ byte |
-| bWait | BOOL | `TRUE` = ပြီးတဲ့အထိ စောင့်၊ `FALSE` = ချက်ချင်း စစ်ပြန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | I/O စထားတဲ့ handle |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | I/O စတုန်းက သုံးခဲ့တဲ့ OVERLAPPED |
+| lpNumberOfBytesTransferred | <span class="sal sal-out">[out]</span> | LPDWORD | တကယ် ဖတ်/ရေးရတဲ့ byte |
+| bWait | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = ပြီးတဲ့အထိ စောင့်၊ `FALSE` = ချက်ချင်း စစ်ပြန် |
 
 ## Values
 

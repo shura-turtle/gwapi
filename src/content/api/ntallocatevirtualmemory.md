@@ -32,14 +32,14 @@ NTSTATUS NtAllocateVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID* | IN: လိုချင်တဲ့ address (ပုံမှန် NULL), OUT: ရတဲ့ address |
-| ZeroBits | ULONG_PTR | ပုံမှန် 0 |
-| RegionSize | PSIZE_T | IN: တောင်းတဲ့ အရွယ်အစား, OUT: တကယ်ရတဲ့ အရွယ်အစား (page အလိုက် ဝိုင်းထားတယ်) |
-| AllocationType | ULONG | MEM_COMMIT | MEM_RESERVE စသဖြင့် |
-| Protect | ULONG | PAGE_READWRITE စသဖြင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | PVOID* | IN: လိုချင်တဲ့ address (ပုံမှန် NULL), OUT: ရတဲ့ address |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG_PTR | ပုံမှန် 0 |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | IN: တောင်းတဲ့ အရွယ်အစား, OUT: တကယ်ရတဲ့ အရွယ်အစား (page အလိုက် ဝိုင်းထားတယ်) |
+| AllocationType | <span class="sal sal-in">[in]</span> | ULONG | MEM_COMMIT | MEM_RESERVE စသဖြင့် |
+| Protect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE စသဖြင့် |
 
 ## Values
 

@@ -30,11 +30,11 @@ HBITMAP CreateCompatibleBitmap(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | အရောင် format ယူမယ့် DC — screen/window DC ပေး |
-| cx | int | အကျယ် pixel |
-| cy | int | အမြင့် pixel |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | အရောင် format ယူမယ့် DC — screen/window DC ပေး |
+| cx | <span class="sal sal-in">[in]</span> | int | အကျယ် pixel |
+| cy | <span class="sal sal-in">[in]</span> | int | အမြင့် pixel |
 
 ## Terms
 

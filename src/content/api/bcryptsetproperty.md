@@ -31,13 +31,13 @@ NTSTATUS BCryptSetProperty(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | BCRYPT_HANDLE | Algorithm / key / hash handle တစ်ခုခု |
-| pszProperty | LPCWSTR | Property နာမည် (အောက်ဇယား) |
-| pbInput | PUCHAR | သတ်မှတ်မယ့် တန်ဖိုး ရှိတဲ့ buffer |
-| cbInput | ULONG | တန်ဖိုး အရွယ် (bytes) — string ဆို \0 အပါ |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | BCRYPT_HANDLE | Algorithm / key / hash handle တစ်ခုခု |
+| pszProperty | <span class="sal sal-in">[in]</span> | LPCWSTR | Property နာမည် (အောက်ဇယား) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | သတ်မှတ်မယ့် တန်ဖိုး ရှိတဲ့ buffer |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | တန်ဖိုး အရွယ် (bytes) — string ဆို \0 အပါ |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ### အသုံးများတဲ့ property တွေ
 

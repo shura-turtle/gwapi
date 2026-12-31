@@ -30,11 +30,11 @@ NTSTATUS NtOpenProcessToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process (must include PROCESS_QUERY_INFORMATION) |
-| DesiredAccess | ACCESS_MASK | Access requested on the token — see the values below |
-| TokenHandle | PHANDLE | The handle of the opened token is placed here (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process (must include PROCESS_QUERY_INFORMATION) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Access requested on the token — see the values below |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The handle of the opened token is placed here (OUT) |
 
 ## Values
 

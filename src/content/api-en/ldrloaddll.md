@@ -35,12 +35,12 @@ NTSTATUS LdrLoadDll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SearchPath | PWCHAR | Folder path to search for the DLL. `NULL` if not needed — then it searches in the normal search order |
-| DllCharacteristics | PULONG | Pointer to load-style flags. `NULL` if not needed. The flag values are undocumented, so their meaning can change between versions |
-| DllName | PUNICODE_STRING | Name / path of the DLL to load. Must be given in `UNICODE_STRING` form |
-| BaseAddress | PVOID* | Where the DLL's base address is written on success. This is the same as an `HMODULE` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SearchPath | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PWCHAR | Folder path to search for the DLL. `NULL` if not needed — then it searches in the normal search order |
+| DllCharacteristics | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Pointer to load-style flags. `NULL` if not needed. The flag values are undocumented, so their meaning can change between versions |
+| DllName | <span class="sal sal-in">[in]</span> | PUNICODE_STRING | Name / path of the DLL to load. Must be given in `UNICODE_STRING` form |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID* | Where the DLL's base address is written on success. This is the same as an `HMODULE` |
 
 ## Values
 

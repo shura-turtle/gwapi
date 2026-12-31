@@ -15,6 +15,55 @@ const { Content, headings } = await render(entry);
 const cat = categoryBySlug.get(d.category);
 const statusLabel = { documented: 'Documented', semidocumented: 'Semi-documented', undocumented: 'UNDOCUMENTED' }[d.status];
 
+// --- Beginner-UX heuristics (identical copy in the 4 owned templates;
+// no shared lib in this lane). Deterministic: name+category+status only,
+// so the API page badge and the api-list filter always agree. ---
+type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+const CAT_BASE: Record<string, number> = {
+  'file-io': 0, 'process-thread': 0, 'shell': 0, 'system-info': 0,
+  'registry': 0, 'pipe-ipc': 0, 'synchronization': 0,
+  'memory': 1, 'dll-loader': 1, 'network': 1, 'ui-user32': 1, 'gdi': 1,
+  'services': 1, 'security-token': 2, 'crypto': 2, 'debug': 2,
+  'nt-process-thread': 3, 'nt-memory-file-section': 3,
+};
+// Everyday documented APIs a first-week learner meets: always Beginner.
+const BEGINNER_NAME = /^(CreateFile|ReadFile|WriteFile|CloseHandle|CreateProcess|OpenProcess|TerminateProcess|GetCurrentProcess|GetCurrentThread|Sleep|MessageBox|GetLastError|SetLastError|CreateDirectory|DeleteFile|CopyFile|MoveFile|GetModuleHandle|LoadLibrary|FreeLibrary|GetProcAddress|RegOpenKey|RegQueryValue|RegSetValue|RegCloseKey|CreateMutex|CreateEvent|WaitForSingleObject|GetTickCount|ShellExecute|CreateThread|ExitProcess|GetExitCodeProcess|FindWindow|GetWindowText|SetWindowText|ShowWindow|CreateWindow|RegisterClass|GetMessage|DispatchMessage|TranslateMessage|PostQuitMessage|DefWindowProc|socket|bind|listen|accept|connect|send|recv|closesocket|WSAStartup|GetSystemInfo|GetComputerName|GetUserName|CreatePipe|GetStdHandle|SetStdHandle|GetCommandLine|GetEnvironmentVariable|SetEnvironmentVariable|GetCurrentDirectory|SetCurrentDirectory|FindFirstFile|FindNextFile|GetFileSize|SetFilePointer|FlushFileBuffers|VirtualAlloc$|VirtualFree$|HeapAlloc|HeapFree|GetProcessHeap)/;
+const HARD_NAME = /(RemoteThread|AllocEx|WriteProcessMemory|ReadProcessMemory|QueueUserAPC|SetWindowsHook|UnmapViewOfSection|Impersonate|DuplicateToken|AdjustToken|DeriveKey|CreateService|DebugActiveProcess)/;
+function difficultyOf(name: string, category: string, status: string): Difficulty {
+  if (status === 'documented' && BEGINNER_NAME.test(name)) return 'beginner';
+  let score = CAT_BASE[category] ?? 1;
+  if (status === 'undocumented') score += 3;
+  else if (status === 'semidocumented') score += 2;
+  if (/^(Nt|Zw|Ldr)/.test(name)) score += 2;
+  if (HARD_NAME.test(name)) score += 1;
+  return score >= 3 ? 'advanced' : score >= 1 ? 'intermediate' : 'beginner';
+}
+
+const level = difficultyOf(d.name, d.category, d.status);
+const levelLabel = { beginner: 'အစပြုသူ', intermediate: 'အလယ်အလတ်', advanced: 'အဆင့်မြင့်' }[level];
+
+// "Used by" tags: only where the name/category/keywords make it confident.
+// Generic APIs (OpenProcess, LoadLibrary...) get no tag rather than a guess.
+function usedByTags(name: string, category: string, keywords: string[], level: Difficulty): string[] {
+  const hay = (name + ' ' + keywords.join(' ')).toLowerCase();
+  const tags: string[] = [];
+  const add = (t: string) => { if (!tags.includes(t) && tags.length < 4) tags.push(t); };
+  if (category === 'debug' || /debuggerpresent|debugactiveprocess|waitfordebugeve|continuedebugeve|outputdebugstring/.test(hay)) add('Debugger');
+  if (/createremotethread|virtualallocex|writeprocessmemory|queueuserapc|ntcreatethreadex|rtlcreateuserthread|ntqueueapcthread|setwindowshook/.test(hay)) add('Injector');
+  if (/readprocessmemory|writeprocessmemory|virtualprotectex/.test(hay)) add('Game cheat / trainer');
+  if (/createtoolhelp32snapshot|process32first|process32next|enumprocesses|ntquerysysteminformation|module32first|module32next/.test(hay)) add('Antivirus / EDR');
+  if (/createremotethread|queueuserapc|setwindowshook|adjusttokenprivileges|isdebuggerpresent|checkremotedebuggerpresent|ntunmapviewofsection|virtualallocex/.test(hay)) add('Malware technique');
+  if (category === 'services' || /openscmanager|createservice|enumservicesstatus|queryservice/.test(hay)) add('Sysadmin tool');
+  if (level === 'beginner' && ['file-io', 'ui-user32', 'shell', 'gdi'].includes(category)) add('Everyday apps');
+  return tags;
+}
+
+const usedBy = usedByTags(d.name, d.category, d.keywords ?? [], level);
+// Prototype signature for the copy button: first code block under
+// "## Prototype" in the raw markdown body, collapsed to one line.
+const protoMatch = (entry.body ?? '').match(/## Prototype\s+```\w*\n([\s\S]*?)```/);
+const prototype = protoMatch ? protoMatch[1].replace(/\s+/g, ' ').trim() : '';
+
 // Related: API names link to their page if written, else to the API list anchor;
 // guide slugs link to the guide.
 const written = new Set((await getCollection('api')).map((e) => e.id));
@@ -51,13 +100,21 @@ function relatedLabel(name: string): string {
     <a href={url('/')}>gwapi</a> / {cat && <a href={url(`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
   </div>
   <h1>
-    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="အခက်အခဲ အဆင့် (ခန့်မှန်းချက်)">● {levelLabel}</span>
   </h1>
   <div class="meta">Header: {d.header} · {d.min_windows} · Updated: {d.last_updated}</div>
+  <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
+    <button type="button" class="ux-copy" data-copy={d.name}>နာမည် copy</button>
+    {prototype && <button type="button" class="ux-copy" data-copy={prototype}>Prototype copy</button>}
+    {usedBy.length > 0 && (
+      <span class="ux-usedby"><span class="ux-usedby-label">ဘယ်သူတွေ သုံးလဲ:</span>{usedBy.map((t) => <span class="ux-tag">{t}</span>)}</span>
+    )}
+  </div>
 
   <p><span set:html={codeify(d.summary)} /></p>
   <div class="begin"><b class="t">Why:</b> <span set:html={codeify(d.why_use)} /></div>
 
+  <div class="sal-legend"><span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span> <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> <a href="/gwapi/guides/sal-annotations/">Direction ဆိုတာ ဘာလဲ — [in] ပေးတာ၊ [out] ပြန်ရတာ →</a></div>
   <Content />
 
   {d.pitfalls.length > 0 && (
@@ -68,14 +125,43 @@ function relatedLabel(name: string): string {
   )}
 
   {d.related.length > 0 && (
-    <p id="related">
-      Related: {d.related.map((r, i) => (
-        <>{i > 0 && ' · '}<a href={relatedHref(r)}>{relatedLabel(r)}</a></>
-      ))}
-    </p>
+    <section id="related" class="ux-related">
+      <h2>ဆက်စပ် API တွေ — အတူတူ သုံးလေ့ရှိတယ်</h2>
+      <div class="ux-chain">
+        <span class="ux-chip ux-chip-here" title="ဒီမှာရောက်နေတယ်">{d.name}</span>
+        {d.related.map((r) => (
+          <><span class="ux-arrow" aria-hidden="true">→</span><a class:list={['ux-chip', { 'ux-chip-guide': r.includes('-') }]} href={relatedHref(r)}>{relatedLabel(r)}</a></>
+        ))}
+      </div>
+    </section>
   )}
   <nav class="prevnext" aria-label="Previous / next API">
     {prev ? <a href={url(`/api/${prev.slug}/`)}>← {prev.name}</a> : <span></span>}
     {next && <a href={url(`/api/${next.slug}/`)}>{next.name} →</a>}
   </nav>
+  <script is:inline>
+    (function () {
+      // Copy name / prototype (code blocks already get Copy from Base).
+      document.querySelectorAll('.ux-copy').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var done = function () {
+            var old = b.textContent; b.textContent = 'Copy ရပြီ ✓';
+            setTimeout(function () { b.textContent = old; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done);
+          } else done();
+        });
+      });
+      // Recently viewed (slug+name only; api-list builds its own-lang href).
+      try {
+        var box = document.querySelector('.ux-actions');
+        var item = { slug: box.getAttribute('data-ux-slug'), name: box.getAttribute('data-ux-name') };
+        var list = JSON.parse(localStorage.getItem('gwapi-recent') || '[]')
+          .filter(function (x) { return x && x.slug !== item.slug; });
+        list.unshift(item);
+        localStorage.setItem('gwapi-recent', JSON.stringify(list.slice(0, 8)));
+      } catch (e) { /* private mode: skip */ }
+    })();
+  </script>
 </Base>

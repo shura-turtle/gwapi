@@ -37,15 +37,15 @@ BOOL CallNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpNamedPipeName | LPCWSTR | Pipe name. Form: `\\.\pipe\name` (for another machine, `\\computername\pipe\name`) |
-| lpInBuffer | LPVOID | Data to send to the server (the question) |
-| nInBufferSize | DWORD | Size of data to send (bytes) |
-| lpOutBuffer | LPVOID | Buffer to receive the reply |
-| nOutBufferSize | DWORD | Reply buffer size (bytes) |
-| lpBytesRead | LPDWORD | Returns the number of reply bytes actually received |
-| nTimeOut | DWORD | Time to wait for the pipe to become free (milliseconds). `NMPWAIT_USE_DEFAULT_WAIT` uses the server's default |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpNamedPipeName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe name. Form: `\\.\pipe\name` (for another machine, `\\computername\pipe\name`) |
+| lpInBuffer | <span class="sal sal-in">[in]</span> | LPVOID | Data to send to the server (the question) |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Size of data to send (bytes) |
+| lpOutBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Buffer to receive the reply |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Reply buffer size (bytes) |
+| lpBytesRead | <span class="sal sal-out">[out]</span> | LPDWORD | Returns the number of reply bytes actually received |
+| nTimeOut | <span class="sal sal-in">[in]</span> | DWORD | Time to wait for the pipe to become free (milliseconds). `NMPWAIT_USE_DEFAULT_WAIT` uses the server's default |
 
 ## Values
 

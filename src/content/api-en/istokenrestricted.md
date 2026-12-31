@@ -30,9 +30,9 @@ BOOL IsTokenRestricted(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle to the token to check. Needs `TOKEN_QUERY` access |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the token to check. Needs `TOKEN_QUERY` access |
 
 ## Values
 

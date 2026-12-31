@@ -31,11 +31,11 @@ BOOL ReleaseSemaphore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSemaphore | HANDLE | Semaphore ရဲ့ handle |
-| lReleaseCount | LONG | Count ဘယ်လောက် တိုးမလဲ။ 0 ထက် များရမယ်၊ ပုံမှန် `1` |
-| lpPreviousCount | LPLONG | မတိုးခင် count အဟောင်းကို ပြန်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSemaphore | <span class="sal sal-in">[in]</span> | HANDLE | Semaphore ရဲ့ handle |
+| lReleaseCount | <span class="sal sal-in">[in]</span> | LONG | Count ဘယ်လောက် တိုးမလဲ။ 0 ထက် များရမယ်၊ ပုံမှန် `1` |
+| lpPreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPLONG | မတိုးခင် count အဟောင်းကို ပြန်ပေးမယ့် နေရာ။ မလိုရင် `NULL` |
 
 ## Values
 

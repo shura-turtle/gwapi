@@ -26,9 +26,9 @@ int WSAAPI WSAGetLastError(void);
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (none) | void | No parameter needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (none) | — | void | No parameter needed |
 
 ## Values
 

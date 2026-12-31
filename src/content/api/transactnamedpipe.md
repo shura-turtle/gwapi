@@ -37,15 +37,15 @@ BOOL TransactNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | ချိတ်ပြီးသား pipe handle (server ဘက်ရော client ဘက်ရော ရတယ်) |
-| lpInBuffer | LPVOID | ပို့မယ့် data |
-| nInBufferSize | DWORD | ပို့မယ့် data အရွယ် (byte) |
-| lpOutBuffer | LPVOID | အဖြေ လက်ခံမယ့် buffer |
-| nOutBufferSize | DWORD | အဖြေ buffer အရွယ် (byte) |
-| lpBytesRead | LPDWORD | တကယ် ရလိုက်တဲ့ အဖြေ byte အရေအတွက် ပြန်ပေးတယ် |
-| lpOverlapped | LPOVERLAPPED | Async လိုရင် struct လိပ်စာ၊ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | ချိတ်ပြီးသား pipe handle (server ဘက်ရော client ဘက်ရော ရတယ်) |
+| lpInBuffer | <span class="sal sal-in">[in]</span> | LPVOID | ပို့မယ့် data |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | ပို့မယ့် data အရွယ် (byte) |
+| lpOutBuffer | <span class="sal sal-out">[out]</span> | LPVOID | အဖြေ လက်ခံမယ့် buffer |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | အဖြေ buffer အရွယ် (byte) |
+| lpBytesRead | <span class="sal sal-out">[out]</span> | LPDWORD | တကယ် ရလိုက်တဲ့ အဖြေ byte အရေအတွက် ပြန်ပေးတယ် |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Async လိုရင် struct လိပ်စာ၊ မလိုရင် `NULL` |
 
 ## Values
 

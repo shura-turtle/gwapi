@@ -29,12 +29,12 @@ HINTERNET WinHttpConnect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSession | HINTERNET | WinHTTP session ရဲ့ handle — WinHttpOpen ကရတာ |
-| pswzServerName | LPCWSTR | Server နာမည်။ ဥပမာ `L"example.com"` |
-| nServerPort | INTERNET_PORT | `INTERNET_DEFAULT_HTTPS_PORT` စသည် |
-| dwReserved | DWORD | အမြဲ `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSession | <span class="sal sal-in">[in]</span> | HINTERNET | WinHTTP session ရဲ့ handle — WinHttpOpen ကရတာ |
+| pswzServerName | <span class="sal sal-in">[in]</span> | LPCWSTR | Server နာမည်။ ဥပမာ `L"example.com"` |
+| nServerPort | <span class="sal sal-in">[in]</span> | INTERNET_PORT | `INTERNET_DEFAULT_HTTPS_PORT` စသည် |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | အမြဲ `0` |
 
 ## Values
 

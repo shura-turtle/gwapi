@@ -32,14 +32,14 @@ PCCERT_CONTEXT CertFindCertificateInStore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hCertStore | HCERTSTORE | CertOpenStore က ရတဲ့ store handle |
-| dwCertEncodingType | DWORD | ပုံမှန် `X509_ASN_ENCODING | PKCS_7_ASN_ENCODING` |
-| dwFindFlags | DWORD | ပုံမှန် `0`။ လိုရင် `CERT_FIND_HAS_PRIVATE_KEY` စသည် |
-| dwFindType | DWORD | ရှာပုံအမျိုးအစား (အောက်ဇယား) |
-| pvFindPara | const void* | ရှာမယ့် တန်ဖိုး — အမျိုးအစားအလိုက် wide string / CRYPT_HASH_BLOB စသဖြင့် |
-| pPrevCertContext | PCCERT_CONTEXT | ပထမအကြိမ်ဆို `NULL`၊ နောက်တစ်ခုရှာရင် အရင်ရထားတဲ့ context (API က free လုပ်ပေးတယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hCertStore | <span class="sal sal-in">[in]</span> | HCERTSTORE | CertOpenStore က ရတဲ့ store handle |
+| dwCertEncodingType | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `X509_ASN_ENCODING | PKCS_7_ASN_ENCODING` |
+| dwFindFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0`။ လိုရင် `CERT_FIND_HAS_PRIVATE_KEY` စသည် |
+| dwFindType | <span class="sal sal-in">[in]</span> | DWORD | ရှာပုံအမျိုးအစား (အောက်ဇယား) |
+| pvFindPara | <span class="sal sal-in">[in]</span> | const void* | ရှာမယ့် တန်ဖိုး — အမျိုးအစားအလိုက် wide string / CRYPT_HASH_BLOB စသဖြင့် |
+| pPrevCertContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PCCERT_CONTEXT | ပထမအကြိမ်ဆို `NULL`၊ နောက်တစ်ခုရှာရင် အရင်ရထားတဲ့ context (API က free လုပ်ပေးတယ်) |
 
 ### dwFindType တွေ
 

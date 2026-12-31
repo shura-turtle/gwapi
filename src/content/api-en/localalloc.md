@@ -27,10 +27,10 @@ HLOCAL LocalAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| uFlags | `LMEM_FIXED` / `LMEM_MOVEABLE` / `LMEM_ZEROINIT` |
-| uBytes | Size (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| uFlags | <span class="sal sal-in">[in]</span> | `LMEM_FIXED` / `LMEM_MOVEABLE` / `LMEM_ZEROINIT` |
+| uBytes | <span class="sal sal-in">[in]</span> | Size (bytes) |
 
 ## Values
 

@@ -33,14 +33,14 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProvider | NCRYPT_PROV_HANDLE | NCryptOpenStorageProvider က ရတဲ့ provider handle |
-| phKey | NCRYPT_KEY_HANDLE* | ရလာမယ့် key handle (OUT) |
-| pszAlgId | LPCWSTR | Algorithm နာမည် — `BCRYPT_RSA_ALGORITHM` L"RSA"၊ `NCRYPT_ECDSA_P256_ALGORITHM` L"ECDSA_P256" စသဖြင့် |
-| pszKeyName | LPCWSTR | Key နာမည် — နောက်တစ်ခါ ဒီနာမည်နဲ့ ပြန်ဖွင့်ရတယ်။ `NULL` ဆို ခဏသုံး key |
-| dwLegacyKeySpec | DWORD | ပုံမှန် `0` |
-| dwFlags | DWORD | `NCRYPT_MACHINE_KEY_FLAG` (0x20) စက်တစ်ခုလုံး၊ `NCRYPT_OVERWRITE_KEY_FLAG` (0x80) အစားထိုး၊ `NCRYPT_SILENT_FLAG` (0x40) UI မပြ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProvider | <span class="sal sal-in">[in]</span> | NCRYPT_PROV_HANDLE | NCryptOpenStorageProvider က ရတဲ့ provider handle |
+| phKey | <span class="sal sal-out">[out]</span> | NCRYPT_KEY_HANDLE* | ရလာမယ့် key handle (OUT) |
+| pszAlgId | <span class="sal sal-in">[in]</span> | LPCWSTR | Algorithm နာမည် — `BCRYPT_RSA_ALGORITHM` L"RSA"၊ `NCRYPT_ECDSA_P256_ALGORITHM` L"ECDSA_P256" စသဖြင့် |
+| pszKeyName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Key နာမည် — နောက်တစ်ခါ ဒီနာမည်နဲ့ ပြန်ဖွင့်ရတယ်။ `NULL` ဆို ခဏသုံး key |
+| dwLegacyKeySpec | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_MACHINE_KEY_FLAG` (0x20) စက်တစ်ခုလုံး၊ `NCRYPT_OVERWRITE_KEY_FLAG` (0x80) အစားထိုး၊ `NCRYPT_SILENT_FLAG` (0x40) UI မပြ |
 
 ### Finalize မတိုင်ခင် သတ်မှတ်တတ်တဲ့ property တွေ (NCryptSetProperty နဲ့)
 

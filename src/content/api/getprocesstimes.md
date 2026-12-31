@@ -33,13 +33,13 @@ BOOL GetProcessTimes(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (သို့ LIMITED) လိုတယ် |
-| lpCreationTime | LPFILETIME | Process စခဲ့တဲ့ အချိန် |
-| lpExitTime | LPFILETIME | ပိတ်သွားတဲ့ အချိန် (မသေသေးရင် အဓိပ္ပာယ်မရှိ) |
-| lpKernelTime | LPFILETIME | Kernel mode မှာ သုံးခဲ့တဲ့ CPU အချိန် |
-| lpUserTime | LPFILETIME | User mode မှာ သုံးခဲ့တဲ့ CPU အချိန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (သို့ LIMITED) လိုတယ် |
+| lpCreationTime | <span class="sal sal-out">[out]</span> | LPFILETIME | Process စခဲ့တဲ့ အချိန် |
+| lpExitTime | <span class="sal sal-out">[out]</span> | LPFILETIME | ပိတ်သွားတဲ့ အချိန် (မသေသေးရင် အဓိပ္ပာယ်မရှိ) |
+| lpKernelTime | <span class="sal sal-out">[out]</span> | LPFILETIME | Kernel mode မှာ သုံးခဲ့တဲ့ CPU အချိန် |
+| lpUserTime | <span class="sal sal-out">[out]</span> | LPFILETIME | User mode မှာ သုံးခဲ့တဲ့ CPU အချိန် |
 
 
 

@@ -29,9 +29,9 @@ void LeaveCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | ကိုယ်ပိုင်ထားတဲ့ `CRITICAL_SECTION` ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | ကိုယ်ပိုင်ထားတဲ့ `CRITICAL_SECTION` ရဲ့ pointer |
 
 
 

@@ -31,12 +31,12 @@ NTSTATUS BCryptGenerateKeyPair(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Algorithm handle — RSA ဆို `BCRYPT_RSA_ALGORITHM` (L"RSA")၊ ECDSA ဆို `BCRYPT_ECDSA_P256_ALGORITHM` (L"ECDSA_P256") စသဖြင့် ဖွင့်ထားတာ |
-| phKey | BCRYPT_KEY_HANDLE* | ရလာမယ့် key handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
-| dwLength | ULONG | Key အရွယ် **bit** နဲ့ — RSA 2048/3072/4096၊ ECDSA P-256 ဆို 256 |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Algorithm handle — RSA ဆို `BCRYPT_RSA_ALGORITHM` (L"RSA")၊ ECDSA ဆို `BCRYPT_ECDSA_P256_ALGORITHM` (L"ECDSA_P256") စသဖြင့် ဖွင့်ထားတာ |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | ရလာမယ့် key handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
+| dwLength | <span class="sal sal-in">[in]</span> | ULONG | Key အရွယ် **bit** နဲ့ — RSA 2048/3072/4096၊ ECDSA P-256 ဆို 256 |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ### Algorithm ID တွေ (BCryptOpenAlgorithmProvider မှာ ပေးရတာ)
 

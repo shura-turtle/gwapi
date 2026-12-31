@@ -35,12 +35,12 @@ BOOL SetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of the token to modify |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | What to modify — one from the enum table below |
-| TokenInformation | LPVOID | Address of the buffer/struct holding the new value. Its form depends on the class |
-| TokenInformationLength | DWORD | Size of that buffer (bytes) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the token to modify |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | What to modify — one from the enum table below |
+| TokenInformation | <span class="sal sal-in">[in]</span> | LPVOID | Address of the buffer/struct holding the new value. Its form depends on the class |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Size of that buffer (bytes) |
 
 ## Values
 

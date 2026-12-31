@@ -32,11 +32,11 @@ DWORD QueueUserAPC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pfnAPC | PAPCFUNC | Run စေချင်တဲ့ function — `VOID CALLBACK Func(ULONG_PTR)` ပုံစံ။ ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက address ဖြစ်ရတယ် |
-| hThread | HANDLE | ပစ်မှတ် thread ရဲ့ handle — OpenThread / CreateThread ကရတာ |
-| dwData | ULONG_PTR | Function ကို ပေးမယ့် argument တစ်ခု |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pfnAPC | <span class="sal sal-in">[in]</span> | PAPCFUNC | Run စေချင်တဲ့ function — `VOID CALLBACK Func(ULONG_PTR)` ပုံစံ။ ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ ထဲက address ဖြစ်ရတယ် |
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် thread ရဲ့ handle — OpenThread / CreateThread ကရတာ |
+| dwData | <span class="sal sal-in">[in]</span> | ULONG_PTR | Function ကို ပေးမယ့် argument တစ်ခု |
 
 ## Values
 

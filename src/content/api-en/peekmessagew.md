@@ -30,12 +30,12 @@ BOOL PeekMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | LPMSG | The `MSG` struct the received message will be put into |
-| hWnd | HWND | Normally `NULL` = all of your thread |
-| wMsgFilterMin / Max | UINT | Normally 0, 0 = all |
-| wRemoveMsg | UINT | `PM_REMOVE` = remove it from the queue, `PM_NOREMOVE` = just look |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-out">[out]</span> | LPMSG | The `MSG` struct the received message will be put into |
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Normally `NULL` = all of your thread |
+| wMsgFilterMin / Max | <span class="sal sal-in">[in]</span> | UINT | Normally 0, 0 = all |
+| wRemoveMsg | <span class="sal sal-in">[in]</span> | UINT | `PM_REMOVE` = remove it from the queue, `PM_NOREMOVE` = just look |
 
 ## Values
 

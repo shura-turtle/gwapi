@@ -28,11 +28,11 @@ VOID RtlMoveMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| Destination | Place to copy into |
-| Source | Place to copy from |
-| Length | Number of bytes |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| Destination | <span class="sal sal-out">[out]</span> | Place to copy into |
+| Source | <span class="sal sal-in">[in]</span> | Place to copy from |
+| Length | <span class="sal sal-in">[in]</span> | Number of bytes |
 
 
 

@@ -38,14 +38,14 @@ NTSTATUS NtCreateUserProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle / ThreadHandle | PHANDLE | Handles of the process/thread you get back (OUT) |
-| ProcessDesiredAccess / ThreadDesiredAccess | ACCESS_MASK | Requested access |
-| ProcessFlags / ThreadFlags | ULONG | PROCESS_CREATE_FLAGS_* / THREAD_CREATE_FLAGS_* |
-| ProcessParameters | PRTL_USER_PROCESS_PARAMETERS | Startup information such as image path, command line, environment, window title |
-| CreateInfo | PPS_CREATE_INFO | Reports back step-by-step creation information |
-| AttributeList | PPS_ATTRIBUTE_LIST | Attributes such as parent process, handle list |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle / ThreadHandle | <span class="sal sal-out">[out]</span> | PHANDLE | Handles of the process/thread you get back (OUT) |
+| ProcessDesiredAccess / ThreadDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Requested access |
+| ProcessFlags / ThreadFlags | <span class="sal sal-in">[in]</span> | ULONG | PROCESS_CREATE_FLAGS_* / THREAD_CREATE_FLAGS_* |
+| ProcessParameters | <span class="sal sal-in">[in]</span> | PRTL_USER_PROCESS_PARAMETERS | Startup information such as image path, command line, environment, window title |
+| CreateInfo | <span class="sal sal-inout">[in, out]</span> | PPS_CREATE_INFO | Reports back step-by-step creation information |
+| AttributeList | <span class="sal sal-in">[in]</span> | PPS_ATTRIBUTE_LIST | Attributes such as parent process, handle list |
 
 ## Values
 

@@ -34,12 +34,12 @@ BOOL OpenThreadToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the thread whose token you want. For your own thread, `GetCurrentThread()` |
-| DesiredAccess | DWORD | Token access rights such as `TOKEN_QUERY`. The same as OpenProcessToken |
-| OpenAsSelf | BOOL | `TRUE` = open with the process's rights, `FALSE` = open with the rights of the user the thread is impersonating. Normally `TRUE` is safer |
-| TokenHandle | PHANDLE | Address of the variable the token handle will be returned in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread whose token you want. For your own thread, `GetCurrentThread()` |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Token access rights such as `TOKEN_QUERY`. The same as OpenProcessToken |
+| OpenAsSelf | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = open with the process's rights, `FALSE` = open with the rights of the user the thread is impersonating. Normally `TRUE` is safer |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | Address of the variable the token handle will be returned in |
 
 ## Values
 

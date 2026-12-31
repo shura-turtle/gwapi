@@ -33,11 +33,11 @@ BOOL CryptGenRandom(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProv | HCRYPTPROV | CryptAcquireContextW က ရတဲ့ context |
-| dwLen | DWORD | လိုချင်တဲ့ bytes အရေအတွက် |
-| pbBuffer | BYTE* | Random bytes ထည့်ပေးမယ့် buffer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProv | <span class="sal sal-in">[in]</span> | HCRYPTPROV | CryptAcquireContextW က ရတဲ့ context |
+| dwLen | <span class="sal sal-in">[in]</span> | DWORD | လိုချင်တဲ့ bytes အရေအတွက် |
+| pbBuffer | <span class="sal sal-out">[out]</span> | BYTE* | Random bytes ထည့်ပေးမယ့် buffer |
 
 ## Values
 

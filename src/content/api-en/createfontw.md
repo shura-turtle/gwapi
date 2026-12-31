@@ -45,22 +45,22 @@ HFONT CreateFontW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| cHeight | int | Height — negative means the exact character height |
-| cWidth | int | Average width — 0 means automatic |
-| cEscapement | int | Angle of the text line (degrees x10) |
-| cOrientation | int | Angle of each character (x10) |
-| cWeight | int | Weight FW_* (400 normal, 700 bold) |
-| bItalic | DWORD | Italic or not |
-| bUnderline | DWORD | Underline or not |
-| bStrikeOut | DWORD | Strikethrough or not |
-| iCharSet | DWORD | Charset — normally DEFAULT_CHARSET |
-| iOutPrecision | DWORD | OUT_* — normally OUT_DEFAULT_PRECIS |
-| iClipPrecision | DWORD | CLIP_* — normally CLIP_DEFAULT_PRECIS |
-| iQuality | DWORD | Quality — CLEARTYPE_QUALITY is smooth |
-| iPitchAndFamily | DWORD | Pitch | family — normally DEFAULT_PITCH | FF_DONTCARE |
-| pszFaceName | LPCWSTR | Font name — e.g. L"Segoe UI", L"Myanmar Text" |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| cHeight | <span class="sal sal-in">[in]</span> | int | Height — negative means the exact character height |
+| cWidth | <span class="sal sal-in">[in]</span> | int | Average width — 0 means automatic |
+| cEscapement | <span class="sal sal-in">[in]</span> | int | Angle of the text line (degrees x10) |
+| cOrientation | <span class="sal sal-in">[in]</span> | int | Angle of each character (x10) |
+| cWeight | <span class="sal sal-in">[in]</span> | int | Weight FW_* (400 normal, 700 bold) |
+| bItalic | <span class="sal sal-in">[in]</span> | DWORD | Italic or not |
+| bUnderline | <span class="sal sal-in">[in]</span> | DWORD | Underline or not |
+| bStrikeOut | <span class="sal sal-in">[in]</span> | DWORD | Strikethrough or not |
+| iCharSet | <span class="sal sal-in">[in]</span> | DWORD | Charset — normally DEFAULT_CHARSET |
+| iOutPrecision | <span class="sal sal-in">[in]</span> | DWORD | OUT_* — normally OUT_DEFAULT_PRECIS |
+| iClipPrecision | <span class="sal sal-in">[in]</span> | DWORD | CLIP_* — normally CLIP_DEFAULT_PRECIS |
+| iQuality | <span class="sal sal-in">[in]</span> | DWORD | Quality — CLEARTYPE_QUALITY is smooth |
+| iPitchAndFamily | <span class="sal sal-in">[in]</span> | DWORD | Pitch | family — normally DEFAULT_PITCH | FF_DONTCARE |
+| pszFaceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Font name — e.g. L"Segoe UI", L"Myanmar Text" |
 
 ## Values
 

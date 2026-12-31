@@ -31,13 +31,13 @@ NTSTATUS NtProtectVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
-| BaseAddress | PVOID* | The address to change (rounded to the start of the page) |
-| RegionSize | PSIZE_T | Size |
-| NewProtect | ULONG | PAGE_EXECUTE_READ etc. |
-| OldProtect | PULONG | Reports the previous protection |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> | PVOID* | The address to change (rounded to the start of the page) |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | Size |
+| NewProtect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_EXECUTE_READ etc. |
+| OldProtect | <span class="sal sal-out">[out]</span> | PULONG | Reports the previous protection |
 
 ## Values
 

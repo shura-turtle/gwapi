@@ -36,12 +36,12 @@ BOOL CryptHashData(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHash | HCRYPTHASH | CryptCreateHash က ရတဲ့ hash ရဲ့ handle |
-| pbData | const BYTE* | Hash လုပ်မယ့် data |
-| dwDataLen | DWORD | Data အရွယ် |
-| dwFlags | DWORD | `0` ထားရတယ် (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | CryptCreateHash က ရတဲ့ hash ရဲ့ handle |
+| pbData | <span class="sal sal-in">[in]</span> | const BYTE* | Hash လုပ်မယ့် data |
+| dwDataLen | <span class="sal sal-in">[in]</span> | DWORD | Data အရွယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` ထားရတယ် (reserved) |
 
 ## Values
 

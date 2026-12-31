@@ -29,10 +29,10 @@ COLORREF GetPixel(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to read from |
-| x, y | int | Pixel position |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to read from |
+| x, y | <span class="sal sal-in">[in]</span> | int | Pixel position |
 
 ## Values
 

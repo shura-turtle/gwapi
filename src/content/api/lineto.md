@@ -29,10 +29,10 @@ BOOL LineTo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| x, y | int | မျဉ်း အဆုံးမှတ် (ဒီ pixel ကိုယ် မပါ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | မျဉ်း အဆုံးမှတ် (ဒီ pixel ကိုယ် မပါ) |
 
 ## Terms
 

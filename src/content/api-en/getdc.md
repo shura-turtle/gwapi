@@ -27,9 +27,9 @@ HDC GetDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Window to draw on. `NULL` means the whole screen |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Window to draw on. `NULL` means the whole screen |
 
 
 

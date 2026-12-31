@@ -28,11 +28,11 @@ int GetClassNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Window to check |
-| lpClassName | LPWSTR | Buffer that receives the name |
-| nMaxCount | int | Buffer size (including the null) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | Window to check |
+| lpClassName | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the name |
+| nMaxCount | <span class="sal sal-in">[in]</span> | int | Buffer size (including the null) |
 
 
 

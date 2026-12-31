@@ -33,13 +33,13 @@ BOOL QueryInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Job handle. It must include `JOB_OBJECT_QUERY` (`0x0004`) access. `NULL` queries the job your own process is in |
-| JobObjectInformationClass | JOBOBJECTINFOCLASS | Chooses which kind to query. See the enum table below |
-| lpJobObjectInformation | LPVOID | Address of the struct/buffer the answer will be written into. The struct type differs by class |
-| cbJobObjectInformationLength | DWORD | Buffer size — just give `sizeof(...)` |
-| lpReturnLength | LPDWORD | Address of the variable that receives the number of bytes actually written. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Job handle. It must include `JOB_OBJECT_QUERY` (`0x0004`) access. `NULL` queries the job your own process is in |
+| JobObjectInformationClass | <span class="sal sal-in">[in]</span> | JOBOBJECTINFOCLASS | Chooses which kind to query. See the enum table below |
+| lpJobObjectInformation | <span class="sal sal-out">[out]</span> | LPVOID | Address of the struct/buffer the answer will be written into. The struct type differs by class |
+| cbJobObjectInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer size — just give `sizeof(...)` |
+| lpReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Address of the variable that receives the number of bytes actually written. `NULL` if not needed |
 
 ## Values
 

@@ -32,14 +32,14 @@ NTSTATUS NtAllocateVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — from NtOpenProcess / OpenProcess |
-| BaseAddress | PVOID* | IN: desired address (normally NULL), OUT: the address obtained |
-| ZeroBits | ULONG_PTR | Normally 0 |
-| RegionSize | PSIZE_T | IN: requested size, OUT: actual size obtained (rounded to pages) |
-| AllocationType | ULONG | MEM_COMMIT \| MEM_RESERVE, etc. |
-| Protect | ULONG | PAGE_READWRITE, etc. |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — from NtOpenProcess / OpenProcess |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | PVOID* | IN: desired address (normally NULL), OUT: the address obtained |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG_PTR | Normally 0 |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | IN: requested size, OUT: actual size obtained (rounded to pages) |
+| AllocationType | <span class="sal sal-in">[in]</span> | ULONG | MEM_COMMIT \| MEM_RESERVE, etc. |
+| Protect | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE, etc. |
 
 ## Values
 

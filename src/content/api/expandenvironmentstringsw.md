@@ -31,11 +31,11 @@ DWORD ExpandEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSrc | LPCWSTR | `%VAR%` ပါတဲ့ မူရင်းစာသား |
-| lpDst | LPWSTR | အစားထိုးပြီး စာသား လက်ခံမယ့် buffer |
-| nSize | DWORD | Buffer အရွယ်အစား (စာလုံး) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSrc | <span class="sal sal-in">[in]</span> | LPCWSTR | `%VAR%` ပါတဲ့ မူရင်းစာသား |
+| lpDst | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | အစားထိုးပြီး စာသား လက်ခံမယ့် buffer |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (စာလုံး) |
 
 ## Values
 

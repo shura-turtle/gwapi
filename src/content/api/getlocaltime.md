@@ -27,9 +27,9 @@ VOID GetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTime | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTime | <span class="sal sal-out">[out]</span> | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
 
 ## Values
 

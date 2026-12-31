@@ -33,14 +33,14 @@ NTSTATUS BCryptKeyDerivation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Key handle built with the KDF algorithm (the secret is inside it) |
-| pParameterList | BCryptBufferDesc* | KDF parameter list (salt, iteration, hash name, etc.) |
-| pbDerivedKey | PUCHAR | Buffer for the derived key |
-| cbDerivedKey | ULONG | Desired key size (bytes) |
-| pcbResult | ULONG* | Actual key size obtained (OUT) |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Key handle built with the KDF algorithm (the secret is inside it) |
+| pParameterList | <span class="sal sal-in">[in]</span> | BCryptBufferDesc* | KDF parameter list (salt, iteration, hash name, etc.) |
+| pbDerivedKey | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer for the derived key |
+| cbDerivedKey | <span class="sal sal-in">[in]</span> | ULONG | Desired key size (bytes) |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Actual key size obtained (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ### KDF algorithms and parameters
 

@@ -31,9 +31,9 @@ BOOL ImpersonateLoggedOnUser(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Token of the user to impersonate. Either a primary token from `LogonUserW` or an impersonation token works. Needs `TOKEN_QUERY` and `TOKEN_DUPLICATE` access |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Token of the user to impersonate. Either a primary token from `LogonUserW` or an impersonation token works. Needs `TOKEN_QUERY` and `TOKEN_DUPLICATE` access |
 
 ## Values
 

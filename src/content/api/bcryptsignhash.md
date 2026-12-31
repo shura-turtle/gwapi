@@ -35,16 +35,16 @@ NTSTATUS BCryptSignHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle (finalize ပြီးသား) |
-| pPaddingInfo | VOID* | RSA PKCS1 ဆို `BCRYPT_PKCS1_PADDING_INFO`၊ PSS ဆို `BCRYPT_PSS_PADDING_INFO`၊ ECDSA ဆို `NULL` |
-| pbInput | PUCHAR | လက်မှတ်ထိုးမယ့် **hash** တန်ဖိုး |
-| cbInput | ULONG | Hash အရွယ် (SHA-256 ဆို 32) |
-| pbOutput | PUCHAR | Signature ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbOutput | ULONG | Output buffer အရွယ် |
-| pcbResult | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ signature အရွယ် (OUT) |
-| dwFlags | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / ECDSA ဆို `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Private key ပါတဲ့ key handle (finalize ပြီးသား) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | RSA PKCS1 ဆို `BCRYPT_PKCS1_PADDING_INFO`၊ PSS ဆို `BCRYPT_PSS_PADDING_INFO`၊ ECDSA ဆို `NULL` |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | လက်မှတ်ထိုးမယ့် **hash** တန်ဖိုး |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Hash အရွယ် (SHA-256 ဆို 32) |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Signature ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ signature အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / ECDSA ဆို `0` |
 
 ### Padding struct တွေ
 

@@ -1,0 +1,721 @@
+---
+interface Props { lang?: 'my' | 'en' }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="pg" id="pg">
+  <div class="pg-hero">
+    <div class="pg-kicker">WINAPI PLAYGROUND · {en ? 'SIMULATOR — NO REAL WINDOWS' : 'SIMULATOR — WINDOWS အစစ် မဟုတ်ပါ'}</div>
+    <h1 class="plain">{en ? 'Learn by pressing buttons, not just reading' : 'ဖတ်ရုံမဟုတ်ဘဲ ကိုယ်တိုင်နှိပ်ပြီး သင်ယူပါ'}</h1>
+    <p>{en
+      ? 'Reading a signature tells you the shape of an API. Running it — breaking it, watching the handle appear, the buffer fill, GetLastError flip to 5 — tells you how it behaves. Pick a scenario, change the parameters, step through it, and deliberately make it fail. Nothing here touches a real machine: every handle, byte and error is simulated in your browser.'
+      : 'API signature ကို ဖတ်ရင် ပုံစံကိုပဲ သိရတယ်။ ကိုယ်တိုင် run ကြည့်၊ ဖျက်ကြည့်၊ handle ပေါ်လာတာ၊ buffer ပြည့်လာတာ၊ GetLastError က 5 ဖြစ်သွားတာကို မြင်ရမှ အပြုအမူကို နားလည်တယ်။ Scenario တစ်ခုရွေး၊ parameter တွေပြောင်း၊ တစ်ဆင့်ချင်း သွားပြီး တမင် ကျရှုံးအောင်လည်း လုပ်ကြည့်ပါ။ ဒီမှာ စက်အစစ်ကို ဘာမှမထိဘူး — handle၊ byte၊ error အားလုံး browser ထဲက simulation ပဲ။'}</p>
+  </div>
+
+  <div class="pg-tabs" role="tablist" id="pg-tabs"></div>
+
+  <div class="pg-try" id="pg-try"></div>
+  <div class="pg-params" id="pg-params"></div>
+
+  <div class="pg-controls">
+    <button type="button" class="pg-btn" id="pg-back">← {en ? 'Back' : 'နောက်ပြန်'}</button>
+    <button type="button" class="pg-btn pg-btn-main" id="pg-next">{en ? 'Next step' : 'နောက်တစ်ဆင့်'} →</button>
+    <button type="button" class="pg-btn" id="pg-run">▶ {en ? 'Run all' : 'အကုန် run'}</button>
+    <button type="button" class="pg-btn" id="pg-reset">↺ {en ? 'Reset' : 'အစက ပြန်စ'}</button>
+    <span class="pg-progress" id="pg-progress"></span>
+    <span class="pg-dots" id="pg-dots" aria-hidden="true"></span>
+  </div>
+
+  <div class="pg-grid">
+    <section class="pg-panel pg-code-panel">
+      <div class="pg-panel-head"><span>main.c</span><span class="pg-links" id="pg-links"></span></div>
+      <pre class="pg-code" id="pg-code"></pre>
+      <div class="pg-explain" id="pg-explain" aria-live="polite"></div>
+    </section>
+
+    <section class="pg-panel pg-state-panel">
+      <div class="pg-panel-head"><span>{en ? 'Live state' : 'အခြေအနေ (live)'}</span><span class="pg-err" id="pg-err"></span></div>
+      <div class="pg-ret" id="pg-ret"></div>
+      <h3>{en ? 'Handles' : 'Handles'}</h3>
+      <div id="pg-handles"></div>
+      <h3>{en ? 'Variables' : 'Variables'}</h3>
+      <div id="pg-vars"></div>
+      <h3>{en ? 'Memory / buffers' : 'Memory / buffer များ'}</h3>
+      <div id="pg-mem"></div>
+      <div id="pg-visual"></div>
+    </section>
+  </div>
+
+  <section class="pg-panel pg-console-panel">
+    <div class="pg-panel-head"><span>{en ? 'Fake console' : 'Console (အတု)'}</span><span>C:\gwapi\playground.exe</span></div>
+    <pre class="pg-console" id="pg-console"></pre>
+  </section>
+
+  <p class="pg-foot">{en
+    ? 'Tip: use ← / → arrow keys to step. Every failure path here is a real one — the same error codes you would get on Windows. When a scenario clicks, open its API pages (top right of the code panel) and read the details with the behaviour already in your head.'
+    : 'အကြံပြုချက်: ← / → arrow key တွေနဲ့ တစ်ဆင့်ချင်း သွားလို့ရတယ်။ ဒီက ကျရှုံးမှုတိုင်းက Windows အစစ်မှာ ရမယ့် error code အတိုင်းပဲ။ Scenario တစ်ခု နားလည်သွားရင် code panel ညာဘက်အပေါ်က API page တွေကို ဖွင့်ဖတ် — အပြုအမူကို ခေါင်းထဲမှာ မြင်ပြီးသားမို့ ပိုမှတ်မိလိမ့်မယ်။'}</p>
+</div>
+
+<style is:global>
+  .pg { --pg-red:#e5484d; --pg-cyan:#4cc3ff; --pg-gold:#e0aa3e; --pg-green:#8fd694; }
+  .pg-hero { border:1px solid var(--line); border-left:3px solid var(--pg-red); background:linear-gradient(100deg, rgba(229,72,77,.10), rgba(76,195,255,.07) 70%, transparent); padding:16px 18px; margin-bottom:14px; }
+  .pg-kicker { font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.14em; color:var(--pg-gold); }
+  .pg-hero h1 { margin:6px 0; font-size:22px; }
+  .pg-hero p { margin:0; max-width:75ch; }
+  .pg-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .pg-tab { cursor:pointer; border:1px solid var(--line2); background:var(--panel); color:var(--text); border-radius:999px; padding:7px 13px; font:inherit; font-size:13px; font-weight:600; transition:all .18s ease; }
+  .pg-tab small { display:block; font-weight:400; font-size:11px; color:var(--muted); font-family:ui-monospace,monospace; }
+  .pg-tab:hover { border-color:var(--pg-cyan); transform:translateY(-1px); }
+  .pg-tab.on { color:#fff; border-color:var(--pg-red); background:linear-gradient(90deg, rgba(229,72,77,.28), rgba(76,195,255,.18)); box-shadow:0 0 12px rgba(229,72,77,.30); }
+  .pg-tab.on small { color:#cfe9ff; }
+  .pg-try { border:1px dashed rgba(224,170,62,.55); background:rgba(224,170,62,.07); padding:9px 13px; margin-bottom:12px; font-size:13px; }
+  .pg-try b { color:var(--pg-gold); }
+  .pg-params { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:end; border:1px solid var(--line); background:var(--panel); padding:12px 14px; margin-bottom:12px; }
+  .pg-field { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+  .pg-field input[type="text"], .pg-field input[type="number"], .pg-field select { background:#0d0d13; border:1px solid var(--line2); color:var(--text); padding:6px 8px; font:inherit; font-size:13px; min-width:110px; }
+  .pg-field input:focus, .pg-field select:focus { outline:none; border-color:var(--pg-cyan); box-shadow:0 0 0 1px rgba(76,195,255,.35); }
+  .pg-checks { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+  .pg-check { display:inline-flex; gap:6px; align-items:center; font-family:ui-monospace,monospace; font-size:12px; color:var(--text); cursor:pointer; }
+  .pg-check input { accent-color:var(--pg-red); width:15px; height:15px; cursor:pointer; }
+  .pg-mask { font-family:ui-monospace,monospace; font-size:13px; color:var(--pg-green); border:1px solid rgba(143,214,148,.4); padding:5px 9px; background:rgba(143,214,148,.07); }
+  .pg-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  .pg-btn { cursor:pointer; border:1px solid var(--line2); background:var(--panel2); color:var(--text); padding:8px 16px; font:inherit; font-size:13px; font-weight:600; border-radius:6px; transition:all .15s ease; }
+  .pg-btn:hover:not(:disabled) { border-color:var(--pg-cyan); color:#fff; transform:translateY(-1px); }
+  .pg-btn:active:not(:disabled) { transform:scale(.96); }
+  .pg-btn:disabled { opacity:.38; cursor:default; }
+  .pg-btn-main { border-color:var(--pg-red); background:linear-gradient(90deg, rgba(229,72,77,.30), rgba(76,195,255,.16)); color:#fff; }
+  .pg-progress { font-family:ui-monospace,monospace; font-size:12px; color:var(--muted); margin-left:4px; }
+  .pg-dots { display:inline-flex; gap:5px; }
+  .pg-dot { width:8px; height:8px; border-radius:50%; border:1px solid var(--line2); transition:all .25s ease; }
+  .pg-dot.done { background:var(--pg-cyan); border-color:var(--pg-cyan); }
+  .pg-dot.now { background:var(--pg-red); border-color:var(--pg-red); box-shadow:0 0 8px rgba(229,72,77,.8); transform:scale(1.35); }
+  .pg-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:12px; align-items:start; }
+  .pg-panel { border:1px solid var(--line); background:var(--panel); min-width:0; }
+  .pg-panel-head { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 12px; border-bottom:1px solid var(--line); font-family:ui-monospace,monospace; font-size:12px; color:var(--muted); background:var(--panel2); }
+  .pg-links a { margin-left:10px; font-size:12px; }
+  .pg-code { margin:0; border:none; background:#0a0a10; padding:12px 0; overflow-x:auto; font-size:13px; line-height:1.6; }
+  .pg-line { display:flex; gap:12px; padding:1px 14px 1px 0; white-space:pre; border-left:3px solid transparent; transition:background .3s ease, opacity .3s ease; opacity:.55; }
+  .pg-line .pg-ln { width:30px; text-align:right; color:#55555f; user-select:none; flex:none; }
+  .pg-line.done { opacity:.85; }
+  .pg-line.now { opacity:1; background:linear-gradient(90deg, rgba(229,72,77,.22), rgba(76,195,255,.10)); border-left-color:var(--pg-red); color:#fff; }
+  .pg-explain { padding:13px 15px; border-top:1px solid var(--line); min-height:74px; }
+  .pg-explain .pg-step-title { font-family:ui-monospace,monospace; color:var(--pg-cyan); font-weight:700; margin-bottom:4px; }
+  .pg-explain p { margin:0; }
+  .pg-state-panel { padding-bottom:12px; }
+  .pg-state-panel h3 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:14px 14px 6px; }
+  .pg-ret { margin:12px 14px 0; font-family:ui-monospace,monospace; font-size:13px; border:1px solid var(--line2); padding:8px 11px; background:#0d0d13; transition:all .3s ease; }
+  .pg-ret b { color:var(--pg-gold); }
+  .pg-ret.bad { border-color:rgba(229,72,77,.6); background:rgba(229,72,77,.09); }
+  .pg-ret.good { border-color:rgba(143,214,148,.5); background:rgba(143,214,148,.07); }
+  .pg-err { font-weight:700; }
+  .pg-err.ok { color:var(--pg-green); } .pg-err.bad { color:var(--pg-red); text-shadow:0 0 8px rgba(229,72,77,.5); }
+  .pg-table { width:calc(100% - 28px); margin:0 14px; border-collapse:collapse; font-family:ui-monospace,monospace; font-size:12.5px; }
+  .pg-table th, .pg-table td { border:1px solid var(--line); padding:5px 8px; text-align:left; }
+  .pg-table th { color:var(--muted); font-weight:600; }
+  .pg-table td.pg-hval { color:var(--pg-cyan); font-weight:700; }
+  .pg-table tr.pg-new { animation:pg-pop .45s ease both; }
+  .pg-table tr.pg-closed td { color:var(--faint); text-decoration:line-through; }
+  .pg-empty { margin:0 14px; color:var(--faint); font-size:12.5px; font-family:ui-monospace,monospace; }
+  .pg-var-changed td { background:rgba(224,170,62,.12); }
+  .pg-mem { margin:0 14px 10px; border:1px solid var(--line); background:#0d0d13; padding:9px 11px; animation:pg-pop .45s ease both; }
+  .pg-mem-head { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-family:ui-monospace,monospace; font-size:12px; margin-bottom:7px; }
+  .pg-mem-head .pg-addr { color:var(--pg-gold); }
+  .pg-bar { height:8px; background:#1c1c26; border:1px solid var(--line2); overflow:hidden; margin-bottom:8px; }
+  .pg-bar > div { height:100%; background:linear-gradient(90deg, var(--pg-red), var(--pg-cyan)); animation:pg-fill .8s ease both; }
+  .pg-bytes { display:flex; flex-wrap:wrap; gap:4px; font-family:ui-monospace,monospace; font-size:11.5px; }
+  .pg-byte { border:1px solid var(--line2); padding:2px 5px; color:var(--faint); background:#12121a; }
+  .pg-byte.on { color:#dff3ff; border-color:rgba(76,195,255,.55); background:rgba(76,195,255,.14); animation:pg-pop .4s ease both; }
+  .pg-mem-text { margin-top:7px; font-family:ui-monospace,monospace; font-size:12.5px; color:var(--pg-green); word-break:break-all; }
+  .pg-defender { margin:14px 14px 0; border:1px solid rgba(76,195,255,.5); border-left:3px solid var(--pg-cyan); background:rgba(76,195,255,.07); padding:10px 12px; font-size:13px; animation:pg-pop .45s ease both; }
+  .pg-defender b { color:var(--pg-cyan); font-family:ui-monospace,monospace; font-size:12px; letter-spacing:.06em; }
+  .pg-msgbox { margin:14px 14px 0; border:1px solid var(--line2); background:#17171f; box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(76,195,255,.15); animation:pg-pop .4s ease both; }
+  .pg-msgbox-title { display:flex; justify-content:space-between; padding:8px 12px; background:linear-gradient(90deg, rgba(229,72,77,.25), rgba(76,195,255,.18)); font-weight:700; font-size:13px; }
+  .pg-msgbox-body { padding:16px 14px; display:flex; gap:12px; align-items:flex-start; }
+  .pg-msgbox-icon { flex:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--pg-gold); color:var(--pg-gold); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; }
+  .pg-msgbox-btns { display:flex; gap:8px; justify-content:flex-end; padding:0 12px 13px; flex-wrap:wrap; }
+  .pg-msgbox-btns button { cursor:pointer; min-width:86px; padding:7px 14px; font:inherit; font-size:13px; font-weight:600; color:var(--text); background:#23232f; border:1px solid var(--line2); border-radius:5px; transition:all .15s ease; }
+  .pg-msgbox-btns button:hover { border-color:var(--pg-cyan); color:#fff; transform:translateY(-1px); }
+  .pg-msgbox-btns button.picked { border-color:var(--pg-red); background:rgba(229,72,77,.25); color:#fff; }
+  .pg-console-panel { margin-top:12px; }
+  .pg-console { margin:0; border:none; background:#07070b; color:#a9d69a; padding:13px 15px; min-height:96px; max-height:260px; overflow:auto; font-size:13px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
+  .pg-console .pg-c-err { color:#ff8589; } .pg-console .pg-c-dim { color:#6d6d7a; } .pg-console .pg-c-in { color:#8fe3ff; }
+  .pg-foot { color:var(--muted); font-size:13px; margin-top:14px; max-width:80ch; }
+  @keyframes pg-pop { from { opacity:0; transform:translateY(5px) scale(.985); } to { opacity:1; transform:none; } }
+  @keyframes pg-fill { from { width:0; } to { width:var(--w); } }
+  @media (prefers-reduced-motion: reduce) { .pg * { animation:none !important; transition:none !important; } }
+  @media (max-width: 900px) {
+    .pg-grid { grid-template-columns:minmax(0,1fr); }
+    .pg-tab { flex:1 1 42%; text-align:left; }
+    .pg-field { flex:1 1 42%; }
+    .pg-field input[type="text"], .pg-field input[type="number"], .pg-field select { width:100%; min-width:0; }
+    .pg-btn { flex:1 1 auto; padding:10px 12px; }
+    .pg-hero h1 { font-size:19px; }
+  }
+</style>
+
+<script define:vars={{ lang, base }}>
+const EN = lang === 'en';
+const T = (my, en) => (EN ? en : my);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex = (n, pad=4) => '0x' + Number(n).toString(16).toUpperCase().padStart(pad, '0');
+const bytesOf = (str, n) => Array.from(str.slice(0, n)).map((c) => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+
+/* ---------- parameters ---------- */
+const RIGHTS = [
+  ['vmRead', 'PROCESS_VM_READ', 0x0010, false],
+  ['query', 'PROCESS_QUERY_INFORMATION', 0x0400, true],
+  ['vmWrite', 'PROCESS_VM_WRITE', 0x0020, false],
+  ['vmOp', 'PROCESS_VM_OPERATION', 0x0008, false],
+  ['createThread', 'PROCESS_CREATE_THREAD', 0x0002, false],
+];
+const PARAMS = {
+  process: [
+    { id:'pid', type:'number', label:['PID (target process)', 'PID (target process)'], def:4242 },
+    { id:'protected', type:'check', label:['Protected process (PPL)', 'Protected process (PPL)'], def:false },
+    { id:'rights', type:'rights' },
+  ],
+  file: [
+    { id:'name', type:'text', label:['Filename', 'Filename'], def:'C:\\gwapi\\hello.txt' },
+    { id:'exists', type:'check', label:['File exists', 'File exists'], def:true },
+  ],
+  inject: [
+    { id:'pid', type:'number', label:['Target PID', 'Target PID'], def:4242 },
+    { id:'size', type:'number', label:['Alloc size (bytes)', 'Alloc size (bytes)'], def:4096 },
+  ],
+  socket: [
+    { id:'host', type:'text', label:['Host', 'Host'], def:'example.com' },
+    { id:'port', type:'number', label:['Port', 'Port'], def:80 },
+    { id:'msg', type:'text', label:['Message to send', 'Message to send'], def:'GET / HTTP/1.0' },
+  ],
+  msgbox: [
+    { id:'text', type:'text', label:['Text (lpText)', 'Text (lpText)'], def:T('ဆက်လုပ်မှာ သေချာလား?', 'Are you sure you want to continue?') },
+    { id:'title', type:'text', label:['Title (lpCaption)', 'Title (lpCaption)'], def:'gwapi' },
+    { id:'buttons', type:'select', label:['Buttons (uType)', 'Buttons (uType)'], def:'MB_OKCANCEL',
+      options:['MB_OK','MB_OKCANCEL','MB_YESNO','MB_YESNOCANCEL'] },
+    { id:'icon', type:'select', label:['Icon', 'Icon'], def:'MB_ICONQUESTION',
+      options:['MB_ICONINFORMATION','MB_ICONQUESTION','MB_ICONWARNING','MB_ICONERROR'] },
+    { id:'click', type:'select', label:[T('နှိပ်မယ့် ခလုတ်', 'Simulated click'), 'Simulated click'], def:'OK',
+      options:['OK','Cancel','Yes','No'] },
+  ],
+  registry: [
+    { id:'valueName', type:'text', label:['Value name', 'Value name'], def:'SystemRoot' },
+    { id:'value', type:'text', label:['Stored value (REG_SZ)', 'Stored value (REG_SZ)'], def:'C:\\Windows' },
+    { id:'bufSize', type:'number', label:['First buffer size (bytes)', 'First buffer size (bytes)'], def:4 },
+  ],
+};
+const VALUES = {};
+for (const [sid, fields] of Object.entries(PARAMS)) {
+  VALUES[sid] = {};
+  for (const f of fields) {
+    if (f.type === 'rights') for (const [id,,, d] of RIGHTS) VALUES[sid][id] = d;
+    else VALUES[sid][f.id] = f.def;
+  }
+}
+const maskOf = (v) => RIGHTS.reduce((m, [id,, bit]) => m | (v[id] ? bit : 0), 0);
+
+/* step snapshot helper: fill defaults */
+const S = (o) => Object.assign({ handles:[], vars:[], mem:[], console:[], ret:'—', err:null, defender:'', visual:null }, o);
+const errOk = (label='GetLastError') => ({ code:0, name:'ERROR_SUCCESS', ok:true, label });
+const errBad = (code, name, label='GetLastError') => ({ code, name, ok:false, label });
+
+/* ---------- scenario builders ---------- */
+function buildProcess(v) {
+  const mask = maskOf(v), pid = Number(v.pid);
+  const names = RIGHTS.filter(([id]) => v[id]).map(([, n]) => n);
+  const code = [
+    'DWORD pid = ' + (Number.isFinite(pid) ? pid : 0) + ';',
+    'HANDLE h = OpenProcess(',
+    '    ' + (names.length ? names.join(' | ') : '0') + ',  // = ' + hex(mask),
+    '    FALSE, pid);',
+    'if (!h) { /* GetLastError() */ }',
+    '',
+    'BYTE buf[16]; SIZE_T got = 0;',
+    'BOOL ok = ReadProcessMemory(h,',
+    '    (LPCVOID)0x140000000, buf, 16, &got);',
+    'CloseHandle(h);',
+  ];
+  const intro = T('Process တစ်ခုရဲ့ memory ကို ဖတ်ဖို့ အရင် handle လိုတယ်။ ဒါပေမဲ့ handle ရတိုင်း ဖတ်ခွင့်ပါတာ မဟုတ်ဘူး — တောင်းတဲ့ access rights ပေါ် မူတည်တယ်။ အခု PROCESS_VM_READ မပါသေးဘူး။ ဒီအတိုင်း run ကြည့်ပြီး ဘာဖြစ်လဲ ကြည့်ပါ။',
+    'Reading another process starts with a handle — but a handle is only as powerful as the access rights you asked for. Right now PROCESS_VM_READ is not ticked. Run it as-is and watch what happens.');
+  const tryIt = T('PROCESS_VM_READ ကို tick ဖြုတ်/တပ် ကြည့်၊ Protected process ကိုလည်း ဖွင့်ကြည့် — ကျရှုံးတဲ့ နေရာ ပြောင်းသွားလိမ့်မယ်။',
+    'Toggle PROCESS_VM_READ off and on, then try Protected process — notice the failure moves to a different line.');
+  const steps = [];
+  if (!Number.isFinite(pid) || pid <= 0) {
+    steps.push(S({ line:1, title:'OpenProcess(...)', ret:'h = NULL', err:errBad(87,'ERROR_INVALID_PARAMETER'),
+      vars:[['pid', String(v.pid), true],['h','NULL',true]],
+      console:['<err>OpenProcess failed, GetLastError = 87 (ERROR_INVALID_PARAMETER)</err>'],
+      explain:T('PID က 0 ဒါမှမဟုတ် အနှုတ်ဖြစ်နေတယ်။ အဲဒီ PID နဲ့ process မရှိလို့ Windows က handle မပေးဘဲ NULL ပြန်ပေးတယ်။ ကျရှုံးရင် အကြောင်းရင်းကို GetLastError() နဲ့ ချက်ချင်း စစ်ရတယ် — နောက် API ခေါ်လိုက်ရင် တန်ဖိုး ပျက်သွားနိုင်တယ်။',
+        'That PID is zero or negative, so there is no such process. Windows returns NULL instead of a handle. On failure, read GetLastError() immediately — the next API call can overwrite it.') }));
+    return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','getlasterror'] };
+  }
+  if (v.protected) {
+    steps.push(S({ line:1, title:'OpenProcess(...)', ret:'h = NULL', err:errBad(5,'ERROR_ACCESS_DENIED'),
+      vars:[['pid', String(pid)],['dwDesiredAccess', hex(mask), true],['h','NULL',true]],
+      console:['<err>OpenProcess failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
+      explain:T('ဒီ process က Protected Process Light (PPL) — antivirus / system process တွေလို ကာကွယ်ထားတာ။ Admin ဖြစ်နေရင်တောင် ဒီ rights တွေနဲ့ ဖွင့်လို့ မရဘူး။ ဒါကြောင့် h = NULL ဖြစ်ပြီး နောက်အဆင့်တွေကို ဆက်သွားလို့ မရဘူး။ Code ထဲမှာ if (!h) စစ်ထားတာ ဒါကြောင့်ပဲ။',
+        'This is a Protected Process Light (PPL) target — like an antivirus or system process. Even as admin, these rights are refused, so h = NULL and there is nothing to read with. That is exactly why the if (!h) check exists.') }));
+    return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','getlasterror'] };
+  }
+  const hRow = ['0x1A4', 'Process (PID ' + pid + ')', hex(mask), 'open'];
+  steps.push(S({ line:1, title:'OpenProcess(...)', ret:'h = 0x1A4', err:errOk(), handles:[hRow],
+    vars:[['pid', String(pid)],['dwDesiredAccess', hex(mask), true],['h','0x1A4',true]],
+    console:['h = 0x1A4  (access mask ' + hex(mask) + ')'],
+    explain:T('Windows က handle 0x1A4 ပြန်ပေးလိုက်ပြီ။ ဒီနံပါတ်က ကိုယ့် process ထဲမှာပဲ အဓိပ္ပာယ်ရှိတဲ့ လက်မှတ်ပဲ။ အရေးကြီးတာက mask ' + hex(mask) + ' — တောင်းထားတဲ့ rights တွေပဲ ဒီ handle နဲ့ လုပ်လို့ရမယ်။ Rights ပိုတောင်းလေ၊ ငြင်းခံရနိုင်ခြေ ပိုများလေပဲ။',
+      'Windows handed back handle 0x1A4 — a ticket that only means something inside your own process. What matters is the mask ' + hex(mask) + ': this handle can only do what those rights allow. The more you ask for, the more likely you are refused.') }));
+  if (!v.vmRead) {
+    steps.push(S({ line:7, title:'ReadProcessMemory(...)', ret:'ok = FALSE', err:errBad(5,'ERROR_ACCESS_DENIED'), handles:[hRow],
+      vars:[['h','0x1A4'],['got','0',true],['ok','FALSE',true]],
+      mem:[{ label:'buf[16] — your buffer', addr:'stack', bytes:bytesOf('',0), total:16, text:T('(ဘာမှ မဝင်လာဘူး)', '(nothing arrived)') }],
+      console:['h = 0x1A4  (access mask ' + hex(mask) + ')','<err>ReadProcessMemory failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
+      explain:T('Handle ရထားပေမဲ့ ဖတ်ခွင့် (PROCESS_VM_READ) မပါလို့ ReadProcessMemory က FALSE ပြန်ပေးပြီး GetLastError = 5 ဖြစ်သွားတယ်။ သင်ခန်းစာ: handle ရတာ ≠ အကုန်လုပ်လို့ရတာ။ အပေါ်မှာ PROCESS_VM_READ ကို tick တပ်ပြီး ပြန် run ကြည့်ပါ။',
+        'You have a handle, but without PROCESS_VM_READ the read is refused: FALSE, GetLastError = 5. Lesson: having a handle is not permission to do everything. Tick PROCESS_VM_READ above and run it again.') }));
+  } else {
+    const data = 'MZ\x90\x00\x03\x00\x00\x00\x04\x00\x00\x00FFFF';
+    steps.push(S({ line:7, title:'ReadProcessMemory(...)', ret:'ok = TRUE', err:errOk(), handles:[hRow],
+      vars:[['h','0x1A4'],['got','16',true],['ok','TRUE',true]],
+      mem:[{ label:'buf[16] — copied from target @ 0x140000000', addr:'stack', bytes:bytesOf(data,16), total:16, text:'"MZ......"  ← PE header magic!' }],
+      console:['h = 0x1A4  (access mask ' + hex(mask) + ')','read 16 bytes: 4D 5A 90 00 ...  ("MZ" = PE file start)'],
+      explain:T('အောင်မြင်ပြီ။ Target process ရဲ့ 0x140000000 က byte 16 လုံး ကိုယ့် buf ထဲ ကူးလာတယ်။ ပထမ နှစ်လုံး 4D 5A = "MZ" ဆိုတာ PE (EXE/DLL) file ရဲ့ အစမှတ်ပဲ။ got က တကယ်ဖတ်ရတဲ့ byte အရေအတွက်ကို ပြန်ပြောတယ် — အမြဲ စစ်ပါ။',
+        'It worked: 16 bytes were copied from the target at 0x140000000 into your buf. The first two, 4D 5A = "MZ", are the PE (EXE/DLL) magic. got reports how many bytes actually arrived — always check it.') }));
+  }
+  steps.push(S({ line:9, title:'CloseHandle(h)', ret:'TRUE', err:errOk(),
+    handles:[['0x1A4', 'Process (PID ' + pid + ')', hex(mask), 'closed']],
+    vars:[['h','0x1A4 (closed)',true]],
+    console: steps[steps.length-1].console.concat(['CloseHandle(0x1A4) = TRUE']),
+    explain:T('သုံးပြီးရင် handle ကို ပြန်အပ်ရတယ်။ မအပ်ရင် handle leak ဖြစ်ပြီး ကြာလာရင် ကုန်သွားနိုင်တယ်။ ပိတ်လိုက်တာက လက်မှတ်ပဲ — target process ကို သတ်တာ မဟုတ်ဘူး၊ သူ ဆက် run နေတုန်းပဲ။',
+      'Always hand the ticket back. Skipping this leaks handles until you run out. Closing only releases your ticket — the target process keeps running untouched.') }));
+  return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','closehandle'] };
+}
+
+function buildFile(v) {
+  const name = String(v.name || 'hello.txt');
+  const code = [
+    'HANDLE h = CreateFileW(L"' + name.replace(/\\/g,'\\\\') + '",',
+    '    GENERIC_READ, FILE_SHARE_READ, NULL,',
+    '    OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);',
+    'if (h == INVALID_HANDLE_VALUE) { /* error */ }',
+    '',
+    'char buf[64]; DWORD got = 0;',
+    'ReadFile(h, buf, sizeof(buf) - 1, &got, NULL);',
+    'buf[got] = 0;   // null-terminate yourself!',
+    'CloseHandle(h);',
+  ];
+  const intro = T('ဖိုင်ဖတ်တာက handle ရဲ့ အရိုးရှင်းဆုံး ဥပမာပဲ။ ဖွင့် → ဖတ် → ပိတ်။ ဒါပေမဲ့ ဖိုင်မရှိရင် ပြန်လာတဲ့ တန်ဖိုးက NULL မဟုတ်ဘူးဆိုတာ သတိထားမိလား?',
+    'Files are the simplest handle story: open, read, close. But watch the failure value — it is not NULL here. Notice it?');
+  const tryIt = T('"File exists" ကို ဖြုတ်ပြီး run ကြည့်။ ပြီးရင် filename ကို ပြောင်းကြည့် — console မှာ ဘယ်လို ပေါ်လဲ?',
+    'Untick "File exists" and run it. Then change the filename — what shows up in the console?');
+  if (!v.exists) {
+    return { code, intro, tryIt, links:['createfilew','readfile','closehandle'], steps:[
+      S({ line:0, title:'CreateFileW(...)', ret:'h = INVALID_HANDLE_VALUE (-1)', err:errBad(2,'ERROR_FILE_NOT_FOUND'),
+        vars:[['h','INVALID_HANDLE_VALUE',true]],
+        console:['<err>CreateFileW failed, GetLastError = 2 (ERROR_FILE_NOT_FOUND)</err>','<dim>' + name + ' — no such file</dim>'],
+        explain:T('OPEN_EXISTING ဆိုတာ "ရှိပြီးသားဖိုင်ကိုပဲ ဖွင့်၊ မရှိရင် မဖန်တီးနဲ့" လို့ ဆိုလိုတာ။ ဖိုင်မရှိလို့ ကျရှုံးတယ်။ သတိထား: ပြန်လာတာက NULL (0) မဟုတ်ဘဲ INVALID_HANDLE_VALUE (-1)။ ဒီနှစ်ခု ရောစစ်မိတာက beginner အမှား အဖြစ်ဆုံးပဲ။',
+          'OPEN_EXISTING means "open it only if it is already there — do not create it". The file is missing, so the call fails. Notice the return: INVALID_HANDLE_VALUE (-1), not NULL (0). Mixing those two up is the classic beginner bug.') }),
+    ]};
+  }
+  const content = 'Hello from gwapi!\r\nHandles are tickets.';
+  const hRow = ['0xB8', 'File: ' + name.split('\\').pop(), 'GENERIC_READ', 'open'];
+  return { code, intro, tryIt, links:['createfilew','readfile','closehandle'], steps:[
+    S({ line:0, title:'CreateFileW(...)', ret:'h = 0xB8', err:errOk(), handles:[hRow],
+      vars:[['h','0xB8',true]],
+      console:['h = 0xB8'],
+      explain:T('ဖိုင်ဖွင့်ပြီးပြီ၊ handle 0xB8 ရတယ်။ ဒီ handle မှာ ဖတ်ခွင့် (GENERIC_READ) ပဲ ပါတယ်။ FILE_SHARE_READ က တခြား program တွေလည်း တစ်ပြိုင်နက် ဖတ်ခွင့်ပေးထားတာ။',
+        'The file is open and you hold handle 0xB8 with read access (GENERIC_READ). FILE_SHARE_READ lets other programs read it at the same time.') }),
+    S({ line:6, title:'ReadFile(...)', ret:'TRUE, got = ' + content.length, err:errOk(), handles:[hRow],
+      vars:[['h','0xB8'],['got', String(content.length), true]],
+      mem:[{ label:'buf[64]', addr:'stack', bytes:bytesOf(content, 24), total:64, text:'"' + content.replace(/\r\n/g,'\\r\\n') + '"' }],
+      console:['h = 0xB8','read ' + content.length + ' bytes','Hello from gwapi!','Handles are tickets.'],
+      explain:T('Buffer ပြည့်လာပြီ။ ReadFile က byte တွေကိုပဲ ကူးပေးတာ၊ အဆုံးမှာ 0 (null terminator) မထည့်ပေးဘူး — ဒါကြောင့် နောက်တစ်ကြောင်းမှာ buf[got] = 0 ကိုယ်တိုင် ထည့်ရတယ်။ got က 0 ဖြစ်လာရင် ဖိုင်အဆုံး (EOF) ရောက်ပြီလို့ ဆိုလိုတာ။',
+        'The buffer filled up. ReadFile copies raw bytes and does not add a null terminator — that is why the next line writes buf[got] = 0 yourself. When got comes back 0, you have reached end of file.') }),
+    S({ line:8, title:'CloseHandle(h)', ret:'TRUE', err:errOk(),
+      handles:[['0xB8', 'File: ' + name.split('\\').pop(), 'GENERIC_READ', 'closed']],
+      vars:[['h','0xB8 (closed)',true]],
+      console:['h = 0xB8','read ' + content.length + ' bytes','Hello from gwapi!','Handles are tickets.','CloseHandle(0xB8) = TRUE'],
+      explain:T('ပိတ်ပြီးပြီ။ ဖိုင်ကိုယ်တိုင်က ဘာမှ မဖြစ်ဘူး — ကိုယ့် လက်မှတ်ပဲ ပြန်အပ်လိုက်တာ။ မပိတ်ဘဲ ထားရင် တခြား program က ဖိုင်ကို ဖျက်လို့/ရွှေ့လို့ မရဘဲ ဖြစ်နေတတ်တယ်။',
+        'Closed. The file itself is untouched — you only returned your ticket. Leave it open and other programs may find the file locked against deletion or renaming.') }),
+  ]};
+}
+
+function buildInject(v) {
+  const pid = Number(v.pid) || 4242, size = Math.max(64, Number(v.size) || 4096);
+  const code = [
+    '// EDUCATIONAL / DEFENSIVE VIEW ONLY',
+    'HANDLE h = OpenProcess(PROCESS_VM_OPERATION |',
+    '    PROCESS_VM_WRITE | PROCESS_CREATE_THREAD,',
+    '    FALSE, ' + pid + ');        // mask = 0x002A',
+    'LPVOID remote = VirtualAllocEx(h, NULL, ' + size + ',',
+    '    MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);',
+    'WriteProcessMemory(h, remote, payload, ' + size + ', NULL);',
+    'HANDLE t = CreateRemoteThread(h, NULL, 0,',
+    '    (LPTHREAD_START_ROUTINE)remote, NULL, 0, NULL);',
+  ];
+  const intro = T('ဒါက process injection chain ကို defender မျက်စိနဲ့ ကြည့်တဲ့ scenario ပဲ — သင်ယူဖို့နဲ့ ကာကွယ်ဖို့အတွက်ပဲ၊ တကယ် run တာ မဟုတ်ဘူး။ အဆင့်တိုင်းမှာ Sysmon က ဘာမြင်ရလဲ ပြထားတယ်။ Chain ကို နားလည်မှ detection ရေးလို့ရတယ်။',
+    'This scenario walks the classic injection chain through a defender\u2019s eyes — educational only, nothing really runs. Each step shows what Sysmon would see. You cannot write a detection for a chain you do not understand.');
+  const tryIt = T('Alloc size ကို ပြောင်းကြည့်။ ပြီးရင် စဉ်းစားကြည့်: ဒီ chain မှာ defender အတွက် အသံအကျယ်ဆုံး အဆင့်က ဘယ်ဟာလဲ?',
+    'Change the alloc size. Then think: which step in this chain is the loudest one for a defender?');
+  const hRow = ['0x1A4', 'Process (PID ' + pid + ')', '0x002A', 'open'];
+  return { code, intro, tryIt, links:['virtualallocex','writeprocessmemory','createremotethread'], steps:[
+    S({ line:1, title:'OpenProcess(0x002A)', ret:'h = 0x1A4', err:errOk(), handles:[hRow],
+      vars:[['h','0x1A4',true],['mask','0x002A',true]],
+      console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 10 (ProcessAccess)</b><br>SourceImage → TargetImage (PID ' + pid + '), GrantedAccess = <b>0x002A</b>. ' +
+        T('ဒီ mask ကိုယ်တိုင်က သံသယဖြစ်စရာပဲ: ရေးခွင့် + thread ဖန်တီးခွင့် တွဲတောင်းတဲ့ program က နည်းတယ်။ Debugger/AV မဟုတ်ရင် alert ထုတ်သင့်တယ်။',
+          'That mask alone is suspicious: few legitimate programs ask for write + create-thread together. Outside debuggers/AV, this deserves an alert.'),
+      explain:T('Injection အတွက် လိုတဲ့ rights သုံးခု: memory နေရာယူဖို့ VM_OPERATION၊ ရေးဖို့ VM_WRITE၊ thread စဖို့ CREATE_THREAD။ ပေါင်းရင် mask 0x002A။ ဒီအဆင့်မှာတင် defender က မြင်နေပြီ။',
+        'Three rights make injection possible: VM_OPERATION to allocate, VM_WRITE to write, CREATE_THREAD to start execution. Together: mask 0x002A. A defender can already see this step.') }),
+    S({ line:4, title:'VirtualAllocEx(...)', ret:'remote = 0x1F0000', err:errOk(), handles:[hRow],
+      vars:[['h','0x1A4'],['remote','0x1F0000',true]],
+      mem:[{ label:'remote memory in PID ' + pid + ' (' + size + ' bytes, RWX)', addr:'0x1F0000', bytes:[], total:16, text:T('(အလွတ် — ဒါပေမဲ့ execute လုပ်လို့ရတဲ့ နေရာ)', '(empty — but executable)') }],
+      console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)'],
+      defender:'<b>DEFENDER SEES — memory telemetry / ETW</b><br>' +
+        T('တခြား process ထဲမှာ RWX (ဖတ်+ရေး+execute) memory အသစ် ပေါ်လာတာ။ ပုံမှန် program တွေက RWX ကို ရှားရှားပါးပါးပဲ သုံးတယ် (JIT တွေက ခြွင်းချက်)။ Private + executable + image မဟုတ်တဲ့ memory က classic indicator ပဲ။',
+          'Fresh RWX (read+write+execute) memory appeared inside another process. Normal programs rarely need RWX (JITs are the exception). Private, executable, non-image memory is a classic indicator.'),
+      explain:T('Target process ရဲ့ address space ထဲမှာ နေရာလွတ် ယူလိုက်ပြီ။ PAGE_EXECUTE_READWRITE က အန္တရာယ်အလံပဲ — ရေးလို့လည်းရ၊ run လို့လည်းရတဲ့ memory။',
+        'Space is reserved inside the target\u2019s address space. PAGE_EXECUTE_READWRITE is the red flag: memory that is both writable and executable.') }),
+    S({ line:6, title:'WriteProcessMemory(...)', ret:'TRUE', err:errOk(), handles:[hRow],
+      vars:[['h','0x1A4'],['remote','0x1F0000'],['written', String(size), true]],
+      mem:[{ label:'remote memory in PID ' + pid + ' (' + size + ' bytes, RWX)', addr:'0x1F0000', bytes:bytesOf('PAYLOAD-PLACEHOLDER!', 20), total:20, text:T('payload bytes (placeholder — ဒီ simulation မှာ အစစ် မရှိဘူး)', 'payload bytes (placeholder — nothing real in this simulation)') }],
+      console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)','wrote ' + size + ' bytes to 0x1F0000'],
+      defender:'<b>DEFENDER SEES — memory scan</b><br>' +
+        T('အဲဒီ RWX နေရာထဲ byte တွေ ဝင်လာပြီ။ Memory scanner က ဒီ region ကို စစ်ရင် shellcode pattern / PE header / entropy မြင့်တာ တွေ့နိုင်တယ်။ File မရှိဘဲ memory ထဲမှာပဲ ရှိနေတာကိုက သံသယပဲ။',
+          'Bytes just landed in that RWX region. A memory scanner inspecting it may find shellcode patterns, a PE header, or high entropy. Code that exists only in memory, with no file behind it, is inherently suspicious.'),
+      explain:T('Payload ကို target ရဲ့ memory ထဲ ကူးထည့်လိုက်ပြီ။ ဒီအချိန်ထိ ဘာမှ run သေးဘူး — ဒေတာအဖြစ်ပဲ ရှိနေသေးတယ်။ နောက်အဆင့်ကမှ အသက်သွင်းမှာ။',
+        'The payload is copied into the target\u2019s memory. Nothing has executed yet — it is still just data. The next step brings it to life.') }),
+    S({ line:7, title:'CreateRemoteThread(...)', ret:'t = 0x1B0', err:errOk(),
+      handles:[hRow, ['0x1B0', 'Remote thread in PID ' + pid, 'THREAD_ALL_ACCESS', 'open']],
+      vars:[['h','0x1A4'],['remote','0x1F0000'],['t','0x1B0',true]],
+      mem:[{ label:'remote memory in PID ' + pid + ' — now executing', addr:'0x1F0000', bytes:bytesOf('PAYLOAD-PLACEHOLDER!', 20), total:20, text:T('thread အသစ်က ဒီနေရာက စပြီး run နေပြီ', 'a new thread is now running from here') }],
+      console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)','wrote ' + size + ' bytes to 0x1F0000','remote thread 0x1B0 started at 0x1F0000'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 8 (CreateRemoteThread)</b><br>SourceImage → TargetImage (PID ' + pid + '), StartAddress = <b>0x1F0000</b>. ' +
+        T('StartAddress က DLL တစ်ခုခုထဲ မဟုတ်ဘဲ private RWX memory ထဲ ညွှန်နေရင် ဒါက injection ရဲ့ လက်မှတ်ပဲ။ Event 10 (0x002A) + Event 8 တွဲတွေ့ရင် confidence အရမ်းမြင့်တယ်။',
+          'If StartAddress points into private RWX memory instead of a known DLL, that is the signature of injection. Event 10 (0x002A) followed by Event 8 is very high confidence.'),
+      explain:T('Thread အသစ်က target process ထဲမှာ payload နေရာက စပြီး run ပြီ။ ဒါကြောင့် malware က တခြား program ရဲ့ နာမည်နဲ့ ဖုံးကွယ်နိုင်တာ။ Defender အတွက် သင်ခန်းစာ: chain တစ်ခုလုံးကို ကြည့် — အဆင့်တစ်ခုချင်းက ဆူညံတယ်။',
+        'A new thread is now executing the payload inside the target — which is how malware hides behind another program\u2019s name. Defender\u2019s lesson: watch the whole chain; every step is noisy.') }),
+  ]};
+}
+
+function buildSocket(v) {
+  const host = String(v.host || '').trim(), port = Number(v.port), msg = String(v.msg || '');
+  const code = [
+    'WSADATA wsa;',
+    'WSAStartup(MAKEWORD(2,2), &wsa);   // Winsock စဖွင့်',
+    'SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);',
+    'sockaddr_in a = { AF_INET, htons(' + (Number.isFinite(port) ? port : 0) + '),',
+    '                  inet_addr("' + host + '") };',
+    'connect(s, (sockaddr*)&a, sizeof(a));',
+    'send(s, "' + msg.replace(/"/g, '\\"') + '\\r\\n\\r\\n", len, 0);',
+    'int n = recv(s, buf, sizeof(buf), 0);',
+    'closesocket(s);  WSACleanup();',
+  ];
+  const intro = T('Network code က အဆင့်များတယ်: Winsock ကို အရင်ဖွင့်၊ socket ဖန်တီး၊ ချိတ်၊ ပို့၊ လက်ခံ၊ ပိတ်။ အဆင့်တစ်ခု ကျော်သွားရင် ကျန်တာ အကုန် ကျရှုံးတယ်။',
+    'Network code is a sequence: start Winsock, create a socket, connect, send, receive, close. Skip one step and everything after it fails.');
+  const tryIt = T('Port ကို 99999 လို မှားတဲ့ တန်ဖိုး ထည့်ကြည့်၊ host ကို အလွတ်ထားကြည့် — error code တွေ ဘယ်လို ပြောင်းလဲ?',
+    'Try an impossible port like 99999, then an empty host — how do the error codes change?');
+  const steps = [];
+  const sRow = ['0x2C4', 'Socket (TCP)', 'AF_INET / SOCK_STREAM', 'open'];
+  steps.push(S({ line:1, title:'WSAStartup(2.2)', ret:'0 (success)', err:errOk('WSAGetLastError'),
+    vars:[['wsa.wVersion','2.2',true]],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>'],
+    explain:T('Windows မှာ socket မသုံးခင် Winsock library ကို အရင် စဖွင့်ရတယ် — Linux နဲ့ မတူတဲ့ အချက်ပဲ။ ဒါမလုပ်ဘဲ socket() ခေါ်ရင် WSANOTINITIALISED (10093) ရမယ်။ MAKEWORD(2,2) က version 2.2 တောင်းတာ။',
+      'On Windows you must initialise Winsock before any socket call — unlike Linux. Skip it and socket() fails with WSANOTINITIALISED (10093). MAKEWORD(2,2) asks for version 2.2.') }));
+  steps.push(S({ line:2, title:'socket(...)', ret:'s = 0x2C4', err:errOk('WSAGetLastError'), handles:[sRow],
+    vars:[['s','0x2C4',true]],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)'],
+    explain:T('Socket ရပြီ။ သတိထား: ဒါက handle နဲ့ ပုံစံဆင်ပေမဲ့ handle မဟုတ်ဘူး — ပိတ်ရင် CloseHandle မဟုတ်ဘဲ closesocket သုံးရတယ်။ SOCK_STREAM = TCP (အစဉ်လိုက်၊ ပျောက်မသွားတဲ့ ဒေတာ)။',
+      'You have a socket. Careful: it looks like a handle but is not one — close it with closesocket, not CloseHandle. SOCK_STREAM means TCP: ordered, reliable data.') }));
+  const badHost = !host, badPort = !Number.isFinite(port) || port < 1 || port > 65535;
+  if (badHost || badPort) {
+    const code2 = badHost ? 11001 : 10049, name2 = badHost ? 'WSAHOST_NOT_FOUND' : 'WSAEADDRNOTAVAIL';
+    steps.push(S({ line:5, title:'connect(...)', ret:'SOCKET_ERROR (-1)', err:errBad(code2, name2, 'WSAGetLastError'), handles:[sRow],
+      vars:[['s','0x2C4'],['host', host || '(empty)', true],['port', String(v.port), true]],
+      console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
+        '<err>connect failed, WSAGetLastError = ' + code2 + ' (' + name2 + ')</err>'],
+      explain: badHost
+        ? T('Host အလွတ်ဖြစ်နေလို့ ဘယ်ကို ချိတ်ရမှန်း မသိဘူး — WSAHOST_NOT_FOUND (11001)။ Socket API တွေရဲ့ error က GetLastError မဟုတ်ဘဲ WSAGetLastError နဲ့ စစ်ရတာ သတိထား။ Port ကို 1–65535 အတွင်း ထည့်ပြီး host ဖြည့်ပြီး ပြန် run ကြည့်။',
+            'With an empty host there is nowhere to connect: WSAHOST_NOT_FOUND (11001). Note socket errors come from WSAGetLastError, not GetLastError. Fill in a host and a port between 1–65535 and run again.')
+        : T('Port က 1–65535 အတွင်းမှာပဲ ရှိရတယ်။ ' + String(v.port) + ' က အဲဒီ range အပြင်မှာ — WSAEADDRNOTAVAIL (10049)။ Socket error တွေကို WSAGetLastError နဲ့ စစ်ရတယ်၊ GetLastError နဲ့ မဟုတ်ဘူး။',
+            'Ports only exist between 1 and 65535. ' + String(v.port) + ' is outside that range: WSAEADDRNOTAVAIL (10049). Socket errors are read with WSAGetLastError, not GetLastError.') }));
+    return { code, steps, intro, tryIt, links:['wsastartup','socket','connect','closesocket'] };
+  }
+  const sent = msg + '\r\n\r\n';
+  const reply = 'HTTP/1.0 200 OK\r\nContent-Length: 5\r\n\r\nhello';
+  steps.push(S({ line:5, title:'connect(...)', ret:'0 (connected)', err:errOk('WSAGetLastError'), handles:[sRow],
+    vars:[['s','0x2C4'],['peer', host + ':' + port, true]],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
+      'connected to ' + host + ':' + port],
+    explain:T('ချိတ်ပြီးပြီ။ htons(' + port + ') က port နံပါတ်ကို network byte order (big-endian) ပြောင်းပေးတာ — ဒါမေ့ရင် မှားတဲ့ port ကို ချိတ်မိမယ်။ အခု ဒီ socket က ' + host + ' နဲ့ စကားပြောလို့ ရပြီ။',
+      'Connected. htons(' + port + ') converts the port to network byte order (big-endian) — forget it and you knock on the wrong port. This socket can now talk to ' + host + '.') }));
+  steps.push(S({ line:6, title:'send(...)', ret:String(sent.length) + ' bytes sent', err:errOk('WSAGetLastError'), handles:[sRow],
+    vars:[['s','0x2C4'],['sent', String(sent.length), true]],
+    mem:[{ label:'send buffer', addr:'stack', bytes:bytesOf(msg, 20), total:Math.max(20, msg.length), text:'"' + msg + '\\r\\n\\r\\n"' }],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
+      'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>'],
+    explain:T('ပို့လိုက်ပြီ။ send() ပြန်ပေးတဲ့ တန်ဖိုးက တကယ်ပို့သွားတဲ့ byte အရေအတွက် — တောင်းသလောက် အကုန် မပို့နိုင်တဲ့ အခါလည်း ရှိလို့ စစ်ပြီး ကျန်တာ ထပ်ပို့ရတယ်။ HTTP မှာ request အဆုံးကို \\r\\n\\r\\n က ပြတယ်။',
+      'Sent. send() returns how many bytes actually went out — it can accept fewer than you offered, so real code loops. In HTTP, \\r\\n\\r\\n marks the end of the request.') }));
+  steps.push(S({ line:7, title:'recv(...)', ret:'n = ' + reply.length, err:errOk('WSAGetLastError'), handles:[sRow],
+    vars:[['s','0x2C4'],['n', String(reply.length), true]],
+    mem:[{ label:'recv buffer', addr:'stack', bytes:bytesOf(reply, 24), total:64, text:'"HTTP/1.0 200 OK ... hello"' }],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
+      'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>',
+      'HTTP/1.0 200 OK','Content-Length: 5','','hello'],
+    explain:T('အဖြေ ပြန်လာပြီ။ recv() က တစ်ခါခေါ်ရင် တစ်ခါစာပဲ ရတာ — ဒေတာ အကုန် ရဖို့ loop ပတ်ပြီး n = 0 (တစ်ဖက်က ပိတ်လိုက်ပြီ) အထိ ဖတ်ရတယ်။ Buffer ကို null-terminate လုပ်ဖို့လည်း ကိုယ့်တာဝန်ပဲ။',
+      'The reply arrived. One recv() gets one chunk — real code loops until n = 0, meaning the other side closed. Null-terminating the buffer is also your job.') }));
+  steps.push(S({ line:8, title:'closesocket(s)', ret:'0 (closed)', err:errOk('WSAGetLastError'),
+    handles:[['0x2C4', 'Socket (TCP)', 'AF_INET / SOCK_STREAM', 'closed']],
+    vars:[['s','0x2C4 (closed)',true]],
+    console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
+      'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>',
+      'HTTP/1.0 200 OK','Content-Length: 5','','hello','<dim>closesocket + WSACleanup done</dim>'],
+    explain:T('ပိတ်ပြီးပြီ။ closesocket က socket ကို၊ WSACleanup က Winsock library ကို ပြန်ပိတ်တာ — WSAStartup နဲ့ အတွဲလိုက်။ ဖွင့်တိုင်း ပိတ်ဖို့ မမေ့နဲ့။',
+      'Closed. closesocket releases the socket, WSACleanup shuts Winsock down — the pair to WSAStartup. Whatever you open, close.') }));
+  return { code, steps, intro, tryIt, links:['wsastartup','socket','connect','send','recv','closesocket'] };
+}
+
+const MB_BUTTONS = { MB_OK:['OK'], MB_OKCANCEL:['OK','Cancel'], MB_YESNO:['Yes','No'], MB_YESNOCANCEL:['Yes','No','Cancel'] };
+const MB_RET = { OK:['IDOK',1], Cancel:['IDCANCEL',2], Yes:['IDYES',6], No:['IDNO',7] };
+const MB_ICON = { MB_ICONINFORMATION:'i', MB_ICONQUESTION:'?', MB_ICONWARNING:'!', MB_ICONERROR:'×' };
+function buildMsgBox(v) {
+  const btns = MB_BUTTONS[v.buttons] || ['OK'];
+  const click = btns.includes(v.click) ? v.click : btns[0];
+  const [retName, retVal] = MB_RET[click];
+  const code = [
+    'int r = MessageBoxW(NULL,',
+    '    L"' + String(v.text).replace(/"/g,'\\"') + '",',
+    '    L"' + String(v.title).replace(/"/g,'\\"') + '",',
+    '    ' + v.buttons + ' | ' + v.icon + ');',
+    'if (r == IDOK) { /* user said OK */ }',
+    'else if (r == IDCANCEL) { /* user backed out */ }',
+  ];
+  const intro = T('MessageBoxW က အရိုးရှင်းဆုံး UI API ပဲ — ဒါပေမဲ့ blocking ဖြစ်တယ်: user က ခလုတ်မနှိပ်မချင်း code က ဒီနေရာမှာပဲ ရပ်စောင့်နေတယ်။ ပြန်လာတဲ့ တန်ဖိုးက ဘယ်ခလုတ် နှိပ်လိုက်လဲ ပြောပြတယ်။',
+    'MessageBoxW is the simplest UI API — but it blocks: your code waits on this line until the user clicks. The return value tells you which button they chose.');
+  const tryIt = T('ပေါ်လာတဲ့ box ထဲက ခလုတ်ကို ကိုယ်တိုင် နှိပ်ကြည့်။ Buttons ကို MB_YESNOCANCEL ပြောင်းပြီး return value တွေ ဘယ်လို ကွဲလဲ ကြည့်။',
+    'Click the buttons in the fake box yourself. Then switch Buttons to MB_YESNOCANCEL and compare the return values.');
+  const visual = (picked) => ({ type:'msgbox', title:String(v.title), text:String(v.text), icon:MB_ICON[v.icon] || 'i', buttons:btns, picked });
+  return { code, intro, tryIt, links:['messageboxw'], steps:[
+    S({ line:0, title:'MessageBoxW(...)', ret:T('စောင့်နေတယ်… (blocking)', 'waiting… (blocking)'), err:errOk(),
+      vars:[['r','(not returned yet)',true]], visual:visual(null),
+      console:['<dim>MessageBoxW shown — program is blocked here</dim>'],
+      explain:T('Box ပေါ်လာပြီ၊ ဒါပေမဲ့ MessageBoxW က ပြန်မလာသေးဘူး။ User က ခလုတ်တစ်ခုခု မနှိပ်မချင်း နောက်တစ်ကြောင်းကို မရောက်ဘူး။ Box ထဲက ခလုတ်ကို နှိပ်ကြည့်ပါ — ဒါမှမဟုတ် Next ကို နှိပ်ပါ။',
+        'The box is up, but MessageBoxW has not returned. The next line cannot run until the user clicks something. Click a button in the box — or press Next.') }),
+    S({ line:0, title:'user clicked "' + click + '"', ret:'r = ' + retName + ' (' + retVal + ')', err:errOk(),
+      vars:[['r', retName + ' (' + retVal + ')', true]], visual:visual(click),
+      console:['<dim>MessageBoxW shown — program is blocked here</dim>','r = ' + retName + ' (' + retVal + ')'],
+      explain:T('User က "' + click + '" နှိပ်လိုက်လို့ r = ' + retName + ' (' + retVal + ') ပြန်လာတယ်။ Return value ကို မစစ်ဘဲ ဆက်သွားရင် user က Cancel နှိပ်တာကို OK လို့ ထင်ပြီး လုပ်မိမယ် — ဒါက bug အစစ်တွေ ဖြစ်တဲ့ နေရာပဲ။',
+        'The user clicked "' + click + '", so r = ' + retName + ' (' + retVal + '). Ignore that return value and you will treat a Cancel as an OK — a real-world bug factory.') }),
+    S({ line: retName === 'IDOK' ? 4 : 5, title:'if (r == ' + retName + ')', ret:retName, err:errOk(),
+      vars:[['r', retName + ' (' + retVal + ')']], visual:visual(click),
+      console:['<dim>MessageBoxW shown — program is blocked here</dim>','r = ' + retName + ' (' + retVal + ')',
+        retName === 'IDOK' || retName === 'IDYES' ? 'branch: proceed' : 'branch: back out safely'],
+      explain:T('Code က return value ပေါ် မူတည်ပြီး လမ်းခွဲသွားတယ်။ uType ထဲက buttons + icon ကို | နဲ့ ပေါင်းတာက bitmask ပုံစံပဲ — OpenProcess ရဲ့ access rights နဲ့ အတွေးအခေါ် အတူတူပဲ။',
+        'Your code branches on the return value. Notice buttons and icon are combined with | into one bitmask — the same idea as OpenProcess access rights.') }),
+  ]};
+}
+
+function buildRegistry(v) {
+  const name = String(v.valueName || 'SystemRoot'), value = String(v.value ?? '');
+  const needed = (value.length + 1) * 2; // UTF-16 bytes incl. null
+  const first = Math.max(0, Number(v.bufSize) || 0);
+  const code = [
+    'HKEY hKey;',
+    'RegOpenKeyExW(HKEY_LOCAL_MACHINE,',
+    '    L"SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion",',
+    '    0, KEY_READ, &hKey);',
+    '',
+    'WCHAR buf[' + Math.max(1, Math.ceil(first/2)) + ']; DWORD cb = ' + first + ';  // [in] size',
+    'LONG r = RegQueryValueExW(hKey, L"' + name + '",',
+    '    NULL, NULL, (LPBYTE)buf, &cb);  // [out] cb',
+    '// if r == ERROR_MORE_DATA: cb = needed, resize, retry',
+    'RegCloseKey(hKey);',
+  ];
+  const intro = T('Registry ဖတ်တာမှာ Windows API ရဲ့ နာမည်ကျော် [in,out] size အကွက်ရှိတယ်: buffer ဘယ်လောက် ကြီးရမလဲ မသိရင် အရင် မေး၊ ပြီးမှ အရွယ်မှန်နဲ့ ပြန်ခေါ်။ ဒီ pattern ကို မြင်ဖူးရင် API အများကြီးမှာ ပြန်တွေ့မယ်။',
+    'Registry reads show off the famous Windows [in,out] size dance: ask how big the buffer must be, then call again with the right size. Learn this pattern once and you will see it everywhere.');
+  const tryIt = T('First buffer size ကို ' + needed + ' ထက် ကြီးအောင် ထားကြည့် — အကွက် ကျော်သွားမယ်။ ပြီးရင် 0 ထားကြည့်။',
+    'Set the first buffer size above ' + needed + ' and the dance disappears. Then try 0.');
+  const hRow = ['0x9C', 'Registry key (HKLM\\...\\CurrentVersion)', 'KEY_READ', 'open'];
+  const steps = [
+    S({ line:1, title:'RegOpenKeyExW(...)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
+      vars:[['hKey','0x9C',true]],
+      console:['hKey = 0x9C'],
+      explain:T('Key ဖွင့်ပြီးပြီ။ သတိထား: Registry API တွေက GetLastError မသုံးဘူး — error code ကို return value အဖြစ် တိုက်ရိုက် ပြန်ပေးတယ်။ ဒါက Win32 ထဲက ခြွင်းချက်တစ်ခုပဲ။',
+        'The key is open. Note: registry APIs do not use GetLastError — they return the error code directly. One of Win32\u2019s famous exceptions.') }),
+  ];
+  if (first < needed) {
+    steps.push(S({ line:6, title:'RegQueryValueExW(...) — 1st call', ret:'ERROR_MORE_DATA (234)', err:errBad(234,'ERROR_MORE_DATA','return value'), handles:[hRow],
+      vars:[['cb (in)', String(first)],['cb (out)', String(needed), true],['r','234',true]],
+      mem:[{ label:'buf — too small', addr:'stack', bytes:[], total:16, text:T('လိုတာ ' + needed + ' bytes၊ ရှိတာ ' + first + ' bytes', 'needs ' + needed + ' bytes, has ' + first) }],
+      console:['hKey = 0x9C','<err>r = 234 (ERROR_MORE_DATA), cb now = ' + needed + '</err>'],
+      explain:T('Buffer က သေးလွန်းလို့ ကျရှုံးတယ် — ဒါပေမဲ့ cb ကို Windows က လိုတဲ့ အရွယ် ' + needed + ' bytes လို့ ပြင်ရေးပေးလိုက်တယ်။ ဒါက [in,out] ရဲ့ အနှစ်သာရပဲ: ဝင်သွားတုန်းက "ငါ့မှာ ဒီလောက်ရှိတယ်"၊ ထွက်လာတော့ "ဒီလောက် လိုတယ်"။ Value က UTF-16 မို့ စာလုံးတစ်လုံး 2 bytes + အဆုံး null အတွက် 2 bytes။',
+        'The buffer is too small, so the call fails — but Windows rewrote cb to the required size, ' + needed + ' bytes. That is the [in,out] essence: going in it means "this is what I have", coming out "this is what you need". UTF-16 means 2 bytes per character plus 2 for the null.') }));
+    steps.push(S({ line:8, title:T('resize + retry', 'resize + retry'), ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
+      vars:[['cb', String(needed), true],['type','REG_SZ',true],['buf','"' + value + '"',true]],
+      mem:[{ label:'buf — resized to ' + needed + ' bytes', addr:'heap', bytes:bytesOf(value, 20), total:Math.max(20, value.length), text:'"' + value + '"  (REG_SZ)' }],
+      console:['hKey = 0x9C','<err>r = 234 (ERROR_MORE_DATA), cb now = ' + needed + '</err>',
+        'resized buffer to ' + needed + ' bytes, retrying…', name + ' = "' + value + '"'],
+      explain:T('အရွယ်မှန်နဲ့ ပြန်ခေါ်တော့ အောင်မြင်တယ်။ ဒီ "အရင်မေး → အရွယ်ပြင် → ပြန်ခေါ်" pattern ကို EnumProcesses၊ GetTokenInformation စတဲ့ API အများကြီးမှာ တွေ့ရမယ်။ ပထမအကြိမ် ကျရှုံးတာက bug မဟုတ်ဘူး — ဒီဇိုင်းကိုက ဒီလိုပဲ။',
+        'With the right size, the retry succeeds. This ask → resize → retry pattern appears all over Win32 (EnumProcesses, GetTokenInformation…). The first failure is not a bug — it is the design.') }));
+  } else {
+    steps.push(S({ line:6, title:'RegQueryValueExW(...)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
+      vars:[['cb (in)', String(first)],['cb (out)', String(needed), true],['buf','"' + value + '"',true]],
+      mem:[{ label:'buf — big enough first try', addr:'stack', bytes:bytesOf(value, 20), total:Math.max(20, value.length), text:'"' + value + '"  (REG_SZ)' }],
+      console:['hKey = 0x9C', name + ' = "' + value + '"  (cb = ' + needed + ' of ' + first + ' bytes used)'],
+      explain:T('Buffer က လုံလောက်လို့ ပထမအကြိမ်မှာတင် ရတယ်။ cb က ' + first + ' ကနေ ' + needed + ' ဖြစ်သွားတာ သတိထား — တကယ် သုံးလိုက်တဲ့ byte အရေအတွက်ကို ပြန်ပြောတာ။ Size ကို ' + needed + ' အောက် လျှော့ပြီး ERROR_MORE_DATA လမ်းကို ကြည့်ပါ။',
+        'The buffer was big enough, so it worked first try. Notice cb shrank from ' + first + ' to ' + needed + ' — reporting bytes actually used. Drop the size below ' + needed + ' to see the ERROR_MORE_DATA path.') }));
+  }
+  steps.push(S({ line:9, title:'RegCloseKey(hKey)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'),
+    handles:[['0x9C', 'Registry key (HKLM\\...\\CurrentVersion)', 'KEY_READ', 'closed']],
+    vars:[['hKey','0x9C (closed)',true]],
+    console: steps[steps.length-1].console.concat(['RegCloseKey(0x9C) = 0']),
+    explain:T('Registry key ကို RegCloseKey နဲ့ ပိတ်ရတယ် — CloseHandle မဟုတ်ဘူး။ Handle အမျိုးအစားတိုင်းမှာ သူ့အပိတ် API ရှိတယ်: file/process က CloseHandle၊ socket က closesocket၊ registry က RegCloseKey။',
+      'Registry keys close with RegCloseKey, not CloseHandle. Every handle type has its own closer: CloseHandle for files/processes, closesocket for sockets, RegCloseKey for registry.') }));
+  return { code, steps, intro, tryIt, links:['regopenkeyexw','regqueryvalueexw','regclosekey'] };
+}
+
+const SCENARIOS = [
+  { id:'process', tab:T('Process ဖတ်ခြင်း','Read a process'), sub:'OpenProcess', build:buildProcess },
+  { id:'file', tab:T('ဖိုင်ဖတ်ခြင်း','Read a file'), sub:'CreateFileW', build:buildFile },
+  { id:'inject', tab:T('Injection (defender view)','Injection (defender view)'), sub:'VirtualAllocEx…', build:buildInject },
+  { id:'socket', tab:'Socket', sub:'WSAStartup…', build:buildSocket },
+  { id:'msgbox', tab:'MessageBoxW', sub:'MB_OKCANCEL', build:buildMsgBox },
+  { id:'registry', tab:T('Registry ဖတ်ခြင်း','Read the registry'), sub:'RegQueryValueExW', build:buildRegistry },
+];
+
+/* ---------- engine ---------- */
+const $ = (id) => document.getElementById(id);
+let cur = 'process', sim = null, step = -1, timer = null;
+
+function renderTabs() {
+  $('pg-tabs').innerHTML = SCENARIOS.map((s) =>
+    '<button type="button" role="tab" data-sid="' + s.id + '" class="pg-tab' + (s.id === cur ? ' on' : '') + '">' +
+    esc(s.tab) + '<small>' + esc(s.sub) + '</small></button>').join('');
+}
+function renderParams() {
+  const v = VALUES[cur];
+  $('pg-params').innerHTML = PARAMS[cur].map((f) => {
+    if (f.type === 'rights') {
+      return '<div class="pg-field"><span>Access rights (dwDesiredAccess)</span><div class="pg-checks">' +
+        RIGHTS.map(([id, name]) =>
+          '<label class="pg-check"><input type="checkbox" data-p="' + id + '"' + (v[id] ? ' checked' : '') + '> ' + name + '</label>').join('') +
+        '<span class="pg-mask" id="pg-mask">mask = ' + hex(maskOf(v)) + '</span></div></div>';
+    }
+    const label = EN ? f.label[1] : f.label[0];
+    if (f.type === 'check')
+      return '<label class="pg-check" style="align-self:center"><input type="checkbox" data-p="' + f.id + '"' + (v[f.id] ? ' checked' : '') + '> ' + esc(label) + '</label>';
+    if (f.type === 'select')
+      return '<label class="pg-field"><span>' + esc(label) + '</span><select data-p="' + f.id + '">' +
+        f.options.map((o) => '<option' + (o === v[f.id] ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label>';
+    return '<label class="pg-field"><span>' + esc(label) + '</span><input type="' + f.type + '" data-p="' + f.id +
+      '" value="' + esc(v[f.id]) + '"></label>';
+  }).join('');
+  $('pg-params').querySelectorAll('[data-p]').forEach((el) => {
+    el.addEventListener('input', () => {
+      VALUES[cur][el.dataset.p] = el.type === 'checkbox' ? el.checked : el.value;
+      const m = $('pg-mask'); if (m) m.textContent = 'mask = ' + hex(maskOf(VALUES[cur]));
+      rebuild(false);
+    });
+  });
+}
+function rebuild(keepStep) {
+  stopRun();
+  sim = SCENARIOS.find((s) => s.id === cur).build(VALUES[cur]);
+  if (!keepStep) step = -1;
+  step = Math.min(step, sim.steps.length - 1);
+  $('pg-try').innerHTML = '<b>' + T('စမ်းကြည့်:', 'Try this:') + '</b> ' + esc(sim.tryIt);
+  $('pg-links').innerHTML = sim.links.map((slug) =>
+    '<a href="' + base + (EN ? '/en' : '') + '/api/' + slug + '/">' + slug + '</a>').join('');
+  render();
+}
+function consoleHtml(lines) {
+  if (!lines.length) return '<span class="pg-c-dim">' + T('(ဘာမှ မထွက်သေးဘူး — Next ကို နှိပ်ပါ)', '(nothing yet — press Next)') + '</span>';
+  return lines.map((l) => {
+    let cls = '';
+    const m = l.match(/^<(err|dim|in)>([\s\S]*)<\/\1>$/);
+    if (m) { cls = 'pg-c-' + m[1]; l = m[2]; }
+    return '<span class="' + cls + '">' + esc(l) + '</span>';
+  }).join('\n');
+}
+function render() {
+  const st = step >= 0 ? sim.steps[step] : null;
+  $('pg-code').innerHTML = sim.code.map((line, i) => {
+    const cls = st && i === st.line ? 'now' : (st && sim.steps.slice(0, step).some((s) => s.line === i) ? 'done' : '');
+    return '<span class="pg-line ' + cls + '"><span class="pg-ln">' + (i + 1) + '</span><span>' + esc(line || ' ') + '</span></span>';
+  }).join('');
+  $('pg-explain').innerHTML = st
+    ? '<div class="pg-step-title">' + esc(st.title) + '</div><p>' + esc(st.explain) + '</p>'
+    : '<div class="pg-step-title">' + T('အဆင်သင့်', 'Ready') + '</div><p>' + esc(sim.intro) + '</p>';
+  $('pg-progress').textContent = T('အဆင့် ', 'Step ') + (step + 1) + ' / ' + sim.steps.length;
+  $('pg-dots').innerHTML = sim.steps.map((_, i) =>
+    '<span class="pg-dot' + (i === step ? ' now' : i < step ? ' done' : '') + '"></span>').join('');
+  $('pg-back').disabled = step < 0;
+  $('pg-next').disabled = step >= sim.steps.length - 1;
+  const errEl = $('pg-err');
+  if (st && st.err) {
+    errEl.className = 'pg-err ' + (st.err.ok ? 'ok' : 'bad');
+    errEl.textContent = st.err.label + ' = ' + st.err.code + (st.err.ok ? '' : ' ' + st.err.name);
+  } else { errEl.className = 'pg-err'; errEl.textContent = ''; }
+  const retEl = $('pg-ret');
+  retEl.className = 'pg-ret' + (st ? (st.err && !st.err.ok ? ' bad' : ' good') : '');
+  retEl.innerHTML = T('Return value: ', 'Return value: ') + '<b>' + esc(st ? st.ret : '—') + '</b>';
+  const handles = st ? st.handles : [];
+  $('pg-handles').innerHTML = handles.length
+    ? '<table class="pg-table"><tr><th>Handle</th><th>Object</th><th>Access</th><th></th></tr>' +
+      handles.map((h) => '<tr class="' + (h[3] === 'closed' ? 'pg-closed' : 'pg-new') + '"><td class="pg-hval">' + esc(h[0]) +
+        '</td><td>' + esc(h[1]) + '</td><td>' + esc(h[2]) + '</td><td>' + esc(h[3]) + '</td></tr>').join('') + '</table>'
+    : '<p class="pg-empty">' + T('(handle မရှိသေးဘူး)', '(no handles yet)') + '</p>';
+  const vars = st ? st.vars : [];
+  $('pg-vars').innerHTML = vars.length
+    ? '<table class="pg-table"><tr><th>Name</th><th>Value</th></tr>' +
+      vars.map((x) => '<tr class="' + (x[2] ? 'pg-var-changed pg-new' : '') + '"><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>').join('') + '</table>'
+    : '<p class="pg-empty">—</p>';
+  const mem = st ? st.mem : [];
+  $('pg-mem').innerHTML = mem.length ? mem.map((m) => {
+    const pct = Math.min(100, Math.round(100 * m.bytes.length / Math.max(1, m.total)));
+    return '<div class="pg-mem"><div class="pg-mem-head"><span>' + esc(m.label) + '</span><span class="pg-addr">' + esc(m.addr) + '</span></div>' +
+      '<div class="pg-bar"><div style="--w:' + pct + '%"></div></div><div class="pg-bytes">' +
+      Array.from({ length: m.total }, (_, i) => i < m.bytes.length
+        ? '<span class="pg-byte on" style="animation-delay:' + (i * 45) + 'ms">' + m.bytes[i] + '</span>'
+        : '<span class="pg-byte">00</span>').join('') +
+      '</div>' + (m.text ? '<div class="pg-mem-text">' + esc(m.text) + '</div>' : '') + '</div>';
+  }).join('') : '<p class="pg-empty">—</p>';
+  let visual = '';
+  if (st && st.defender) visual += '<div class="pg-defender">' + st.defender + '</div>';
+  if (st && st.visual && st.visual.type === 'msgbox') {
+    const mb = st.visual;
+    visual += '<div class="pg-msgbox"><div class="pg-msgbox-title"><span>' + esc(mb.title) + '</span><span aria-hidden="true">✕</span></div>' +
+      '<div class="pg-msgbox-body"><div class="pg-msgbox-icon">' + esc(mb.icon) + '</div><div>' + esc(mb.text) + '</div></div>' +
+      '<div class="pg-msgbox-btns">' + mb.buttons.map((b) =>
+        '<button type="button" data-mb="' + b + '" class="' + (b === mb.picked ? 'picked' : '') + '">' + b + '</button>').join('') +
+      '</div></div>';
+  }
+  $('pg-visual').innerHTML = visual;
+  $('pg-visual').querySelectorAll('[data-mb]').forEach((b) => b.addEventListener('click', () => {
+    VALUES.msgbox.click = b.dataset.mb;
+    renderParams(); rebuild(true); step = 1; render();
+  }));
+  $('pg-console').innerHTML = consoleHtml(st ? st.console : []);
+  $('pg-console').scrollTop = $('pg-console').scrollHeight;
+}
+function stopRun() { if (timer) { clearInterval(timer); timer = null; $('pg-run').textContent = '▶ ' + T('အကုန် run', 'Run all'); } }
+$('pg-next').addEventListener('click', () => { stopRun(); if (step < sim.steps.length - 1) { step++; render(); } });
+$('pg-back').addEventListener('click', () => { stopRun(); if (step >= 0) { step--; render(); } });
+$('pg-reset').addEventListener('click', () => { stopRun(); step = -1; render(); });
+$('pg-run').addEventListener('click', () => {
+  if (timer) { stopRun(); return; }
+  if (step >= sim.steps.length - 1) step = -1;
+  $('pg-run').textContent = '⏸ ' + T('ရပ်', 'Stop');
+  timer = setInterval(() => {
+    if (step >= sim.steps.length - 1) { stopRun(); return; }
+    step++; render();
+    if (step >= sim.steps.length - 1) stopRun();
+  }, 1100);
+});
+$('pg-tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sid]'); if (!b) return;
+  cur = b.dataset.sid; renderTabs(); renderParams(); rebuild(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === 'ArrowRight') $('pg-next').click();
+  if (e.key === 'ArrowLeft') $('pg-back').click();
+});
+renderTabs(); renderParams(); rebuild(false);
+</script>

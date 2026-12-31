@@ -38,18 +38,18 @@ HWND CreateWindowExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwExStyle | DWORD | အပို style။ ပုံမှန် 0။ ဥပမာ `WS_EX_TOPMOST` = အမြဲ အပေါ်ဆုံး |
-| lpClassName | LPCWSTR | မှတ်ပုံတင်ထားတဲ့ class နာမည်။ ဒါမှမဟုတ် `L"BUTTON"` လို built-in class |
-| lpWindowName | LPCWSTR | Window title စာသား |
-| dwStyle | DWORD | ပုံစံ။ Main window ဆို `WS_OVERLAPPEDWINDOW` |
-| X / Y | int | ဘယ်နေရာမှာ ပေါ်မလဲ။ `CW_USEDEFAULT` ဆို Windows က ရွေးပေးတယ် |
-| nWidth / nHeight | int | အကျယ် / အမြင့် (pixel) |
-| hWndParent | HWND | မိဘ window။ Main window ဆို `NULL` |
-| hMenu | HMENU | Menu ဒါမှမဟုတ် child control ရဲ့ ID |
-| hInstance | HINSTANCE | Program ရဲ့ instance handle (WinMain က ရတာ) |
-| lpParam | LPVOID | `WM_CREATE` နဲ့အတူ ပို့ချင်တဲ့ data။ ပုံမှန် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwExStyle | <span class="sal sal-in">[in]</span> | DWORD | အပို style။ ပုံမှန် 0။ ဥပမာ `WS_EX_TOPMOST` = အမြဲ အပေါ်ဆုံး |
+| lpClassName | <span class="sal sal-in">[in]</span> | LPCWSTR | မှတ်ပုံတင်ထားတဲ့ class နာမည်။ ဒါမှမဟုတ် `L"BUTTON"` လို built-in class |
+| lpWindowName | <span class="sal sal-in">[in]</span> | LPCWSTR | Window title စာသား |
+| dwStyle | <span class="sal sal-in">[in]</span> | DWORD | ပုံစံ။ Main window ဆို `WS_OVERLAPPEDWINDOW` |
+| X / Y | <span class="sal sal-in">[in]</span> | int | ဘယ်နေရာမှာ ပေါ်မလဲ။ `CW_USEDEFAULT` ဆို Windows က ရွေးပေးတယ် |
+| nWidth / nHeight | <span class="sal sal-in">[in]</span> | int | အကျယ် / အမြင့် (pixel) |
+| hWndParent | <span class="sal sal-in">[in]</span> | HWND | မိဘ window။ Main window ဆို `NULL` |
+| hMenu | <span class="sal sal-in">[in]</span> | HMENU | Menu ဒါမှမဟုတ် child control ရဲ့ ID |
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | Program ရဲ့ instance handle (WinMain က ရတာ) |
+| lpParam | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | `WM_CREATE` နဲ့အတူ ပို့ချင်တဲ့ data။ ပုံမှန် `NULL` |
 
 ## Values
 

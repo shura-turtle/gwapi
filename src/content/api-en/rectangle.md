@@ -31,11 +31,11 @@ BOOL Rectangle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to draw on |
-| left, top | int | Top-left corner |
-| right, bottom | int | Bottom-right corner (not included) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to draw on |
+| left, top | <span class="sal sal-in">[in]</span> | int | Top-left corner |
+| right, bottom | <span class="sal sal-in">[in]</span> | int | Bottom-right corner (not included) |
 
 ## Terms
 

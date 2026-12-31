@@ -32,11 +32,11 @@ BOOL ContinueDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | PID of the process where the event happened (`DEBUG_EVENT.dwProcessId`) |
-| dwThreadId | DWORD | TID of the thread where the event happened (`DEBUG_EVENT.dwThreadId`) |
-| dwContinueStatus | DWORD | `DBG_CONTINUE` (0x00010002) = handled, continue. `DBG_EXCEPTION_NOT_HANDLED` (0x80010001) = I did not handle it, let the target deal with it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | PID of the process where the event happened (`DEBUG_EVENT.dwProcessId`) |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | TID of the thread where the event happened (`DEBUG_EVENT.dwThreadId`) |
+| dwContinueStatus | <span class="sal sal-in">[in]</span> | DWORD | `DBG_CONTINUE` (0x00010002) = handled, continue. `DBG_EXCEPTION_NOT_HANDLED` (0x80010001) = I did not handle it, let the target deal with it |
 
 ## Values
 

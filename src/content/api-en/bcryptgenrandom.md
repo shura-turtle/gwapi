@@ -35,12 +35,12 @@ NTSTATUS BCryptGenRandom(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Handle of an RNG algorithm, or `NULL` to use the system RNG |
-| pbBuffer | PUCHAR | Buffer to fill with random bytes |
-| cbBuffer | ULONG | Number of bytes wanted |
-| dwFlags | ULONG | If the handle is `NULL`, `BCRYPT_USE_SYSTEM_PREFERRED_RNG` is mandatory |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_ALG_HANDLE | Handle of an RNG algorithm, or `NULL` to use the system RNG |
+| pbBuffer | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer to fill with random bytes |
+| cbBuffer | <span class="sal sal-in">[in]</span> | ULONG | Number of bytes wanted |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | If the handle is `NULL`, `BCRYPT_USE_SYSTEM_PREFERRED_RNG` is mandatory |
 
 ## Values
 

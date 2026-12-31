@@ -33,13 +33,13 @@ BOOL QueryInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_QUERY` (`0x0004`) access ပါရမယ်။ `NULL` ဆိုရင် ကိုယ့် process ရှိနေတဲ့ job ကို မေးတာ |
-| JobObjectInformationClass | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား မေးမလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
-| lpJobObjectInformation | LPVOID | အဖြေ ရေးထည့်ပေးမယ့် struct/buffer ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
-| cbJobObjectInformationLength | DWORD | Buffer ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
-| lpReturnLength | LPDWORD | တကယ် ရေးထည့်လိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် variable ရဲ့ လိပ်စာ။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_QUERY` (`0x0004`) access ပါရမယ်။ `NULL` ဆိုရင် ကိုယ့် process ရှိနေတဲ့ job ကို မေးတာ |
+| JobObjectInformationClass | <span class="sal sal-in">[in]</span> | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား မေးမလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
+| lpJobObjectInformation | <span class="sal sal-out">[out]</span> | LPVOID | အဖြေ ရေးထည့်ပေးမယ့် struct/buffer ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
+| cbJobObjectInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
+| lpReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | တကယ် ရေးထည့်လိုက်တဲ့ byte အရေအတွက် ပြန်ပေးမယ့် variable ရဲ့ လိပ်စာ။ မလိုရင် `NULL` |
 
 ## Values
 

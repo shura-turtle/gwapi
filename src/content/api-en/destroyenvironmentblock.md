@@ -29,9 +29,9 @@ BOOL DestroyEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnvironment | LPVOID | The address of the block CreateEnvironmentBlock returned |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnvironment | <span class="sal sal-in">[in]</span> | LPVOID | The address of the block CreateEnvironmentBlock returned |
 
 ## Values
 

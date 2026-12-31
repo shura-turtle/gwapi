@@ -26,9 +26,9 @@ LSTATUS RegCloseKey(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle of the registry key to close — obtained from RegOpenKeyExW / RegCreateKeyExW |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle of the registry key to close — obtained from RegOpenKeyExW / RegCreateKeyExW |
 
 ## Values
 

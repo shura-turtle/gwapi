@@ -29,11 +29,11 @@ int FrameRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDC | HDC | DC |
-| lprc | const RECT* | Rectangle to outline |
-| hbr | HBRUSH | Brush for the border color |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDC | <span class="sal sal-in">[in]</span> | HDC | DC |
+| lprc | <span class="sal sal-in">[in]</span> | const RECT* | Rectangle to outline |
+| hbr | <span class="sal sal-in">[in]</span> | HBRUSH | Brush for the border color |
 
 ## Terms
 

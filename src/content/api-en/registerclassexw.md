@@ -27,9 +27,9 @@ ATOM RegisterClassExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpwcx | const WNDCLASSEXW * | Struct holding the template details. The most important are `lpfnWndProc` (the function that handles messages) and `lpszClassName` (the name) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpwcx | <span class="sal sal-in">[in]</span> | const WNDCLASSEXW * | Struct holding the template details. The most important are `lpfnWndProc` (the function that handles messages) and `lpszClassName` (the name) |
 
 ## Values
 

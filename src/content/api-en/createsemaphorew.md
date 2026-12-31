@@ -35,12 +35,12 @@ HANDLE CreateSemaphoreW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSemaphoreAttributes | LPSECURITY_ATTRIBUTES | Security / inheritance settings. Normally `NULL` |
-| lInitialCount | LONG | Starting count. This many threads can enter immediately |
-| lMaximumCount | LONG | The maximum the count can rise to (must be greater than 0) |
-| lpName | LPCWSTR | Semaphore name. Name it to use between processes, otherwise `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSemaphoreAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security / inheritance settings. Normally `NULL` |
+| lInitialCount | <span class="sal sal-in">[in]</span> | LONG | Starting count. This many threads can enter immediately |
+| lMaximumCount | <span class="sal sal-in">[in]</span> | LONG | The maximum the count can rise to (must be greater than 0) |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Semaphore name. Name it to use between processes, otherwise `NULL` |
 
 ## Values
 

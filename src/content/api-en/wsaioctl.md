@@ -36,17 +36,17 @@ int WSAAPI WSAIoctl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket to control |
-| dwIoControlCode | DWORD | Control code. For example `FIONBIO`, `SIO_RCVALL`, `SIO_KEEPALIVE_VALS` |
-| lpvInBuffer | LPVOID | Input data to give the code. `NULL` if not needed |
-| cbInBuffer | DWORD | Input buffer size (bytes) |
-| lpvOutBuffer | LPVOID | Buffer that receives the answer. `NULL` if not needed |
-| cbOutBuffer | DWORD | Output buffer size (bytes) |
-| lpcbBytesReturned | LPDWORD | Returns how many bytes were actually received in the output |
-| lpOverlapped | LPWSAOVERLAPPED | Overlapped struct for doing it async. `NULL` for blocking |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call when it finishes. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket to control |
+| dwIoControlCode | <span class="sal sal-in">[in]</span> | DWORD | Control code. For example `FIONBIO`, `SIO_RCVALL`, `SIO_KEEPALIVE_VALS` |
+| lpvInBuffer | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Input data to give the code. `NULL` if not needed |
+| cbInBuffer | <span class="sal sal-in">[in]</span> | DWORD | Input buffer size (bytes) |
+| lpvOutBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Buffer that receives the answer. `NULL` if not needed |
+| cbOutBuffer | <span class="sal sal-in">[in]</span> | DWORD | Output buffer size (bytes) |
+| lpcbBytesReturned | <span class="sal sal-out">[out]</span> | LPDWORD | Returns how many bytes were actually received in the output |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Overlapped struct for doing it async. `NULL` for blocking |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | Function to call when it finishes. `NULL` if not needed |
 
 ## Values
 

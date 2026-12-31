@@ -27,9 +27,9 @@ NTSTATUS BCryptDestroyKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | ပိတ်မယ့် key handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | ပိတ်မယ့် key handle |
 
 ## Values
 

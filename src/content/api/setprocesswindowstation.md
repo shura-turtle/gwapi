@@ -34,9 +34,9 @@ BOOL SetProcessWindowStation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWinSta | HWINSTA | Process ကို ချိတ်ပေးမယ့် window station ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWinSta | <span class="sal sal-in">[in]</span> | HWINSTA | Process ကို ချိတ်ပေးမယ့် window station ရဲ့ handle။ ရတဲ့နေရာ: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
 
 ## Values
 

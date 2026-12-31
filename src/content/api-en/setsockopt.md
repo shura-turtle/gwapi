@@ -32,13 +32,13 @@ int setsockopt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket to adjust |
-| level | int | Which layer the option belongs to. `SOL_SOCKET` for socket level, `IPPROTO_TCP` for TCP level |
-| optname | int | Option name, e.g. `SO_REUSEADDR`, `TCP_NODELAY` (only in winsock2.h) |
-| optval | const char* | Pointer to the value to set. `BOOL` or `int` for on/off options |
-| optlen | int | Size in bytes of the value optval points to, e.g. `sizeof(int)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket to adjust |
+| level | <span class="sal sal-in">[in]</span> | int | Which layer the option belongs to. `SOL_SOCKET` for socket level, `IPPROTO_TCP` for TCP level |
+| optname | <span class="sal sal-in">[in]</span> | int | Option name, e.g. `SO_REUSEADDR`, `TCP_NODELAY` (only in winsock2.h) |
+| optval | <span class="sal sal-in">[in]</span> | const char* | Pointer to the value to set. `BOOL` or `int` for on/off options |
+| optlen | <span class="sal sal-in">[in]</span> | int | Size in bytes of the value optval points to, e.g. `sizeof(int)` |
 
 ## Values
 

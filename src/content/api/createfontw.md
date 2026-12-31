@@ -41,22 +41,22 @@ HFONT CreateFontW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| cHeight | int | အမြင့် — အနှုတ် ဆို စာလုံး အမြင့် အတိအကျ |
-| cWidth | int | ပျမ်းမျှ အကျယ် — 0 ဆို အလိုအလျောက် |
-| cEscapement | int | စာကြောင်း စောင်းထောင့် (ဒီဂရီ x10) |
-| cOrientation | int | စာလုံးတစ်ခုချင်း စောင်းထောင့် (x10) |
-| cWeight | int | အထူ FW_* (400 ပုံမှန်၊ 700 bold) |
-| bItalic | DWORD | စောင်း မလား |
-| bUnderline | DWORD | အောက်မျဉ်း မလား |
-| bStrikeOut | DWORD | ဖြတ်မျဉ်း မလား |
-| iCharSet | DWORD | Charset — ပုံမှန် DEFAULT_CHARSET |
-| iOutPrecision | DWORD | OUT_* — ပုံမှန် OUT_DEFAULT_PRECIS |
-| iClipPrecision | DWORD | CLIP_* — ပုံမှန် CLIP_DEFAULT_PRECIS |
-| iQuality | DWORD | အရည်အသွေး — CLEARTYPE_QUALITY က ချော |
-| iPitchAndFamily | DWORD | Pitch | family — ပုံမှန် DEFAULT_PITCH | FF_DONTCARE |
-| pszFaceName | LPCWSTR | Font နာမည် — ဥပမာ L"Segoe UI"၊ L"Myanmar Text" |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| cHeight | <span class="sal sal-in">[in]</span> | int | အမြင့် — အနှုတ် ဆို စာလုံး အမြင့် အတိအကျ |
+| cWidth | <span class="sal sal-in">[in]</span> | int | ပျမ်းမျှ အကျယ် — 0 ဆို အလိုအလျောက် |
+| cEscapement | <span class="sal sal-in">[in]</span> | int | စာကြောင်း စောင်းထောင့် (ဒီဂရီ x10) |
+| cOrientation | <span class="sal sal-in">[in]</span> | int | စာလုံးတစ်ခုချင်း စောင်းထောင့် (x10) |
+| cWeight | <span class="sal sal-in">[in]</span> | int | အထူ FW_* (400 ပုံမှန်၊ 700 bold) |
+| bItalic | <span class="sal sal-in">[in]</span> | DWORD | စောင်း မလား |
+| bUnderline | <span class="sal sal-in">[in]</span> | DWORD | အောက်မျဉ်း မလား |
+| bStrikeOut | <span class="sal sal-in">[in]</span> | DWORD | ဖြတ်မျဉ်း မလား |
+| iCharSet | <span class="sal sal-in">[in]</span> | DWORD | Charset — ပုံမှန် DEFAULT_CHARSET |
+| iOutPrecision | <span class="sal sal-in">[in]</span> | DWORD | OUT_* — ပုံမှန် OUT_DEFAULT_PRECIS |
+| iClipPrecision | <span class="sal sal-in">[in]</span> | DWORD | CLIP_* — ပုံမှန် CLIP_DEFAULT_PRECIS |
+| iQuality | <span class="sal sal-in">[in]</span> | DWORD | အရည်အသွေး — CLEARTYPE_QUALITY က ချော |
+| iPitchAndFamily | <span class="sal sal-in">[in]</span> | DWORD | Pitch | family — ပုံမှန် DEFAULT_PITCH | FF_DONTCARE |
+| pszFaceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Font နာမည် — ဥပမာ L"Segoe UI"၊ L"Myanmar Text" |
 
 ## Values
 

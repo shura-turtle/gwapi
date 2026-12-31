@@ -29,10 +29,10 @@ VOID RtlInitUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PUNICODE_STRING | Address of the UNICODE_STRING struct to prepare (OUT) |
-| SourceString | PCWSTR | Original WCHAR string (null-terminated); NULL is allowed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-out">[out]</span> | PUNICODE_STRING | Address of the UNICODE_STRING struct to prepare (OUT) |
+| SourceString | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PCWSTR | Original WCHAR string (null-terminated); NULL is allowed |
 
 ## Values
 

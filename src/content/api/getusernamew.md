@@ -28,10 +28,10 @@ BOOL GetUserNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPWSTR | နာမည် လက်ခံမယ့် buffer |
-| pcbBuffer | LPDWORD | အဝင်မှာ buffer အရွယ်အစား (စာလုံး၊ အဆုံးသတ် `\0` အပါ)၊ အထွက်မှာ နာမည်စာလုံး အရေအတွက် (`\0` အပါ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | နာမည် လက်ခံမယ့် buffer |
+| pcbBuffer | <span class="sal sal-inout">[in, out]</span> | LPDWORD | အဝင်မှာ buffer အရွယ်အစား (စာလုံး၊ အဆုံးသတ် `\0` အပါ)၊ အထွက်မှာ နာမည်စာလုံး အရေအတွက် (`\0` အပါ) |
 
 Buffer အရွယ်အစားက `UNLEN + 1` (257၊ `lmcons.h` ထဲမှာ) ဆိုရင် လုံလောက်တယ်။
 

@@ -35,13 +35,13 @@ BOOL LockFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
-| dwFlags | DWORD | `LOCKFILE_EXCLUSIVE_LOCK` = တစ်ယောက်တည်း သုံးမယ်။ `LOCKFILE_FAIL_IMMEDIATELY` = မရရင် မစောင့်ဘဲ ချက်ချင်းကျ။ 0 = shared lock (အများဖတ်လို့ရ) |
-| dwReserved | DWORD | 0 ပဲပေး |
-| nNumberOfBytesToLockLow / High | DWORD | Lock ချမယ့် byte အရေအတွက် (64-bit ကို နှစ်ပိုင်းခွဲထားတာ) |
-| lpOverlapped | LPOVERLAPPED | Lock စမယ့် offset ကို `Offset` / `OffsetHigh` ထဲ ထည့်ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `LOCKFILE_EXCLUSIVE_LOCK` = တစ်ယောက်တည်း သုံးမယ်။ `LOCKFILE_FAIL_IMMEDIATELY` = မရရင် မစောင့်ဘဲ ချက်ချင်းကျ။ 0 = shared lock (အများဖတ်လို့ရ) |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | 0 ပဲပေး |
+| nNumberOfBytesToLockLow / High | <span class="sal sal-in">[in]</span> | DWORD | Lock ချမယ့် byte အရေအတွက် (64-bit ကို နှစ်ပိုင်းခွဲထားတာ) |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | Lock စမယ့် offset ကို `Offset` / `OffsetHigh` ထဲ ထည့်ပေးရတယ် |
 
 ## Values
 

@@ -36,16 +36,16 @@ NTSTATUS NtReadFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the file to read — obtained from NtCreateFile / NtOpenFile |
-| Event | HANDLE | Event to signal when the async operation completes; NULL for synchronous use |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | APC callback — normally NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Information = the number of bytes actually read |
-| Buffer | PVOID | Buffer to receive the data |
-| Length | ULONG | Number of bytes to read |
-| ByteOffset | PLARGE_INTEGER | Where to start reading. NULL means the current position |
-| Key | PULONG | Normally NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file to read — obtained from NtCreateFile / NtOpenFile |
+| Event | <span class="sal sal-in">[in]</span> | HANDLE | Event to signal when the async operation completes; NULL for synchronous use |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | APC callback — normally NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Information = the number of bytes actually read |
+| Buffer | <span class="sal sal-out">[out]</span> | PVOID | Buffer to receive the data |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Number of bytes to read |
+| ByteOffset | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Where to start reading. NULL means the current position |
+| Key | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Normally NULL |
 
 ## Values
 

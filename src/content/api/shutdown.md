@@ -28,10 +28,10 @@ int shutdown(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ပိတ်မယ့် ချိတ်ထားတဲ့ socket |
-| how | int | `SD_RECEIVE` = လက်ခံတဲ့ဘက် ပိတ်၊ `SD_SEND` = ပို့တဲ့ဘက် ပိတ်၊ `SD_BOTH` = နှစ်ဘက်လုံး ပိတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ပိတ်မယ့် ချိတ်ထားတဲ့ socket |
+| how | <span class="sal sal-in">[in]</span> | int | `SD_RECEIVE` = လက်ခံတဲ့ဘက် ပိတ်၊ `SD_SEND` = ပို့တဲ့ဘက် ပိတ်၊ `SD_BOTH` = နှစ်ဘက်လုံး ပိတ် |
 
 ## Values
 

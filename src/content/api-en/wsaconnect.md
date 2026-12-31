@@ -33,15 +33,15 @@ int WSAAPI WSAConnect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | A socket that is not connected yet |
-| name | const sockaddr* | Address and port of the server to connect to |
-| namelen | int | Size of `name` (bytes) |
-| lpCallerData | LPWSABUF | Data you want to send while connecting. `NULL` if not needed |
-| lpCalleeData | LPWSABUF | For receiving data the other side sends back. `NULL` if not needed |
-| lpSQOS | LPQOS | QOS for this connection. `NULL` if not needed |
-| lpGQOS | LPQOS | QOS for the socket group. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | A socket that is not connected yet |
+| name | <span class="sal sal-in">[in]</span> | const sockaddr* | Address and port of the server to connect to |
+| namelen | <span class="sal sal-in">[in]</span> | int | Size of `name` (bytes) |
+| lpCallerData | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSABUF | Data you want to send while connecting. `NULL` if not needed |
+| lpCalleeData | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSABUF | For receiving data the other side sends back. `NULL` if not needed |
+| lpSQOS | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPQOS | QOS for this connection. `NULL` if not needed |
+| lpGQOS | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPQOS | QOS for the socket group. `NULL` if not needed |
 
 ## Values
 

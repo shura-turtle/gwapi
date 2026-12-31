@@ -29,10 +29,10 @@ BOOL IsBadReadPtr(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lp | စစ်ချင်တဲ့ address |
-| ucb | စစ်မယ့် အရွယ်အစား (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lp | <span class="sal sal-in">[in]</span> | စစ်ချင်တဲ့ address |
+| ucb | <span class="sal sal-in">[in]</span> | စစ်မယ့် အရွယ်အစား (bytes) |
 
 
 

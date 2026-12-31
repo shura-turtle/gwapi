@@ -346,3 +346,168 @@ pre { position:relative; }
 .langbtn{padding:5px 10px;border:1px solid var(--line2,#333);border-radius:999px;font-size:12.5px;color:var(--muted);text-decoration:none;transition:all .25s}
 .langbtn:hover{color:#fff;border-color:#4cc3ff;box-shadow:0 0 10px rgba(76,195,255,.35)}
 .langbtn.on{color:#fff;border-color:#e5484d;background:linear-gradient(90deg,rgba(229,72,77,.25),rgba(76,195,255,.18))}
+
+/* ================= POLISH (security+design/perf lane) =================
+   Homepage entry strip, category chips, mobile tap targets, print,
+   reduced motion. Append-only; compact by design (homepage stays the
+   full API list, no intro filler). */
+.home-strip { margin: 2px 0 6px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: var(--panel); color: var(--muted);
+  font-size: 12px; line-height: 1.4; padding: 3px 10px; white-space: nowrap;
+}
+.stat-chip b { color: var(--cyan); font-family: ui-monospace, monospace; font-weight: 600; }
+.stat-chip.gold { border-color: rgba(224,170,62,.5); }
+.stat-chip.gold b { color: var(--gold); }
+.stat-chip.level-beginner b { color: var(--green); }
+.stat-chip.level-intermediate b { color: var(--gold); }
+.stat-chip.level-advanced b { color: var(--red-bright); }
+.entry-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px; margin: 8px 0;
+}
+.entry-card {
+  display: block; border: 1px solid var(--line2); background: var(--panel);
+  padding: 9px 11px; min-height: 44px;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.entry-card:hover {
+  text-decoration: none; border-color: rgba(76,195,255,.6);
+  box-shadow: 0 0 12px rgba(76,195,255,.16); transform: translateY(-1px);
+}
+.entry-card.hot { border-color: rgba(229,72,77,.55); background: linear-gradient(180deg, rgba(229,72,77,.10), var(--panel) 70%); }
+.entry-card.hot:hover { border-color: var(--red); box-shadow: 0 0 12px rgba(229,72,77,.28); }
+.entry-title { display: block; color: #fff; font-size: 13.5px; font-weight: 600; }
+.entry-card.hot .entry-title { color: var(--red-bright); }
+.entry-desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 2px; }
+.start-path { color: var(--muted); font-size: 12.5px; margin: 4px 0 2px; }
+.start-path .start-label {
+  color: var(--red-bright); font-weight: 600; margin-right: 8px;
+  text-transform: uppercase; letter-spacing: .04em; font-size: 11.5px;
+}
+.start-path a { padding: 4px 2px; }
+.start-path .sep { margin: 0 5px; color: var(--faint); }
+.cat-chips { margin: 10px 0 6px; }
+.progress {
+  height: 4px; background: var(--panel2); border: 1px solid var(--line);
+  margin: 4px 0 12px; overflow: hidden;
+}
+.progress > span {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--cyan));
+}
+/* Tables: smooth touch scrolling, no page-level horizontal blowout */
+table { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+main { min-width: 0; }
+main img, main video { max-width: 100%; height: auto; }
+@media (max-width: 900px) { .entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  /* Tap targets >= ~40px where it costs no layout */
+  .navbtn, .langbtn { padding: 9px 12px; }
+  .side a { padding-top: 8px; padding-bottom: 8px; }
+  .side summary { padding-top: 8px; padding-bottom: 8px; }
+  .toc a { padding: 6px 0; }
+  .start-path a { display: inline-block; padding: 8px 3px; }
+  .entry-card { padding: 11px 12px; }
+  th, td { padding: 8px 9px; }
+  td:first-child a { display: inline-block; padding: 3px 0; }
+  .home-search, .search { font-size: 16px; /* stops iOS focus zoom */ }
+  h1 { font-size: 20px; } h2 { font-size: 15px; }
+}
+@media (max-width: 420px) { .entry-grid { grid-template-columns: 1fr 1fr; gap: 6px; } .entry-desc { font-size: 11.5px; } }
+/* Reduced motion: kill decorative + transitional motion site-wide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  #dragon-canvas, .side-decor, .ember { display: none !important; }
+  .entry-card:hover { transform: none; }
+}
+/* Print: clean paper copy of the reference content */
+@media print {
+  :root { --bg: #fff; --panel: #fff; --panel2: #fff; --line: #bbb; --line2: #999;
+          --text: #111; --muted: #444; --faint: #555; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .top, .side, .rail, .foot, .searchwrap, .home-searchwrap, .navtoggle,
+  .copybtn, .prevnext, .home-strip, #dragon-canvas, .side-decor, .ember { display: none !important; }
+  .wrap { display: block; max-width: none; }
+  main { padding: 0; }
+  h1, h1.plain, h2, b, strong, .entry-title { color: #000; text-shadow: none; }
+  a { color: #0645ad; text-shadow: none; }
+  code { color: #111; background: #f0f0f0; border-color: #ccc; }
+  pre, pre.astro-code { background: #f7f7f7 !important; color: #111 !important;
+    border: 1px solid #ccc; white-space: pre-wrap; word-break: break-word; }
+  table { display: table; overflow: visible; font-size: 10pt; }
+  th { background: #eee; color: #000; border-bottom: 2px solid #888; }
+  th, td { border-color: #bbb; }
+  tr, .begin, .note { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .stat-chip { background: #fff; color: #333; }
+  .stat-chip b, .status-done, .status-todo { color: #111; }
+}
+
+/* --- UX lane: difficulty badges, used-by tags, related chain,
+   api-list filters + recently viewed (beginner findability) --- */
+.badge.ux-level-beginner { border-color: rgba(143,214,148,.55); color: var(--green); background: rgba(143,214,148,.09); }
+.badge.ux-level-intermediate { border-color: rgba(224,170,62,.55); color: var(--gold); background: rgba(224,170,62,.09); }
+.badge.ux-level-advanced { border-color: rgba(229,72,77,.6); color: var(--red-bright); background: rgba(229,72,77,.10); }
+.ux-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 4px; }
+.ux-copy, .ux-clear {
+  background: var(--panel2); border: 1px solid var(--line2); color: var(--muted);
+  font-size: 11.5px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+}
+.ux-copy:hover, .ux-clear:hover { color: var(--cyan); border-color: rgba(76,195,255,.55); }
+.ux-usedby { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 6px; }
+.ux-usedby-label { color: var(--muted); font-size: 12px; }
+.ux-tag {
+  font-size: 11px; color: var(--cyan-soft); border: 1px solid rgba(76,195,255,.35);
+  background: rgba(76,195,255,.07); padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+}
+.ux-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 4px; }
+.ux-chip {
+  font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--cyan);
+  border: 1px solid rgba(76,195,255,.4); background: rgba(76,195,255,.06);
+  padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+}
+a.ux-chip:hover { color: var(--red-bright); border-color: rgba(229,72,77,.6); text-decoration: none; }
+.ux-chip-here { color: #fff; border-color: var(--red); background: rgba(229,72,77,.16); font-weight: 600; }
+.ux-chip-guide { font-family: inherit; border-style: dashed; color: var(--text); }
+.ux-arrow { color: var(--faint); font-size: 13px; }
+.ux-filters {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  border: 1px solid var(--line); background: var(--panel); padding: 10px 12px; margin: 14px 0 6px;
+}
+.ux-input, .ux-select {
+  background: var(--panel2); border: 1px solid var(--line2); color: var(--text);
+  font-size: 13px; padding: 6px 9px; outline: none; max-width: 100%;
+}
+.ux-input { flex: 1 1 200px; font-family: ui-monospace, monospace; }
+.ux-input:focus, .ux-select:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(76,195,255,.35); }
+.ux-count { color: var(--muted); font-size: 12.5px; margin-left: auto; white-space: nowrap; }
+.ux-none { color: var(--gold); }
+.ux-recent h2 .ux-clear { vertical-align: middle; margin-left: 8px; }
+.ux-row:target { background: rgba(229,72,77,.14); outline: 1px solid rgba(229,72,77,.55); }
+
+/* SAL direction chips (scripts/add-sal.mjs) — [in] you fill it,
+   [out] Windows fills it, [in, out] both, [optional] NULL is OK,
+   [reserved] pass NULL/0. Legend: /guides/sal-annotations/ */
+.sal{
+  display:inline-block;padding:0 6px;border-radius:999px;
+  font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;
+  line-height:1.7;white-space:nowrap;vertical-align:middle;
+  border:1px solid currentColor;
+}
+.sal-in{color:var(--cyan,#4cc3ff);background:rgba(76,195,255,.10)}
+.sal-out{color:var(--green,#8fd694);background:rgba(143,214,148,.10)}
+.sal-inout{color:var(--gold,#e0aa3e);background:rgba(224,170,62,.12)}
+.sal-optional{color:#b39ddb;background:rgba(179,157,219,.12)}
+.sal-reserved{color:var(--faint,#7d7d89);background:rgba(125,125,137,.12)}
+td:has(> .sal){white-space:nowrap}
+
+/* SAL legend (parent merge) */
+.sal-legend { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0 2px; font-size:12.5px; }
+.sal-legend a { margin-left:4px; }

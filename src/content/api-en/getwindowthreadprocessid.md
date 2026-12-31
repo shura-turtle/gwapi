@@ -27,10 +27,10 @@ DWORD GetWindowThreadProcessId(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window to check |
-| lpdwProcessId | LPDWORD | Where the PID is written. `NULL` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window to check |
+| lpdwProcessId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Where the PID is written. `NULL` if not needed |
 
 
 

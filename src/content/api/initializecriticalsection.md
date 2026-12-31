@@ -33,9 +33,9 @@ void InitializeCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | ပြင်ဆင်မယ့် `CRITICAL_SECTION` structure ရဲ့ pointer။ ကိုယ့် program က memory ပေးထားရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-out">[out]</span> | LPCRITICAL_SECTION | ပြင်ဆင်မယ့် `CRITICAL_SECTION` structure ရဲ့ pointer။ ကိုယ့် program က memory ပေးထားရတယ် |
 
 ## Values
 

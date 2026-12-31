@@ -38,13 +38,13 @@ BOOL CryptAcquireContextW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phProv | HCRYPTPROV* | The handle of the context you will receive (OUT) |
-| szContainer | LPCWSTR | The key container name. `NULL` for short-lived use |
-| szProvider | LPCWSTR | The provider name (for example `MS_ENH_RSA_AES_PROV_W`). `NULL` means the default |
-| dwProvType | DWORD | The provider type — `PROV_RSA_AES` if you want AES |
-| dwFlags | DWORD | `CRYPT_VERIFYCONTEXT` (nothing to store), `CRYPT_NEWKEYSET` (create a new container), and so on |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phProv | <span class="sal sal-out">[out]</span> | HCRYPTPROV* | The handle of the context you will receive (OUT) |
+| szContainer | <span class="sal sal-in">[in]</span> | LPCWSTR | The key container name. `NULL` for short-lived use |
+| szProvider | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The provider name (for example `MS_ENH_RSA_AES_PROV_W`). `NULL` means the default |
+| dwProvType | <span class="sal sal-in">[in]</span> | DWORD | The provider type — `PROV_RSA_AES` if you want AES |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `CRYPT_VERIFYCONTEXT` (nothing to store), `CRYPT_NEWKEYSET` (create a new container), and so on |
 
 ## Values
 

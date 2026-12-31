@@ -30,10 +30,10 @@ BOOL CreateDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | Path of the folder to create |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the folder to create |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL` |
 
 ## Values
 

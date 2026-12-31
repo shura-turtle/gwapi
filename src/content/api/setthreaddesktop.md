@@ -33,9 +33,9 @@ BOOL SetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDesktop | HDESK | Thread ကို သတ်မှတ်ပေးမယ့် desktop ရဲ့ handle။ ရတဲ့နေရာ: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDesktop | <span class="sal sal-in">[in]</span> | HDESK | Thread ကို သတ်မှတ်ပေးမယ့် desktop ရဲ့ handle။ ရတဲ့နေရာ: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
 
 ## Values
 

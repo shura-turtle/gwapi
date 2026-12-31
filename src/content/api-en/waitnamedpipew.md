@@ -31,10 +31,10 @@ BOOL WaitNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpNamedPipeName | LPCWSTR | Pipe name. The form is `\\.\pipe\name` |
-| nTimeOut | DWORD | Longest time to wait (milliseconds). `NMPWAIT_USE_DEFAULT_WAIT` = the server's default time, `NMPWAIT_WAIT_FOREVER` = no limit |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpNamedPipeName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe name. The form is `\\.\pipe\name` |
+| nTimeOut | <span class="sal sal-in">[in]</span> | DWORD | Longest time to wait (milliseconds). `NMPWAIT_USE_DEFAULT_WAIT` = the server's default time, `NMPWAIT_WAIT_FOREVER` = no limit |
 
 ## Values
 

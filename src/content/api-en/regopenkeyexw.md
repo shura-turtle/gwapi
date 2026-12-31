@@ -30,13 +30,13 @@ LSTATUS RegOpenKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Starting key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`, etc., or an already open handle |
-| lpSubKey | Path below it — for example `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
-| ulOptions | Usually 0 |
-| samDesired | What access you are requesting — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
-| phkResult | The opened handle is put in here |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Starting key — `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`, etc., or an already open handle |
+| lpSubKey | <span class="sal sal-in">[in]</span> | Path below it — for example `L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"` |
+| ulOptions | <span class="sal sal-in">[in]</span> | Usually 0 |
+| samDesired | <span class="sal sal-in">[in]</span> | What access you are requesting — `KEY_READ`, `KEY_WRITE`, `KEY_ALL_ACCESS` |
+| phkResult | <span class="sal sal-out">[out]</span> | The opened handle is put in here |
 
 ## Values
 

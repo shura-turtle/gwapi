@@ -30,9 +30,9 @@ BOOL CloseServiceHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCObject | SC_HANDLE | The handle to close — either an SCM handle or a service handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCObject | <span class="sal sal-in">[in]</span> | SC_HANDLE | The handle to close — either an SCM handle or a service handle |
 
 ## Values
 

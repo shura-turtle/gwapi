@@ -28,10 +28,10 @@ int shutdown(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The connected socket to shut down |
-| how | int | `SD_RECEIVE` = close the receiving side, `SD_SEND` = close the sending side, `SD_BOTH` = close both sides |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The connected socket to shut down |
+| how | <span class="sal sal-in">[in]</span> | int | `SD_RECEIVE` = close the receiving side, `SD_SEND` = close the sending side, `SD_BOTH` = close both sides |
 
 ## Values
 

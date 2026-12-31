@@ -28,10 +28,10 @@ NTSTATUS NtQueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| PerformanceCounter | PLARGE_INTEGER | လက်ရှိ counter တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
-| PerformanceFrequency | PLARGE_INTEGER | တစ်စက္ကန့်မှာ counter ဘယ်လောက် တက်လဲ၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| PerformanceCounter | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | လက်ရှိ counter တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
+| PerformanceFrequency | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | တစ်စက္ကန့်မှာ counter ဘယ်လောက် တက်လဲ၊ မလိုရင် NULL |
 
 ## Values
 

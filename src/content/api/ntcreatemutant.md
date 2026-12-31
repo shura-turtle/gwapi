@@ -31,12 +31,12 @@ NTSTATUS NtCreateMutant(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| MutantHandle | PHANDLE | ဆောက်ရတဲ့ mutex ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | တောင်းတဲ့ အခွင့် — MUTANT_ALL_ACCESS ဒါမှမဟုတ် SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
-| InitialOwner | BOOLEAN | TRUE ဆို ဆောက်တဲ့ thread က ချက်ချင်း ပိုင်ရှင် ဖြစ်သွားမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| MutantHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ဆောက်ရတဲ့ mutex ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | တောင်းတဲ့ အခွင့် — MUTANT_ALL_ACCESS ဒါမှမဟုတ် SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | နာမည်နဲ့ attribute၊ နာမည်မလိုရင် NULL |
+| InitialOwner | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို ဆောက်တဲ့ thread က ချက်ချင်း ပိုင်ရှင် ဖြစ်သွားမယ် |
 
 ## Values
 

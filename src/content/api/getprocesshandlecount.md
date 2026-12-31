@@ -29,10 +29,10 @@ BOOL GetProcessHandleCount(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
-| pdwHandleCount | PDWORD | အဖြေ အရေအတွက် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&count`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| pdwHandleCount | <span class="sal sal-out">[out]</span> | PDWORD | အဖြေ အရေအတွက် ရေးထည့်ပေးမယ့် DWORD variable ရဲ့ လိပ်စာ (`&count`) |
 
 ## Values
 

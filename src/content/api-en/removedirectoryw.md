@@ -30,9 +30,9 @@ BOOL RemoveDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | Path of the folder to delete. For example `L"C:\\data\\temp"` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Path of the folder to delete. For example `L"C:\\data\\temp"` |
 
 ## Values
 

@@ -30,13 +30,13 @@ BOOL VirtualProtectEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | Handle of the target process — from OpenProcess |
-| lpAddress | The address to change (inside the target) |
-| dwSize | Size (bytes) |
-| flNewProtect | The new protection |
-| lpflOldProtect | The previous protection is written back. NULL is not allowed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | Handle of the target process — from OpenProcess |
+| lpAddress | <span class="sal sal-in">[in]</span> | The address to change (inside the target) |
+| dwSize | <span class="sal sal-in">[in]</span> | Size (bytes) |
+| flNewProtect | <span class="sal sal-in">[in]</span> | The new protection |
+| lpflOldProtect | <span class="sal sal-out">[out]</span> | The previous protection is written back. NULL is not allowed |
 
 ## Values
 

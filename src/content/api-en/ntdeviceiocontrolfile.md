@@ -37,15 +37,15 @@ NTSTATUS NtDeviceIoControlFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the device — e.g. opened on \\.\PhysicalDrive0 |
-| Event | HANDLE | Event signaled when async completes; normally NULL |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Callback and its context; normally NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result — Information is the output byte count |
-| IoControlCode | ULONG | IOCTL_* command code — see the values below |
-| InputBuffer / InputBufferLength | PVOID / ULONG | Data to send and its size |
-| OutputBuffer / OutputBufferLength | PVOID / ULONG | Answer buffer and its size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the device — e.g. opened on \\.\PhysicalDrive0 |
+| Event | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Event signaled when async completes; normally NULL |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | Callback and its context; normally NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result — Information is the output byte count |
+| IoControlCode | <span class="sal sal-in">[in]</span> | ULONG | IOCTL_* command code — see the values below |
+| InputBuffer / InputBufferLength | <span class="sal sal-in">[in]</span> | PVOID / ULONG | Data to send and its size |
+| OutputBuffer / OutputBufferLength | <span class="sal sal-inout">[in, out]</span> | PVOID / ULONG | Answer buffer and its size |
 
 ## Values
 

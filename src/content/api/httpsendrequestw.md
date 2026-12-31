@@ -30,13 +30,13 @@ BOOL HttpSendRequestW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hRequest | HINTERNET | HTTP request ရဲ့ handle — HttpOpenRequestW ကရတာ |
-| lpszHeaders | LPCWSTR | အပို header တွေ။ မရှိရင် `NULL` |
-| dwHeadersLength | DWORD | Header အရှည်။ -1 ဆိုရင် null-terminated အတိုင်း |
-| lpOptional | LPVOID | POST body data။ GET ဆို `NULL` |
-| dwOptionalLength | DWORD | Body အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hRequest | <span class="sal sal-in">[in]</span> | HINTERNET | HTTP request ရဲ့ handle — HttpOpenRequestW ကရတာ |
+| lpszHeaders | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | အပို header တွေ။ မရှိရင် `NULL` |
+| dwHeadersLength | <span class="sal sal-in">[in]</span> | DWORD | Header အရှည်။ -1 ဆိုရင် null-terminated အတိုင်း |
+| lpOptional | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | POST body data။ GET ဆို `NULL` |
+| dwOptionalLength | <span class="sal sal-in">[in]</span> | DWORD | Body အရွယ်အစား |
 
 ## Values
 

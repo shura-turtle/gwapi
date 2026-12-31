@@ -33,16 +33,16 @@ HINTERNET HttpOpenRequestW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hConnect | HINTERNET | Server ချိတ်ဆက်မှုရဲ့ handle — InternetConnectW ကရတာ |
-| lpszVerb | LPCWSTR | `L"GET"` / `L"POST"`။ NULL ဆိုရင် GET |
-| lpszObjectName | LPCWSTR | URL လမ်းကြောင်း။ ဥပမာ `L"/index.html"` |
-| lpszVersion | LPCWSTR | ပုံမှန် `NULL` (HTTP/1.1) |
-| lpszReferrer | LPCWSTR | ပုံမှန် `NULL` |
-| lplpszAcceptTypes | LPCWSTR* | ပုံမှန် `NULL` |
-| dwFlags | DWORD | HTTPS ဆို `INTERNET_FLAG_SECURE` |
-| dwContext | DWORD_PTR | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hConnect | <span class="sal sal-in">[in]</span> | HINTERNET | Server ချိတ်ဆက်မှုရဲ့ handle — InternetConnectW ကရတာ |
+| lpszVerb | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | `L"GET"` / `L"POST"`။ NULL ဆိုရင် GET |
+| lpszObjectName | <span class="sal sal-in">[in]</span> | LPCWSTR | URL လမ်းကြောင်း။ ဥပမာ `L"/index.html"` |
+| lpszVersion | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` (HTTP/1.1) |
+| lpszReferrer | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` |
+| lplpszAcceptTypes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR* | ပုံမှန် `NULL` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | HTTPS ဆို `INTERNET_FLAG_SECURE` |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | ပုံမှန် `0` |
 
 ## Values
 

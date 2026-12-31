@@ -29,11 +29,11 @@ int FillRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDC | HDC | DC |
-| lprc | const RECT* | Rectangle to fill |
-| hbr | HBRUSH | Brush — may be a stock/system color brush |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDC | <span class="sal sal-in">[in]</span> | HDC | DC |
+| lprc | <span class="sal sal-in">[in]</span> | const RECT* | Rectangle to fill |
+| hbr | <span class="sal sal-in">[in]</span> | HBRUSH | Brush — may be a stock/system color brush |
 
 ## Values
 

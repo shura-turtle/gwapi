@@ -30,12 +30,12 @@ HHOOK SetWindowsHookExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| idHook | int | Hook အမျိုးအစား။ `WH_KEYBOARD_LL` = keyboard အကုန်၊ `WH_MOUSE_LL` = mouse အကုန်၊ `WH_GETMESSAGE` = message |
-| lpfn | HOOKPROC | ကြားဝင်ခေါ်ခံရမယ့် callback function |
-| hmod | HINSTANCE | Callback ပါတဲ့ DLL ရဲ့ handle။ `WH_KEYBOARD_LL` လို low-level hook ဆိုရင် ကိုယ့် exe handle နဲ့ ရတယ် |
-| dwThreadId | DWORD | ဘယ် thread ကို hook မလဲ။ 0 = system အကုန် (global) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| idHook | <span class="sal sal-in">[in]</span> | int | Hook အမျိုးအစား။ `WH_KEYBOARD_LL` = keyboard အကုန်၊ `WH_MOUSE_LL` = mouse အကုန်၊ `WH_GETMESSAGE` = message |
+| lpfn | <span class="sal sal-in">[in]</span> | HOOKPROC | ကြားဝင်ခေါ်ခံရမယ့် callback function |
+| hmod | <span class="sal sal-in">[in]</span> | HINSTANCE | Callback ပါတဲ့ DLL ရဲ့ handle။ `WH_KEYBOARD_LL` လို low-level hook ဆိုရင် ကိုယ့် exe handle နဲ့ ရတယ် |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | ဘယ် thread ကို hook မလဲ။ 0 = system အကုန် (global) |
 
 ## Values
 

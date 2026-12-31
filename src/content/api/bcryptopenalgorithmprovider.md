@@ -35,12 +35,12 @@ NTSTATUS BCryptOpenAlgorithmProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phAlgorithm | BCRYPT_ALG_HANDLE* | ရလာမယ့် algorithm ရဲ့ handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
-| pszAlgId | LPCWSTR | Algorithm နာမည် — `BCRYPT_AES_ALGORITHM`၊ `BCRYPT_SHA256_ALGORITHM`၊ `BCRYPT_RNG_ALGORITHM` စသဖြင့် |
-| pszImplementation | LPCWSTR | Provider နာမည်။ ပုံမှန် `NULL` ထားရင် Windows default provider သုံးတယ် |
-| dwFlags | ULONG | ပုံမှန် `0`။ HMAC လိုချင်ရင် hash algorithm ဖွင့်တဲ့အခါ `BCRYPT_ALG_HANDLE_HMAC_FLAG` ထည့်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phAlgorithm | <span class="sal sal-out">[out]</span> | BCRYPT_ALG_HANDLE* | ရလာမယ့် algorithm ရဲ့ handle ကို ဒီမှာ ထည့်ပေးတယ် (OUT) |
+| pszAlgId | <span class="sal sal-in">[in]</span> | LPCWSTR | Algorithm နာမည် — `BCRYPT_AES_ALGORITHM`၊ `BCRYPT_SHA256_ALGORITHM`၊ `BCRYPT_RNG_ALGORITHM` စသဖြင့် |
+| pszImplementation | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Provider နာမည်။ ပုံမှန် `NULL` ထားရင် Windows default provider သုံးတယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0`။ HMAC လိုချင်ရင် hash algorithm ဖွင့်တဲ့အခါ `BCRYPT_ALG_HANDLE_HMAC_FLAG` ထည့်ရတယ် |
 
 ## Values
 

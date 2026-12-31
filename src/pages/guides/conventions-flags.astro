@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// OR နဲ့ ပေါင်း — ဖတ်ခွင့်ရော ရေးခွင့်ပါ တောင်းတာ
+HANDLE hFile = CreateFileW(L"data.txt",
+    GENERIC_READ | GENERIC_WRITE,   // dwDesiredAccess
+    FILE_SHARE_READ,                // dwShareMode
+    NULL, OPEN_ALWAYS,
+    FILE_ATTRIBUTE_NORMAL, NULL);
+
+// Process — လိုတာပဲ တောင်း (အကုန်တောင်းရင် access denied ဖြစ်လွယ်တယ်)
+HANDLE hProc = OpenProcess(
+    PROCESS_VM_READ | PROCESS_QUERY_INFORMATION,
+    FALSE, pid);
+
+// စစ်တာ — & နဲ့ စစ်၊ == နဲ့ မစစ်နဲ့
+DWORD attrs = GetFileAttributesW(L"data.txt");
+if (attrs != INVALID_FILE_ATTRIBUTES &&
+    (attrs & FILE_ATTRIBUTE_DIRECTORY)) {
+    // folder ဖြစ်တယ်
+}
+
+// ဖြုတ်တာ — &= ~FLAG
+DWORD style = WS_OVERLAPPEDWINDOW;
+style &= ~WS_THICKFRAME;    // အရွယ်ပြောင်းလို့ မရအောင် ဖြုတ်
+style |= WS_VISIBLE;        // ထပ်ထည့်`;
+---
+
+<Base title="Conventions: Bit Flags" current="conventions-flags"
+  description="Flags ကို OR နဲ့ ပေါင်း၊ & နဲ့ စစ်၊ ~ နဲ့ ဖြုတ် — dwDesiredAccess လို access rights ပေါင်းနည်း မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-flags</div>
+  <h1 class="plain">Conventions: Bit Flags</h1>
+  <p>
+    <b>WinAPI parameter တော်တော်များများက နံပါတ်တစ်ခုတည်းထဲမှာ ရွေးချယ်စရာ အများကြီး
+    ထည့်ပေးတာ — bit တစ်ခုချင်းစီက ခလုတ်တစ်ခုပဲ။</b>
+    <code>GENERIC_READ | GENERIC_WRITE</code> လို <code>|</code> နဲ့ ပေါင်းရေးတာ ဒါကြောင့်ပဲ။
+    ဒါကို bit flags လို့ ခေါ်တယ်။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    အခန်းထဲက မီးခလုတ်တန်းလိုပဲ — ခလုတ်တစ်ခုချင်းစီက မီးတစ်လုံးကို ဖွင့်/ပိတ် လုပ်တယ်။
+    ခလုတ်တန်းတစ်ခုလုံးရဲ့ အခြေအနေကို နံပါတ်တစ်ခုအနေနဲ့ မှတ်လို့ရတယ်။
+    “မီး ၁ နဲ့ ၃ ဖွင့်” ဆိုတာ ခလုတ် ၁ နဲ့ ၃ ကို ဖွင့်လိုက်တာ။
+    Flag တစ်ခုချင်းစီရဲ့ တန်ဖိုးက 1, 2, 4, 8, 16... လို ၂ ဆ တက်သွားတာမို့
+    ဘယ်ပေါင်းစပ်မှုကမှ တခြားတစ်ခုနဲ့ မရောဘူး။
+  </p>
+
+  <h2>အခြေခံ လုပ်ဆောင်ချက် လေးခု</h2>
+  <table>
+    <thead><tr><th>လုပ်တာ</th><th>ရေးနည်း</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td class="plain">ပေါင်းထည့်</td><td><code>flags |= FLAG_A</code> / <code>FLAG_A | FLAG_B</code></td><td class="plain">OR — ခလုတ် ဖွင့်လိုက်</td></tr>
+      <tr><td class="plain">ပါလား စစ်</td><td><code>(flags &amp; FLAG_A) != 0</code></td><td class="plain">AND — အဲဒီခလုတ် ဖွင့်ထားလား ကြည့်</td></tr>
+      <tr><td class="plain">ဖြုတ်</td><td><code>flags &amp;= ~FLAG_A</code></td><td class="plain">ပြောင်းပြန် (~) နဲ့ AND — ခလုတ် ပိတ်လိုက်၊ ကျန်တာ မထိ</td></tr>
+      <tr><td class="plain">ပြောင်းပြန်လှန်</td><td><code>flags ^= FLAG_A</code></td><td class="plain">XOR — ဖွင့်ထားရင် ပိတ်၊ ပိတ်ထားရင် ဖွင့်</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>+ နဲ့ မပေါင်းနဲ့:</b> <code>FLAG_A + FLAG_B</code> က တစ်ခါတလေ အဖြေမှန်သလို ထင်ရပေမဲ့
+    တူတာနှစ်ခု ပေါင်းမိရင် bit က နောက်တစ်ခုဆီ ကူးသွားပြီး တခြား flag ဖြစ်သွားတယ်။
+    <code>|</code> က တူတာထပ်ပေါင်းလည်း ဘာမှမဖြစ်ဘူး။
+  </div>
+
+  <h2>Flags နဲ့ enum ကွာခြားချက်</h2>
+  <p>
+    Enum က “တစ်ခုပဲ ရွေး” — ဥပမာ <code>OPEN_EXISTING</code>၊ <code>CREATE_ALWAYS</code>
+    (dwCreationDisposition) က တစ်ခုပဲ ရွေးရတယ်၊ ပေါင်းလို့ မရဘူး။
+    Flags က “ကြိုက်သလောက် ပေါင်း” — <code>dwDesiredAccess</code>၊
+    <code>dwShareMode</code> လိုဟာတွေ။ ဘယ်ဟာက ဘယ်လိုလဲဆိုတာ API page ရဲ့
+    parameter ရှင်းချက်နဲ့ values page မှာ ရေးထားတယ်။
+    တချို့ flag အုပ်စုထဲမှာ အစိတ်အပိုင်းတစ်ခုက enum လို ဖြစ်နေတတ်တယ်
+    (ဥပမာ window style ထဲက အမျိုးအစား bit တွေ) — အဲဒါမျိုးမှာ mask နဲ့
+    ခွဲထုတ်ပြီး စစ်ရတယ်။
+  </p>
+
+  <h2>Code မှာ ကြည့်ရအောင်</h2>
+  <pre><code>{code}</code></pre>
+  <p>
+    Access rights မှာ အရေးကြီးတာက <b>လိုတာပဲ တောင်းဖို့</b> —
+    <code>PROCESS_ALL_ACCESS</code> လို အကုန်တောင်းရင် အခွင့်မရှိလို့
+    <code>ERROR_ACCESS_DENIED</code> ဖြစ်လွယ်တယ်၊ လိုတဲ့နှစ်ခုပဲ တောင်းရင် ရတတ်တယ်။
+    <a href={url('/guides/process-access/')}>Process Access guide</a> မှာ အသေးစိတ် ရှိတယ်။
+  </p>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li><code>flags == FLAG_A</code> လို့ မစစ်နဲ့ — တခြား flag တွေ ပါနေရင် မတူတော့ဘူး။ <code>(flags &amp; FLAG_A) != 0</code> လို့ စစ်။</li>
+    <li>“Reserved — 0 ထားပါ” လို့ ရေးထားတဲ့ parameter ကို 0 ပဲ ထားပါ — နောင် Windows မှာ အဓိပ္ပာယ် ရှိလာနိုင်တယ်။</li>
+    <li>Flag တန်ဖိုးတွေကို နံပါတ်တိုက်ရိုက် မရေးနဲ့ — နာမည် (<code>GENERIC_READ</code>) နဲ့ ရေးမှ ဖတ်တဲ့သူ နားလည်တယ်။</li>
+    <li><a href={url('/api/messageboxw/')}>MessageBoxW</a> ရဲ့ <code>MB_OK | MB_ICONINFORMATION</code> လိုဟာလည်း flags ပဲ — ခလုတ်အမျိုးအစားနဲ့ icon ကို ပေါင်းတာ။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/api/createfilew/')}>CreateFileW</a> · <a href={url('/api/openprocess/')}>OpenProcess</a> ·
+    <a href={url('/api/getfileattributesw/')}>GetFileAttributesW</a> ·
+    <a href={url('/api/messageboxw/')}>MessageBoxW</a> ·
+    <a href={url('/guides/process-access/')}>Process Access</a> ·
+    <a href={url('/guides/conventions-hungarian/')}>Conventions: Hungarian Notation</a>
+  </p>
+</Base>

@@ -38,18 +38,18 @@ HWND CreateWindowExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwExStyle | DWORD | Extra style. Normally 0. For example `WS_EX_TOPMOST` = always on top |
-| lpClassName | LPCWSTR | The registered class name. Or a built-in class such as `L"BUTTON"` |
-| lpWindowName | LPCWSTR | The window title text |
-| dwStyle | DWORD | The style. For a main window, `WS_OVERLAPPEDWINDOW` |
-| X / Y | int | Where it appears. With `CW_USEDEFAULT`, Windows chooses |
-| nWidth / nHeight | int | Width / height (pixels) |
-| hWndParent | HWND | The parent window. `NULL` for a main window |
-| hMenu | HMENU | A menu, or the ID of a child control |
-| hInstance | HINSTANCE | The program's instance handle (obtained from WinMain) |
-| lpParam | LPVOID | Data you want to send along with `WM_CREATE`. Normally `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwExStyle | <span class="sal sal-in">[in]</span> | DWORD | Extra style. Normally 0. For example `WS_EX_TOPMOST` = always on top |
+| lpClassName | <span class="sal sal-in">[in]</span> | LPCWSTR | The registered class name. Or a built-in class such as `L"BUTTON"` |
+| lpWindowName | <span class="sal sal-in">[in]</span> | LPCWSTR | The window title text |
+| dwStyle | <span class="sal sal-in">[in]</span> | DWORD | The style. For a main window, `WS_OVERLAPPEDWINDOW` |
+| X / Y | <span class="sal sal-in">[in]</span> | int | Where it appears. With `CW_USEDEFAULT`, Windows chooses |
+| nWidth / nHeight | <span class="sal sal-in">[in]</span> | int | Width / height (pixels) |
+| hWndParent | <span class="sal sal-in">[in]</span> | HWND | The parent window. `NULL` for a main window |
+| hMenu | <span class="sal sal-in">[in]</span> | HMENU | A menu, or the ID of a child control |
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | The program's instance handle (obtained from WinMain) |
+| lpParam | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Data you want to send along with `WM_CREATE`. Normally `NULL` |
 
 ## Values
 

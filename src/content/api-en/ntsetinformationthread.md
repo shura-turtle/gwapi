@@ -31,12 +31,12 @@ NTSTATUS NtSetInformationThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the thread (must include THREAD_SET_INFORMATION) |
-| ThreadInformationClass | THREADINFOCLASS | What to change — see the values below |
-| ThreadInformation | PVOID | Buffer/struct holding the value to set |
-| ThreadInformationLength | ULONG | Buffer size (bytes) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread (must include THREAD_SET_INFORMATION) |
+| ThreadInformationClass | <span class="sal sal-in">[in]</span> | THREADINFOCLASS | What to change — see the values below |
+| ThreadInformation | <span class="sal sal-in">[in]</span> | PVOID | Buffer/struct holding the value to set |
+| ThreadInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
 
 ## Values
 

@@ -30,10 +30,10 @@ DWORD GetTempPathW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nBufferLength | DWORD | Buffer အရွယ်အစား (WCHAR အရေအတွက်) |
-| lpBuffer | LPWSTR | လမ်းကြောင်း ပြန်ထည့်ပေးမယ့် buffer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nBufferLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ်အစား (WCHAR အရေအတွက်) |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | လမ်းကြောင်း ပြန်ထည့်ပေးမယ့် buffer |
 
 ## Values
 

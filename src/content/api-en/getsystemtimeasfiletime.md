@@ -28,9 +28,9 @@ VOID GetSystemTimeAsFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTimeAsFileTime | LPFILETIME | Address of the struct the answer FILETIME is written into |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTimeAsFileTime | <span class="sal sal-out">[out]</span> | LPFILETIME | Address of the struct the answer FILETIME is written into |
 
 ## Values
 

@@ -32,10 +32,10 @@ BOOL CancelIoEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle the I/O was started on |
-| lpOverlapped | LPOVERLAPPED | OVERLAPPED of the I/O to cancel. `NULL` = cancel everything on this handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle the I/O was started on |
+| lpOverlapped | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | OVERLAPPED of the I/O to cancel. `NULL` = cancel everything on this handle |
 
 ## Values
 

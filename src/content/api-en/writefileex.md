@@ -32,13 +32,13 @@ BOOL WriteFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle opened with FILE_FLAG_OVERLAPPED |
-| lpBuffer | LPCVOID | The buffer holding the data to write |
-| nNumberOfBytesToWrite | DWORD | Number of bytes to write |
-| lpOverlapped | LPOVERLAPPED | OVERLAPPED carrying the Offset |
-| lpCompletionRoutine | function pointer | Callback to call when it finishes |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle opened with FILE_FLAG_OVERLAPPED |
+| lpBuffer | <span class="sal sal-in">[in]</span> | LPCVOID | The buffer holding the data to write |
+| nNumberOfBytesToWrite | <span class="sal sal-in">[in]</span> | DWORD | Number of bytes to write |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> | LPOVERLAPPED | OVERLAPPED carrying the Offset |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> | function pointer | Callback to call when it finishes |
 
 ## Values
 

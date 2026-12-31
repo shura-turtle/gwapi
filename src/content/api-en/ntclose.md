@@ -28,9 +28,9 @@ NTSTATUS NtClose(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | The handle to close |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | The handle to close |
 
 ## Values
 

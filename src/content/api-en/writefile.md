@@ -33,13 +33,13 @@ BOOL WriteFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of the open file — from CreateFileW (must be opened with GENERIC_WRITE) |
-| lpBuffer | LPCVOID | The buffer holding the data to write |
-| nNumberOfBytesToWrite | DWORD | How many bytes to write |
-| lpNumberOfBytesWritten | LPDWORD | Tells you how many bytes were actually written |
-| lpOverlapped | LPOVERLAPPED | For async I/O. Normally `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the open file — from CreateFileW (must be opened with GENERIC_WRITE) |
+| lpBuffer | <span class="sal sal-in">[in]</span> | LPCVOID | The buffer holding the data to write |
+| nNumberOfBytesToWrite | <span class="sal sal-in">[in]</span> | DWORD | How many bytes to write |
+| lpNumberOfBytesWritten | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Tells you how many bytes were actually written |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | For async I/O. Normally `NULL` |
 
 ## Values
 

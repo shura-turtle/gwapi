@@ -28,9 +28,9 @@ BOOL SetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTime | const SYSTEMTIME* | The local time to set |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTime | <span class="sal sal-in">[in]</span> | const SYSTEMTIME* | The local time to set |
 
 ## Values
 

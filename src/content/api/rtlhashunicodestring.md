@@ -31,12 +31,12 @@ NTSTATUS RtlHashUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| String | PCUNICODE_STRING | Hash လုပ်မယ့် စာသား |
-| CaseInSensitive | BOOLEAN | TRUE ဆို အကြီး/အသေး မခွဲဘဲ hash လုပ် |
-| HashAlgorithm | ULONG | 0 = default၊ 1 = X65599 — အောက်က တန်ဖိုးများ ကြည့် |
-| HashValue | PULONG | Hash တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| String | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | Hash လုပ်မယ့် စာသား |
+| CaseInSensitive | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို အကြီး/အသေး မခွဲဘဲ hash လုပ် |
+| HashAlgorithm | <span class="sal sal-in">[in]</span> | ULONG | 0 = default၊ 1 = X65599 — အောက်က တန်ဖိုးများ ကြည့် |
+| HashValue | <span class="sal sal-out">[out]</span> | PULONG | Hash တန်ဖိုး ပြန်ရေးပေးတယ် (OUT) |
 
 ## Values
 

@@ -42,19 +42,19 @@ BOOL CreateProcessWithLogonW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpUsername | LPCWSTR | ဘယ် user အဖြစ် run မလဲ — user နာမည်။ UPN ပုံစံ `user@domain` လည်း ရတယ် (အဲဒါဆို lpDomain `NULL` ထား) |
-| lpDomain | LPCWSTR | Domain နာမည်။ Local account ဆိုရင် `.` (အစက်) ဒါမှမဟုတ် စက်နာမည် |
-| lpPassword | LPCWSTR | အဲဒီ user ရဲ့ password (စာသားအတိုင်း) |
-| dwLogonFlags | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
-| lpApplicationName | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
-| lpCommandLine | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
-| dwCreationFlags | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT` စသည် — အောက်က table ကြည့် |
-| lpEnvironment | LPVOID | Environment block။ `NULL` ဆိုရင် အဲဒီ user ရဲ့ environment ကို Windows က ဆောက်ပေးတယ် |
-| lpCurrentDirectory | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
-| lpStartupInfo | LPSTARTUPINFOW | Window အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpUsername | <span class="sal sal-in">[in]</span> | LPCWSTR | ဘယ် user အဖြစ် run မလဲ — user နာမည်။ UPN ပုံစံ `user@domain` လည်း ရတယ် (အဲဒါဆို lpDomain `NULL` ထား) |
+| lpDomain | <span class="sal sal-in">[in]</span> | LPCWSTR | Domain နာမည်။ Local account ဆိုရင် `.` (အစက်) ဒါမှမဟုတ် စက်နာမည် |
+| lpPassword | <span class="sal sal-in">[in]</span> | LPCWSTR | အဲဒီ user ရဲ့ password (စာသားအတိုင်း) |
+| dwLogonFlags | <span class="sal sal-in">[in]</span> | DWORD | `LOGON_WITH_PROFILE` / `LOGON_NETCREDENTIALS_ONLY` — အောက်က table ကြည့်။ မလိုရင် 0 |
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | EXE လမ်းကြောင်း။ `NULL` ထားပြီး command line ထဲ ထည့်လို့ရတယ် |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command line စာသား။ ပြင်ရေးလို့ရတဲ့ buffer ဖြစ်ရမယ် |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_NEW_CONSOLE`, `CREATE_UNICODE_ENVIRONMENT` စသည် — အောက်က table ကြည့် |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment block။ `NULL` ဆိုရင် အဲဒီ user ရဲ့ environment ကို Windows က ဆောက်ပေးတယ် |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | စမယ့် folder။ `NULL` ဆိုရင် လက်ရှိ folder |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window အချက်အလက်။ `cb` ကို အရင် ဖြည့်ရတယ် |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | process/thread handle နဲ့ PID ပြန်ရမယ့် struct |
 
 ## Values
 

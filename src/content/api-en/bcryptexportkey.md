@@ -33,15 +33,15 @@ NTSTATUS BCryptExportKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Handle of the key to export (already finalized) |
-| hExportKey | BCRYPT_KEY_HANDLE | Key to wrap the blob with — normally `NULL` |
-| pszBlobType | LPCWSTR | Desired blob form (same table as the BCryptImportKeyPair page) |
-| pbOutput | PUCHAR | Buffer for the blob. `NULL` to ask the required size |
-| cbOutput | ULONG | Buffer size |
-| pcbResult | ULONG* | Required / actual blob size (OUT) |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Handle of the key to export (already finalized) |
+| hExportKey | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_KEY_HANDLE | Key to wrap the blob with — normally `NULL` |
+| pszBlobType | <span class="sal sal-in">[in]</span> | LPCWSTR | Desired blob form (same table as the BCryptImportKeyPair page) |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer for the blob. `NULL` to ask the required size |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Required / actual blob size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ### Common blob types
 

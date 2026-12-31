@@ -30,10 +30,10 @@ UINT GetSystemDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPWSTR | Buffer that receives the path |
-| uSize | UINT | Buffer size (in characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the path |
+| uSize | <span class="sal sal-in">[in]</span> | UINT | Buffer size (in characters) |
 
 ## Values
 

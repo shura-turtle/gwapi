@@ -33,14 +33,14 @@ NTSTATUS NtAdjustPrivilegesToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of the token (must have TOKEN_ADJUST_PRIVILEGES) |
-| DisableAllPrivileges | BOOLEAN | If TRUE, disables everything and ignores NewState |
-| NewState | PTOKEN_PRIVILEGES | List of privileges to enable/disable (LUID + attribute) |
-| BufferLength | ULONG | Size of the PreviousState buffer; 0 if not needed |
-| PreviousState | PTOKEN_PRIVILEGES | The previous state is written back here; NULL if not needed |
-| ReturnLength | PULONG | Required size; NULL if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the token (must have TOKEN_ADJUST_PRIVILEGES) |
+| DisableAllPrivileges | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, disables everything and ignores NewState |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_PRIVILEGES | List of privileges to enable/disable (LUID + attribute) |
+| BufferLength | <span class="sal sal-in">[in]</span> | ULONG | Size of the PreviousState buffer; 0 if not needed |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_PRIVILEGES | The previous state is written back here; NULL if not needed |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Required size; NULL if not needed |
 
 ## Values
 

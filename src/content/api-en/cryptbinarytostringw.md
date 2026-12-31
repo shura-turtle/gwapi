@@ -31,13 +31,13 @@ BOOL CryptBinaryToStringW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pbBinary | const BYTE* | The bytes to encode |
-| cbBinary | DWORD | The size in bytes |
-| dwFlags | DWORD | The form you want (table below) |
-| pszString | LPWSTR | The buffer to put the text in. `NULL` if you want to ask the size |
-| pcchString | DWORD* | On input, the buffer size in characters; on output, the needed/received character count (including \0) (IN/OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pbBinary | <span class="sal sal-in">[in]</span> | const BYTE* | The bytes to encode |
+| cbBinary | <span class="sal sal-in">[in]</span> | DWORD | The size in bytes |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | The form you want (table below) |
+| pszString | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | The buffer to put the text in. `NULL` if you want to ask the size |
+| pcchString | <span class="sal sal-inout">[in, out]</span> | DWORD* | On input, the buffer size in characters; on output, the needed/received character count (including \0) (IN/OUT) |
 
 ### dwFlags forms
 

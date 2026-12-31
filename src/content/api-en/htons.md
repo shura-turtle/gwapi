@@ -27,9 +27,9 @@ u_short htons(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hostshort | u_short | The 16-bit value to convert, normally a port number |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hostshort | <span class="sal sal-in">[in]</span> | u_short | The 16-bit value to convert, normally a port number |
 
 
 

@@ -30,12 +30,12 @@ NTSTATUS NtFreeVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID* | လွှတ်မယ့် address |
-| RegionSize | PSIZE_T | MEM_RELEASE ဆိုရင် 0 ထားရတယ် |
-| FreeType | ULONG | MEM_RELEASE (အကုန်လွှတ်) / MEM_DECOMMIT (page ပဲ လွှတ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> | PVOID* | လွှတ်မယ့် address |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | MEM_RELEASE ဆိုရင် 0 ထားရတယ် |
+| FreeType | <span class="sal sal-in">[in]</span> | ULONG | MEM_RELEASE (အကုန်လွှတ်) / MEM_DECOMMIT (page ပဲ လွှတ်) |
 
 ## Values
 

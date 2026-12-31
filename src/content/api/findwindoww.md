@@ -28,10 +28,10 @@ HWND FindWindowW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpClassName | LPCWSTR | Class နာမည်။ မသိရင် `NULL` ထား |
-| lpWindowName | LPCWSTR | Title စာသား အတိအကျ။ မသိရင် `NULL` ထား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpClassName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Class နာမည်။ မသိရင် `NULL` ထား |
+| lpWindowName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Title စာသား အတိအကျ။ မသိရင် `NULL` ထား |
 
 
 

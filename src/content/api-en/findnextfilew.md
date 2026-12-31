@@ -31,10 +31,10 @@ BOOL FindNextFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFindFile | HANDLE | Handle of the search from FindFirstFileW |
-| lpFindFileData | LPWIN32_FIND_DATAW | Filled in with the next file's name, size, and attributes |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFindFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the search from FindFirstFileW |
+| lpFindFileData | <span class="sal sal-out">[out]</span> | LPWIN32_FIND_DATAW | Filled in with the next file's name, size, and attributes |
 
 ## Values
 

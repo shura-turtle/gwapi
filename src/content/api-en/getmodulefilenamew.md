@@ -31,11 +31,11 @@ DWORD GetModuleFileNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hModule | HMODULE | The module handle. `NULL` means your own exe |
-| lpFilename | LPWSTR | Buffer that receives the path |
-| nSize | DWORD | Buffer size (number of characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hModule | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HMODULE | The module handle. `NULL` means your own exe |
+| lpFilename | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the path |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (number of characters) |
 
 ## Values
 

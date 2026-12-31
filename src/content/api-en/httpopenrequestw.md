@@ -33,16 +33,16 @@ HINTERNET HttpOpenRequestW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hConnect | HINTERNET | Handle to the server connection — from InternetConnectW |
-| lpszVerb | LPCWSTR | `L"GET"` / `L"POST"`. NULL means GET |
-| lpszObjectName | LPCWSTR | URL path. For example `L"/index.html"` |
-| lpszVersion | LPCWSTR | Normally `NULL` (HTTP/1.1) |
-| lpszReferrer | LPCWSTR | Normally `NULL` |
-| lplpszAcceptTypes | LPCWSTR* | Normally `NULL` |
-| dwFlags | DWORD | `INTERNET_FLAG_SECURE` for HTTPS |
-| dwContext | DWORD_PTR | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hConnect | <span class="sal sal-in">[in]</span> | HINTERNET | Handle to the server connection — from InternetConnectW |
+| lpszVerb | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | `L"GET"` / `L"POST"`. NULL means GET |
+| lpszObjectName | <span class="sal sal-in">[in]</span> | LPCWSTR | URL path. For example `L"/index.html"` |
+| lpszVersion | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` (HTTP/1.1) |
+| lpszReferrer | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` |
+| lplpszAcceptTypes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR* | Normally `NULL` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `INTERNET_FLAG_SECURE` for HTTPS |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | Normally `0` |
 
 ## Values
 

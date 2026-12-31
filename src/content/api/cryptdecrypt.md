@@ -37,14 +37,14 @@ BOOL CryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | HCRYPTKEY | Encrypt တုန်းက key ရဲ့ handle |
-| hHash | HCRYPTHASH | တစ်ပြိုင်တည်း hash လုပ်ချင်မှ ထည့်၊ ပုံမှန် `0` |
-| Final | BOOL | နောက်ဆုံးအပိုင်းဆို `TRUE` (padding ဖယ်မယ်) |
-| dwFlags | DWORD | ပုံမှန် `0` |
-| pbData | BYTE* | Ciphertext ရှိတဲ့ buffer — ဒီနေရာမှာပဲ plaintext ဖြစ်သွားတယ် |
-| pdwDataLen | DWORD* | ဝင်မှာ ciphertext အရွယ်၊ ထွက်မှာ plaintext အရွယ် (IN/OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | HCRYPTKEY | Encrypt တုန်းက key ရဲ့ handle |
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | တစ်ပြိုင်တည်း hash လုပ်ချင်မှ ထည့်၊ ပုံမှန် `0` |
+| Final | <span class="sal sal-in">[in]</span> | BOOL | နောက်ဆုံးအပိုင်းဆို `TRUE` (padding ဖယ်မယ်) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
+| pbData | <span class="sal sal-inout">[in, out]</span> | BYTE* | Ciphertext ရှိတဲ့ buffer — ဒီနေရာမှာပဲ plaintext ဖြစ်သွားတယ် |
+| pdwDataLen | <span class="sal sal-inout">[in, out]</span> | DWORD* | ဝင်မှာ ciphertext အရွယ်၊ ထွက်မှာ plaintext အရွယ် (IN/OUT) |
 
 ## Values
 

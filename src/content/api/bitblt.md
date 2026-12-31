@@ -36,14 +36,14 @@ BOOL BitBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | လက်ခံမယ့် DC |
-| x, y | int | လက်ခံဘက် အပေါ်ဘယ်ထောင့် |
-| cx, cy | int | ကူးမယ့် အကျယ်/အမြင့် |
-| hdcSrc | HDC | အရင်းအမြစ် DC |
-| x1, y1 | int | အရင်းအမြစ်ဘက် အပေါ်ဘယ်ထောင့် |
-| rop | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | လက်ခံမယ့် DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | လက်ခံဘက် အပေါ်ဘယ်ထောင့် |
+| cx, cy | <span class="sal sal-in">[in]</span> | int | ကူးမယ့် အကျယ်/အမြင့် |
+| hdcSrc | <span class="sal sal-in">[in]</span> | HDC | အရင်းအမြစ် DC |
+| x1, y1 | <span class="sal sal-in">[in]</span> | int | အရင်းအမြစ်ဘက် အပေါ်ဘယ်ထောင့် |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | ပေါင်းနည်း — ပုံမှန် SRCCOPY |
 
 ## Values
 

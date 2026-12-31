@@ -33,11 +33,11 @@ BOOL PrivilegeCheck(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ClientToken | HANDLE | Handle of the client token to check. An impersonation token + `TOKEN_QUERY` access are required |
-| RequiredPrivileges | PPRIVILEGE_SET | Struct listing the required privileges — see its layout below |
-| pfResult | LPBOOL | [out] Address of the variable the result will be put into — `TRUE` = what is required is present |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ClientToken | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the client token to check. An impersonation token + `TOKEN_QUERY` access are required |
+| RequiredPrivileges | <span class="sal sal-inout">[in, out]</span> | PPRIVILEGE_SET | Struct listing the required privileges — see its layout below |
+| pfResult | <span class="sal sal-out">[out]</span> | LPBOOL | [out] Address of the variable the result will be put into — `TRUE` = what is required is present |
 
 ## Values
 

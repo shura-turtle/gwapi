@@ -29,11 +29,11 @@ int GetObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| h | HANDLE | GDI object handle |
-| c | int | Buffer size in bytes |
-| pv | LPVOID | The struct the info goes into — if NULL, returns the size needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| h | <span class="sal sal-in">[in]</span> | HANDLE | GDI object handle |
+| c | <span class="sal sal-in">[in]</span> | int | Buffer size in bytes |
+| pv | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | The struct the info goes into — if NULL, returns the size needed |
 
 ## Values
 

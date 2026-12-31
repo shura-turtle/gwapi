@@ -27,10 +27,10 @@ LSTATUS RegDeleteKeyW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | အစ key ရဲ့ handle |
-| lpSubKey | ဖျက်မယ့် subkey လမ်းကြောင်း |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | အစ key ရဲ့ handle |
+| lpSubKey | <span class="sal sal-in">[in]</span> | ဖျက်မယ့် subkey လမ်းကြောင်း |
 
 ## Values
 

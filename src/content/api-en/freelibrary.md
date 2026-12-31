@@ -32,9 +32,9 @@ BOOL FreeLibrary(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hLibModule | HMODULE | Handle obtained from `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hLibModule | <span class="sal sal-in">[in]</span> | HMODULE | Handle obtained from `LoadLibraryW` / `LoadLibraryExW` / `GetModuleHandleExW` |
 
 The reference count works like this — call `LoadLibraryW` three times for one DLL and the count is 3, with all three handles having the same value. Call `FreeLibrary` once and it becomes 2; the DLL is still there. Only after all three are freed does the count reach zero, the DLL's `DllMain` is called with `DLL_PROCESS_DETACH`, and it is unloaded from memory.
 

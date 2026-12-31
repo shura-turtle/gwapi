@@ -38,14 +38,14 @@ BOOL AdjustTokenGroups(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of the token to modify. Needs `TOKEN_ADJUST_GROUPS` access |
-| ResetToDefault | BOOL | If `TRUE`, all groups are reset to their default state (enabled by default) — NewState is ignored |
-| NewState | PTOKEN_GROUPS | Struct listing the groups to enable/disable — see its layout below |
-| BufferLength | DWORD | Size of the PreviousState buffer (bytes) |
-| PreviousState | PTOKEN_GROUPS | [out] Buffer that receives the state before the change. `NULL` if not needed |
-| ReturnLength | PDWORD | [out] Address of a variable that receives the size needed/used for PreviousState |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the token to modify. Needs `TOKEN_ADJUST_GROUPS` access |
+| ResetToDefault | <span class="sal sal-in">[in]</span> | BOOL | If `TRUE`, all groups are reset to their default state (enabled by default) — NewState is ignored |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_GROUPS | Struct listing the groups to enable/disable — see its layout below |
+| BufferLength | <span class="sal sal-in">[in]</span> | DWORD | Size of the PreviousState buffer (bytes) |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_GROUPS | [out] Buffer that receives the state before the change. `NULL` if not needed |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PDWORD | [out] Address of a variable that receives the size needed/used for PreviousState |
 
 ## Values
 

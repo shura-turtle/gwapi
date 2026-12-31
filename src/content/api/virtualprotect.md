@@ -30,12 +30,12 @@ BOOL VirtualProtect(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | ပြောင်းမယ့် နေရာရဲ့ address |
-| dwSize | အရွယ်အစား (bytes)။ ထိတဲ့ page အကုန် ပြောင်းတယ် |
-| flNewProtect | အသစ် protection — `PAGE_READWRITE`, `PAGE_EXECUTE_READ`, `PAGE_EXECUTE_READWRITE` စသည် |
-| lpflOldProtect | အရင် protection ကို ဒီထဲ ပြန်ထည့်ပေးတယ်။ နောက်မှ ပြန်ထားချင်ရင် သိမ်းထား။ NULL ပေးလို့မရဘူး |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | ပြောင်းမယ့် နေရာရဲ့ address |
+| dwSize | <span class="sal sal-in">[in]</span> | အရွယ်အစား (bytes)။ ထိတဲ့ page အကုန် ပြောင်းတယ် |
+| flNewProtect | <span class="sal sal-in">[in]</span> | အသစ် protection — `PAGE_READWRITE`, `PAGE_EXECUTE_READ`, `PAGE_EXECUTE_READWRITE` စသည် |
+| lpflOldProtect | <span class="sal sal-out">[out]</span> | အရင် protection ကို ဒီထဲ ပြန်ထည့်ပေးတယ်။ နောက်မှ ပြန်ထားချင်ရင် သိမ်းထား။ NULL ပေးလို့မရဘူး |
 
 ## Values
 

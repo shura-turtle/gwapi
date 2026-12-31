@@ -28,10 +28,10 @@ BOOL GetProcessHandleCount(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
-| pdwHandleCount | PDWORD | Address of the DWORD variable the answer count is written into (`&count`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | The process handle. Must include `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access |
+| pdwHandleCount | <span class="sal sal-out">[out]</span> | PDWORD | Address of the DWORD variable the answer count is written into (`&count`) |
 
 ## Values
 

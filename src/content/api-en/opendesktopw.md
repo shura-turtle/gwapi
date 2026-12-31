@@ -37,12 +37,12 @@ HDESK OpenDesktopW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszDesktop | LPCWSTR | Name of the desktop to open (e.g. `L"Default"`, `L"Winlogon"`). Case-insensitive |
-| dwFlags | DWORD | `0` or `DF_ALLOWOTHERACCOUNTHOOK` |
-| fInherit | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
-| dwDesiredAccess | ACCESS_MASK | What permissions you are requesting — `DESKTOP_*` access rights (table below) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszDesktop | <span class="sal sal-in">[in]</span> | LPCWSTR | Name of the desktop to open (e.g. `L"Default"`, `L"Winlogon"`). Case-insensitive |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` or `DF_ALLOWOTHERACCOUNTHOOK` |
+| fInherit | <span class="sal sal-in">[in]</span> | BOOL | Whether to pass this handle on to a child process. Normally `FALSE` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | What permissions you are requesting — `DESKTOP_*` access rights (table below) |
 
 ## Values
 

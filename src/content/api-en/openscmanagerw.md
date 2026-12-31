@@ -32,11 +32,11 @@ SC_HANDLE OpenSCManagerW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMachineName | LPCWSTR | Which computer's SCM. `NULL` for your own machine |
-| lpDatabaseName | LPCWSTR | Normally `NULL` (uses the active database) |
-| dwDesiredAccess | DWORD | What permissions you are requesting — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMachineName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Which computer's SCM. `NULL` for your own machine |
+| lpDatabaseName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` (uses the active database) |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | What permissions you are requesting — `SC_MANAGER_CONNECT`, `SC_MANAGER_CREATE_SERVICE`, `SC_MANAGER_ENUMERATE_SERVICE`, `SC_MANAGER_ALL_ACCESS` |
 
 ## Values
 

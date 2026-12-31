@@ -30,11 +30,11 @@ int WSAPoll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| fdArray | WSAPOLLFD* | စောင့်မယ့် socket array။ တစ်ခုချင်းမှာ `fd` (socket)၊ `events` (စောင့်ချင်တာ)၊ `revents` (တကယ်ဖြစ်တာ) ပါတယ် |
-| fds | ULONG | Array ထဲက အရေအတွက် |
-| timeout | INT | Millisecond နဲ့ စောင့်ချိန်။ `-1` ဆို အမြဲစောင့်၊ `0` ဆို ချက်ချင်းပြန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| fdArray | <span class="sal sal-inout">[in, out]</span> | WSAPOLLFD* | စောင့်မယ့် socket array။ တစ်ခုချင်းမှာ `fd` (socket)၊ `events` (စောင့်ချင်တာ)၊ `revents` (တကယ်ဖြစ်တာ) ပါတယ် |
+| fds | <span class="sal sal-in">[in]</span> | ULONG | Array ထဲက အရေအတွက် |
+| timeout | <span class="sal sal-in">[in]</span> | INT | Millisecond နဲ့ စောင့်ချိန်။ `-1` ဆို အမြဲစောင့်၊ `0` ဆို ချက်ချင်းပြန် |
 
 ## Values
 

@@ -34,12 +34,12 @@ NTSTATUS BCryptFinishHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHash | BCRYPT_HASH_HANDLE | BCryptCreateHash က ရတဲ့ handle |
-| pbOutput | PUCHAR | Hash ထည့်မယ့် buffer |
-| cbOutput | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ |
-| dwFlags | ULONG | `0` ထားရတယ် (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHash | <span class="sal sal-in">[in]</span> | BCRYPT_HASH_HANDLE | BCryptCreateHash က ရတဲ့ handle |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | Hash ထည့်မယ့် buffer |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `0` ထားရတယ် (reserved) |
 
 ## Values
 

@@ -34,15 +34,15 @@ HANDLE CreateRemoteThread(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
-| lpThreadAttributes | ပုံမှန် NULL |
-| dwStackSize | 0 ဆိုရင် default |
-| lpStartAddress | Thread စမယ့် address — target process ထဲက address ဖြစ်ရတယ်။ DLL injection မှာ LoadLibraryW address |
-| lpParameter | Thread function ကို ပေးမယ့် argument — ဥပမာ DLL path ရေးထားတဲ့ memory address |
-| dwCreationFlags | 0 = ချက်ချင်း run၊ CREATE_SUSPENDED = ရပ်ထားပြီး နောက်မှ ResumeThread |
-| lpThreadId | Thread ID ပြန်ပြောတယ်။ မလိုရင် NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | ပုံမှန် NULL |
+| dwStackSize | <span class="sal sal-in">[in]</span> | 0 ဆိုရင် default |
+| lpStartAddress | <span class="sal sal-in">[in]</span> | Thread စမယ့် address — target process ထဲက address ဖြစ်ရတယ်။ DLL injection မှာ LoadLibraryW address |
+| lpParameter | <span class="sal sal-in">[in]</span> | Thread function ကို ပေးမယ့် argument — ဥပမာ DLL path ရေးထားတဲ့ memory address |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | 0 = ချက်ချင်း run၊ CREATE_SUSPENDED = ရပ်ထားပြီး နောက်မှ ResumeThread |
+| lpThreadId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Thread ID ပြန်ပြောတယ်။ မလိုရင် NULL |
 
 ## Values
 

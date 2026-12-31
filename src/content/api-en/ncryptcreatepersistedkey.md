@@ -33,14 +33,14 @@ SECURITY_STATUS NCryptCreatePersistedKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProvider | NCRYPT_PROV_HANDLE | Provider handle from NCryptOpenStorageProvider |
-| phKey | NCRYPT_KEY_HANDLE* | The key handle you get back (OUT) |
-| pszAlgId | LPCWSTR | Algorithm name — `BCRYPT_RSA_ALGORITHM` L"RSA", `NCRYPT_ECDSA_P256_ALGORITHM` L"ECDSA_P256", etc. |
-| pszKeyName | LPCWSTR | Key name — reopen it later with this name. `NULL` means a temporary key |
-| dwLegacyKeySpec | DWORD | Normally `0` |
-| dwFlags | DWORD | `NCRYPT_MACHINE_KEY_FLAG` (0x20) whole machine, `NCRYPT_OVERWRITE_KEY_FLAG` (0x80) replace, `NCRYPT_SILENT_FLAG` (0x40) no UI |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProvider | <span class="sal sal-in">[in]</span> | NCRYPT_PROV_HANDLE | Provider handle from NCryptOpenStorageProvider |
+| phKey | <span class="sal sal-out">[out]</span> | NCRYPT_KEY_HANDLE* | The key handle you get back (OUT) |
+| pszAlgId | <span class="sal sal-in">[in]</span> | LPCWSTR | Algorithm name — `BCRYPT_RSA_ALGORITHM` L"RSA", `NCRYPT_ECDSA_P256_ALGORITHM` L"ECDSA_P256", etc. |
+| pszKeyName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Key name — reopen it later with this name. `NULL` means a temporary key |
+| dwLegacyKeySpec | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `NCRYPT_MACHINE_KEY_FLAG` (0x20) whole machine, `NCRYPT_OVERWRITE_KEY_FLAG` (0x80) replace, `NCRYPT_SILENT_FLAG` (0x40) no UI |
 
 ### Properties commonly set before finalize (with NCryptSetProperty)
 

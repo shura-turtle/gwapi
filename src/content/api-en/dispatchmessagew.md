@@ -26,9 +26,9 @@ LRESULT DispatchMessageW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMsg | const MSG * | The message to send (obtained from GetMessageW) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMsg | <span class="sal sal-in">[in]</span> | const MSG * | The message to send (obtained from GetMessageW) |
 
 
 

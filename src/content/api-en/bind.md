@@ -31,11 +31,11 @@ int bind(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | Socket from socket() |
-| name | sockaddr* | Address containing IP + port. For IPv4, cast a `sockaddr_in` |
-| namelen | int | Address struct size, `sizeof(sockaddr_in)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | Socket from socket() |
+| name | <span class="sal sal-in">[in]</span> | sockaddr* | Address containing IP + port. For IPv4, cast a `sockaddr_in` |
+| namelen | <span class="sal sal-in">[in]</span> | int | Address struct size, `sizeof(sockaddr_in)` |
 
 ## Values
 

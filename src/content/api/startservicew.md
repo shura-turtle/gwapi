@@ -31,11 +31,11 @@ BOOL StartServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | OpenServiceW / CreateServiceW က ရတဲ့ handle (SERVICE_START ပါရမယ်) |
-| dwNumServiceArgs | DWORD | ServiceMain ကို ပေးမယ့် argument အရေအတွက် |
-| lpServiceArgVectors | LPCWSTR* | အဲဒီ argument တွေရဲ့ array — မပေးရင် `NULL` နဲ့ အရေအတွက် 0 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenServiceW / CreateServiceW က ရတဲ့ handle (SERVICE_START ပါရမယ်) |
+| dwNumServiceArgs | <span class="sal sal-in">[in]</span> | DWORD | ServiceMain ကို ပေးမယ့် argument အရေအတွက် |
+| lpServiceArgVectors | <span class="sal sal-in">[in]</span> | LPCWSTR* | အဲဒီ argument တွေရဲ့ array — မပေးရင် `NULL` နဲ့ အရေအတွက် 0 |
 
 ## Values
 

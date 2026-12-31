@@ -30,11 +30,11 @@ NTSTATUS NtWaitForSingleObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | Handle of the object to wait on |
-| Alertable | BOOLEAN | If TRUE, the wait exits when an APC arrives |
-| Timeout | PLARGE_INTEGER | NULL = wait forever, negative = relative (100ns units), positive = absolute time |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the object to wait on |
+| Alertable | <span class="sal sal-inout">[in, out]</span> | BOOLEAN | If TRUE, the wait exits when an APC arrives |
+| Timeout | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | NULL = wait forever, negative = relative (100ns units), positive = absolute time |
 
 ## Values
 

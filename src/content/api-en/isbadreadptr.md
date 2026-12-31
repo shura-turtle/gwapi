@@ -29,10 +29,10 @@ BOOL IsBadReadPtr(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lp | The address to check |
-| ucb | Size to check (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lp | <span class="sal sal-in">[in]</span> | The address to check |
+| ucb | <span class="sal sal-in">[in]</span> | Size to check (bytes) |
 
 
 

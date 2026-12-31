@@ -29,12 +29,12 @@ int MessageBoxW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Box ရဲ့ ပိုင်ရှင် window။ မရှိရင် `NULL` ပေး |
-| lpText | LPCWSTR | Box ထဲမှာ ပြမယ့် စာသား။ ဥပမာ `L"Hello"` |
-| lpCaption | LPCWSTR | Box အပေါ်ဆုံး title စာသား |
-| uType | UINT | ခလုတ်နဲ့ icon အမျိုးအစား။ `MB_OK`၊ `MB_YESNO`၊ `MB_ICONERROR` စသဖြင့် `|` နဲ့တွဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HWND | Box ရဲ့ ပိုင်ရှင် window။ မရှိရင် `NULL` ပေး |
+| lpText | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Box ထဲမှာ ပြမယ့် စာသား။ ဥပမာ `L"Hello"` |
+| lpCaption | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Box အပေါ်ဆုံး title စာသား |
+| uType | <span class="sal sal-in">[in]</span> | UINT | ခလုတ်နဲ့ icon အမျိုးအစား။ `MB_OK`၊ `MB_YESNO`၊ `MB_ICONERROR` စသဖြင့် ` | ` နဲ့တွဲ |
 
 ## Values
 

@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `void PrintLastError(const wchar_t *what) {
+    DWORD err = GetLastError();   // အရင်ဆုံး သိမ်းထား
+    wchar_t *msg = NULL;
+    FormatMessageW(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER |
+        FORMAT_MESSAGE_FROM_SYSTEM |
+        FORMAT_MESSAGE_IGNORE_INSERTS,
+        NULL, err, 0, (wchar_t *)&msg, 0, NULL);
+    wprintf(L"%s failed (%lu): %s\\n", what, err,
+            msg ? msg : L"(no message)");
+    if (msg) LocalFree(msg);      // Windows တောင်းပေးတာ ပြန်လွှတ်
+}
+
+HANDLE hFile = CreateFileW(L"missing.txt", GENERIC_READ,
+                           0, NULL, OPEN_EXISTING, 0, NULL);
+if (hFile == INVALID_HANDLE_VALUE) {
+    PrintLastError(L"CreateFileW");   // ချက်ချင်း — ကြားမှာ ဘာမှ မခေါ်နဲ့
+    return 1;
+}`;
+---
+
+<Base title="Conventions: Error Handling" current="conventions-errors"
+  description="Return စစ် -> GetLastError ချက်ချင်း -> FormatMessage ပုံစံ၊ HRESULT/NTSTATUS/WSAGetLastError ကွာခြားချက် မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-errors</div>
+  <h1 class="plain">Conventions: Error Handling</h1>
+  <p>
+    <b>WinAPI error handling ပုံစံက သုံးဆင့်ပဲ — return value ကို စစ်၊ ကျရှုံးရင်
+    <code>GetLastError</code> ကို ချက်ချင်းခေါ်၊ ပြီးမှ စာသားပြောင်းဖတ်။</b>
+    <a href={url('/guides/what-is-an-error-code/')}>Error code guide</a> မှာ error code ဆိုတာ ဘာလဲ ရှိတယ် —
+    ဒီ guide က လက်တွေ့ ဘယ်လို ကိုင်တွယ်ရမလဲ ဆိုတာ။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    ဆေးရုံက ဆရာဝန်က “နောက်ဆုံးစစ်ထားတဲ့ ရလဒ်” ကို စားပွဲပေါ် တင်ထားသလိုပဲ —
+    နောက်လူနာ တစ်ယောက် ဝင်လာတာနဲ့ ရလဒ်စာရွက်က အသစ်နဲ့ လဲသွားတယ်။
+    <code>GetLastError</code> လည်း ဒီလိုပဲ — နောက် API တစ်ခု ခေါ်လိုက်တာနဲ့
+    တန်ဖိုးက ပြောင်းသွားနိုင်တယ်။ ဒါကြောင့် ကျရှုံးတာသိတာနဲ့ ချက်ချင်း သိမ်းထားရတယ်။
+    (Error code က thread တစ်ခုချင်းစီအတွက် သီးသန့်မို့ တခြား thread က မဖျက်ဘူး။)
+  </p>
+
+  <h2>အခြေခံ ပုံစံ</h2>
+  <ol>
+    <li>Return value ကို အရင်စစ် — ဘယ်လိုစစ်ရမလဲက API တစ်ခုချင်းစီ မတူဘူး (<a href={url('/guides/conventions-null-bool/')}>NULL/BOOL guide</a> ကြည့်)</li>
+    <li>ကျရှုံးရင် <a href={url('/api/getlasterror/')}>GetLastError</a> ကို <b>ချက်ချင်း</b> ခေါ်ပြီး variable ထဲ သိမ်း — ကြားမှာ printf တောင် မခေါ်နဲ့</li>
+    <li>သိမ်းထားတဲ့ code ကို <a href={url('/api/formatmessagew/')}>FormatMessageW</a> နဲ့ လူဖတ်လို့ရတဲ့ စာသား ပြောင်း</li>
+  </ol>
+  <pre><code>{code}</code></pre>
+  <p>
+    အောင်မြင်တဲ့အခါ <code>GetLastError</code> တန်ဖိုးက အဓိပ္ပာယ် မရှိဘူး —
+    အရင်က ကျရှုံးခဲ့တဲ့ code အဟောင်း ကျန်နေတာ ဖြစ်နိုင်တယ်။ ကျရှုံးမှ ကြည့်။
+  </p>
+
+  <h2>မိသားစုအလိုက် error စနစ်တွေ</h2>
+  <table>
+    <thead><tr><th>မိသားစု</th><th>Error ဘယ်က ရလဲ</th><th>ဥပမာ</th></tr></thead>
+    <tbody>
+      <tr><td class="plain">WinAPI အများစု</td><td><code>GetLastError()</code></td><td class="plain">CreateFileW ကျရှုံးရင် ERROR_FILE_NOT_FOUND (2)</td></tr>
+      <tr><td class="plain">Winsock (socket)</td><td><a href={url('/api/wsagetlasterror/')}>WSAGetLastError()</a></td><td class="plain">WSAECONNREFUSED — GetLastError နဲ့ မရောနဲ့</td></tr>
+      <tr><td class="plain">Registry</td><td class="plain">Return value ကိုယ်တိုင် (LSTATUS)</td><td class="plain">RegOpenKeyExW က ERROR_SUCCESS မဟုတ်ရင် အဲဒါက error code ပဲ</td></tr>
+      <tr><td class="plain">COM</td><td class="plain">Return value (HRESULT)</td><td class="plain">FAILED(hr) နဲ့ စစ်</td></tr>
+      <tr><td class="plain">NT / BCrypt</td><td class="plain">Return value (NTSTATUS)</td><td class="plain">NT_SUCCESS(st) နဲ့ စစ်</td></tr>
+      <tr><td class="plain">C runtime (fopen စသည်)</td><td><code>errno</code></td><td class="plain">WinAPI error နဲ့ မတူဘူး</td></tr>
+    </tbody>
+  </table>
+
+  <h2>“အောင်မြင်ပေမဲ့ error code ရှိတယ်” ဆိုတာတွေ</h2>
+  <p>တချို့ code က ကျရှုံးတာ မဟုတ်ဘူး — သတင်းပေးတာ။ ခွဲတတ်ရမယ် —</p>
+  <table>
+    <thead><tr><th>Code</th><th>အဓိပ္ပာယ်</th></tr></thead>
+    <tbody>
+      <tr><td>ERROR_MORE_DATA</td><td class="plain">Buffer သေးတယ်၊ လိုတဲ့အရွယ် ပြောပြထားတယ် — အကြီးနဲ့ ပြန်ခေါ် (<a href={url('/guides/conventions-two-call/')}>two-call guide</a>)</td></tr>
+      <tr><td>ERROR_NO_MORE_ITEMS</td><td class="plain">စာရင်း ကုန်ပြီ — enumeration ပုံမှန် ပြီးဆုံးတာ၊ အမှားမဟုတ်ဘူး</td></tr>
+      <tr><td>ERROR_ALREADY_EXISTS</td><td class="plain"><a href={url('/api/createmutexw/')}>CreateMutexW</a> လိုဟာမှာ “ရှိပြီးသား ဟာကို ရလိုက်တာ” — အောင်မြင်ပေမဲ့ သတိပေးတာ</td></tr>
+      <tr><td>ERROR_IO_PENDING</td><td class="plain">Overlapped I/O စထားပြီ၊ မပြီးသေးဘူး — ကျရှုံးတာ မဟုတ်ဘူး</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <code>ERROR_ALREADY_EXISTS</code> လိုဟာမျိုးမှာ return က အောင်မြင်ပေမဲ့ error code ကို
+    ကြည့်ရတယ်။ ဒီလိုနေရာမှာ ခေါ်ခါနီး <a href={url('/api/setlasterror/')}>SetLastError</a>(0)
+    လုပ်ထားရင် “ဒီ code က ဒီ API က ပေးတာပဲ” လို့ သေချာတယ်။
+  </p>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Error code နံပါတ်ကိုပဲ log မလုပ်နဲ့ — ဘယ် API၊ ဘယ် file/path နဲ့ ကျရှုံးတာလဲ ပါ တွဲမှတ်။ နောက်မှ ဖတ်တဲ့သူ (ကိုယ်အပါအဝင်) ကျေးဇူးတင်လိမ့်မယ်။</li>
+    <li><code>FormatMessageW</code> က <code>FORMAT_MESSAGE_ALLOCATE_BUFFER</code> နဲ့ တောင်းပေးတဲ့ စာသားကို <code>LocalFree</code> နဲ့ ပြန်လွှတ်ရတယ် — <a href={url('/guides/conventions-ownership/')}>ownership guide</a> ကြည့်။</li>
+    <li>ကိုယ့် function က ကျရှုံးရင် <code>SetLastError</code> နဲ့ code ထားခဲ့ပြီး FALSE/NULL ပြန်တဲ့ ပုံစံကို လိုက်လုပ်ရင် ခေါ်တဲ့သူက ပုံမှန်အတိုင်း စစ်လို့ရတယ်။</li>
+    <li>Error ကို လျစ်လျူရှုမယ်ဆိုရင် ဘာလို့လဲ comment ရေးထား — “မရှိလည်း ကိစ္စမရှိလို့” ဆိုတာ နောက်လူ သိအောင်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/guides/what-is-an-error-code/')}>What is Error Code</a> ·
+    <a href={url('/guides/conventions-null-bool/')}>Conventions: NULL, BOOL and Success Values</a> ·
+    <a href={url('/api/getlasterror/')}>GetLastError</a> · <a href={url('/api/formatmessagew/')}>FormatMessageW</a> ·
+    <a href={url('/api/wsagetlasterror/')}>WSAGetLastError</a> · <a href={url('/api/setlasterror/')}>SetLastError</a>
+  </p>
+</Base>

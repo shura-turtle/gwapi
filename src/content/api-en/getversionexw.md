@@ -31,9 +31,9 @@ BOOL GetVersionExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpVersionInfo | LPOSVERSIONINFOW | Struct that receives the version information. Before calling, you must set `dwOSVersionInfoSize = sizeof(OSVERSIONINFOW)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpVersionInfo | <span class="sal sal-inout">[in, out]</span> | LPOSVERSIONINFOW | Struct that receives the version information. Before calling, you must set `dwOSVersionInfoSize = sizeof(OSVERSIONINFOW)` |
 
 The important fields are `dwMajorVersion`, `dwMinorVersion`, `dwBuildNumber`, `dwPlatformId`, and `szCSDVersion` (service pack string). For more detail you can use `OSVERSIONINFOEXW`.
 

@@ -29,9 +29,9 @@ DWORD GetFileAttributesW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | စစ်ချင်တဲ့ ဖိုင်/folder လမ်းကြောင်း |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | စစ်ချင်တဲ့ ဖိုင်/folder လမ်းကြောင်း |
 
 ## Values
 

@@ -29,9 +29,9 @@ BOOL DeleteFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | ဖျက်မယ့် ဖိုင်လမ်းကြောင်း (Unicode) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖျက်မယ့် ဖိုင်လမ်းကြောင်း (Unicode) |
 
 ## Values
 

@@ -38,16 +38,16 @@ NTSTATUS NtCreateThreadEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | PHANDLE | ရလာမယ့် thread ရဲ့ handle (OUT) |
-| DesiredAccess | ACCESS_MASK | THREAD_ALL_ACCESS စသဖြင့် |
-| ProcessHandle | HANDLE | Thread ဆောက်မယ့် process |
-| StartRoutine | PVOID | Thread စမယ့် address — target process ထဲက ဖြစ်ရတယ် |
-| Argument | PVOID | Start routine ကို ပေးမယ့် argument |
-| CreateFlags | ULONG | 0 = ချက်ချင်း run, THREAD_CREATE_FLAGS_CREATE_SUSPENDED (0x1) = ရပ်ထား |
-| StackSize / MaximumStackSize | SIZE_T | 0 ဆိုရင် default |
-| AttributeList | PPS_ATTRIBUTE_LIST | ပုံမှန် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ရလာမယ့် thread ရဲ့ handle (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | THREAD_ALL_ACCESS စသဖြင့် |
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Thread ဆောက်မယ့် process |
+| StartRoutine | <span class="sal sal-in">[in]</span> | PVOID | Thread စမယ့် address — target process ထဲက ဖြစ်ရတယ် |
+| Argument | <span class="sal sal-in">[in]</span> | PVOID | Start routine ကို ပေးမယ့် argument |
+| CreateFlags | <span class="sal sal-in">[in]</span> | ULONG | 0 = ချက်ချင်း run, THREAD_CREATE_FLAGS_CREATE_SUSPENDED (0x1) = ရပ်ထား |
+| StackSize / MaximumStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | 0 ဆိုရင် default |
+| AttributeList | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PPS_ATTRIBUTE_LIST | ပုံမှန် NULL |
 
 ## Values
 

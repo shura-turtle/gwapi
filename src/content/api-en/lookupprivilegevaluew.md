@@ -33,11 +33,11 @@ BOOL LookupPrivilegeValueW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | Which machine to search. `NULL` for your own machine |
-| lpName | LPCWSTR | Privilege name, e.g. `L"SeDebugPrivilege"` or the macro `SE_DEBUG_NAME` |
-| lpLuid | PLUID | Address of the variable the LUID will be put into |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Which machine to search. `NULL` for your own machine |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Privilege name, e.g. `L"SeDebugPrivilege"` or the macro `SE_DEBUG_NAME` |
+| lpLuid | <span class="sal sal-out">[out]</span> | PLUID | Address of the variable the LUID will be put into |
 
 ## Values
 

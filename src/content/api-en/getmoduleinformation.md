@@ -34,12 +34,12 @@ You need `psapi.lib` when linking.
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle of the process the module is in. Must include both `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`), and `PROCESS_VM_READ` (`0x0010`) |
-| hModule | HMODULE | The module handle. From `EnumProcessModules`. For your own process, `GetModuleHandleW(NULL)` is the exe itself |
-| lpmodinfo | LPMODULEINFO | Address of the `MODULEINFO` struct the answer is written into |
-| cb | DWORD | Size of the `MODULEINFO` struct — give exactly `sizeof(MODULEINFO)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process the module is in. Must include both `PROCESS_QUERY_INFORMATION` (`0x0400`) or `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`), and `PROCESS_VM_READ` (`0x0010`) |
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | The module handle. From `EnumProcessModules`. For your own process, `GetModuleHandleW(NULL)` is the exe itself |
+| lpmodinfo | <span class="sal sal-out">[out]</span> | LPMODULEINFO | Address of the `MODULEINFO` struct the answer is written into |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | Size of the `MODULEINFO` struct — give exactly `sizeof(MODULEINFO)` |
 
 ## Values
 

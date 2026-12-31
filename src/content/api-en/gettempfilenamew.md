@@ -33,12 +33,12 @@ UINT GetTempFileNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | Temp folder path. Usually given what GetTempPathW returned |
-| lpPrefixString | LPCWSTR | Characters at the start of the name. For example `L"gw"` |
-| uUnique | UINT | Pass 0 and it picks a name and creates the file. Pass a number and it only produces a name with that number, without creating a file |
-| lpTempFileName | LPWSTR | The full file path is put back here (MAX_PATH buffer) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Temp folder path. Usually given what GetTempPathW returned |
+| lpPrefixString | <span class="sal sal-in">[in]</span> | LPCWSTR | Characters at the start of the name. For example `L"gw"` |
+| uUnique | <span class="sal sal-in">[in]</span> | UINT | Pass 0 and it picks a name and creates the file. Pass a number and it only produces a name with that number, without creating a file |
+| lpTempFileName | <span class="sal sal-out">[out]</span> | LPWSTR | The full file path is put back here (MAX_PATH buffer) |
 
 ## Values
 

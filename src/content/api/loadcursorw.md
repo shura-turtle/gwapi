@@ -27,10 +27,10 @@ HCURSOR LoadCursorW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInstance | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး cursor ဆို `NULL` |
-| lpCursorName | LPCWSTR | Cursor နာမည်။ အသင့်သုံးဆို `IDC_ARROW`၊ `IDC_HAND`၊ `IDC_WAIT` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInstance | <span class="sal sal-in">[in]</span> | HINSTANCE | Resource ပါတဲ့ module။ အသင့်သုံး cursor ဆို `NULL` |
+| lpCursorName | <span class="sal sal-in">[in]</span> | LPCWSTR | Cursor နာမည်။ အသင့်သုံးဆို `IDC_ARROW`၊ `IDC_HAND`၊ `IDC_WAIT` |
 
 ## Values
 

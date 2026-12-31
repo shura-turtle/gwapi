@@ -29,9 +29,9 @@ VOID GetSystemInfo(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemInfo | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemInfo | <span class="sal sal-out">[out]</span> | LPSYSTEM_INFO | အချက်အလက် လက်ခံမယ့် `SYSTEM_INFO` struct ရဲ့ လိပ်စာ |
 
 အရေးကြီးတဲ့ field တွေ — `wProcessorArchitecture` (CPU အမျိုးအစား၊ ဥပမာ `PROCESSOR_ARCHITECTURE_AMD64` = 9), `dwPageSize` (ပုံမှန် 4096), `dwAllocationGranularity` (ပုံမှန် 65536), `dwNumberOfProcessors` (logical core အရေအတွက်), `lpMinimumApplicationAddress` / `lpMaximumApplicationAddress` (သုံးလို့ရတဲ့ address အပိုင်းအခြား)။
 

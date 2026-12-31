@@ -34,14 +34,14 @@ BOOL PeekNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | Pipe handle |
-| lpBuffer | LPVOID | Where to put the peeked data (NULL if not needed) |
-| nBufferSize | DWORD | Buffer size |
-| lpBytesRead | LPDWORD | Bytes actually copied |
-| lpTotalBytesAvail | LPDWORD | Total bytes present in the pipe |
-| lpBytesLeftThisMessage | LPDWORD | Bytes remaining in this message (message mode) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | Pipe handle |
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Where to put the peeked data (NULL if not needed) |
+| nBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size |
+| lpBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Bytes actually copied |
+| lpTotalBytesAvail | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Total bytes present in the pipe |
+| lpBytesLeftThisMessage | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Bytes remaining in this message (message mode) |
 
 ## Values
 

@@ -28,10 +28,10 @@ BOOL GetUserNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPWSTR | Buffer that receives the name |
-| pcbBuffer | LPDWORD | On the way in, the buffer size (characters, including the terminating `\0`); on the way out, the number of characters in the name (including `\0`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Buffer that receives the name |
+| pcbBuffer | <span class="sal sal-inout">[in, out]</span> | LPDWORD | On the way in, the buffer size (characters, including the terminating `\0`); on the way out, the number of characters in the name (including `\0`) |
 
 A buffer size of `UNLEN + 1` (257, in `lmcons.h`) is enough.
 

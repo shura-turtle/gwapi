@@ -34,11 +34,11 @@ struct ကို cast လုပ်ပြီး ပေးရတယ် (အော�
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Process | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) ပါရမယ် |
-| ppsmemCounters | PPROCESS_MEMORY_COUNTERS | အဖြေ ရေးထည့်ပေးမယ့် struct ရဲ့ လိပ်စာ။ `PROCESS_MEMORY_COUNTERS` ဒါမှမဟုတ် ပိုစုံတဲ့ `PROCESS_MEMORY_COUNTERS_EX` |
-| cb | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Process | <span class="sal sal-in">[in]</span> | HANDLE | Process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) ပါရမယ် |
+| ppsmemCounters | <span class="sal sal-out">[out]</span> | PPROCESS_MEMORY_COUNTERS | အဖြေ ရေးထည့်ပေးမယ့် struct ရဲ့ လိပ်စာ။ `PROCESS_MEMORY_COUNTERS` ဒါမှမဟုတ် ပိုစုံတဲ့ `PROCESS_MEMORY_COUNTERS_EX` |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
 ## Values
 

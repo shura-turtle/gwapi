@@ -31,9 +31,9 @@ void AcquireSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | Initialize လုပ်ထားပြီးသား `SRWLOCK` ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-inout">[in, out]</span> | PSRWLOCK | Initialize လုပ်ထားပြီးသား `SRWLOCK` ရဲ့ pointer |
 
 
 

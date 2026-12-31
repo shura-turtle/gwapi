@@ -33,10 +33,10 @@ Linking requires `user32.lib`.
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle of the process. It must have `PROCESS_QUERY_INFORMATION` (`0x0400`) access. For your own process, `GetCurrentProcess()` |
-| uiFlags | DWORD | Selects which type to count. See the table below |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process. It must have `PROCESS_QUERY_INFORMATION` (`0x0400`) access. For your own process, `GetCurrentProcess()` |
+| uiFlags | <span class="sal sal-in">[in]</span> | DWORD | Selects which type to count. See the table below |
 
 ## Values
 

@@ -29,9 +29,9 @@ BOOL FreeEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszEnvironmentBlock | LPWCH | Address of the block returned by GetEnvironmentStringsW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszEnvironmentBlock | <span class="sal sal-in">[in]</span> | LPWCH | Address of the block returned by GetEnvironmentStringsW |
 
 ## Values
 

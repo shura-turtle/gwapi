@@ -39,19 +39,19 @@ NTSTATUS NtQueryDirectoryFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Folder ရဲ့ handle — NtCreateFile နဲ့ FILE_LIST_DIRECTORY ပါအောင် ဖွင့်ထား |
-| Event | HANDLE | Async I/O ပြီးရင် signal လုပ်မယ့် event၊ synchronous ဆို NULL |
-| ApcRoutine | PIO_APC_ROUTINE | ပြီးရင် ခေါ်မယ့် callback၊ ပုံမှန် NULL |
-| ApcContext | PVOID | Callback ကို ပြန်ပေးမယ့် ကိုယ့်အချက်အလက်၊ ပုံမှန် NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် — Information က buffer ထဲ ရေးလိုက်တဲ့ byte အရေအတွက် |
-| FileInformation | PVOID | Entry တွေ ထည့်ပေးမယ့် buffer (ကိုယ်ခွဲထားတာ) |
-| Length | ULONG | Buffer အရွယ်အစား (byte) — ကြီးလေ တစ်ခါတည်း များများရလေ (64KB လောက်က ကောင်း) |
-| FileInformationClass | FILE_INFORMATION_CLASS | ဘယ်လို entry ပုံစံ လိုချင်လဲ — အောက်က တန်ဖိုးများ ကြည့် (directory class တွေပဲ ရတယ်) |
-| ReturnSingleEntry | BOOLEAN | TRUE ဆို တစ်ခုပဲ ပြန် (FindNextFile ပုံစံ)၊ FALSE ဆို ဆန့်သလောက် အများကြီး |
-| FileName | PUNICODE_STRING | ရှာမယ့် ပုံစံ (ဥပမာ *.txt)၊ အကုန်လိုချင်ရင် NULL |
-| RestartScan | BOOLEAN | TRUE ဆို စာရင်းအစကနေ ပြန်စ၊ FALSE ဆို ရပ်ခဲ့တဲ့နေရာက ဆက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Folder ရဲ့ handle — NtCreateFile နဲ့ FILE_LIST_DIRECTORY ပါအောင် ဖွင့်ထား |
+| Event | <span class="sal sal-in">[in]</span> | HANDLE | Async I/O ပြီးရင် signal လုပ်မယ့် event၊ synchronous ဆို NULL |
+| ApcRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE | ပြီးရင် ခေါ်မယ့် callback၊ ပုံမှန် NULL |
+| ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID | Callback ကို ပြန်ပေးမယ့် ကိုယ့်အချက်အလက်၊ ပုံမှန် NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် — Information က buffer ထဲ ရေးလိုက်တဲ့ byte အရေအတွက် |
+| FileInformation | <span class="sal sal-out">[out]</span> | PVOID | Entry တွေ ထည့်ပေးမယ့် buffer (ကိုယ်ခွဲထားတာ) |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (byte) — ကြီးလေ တစ်ခါတည်း များများရလေ (64KB လောက်က ကောင်း) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | ဘယ်လို entry ပုံစံ လိုချင်လဲ — အောက်က တန်ဖိုးများ ကြည့် (directory class တွေပဲ ရတယ်) |
+| ReturnSingleEntry | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို တစ်ခုပဲ ပြန် (FindNextFile ပုံစံ)၊ FALSE ဆို ဆန့်သလောက် အများကြီး |
+| FileName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUNICODE_STRING | ရှာမယ့် ပုံစံ (ဥပမာ *.txt)၊ အကုန်လိုချင်ရင် NULL |
+| RestartScan | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို စာရင်းအစကနေ ပြန်စ၊ FALSE ဆို ရပ်ခဲ့တဲ့နေရာက ဆက် |
 
 ## Values
 

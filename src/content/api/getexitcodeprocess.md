@@ -30,10 +30,10 @@ BOOL GetExitCodeProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | စစ်မယ့် process ရဲ့ handle |
-| lpExitCode | LPDWORD | Exit code ပြန်ထည့်ပေးတယ်။ မသေသေးရင် `STILL_ACTIVE` (259) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | စစ်မယ့် process ရဲ့ handle |
+| lpExitCode | <span class="sal sal-out">[out]</span> | LPDWORD | Exit code ပြန်ထည့်ပေးတယ်။ မသေသေးရင် `STILL_ACTIVE` (259) |
 
 ## Values
 

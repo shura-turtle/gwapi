@@ -28,10 +28,10 @@ HDC BeginPaint(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | ဆွဲမယ့် window |
-| lpPaint | LPPAINTSTRUCT | ဆွဲရမယ့် နေရာ (`rcPaint`) စတဲ့ အချက်အလက် ထည့်ပေးမယ့် struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | ဆွဲမယ့် window |
+| lpPaint | <span class="sal sal-out">[out]</span> | LPPAINTSTRUCT | ဆွဲရမယ့် နေရာ (`rcPaint`) စတဲ့ အချက်အလက် ထည့်ပေးမယ့် struct |
 
 
 

@@ -38,15 +38,15 @@ BOOL CryptEncrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | HCRYPTKEY | The key handle obtained from CryptGenKey / CryptImportKey |
-| hHash | HCRYPTHASH | Only include it if you want to hash at the same time; normally `0` |
-| Final | BOOL | `TRUE` for the last part (padding will be added) |
-| dwFlags | DWORD | Normally `0` |
-| pbData | BYTE* | The buffer holding the plaintext — it becomes ciphertext right here. `NULL` if you want to ask the size |
-| pdwDataLen | DWORD* | On input the plaintext size, on output the ciphertext size (IN/OUT) |
-| dwBufLen | DWORD | The total buffer size (including room for padding) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | HCRYPTKEY | The key handle obtained from CryptGenKey / CryptImportKey |
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | Only include it if you want to hash at the same time; normally `0` |
+| Final | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` for the last part (padding will be added) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
+| pbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | BYTE* | The buffer holding the plaintext — it becomes ciphertext right here. `NULL` if you want to ask the size |
+| pdwDataLen | <span class="sal sal-inout">[in, out]</span> | DWORD* | On input the plaintext size, on output the ciphertext size (IN/OUT) |
+| dwBufLen | <span class="sal sal-in">[in]</span> | DWORD | The total buffer size (including room for padding) |
 
 ## Values
 

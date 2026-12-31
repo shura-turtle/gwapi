@@ -31,13 +31,13 @@ HINTERNET InternetOpenW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszAgent | LPCWSTR | User-Agent string. For example `L"gwapi/1.0"` |
-| dwAccessType | DWORD | Normally `INTERNET_OPEN_TYPE_PRECONFIG` — use the system proxy settings |
-| lpszProxy | LPCWSTR | Only if you want to specify a proxy. Normally `NULL` |
-| lpszProxyBypass | LPCWSTR | Normally `NULL` |
-| dwFlags | DWORD | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszAgent | <span class="sal sal-in">[in]</span> | LPCWSTR | User-Agent string. For example `L"gwapi/1.0"` |
+| dwAccessType | <span class="sal sal-in">[in]</span> | DWORD | Normally `INTERNET_OPEN_TYPE_PRECONFIG` — use the system proxy settings |
+| lpszProxy | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Only if you want to specify a proxy. Normally `NULL` |
+| lpszProxyBypass | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
 
 ## Values
 

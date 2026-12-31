@@ -37,12 +37,12 @@ HDESK OpenDesktopW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszDesktop | LPCWSTR | ဖွင့်ချင်တဲ့ desktop နာမည် (ဥပမာ `L"Default"`, `L"Winlogon"`)။ Case မခွဲဘူး |
-| dwFlags | DWORD | `0` ဒါမှမဟုတ် `DF_ALLOWOTHERACCOUNTHOOK` |
-| fInherit | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszDesktop | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်ချင်တဲ့ desktop နာမည် (ဥပမာ `L"Default"`, `L"Winlogon"`)။ Case မခွဲဘူး |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` ဒါမှမဟုတ် `DF_ALLOWOTHERACCOUNTHOOK` |
+| fInherit | <span class="sal sal-in">[in]</span> | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `DESKTOP_*` access rights (အောက်က table) |
 
 ## Values
 

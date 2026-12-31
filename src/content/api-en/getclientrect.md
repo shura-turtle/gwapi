@@ -28,10 +28,10 @@ BOOL GetClientRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | window |
-| lpRect | LPRECT | RECT that receives the size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | window |
+| lpRect | <span class="sal sal-out">[out]</span> | LPRECT | RECT that receives the size |
 
 ## Terms
 

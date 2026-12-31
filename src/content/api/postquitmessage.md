@@ -26,9 +26,9 @@ void PostQuitMessage(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nExitCode | int | Program ရဲ့ exit code။ ပုံမှန် 0။ GetMessageW loop အပြီး `msg.wParam` မှာ ပြန်ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nExitCode | <span class="sal sal-in">[in]</span> | int | Program ရဲ့ exit code။ ပုံမှန် 0။ GetMessageW loop အပြီး `msg.wParam` မှာ ပြန်ရတယ် |
 
 ## Values
 

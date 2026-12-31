@@ -28,10 +28,10 @@ int WSAStartup(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| wVersionRequired | WORD | The Winsock version you want. Normally `MAKEWORD(2,2)` |
-| lpWSAData | LPWSADATA | Struct the version details are written back into. Normally no need to look at it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| wVersionRequired | <span class="sal sal-in">[in]</span> | WORD | The Winsock version you want. Normally `MAKEWORD(2,2)` |
+| lpWSAData | <span class="sal sal-out">[out]</span> | LPWSADATA | Struct the version details are written back into. Normally no need to look at it |
 
 ## Values
 

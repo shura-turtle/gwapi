@@ -30,9 +30,9 @@ BOOL DebugActiveProcessStop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwProcessId | DWORD | The PID of the process to detach from. The same number you gave to DebugActiveProcess |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwProcessId | <span class="sal sal-in">[in]</span> | DWORD | The PID of the process to detach from. The same number you gave to DebugActiveProcess |
 
 ## Values
 

@@ -29,10 +29,10 @@ VOID RtlInitUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PUNICODE_STRING | ပြင်ဆင်ပေးမယ့် UNICODE_STRING struct ရဲ့ လိပ်စာ (OUT) |
-| SourceString | PCWSTR | မူရင်း WCHAR စာသား (null နဲ့ ဆုံးတာ)၊ NULL ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-out">[out]</span> | PUNICODE_STRING | ပြင်ဆင်ပေးမယ့် UNICODE_STRING struct ရဲ့ လိပ်စာ (OUT) |
+| SourceString | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PCWSTR | မူရင်း WCHAR စာသား (null နဲ့ ဆုံးတာ)၊ NULL ရတယ် |
 
 ## Values
 

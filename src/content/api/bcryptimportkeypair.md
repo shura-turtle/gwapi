@@ -34,15 +34,15 @@ NTSTATUS BCryptImportKeyPair(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Blob ရဲ့ algorithm နဲ့ ကိုက်တဲ့ algorithm handle |
-| hImportKey | BCRYPT_KEY_HANDLE | Blob ကို wrap လုပ်ထားတဲ့ key — ပုံမှန် `NULL` |
-| pszBlobType | LPCWSTR | Blob ပုံစံ နာမည် (အောက်ဇယား) |
-| phKey | BCRYPT_KEY_HANDLE* | ရလာမယ့် key handle (OUT) |
-| pbInput | PUCHAR | Blob byte တွေ |
-| cbInput | ULONG | Blob အရွယ် (bytes) |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Blob ရဲ့ algorithm နဲ့ ကိုက်တဲ့ algorithm handle |
+| hImportKey | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_KEY_HANDLE | Blob ကို wrap လုပ်ထားတဲ့ key — ပုံမှန် `NULL` |
+| pszBlobType | <span class="sal sal-in">[in]</span> | LPCWSTR | Blob ပုံစံ နာမည် (အောက်ဇယား) |
+| phKey | <span class="sal sal-out">[out]</span> | BCRYPT_KEY_HANDLE* | ရလာမယ့် key handle (OUT) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Blob byte တွေ |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Blob အရွယ် (bytes) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ### Blob type တွေ (pszBlobType)
 

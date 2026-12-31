@@ -33,15 +33,15 @@ NTSTATUS NtDuplicateObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SourceProcessHandle | HANDLE | Process where the handle originally lives |
-| SourceHandle | HANDLE | Handle of the object to copy |
-| TargetProcessHandle | HANDLE | Handle of the receiving process — from OpenProcess |
-| TargetHandle | PHANDLE | The new copied handle is put here (OUT) |
-| DesiredAccess | ACCESS_MASK | Access for the new handle — with DUPLICATE_SAME_ACCESS, same as the original |
-| HandleAttributes | ULONG | OBJ_INHERIT, etc. |
-| Options | ULONG | DUPLICATE_CLOSE_SOURCE (0x1) / DUPLICATE_SAME_ACCESS (0x2) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SourceProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Process where the handle originally lives |
+| SourceHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the object to copy |
+| TargetProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the receiving process — from OpenProcess |
+| TargetHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The new copied handle is put here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Access for the new handle — with DUPLICATE_SAME_ACCESS, same as the original |
+| HandleAttributes | <span class="sal sal-in">[in]</span> | ULONG | OBJ_INHERIT, etc. |
+| Options | <span class="sal sal-in">[in]</span> | ULONG | DUPLICATE_CLOSE_SOURCE (0x1) / DUPLICATE_SAME_ACCESS (0x2) |
 
 ## Values
 

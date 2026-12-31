@@ -26,9 +26,9 @@ LSTATUS RegCloseKey(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | ပိတ်မယ့် registry key ရဲ့ handle — RegOpenKeyExW / RegCreateKeyExW ကရတာ |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | ပိတ်မယ့် registry key ရဲ့ handle — RegOpenKeyExW / RegCreateKeyExW ကရတာ |
 
 ## Values
 

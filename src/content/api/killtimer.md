@@ -27,10 +27,10 @@ BOOL KillTimer(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Timer ပိုင် window (SetTimer တုန်းက ပေးခဲ့တာ) |
-| uIDEvent | UINT_PTR | ရပ်မယ့် timer ရဲ့ ID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | Timer ပိုင် window (SetTimer တုန်းက ပေးခဲ့တာ) |
+| uIDEvent | <span class="sal sal-in">[in]</span> | UINT_PTR | ရပ်မယ့် timer ရဲ့ ID |
 
 ## Values
 

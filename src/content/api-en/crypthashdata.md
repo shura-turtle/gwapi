@@ -36,12 +36,12 @@ BOOL CryptHashData(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHash | HCRYPTHASH | The hash handle obtained from CryptCreateHash |
-| pbData | const BYTE* | The data to hash |
-| dwDataLen | DWORD | The data size |
-| dwFlags | DWORD | Must be `0` (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | The hash handle obtained from CryptCreateHash |
+| pbData | <span class="sal sal-in">[in]</span> | const BYTE* | The data to hash |
+| dwDataLen | <span class="sal sal-in">[in]</span> | DWORD | The data size |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Must be `0` (reserved) |
 
 ## Values
 

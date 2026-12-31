@@ -32,10 +32,10 @@ BOOL WaitForDebugEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpDebugEvent | LPDEBUG_EVENT | အဖြေ လက်ခံမယ့် `DEBUG_EVENT` struct ရဲ့ လိပ်စာ။ `dwDebugEventCode` က ဘာဖြစ်တာလဲ ပြောတယ် |
-| dwMilliseconds | DWORD | အများဆုံး ဘယ်လောက် စောင့်မလဲ (millisecond)။ `INFINITE` ဆိုရင် event ရတဲ့ထိ စောင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpDebugEvent | <span class="sal sal-out">[out]</span> | LPDEBUG_EVENT | အဖြေ လက်ခံမယ့် `DEBUG_EVENT` struct ရဲ့ လိပ်စာ။ `dwDebugEventCode` က ဘာဖြစ်တာလဲ ပြောတယ် |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | အများဆုံး ဘယ်လောက် စောင့်မလဲ (millisecond)။ `INFINITE` ဆိုရင် event ရတဲ့ထိ စောင့် |
 
 ## Event အမျိုးအစားများ (dwDebugEventCode)
 

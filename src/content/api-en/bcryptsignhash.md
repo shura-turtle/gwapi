@@ -35,16 +35,16 @@ NTSTATUS BCryptSignHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Key handle containing the private key (already finalized) |
-| pPaddingInfo | VOID* | `BCRYPT_PKCS1_PADDING_INFO` for RSA PKCS1, `BCRYPT_PSS_PADDING_INFO` for PSS, `NULL` for ECDSA |
-| pbInput | PUCHAR | The **hash** value to sign |
-| cbInput | ULONG | Hash size (32 for SHA-256) |
-| pbOutput | PUCHAR | Buffer for the signature. `NULL` to ask the required size |
-| cbOutput | ULONG | Output buffer size |
-| pcbResult | ULONG* | Required / actual signature size (OUT) |
-| dwFlags | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / `0` for ECDSA |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Key handle containing the private key (already finalized) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | `BCRYPT_PKCS1_PADDING_INFO` for RSA PKCS1, `BCRYPT_PSS_PADDING_INFO` for PSS, `NULL` for ECDSA |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | The **hash** value to sign |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Hash size (32 for SHA-256) |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer for the signature. `NULL` to ask the required size |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Required / actual signature size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / `0` for ECDSA |
 
 ### Padding structs
 

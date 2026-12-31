@@ -29,9 +29,9 @@ BOOL FreeEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszEnvironmentBlock | LPWCH | GetEnvironmentStringsW က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszEnvironmentBlock | <span class="sal sal-in">[in]</span> | LPWCH | GetEnvironmentStringsW က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 
 ## Values
 

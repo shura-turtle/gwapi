@@ -36,17 +36,17 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hPrf | BCRYPT_ALG_HANDLE | Hash algorithm handle — `BCRYPT_SHA256_ALGORITHM` opened with `BCRYPT_ALG_HANDLE_HMAC_FLAG` |
-| pbPassword | PUCHAR | Password bytes |
-| cbPassword | ULONG | Password size (bytes) |
-| pbSalt | PUCHAR | Salt bytes (random, different per user) |
-| cbSalt | ULONG | Salt size — at least 16 bytes recommended |
-| cIterations | ULONGLONG | Number of times to repeatedly hash |
-| pbDerivedKey | PUCHAR | Buffer for the derived key |
-| cbDerivedKey | ULONG | Desired key size (32 for AES-256) |
-| dwFlags | ULONG | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hPrf | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Hash algorithm handle — `BCRYPT_SHA256_ALGORITHM` opened with `BCRYPT_ALG_HANDLE_HMAC_FLAG` |
+| pbPassword | <span class="sal sal-in">[in]</span> | PUCHAR | Password bytes |
+| cbPassword | <span class="sal sal-in">[in]</span> | ULONG | Password size (bytes) |
+| pbSalt | <span class="sal sal-in">[in]</span> | PUCHAR | Salt bytes (random, different per user) |
+| cbSalt | <span class="sal sal-in">[in]</span> | ULONG | Salt size — at least 16 bytes recommended |
+| cIterations | <span class="sal sal-in">[in]</span> | ULONGLONG | Number of times to repeatedly hash |
+| pbDerivedKey | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer for the derived key |
+| cbDerivedKey | <span class="sal sal-in">[in]</span> | ULONG | Desired key size (32 for AES-256) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Normally `0` |
 
 ## Values
 

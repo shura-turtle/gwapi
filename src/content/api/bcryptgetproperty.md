@@ -32,14 +32,14 @@ NTSTATUS BCryptGetProperty(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObject | BCRYPT_HANDLE | Algorithm / key / hash handle |
-| pszProperty | LPCWSTR | Property နာမည် (BCryptSetProperty page က ဇယားနဲ့ အတူတူ) |
-| pbOutput | PUCHAR | တန်ဖိုး ထည့်မယ့် buffer |
-| cbOutput | ULONG | Buffer အရွယ် (bytes) |
-| pcbResult | ULONG* | တကယ်ရေးတဲ့ / လိုတဲ့ အရွယ် (OUT) |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObject | <span class="sal sal-in">[in]</span> | BCRYPT_HANDLE | Algorithm / key / hash handle |
+| pszProperty | <span class="sal sal-in">[in]</span> | LPCWSTR | Property နာမည် (BCryptSetProperty page က ဇယားနဲ့ အတူတူ) |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | တန်ဖိုး ထည့်မယ့် buffer |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ် (bytes) |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | တကယ်ရေးတဲ့ / လိုတဲ့ အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ## Values
 

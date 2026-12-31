@@ -34,11 +34,11 @@ BOOL GetModuleHandleExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | အောက်က flag တွေ။ `0` ဆိုရင် count တိုးပြီး handle ပေး |
-| lpModuleName | LPCWSTR | DLL နာမည်။ `NULL` ဆိုရင် ကိုယ့် .exe ရဲ့ handle။ `FROM_ADDRESS` flag ပါရင်တော့ ဒါက နာမည်မဟုတ်ဘဲ module ထဲက address တစ်ခု |
-| phModule | HMODULE* | handle ထည့်ပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | အောက်က flag တွေ။ `0` ဆိုရင် count တိုးပြီး handle ပေး |
+| lpModuleName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | DLL နာမည်။ `NULL` ဆိုရင် ကိုယ့် .exe ရဲ့ handle။ `FROM_ADDRESS` flag ပါရင်တော့ ဒါက နာမည်မဟုတ်ဘဲ module ထဲက address တစ်ခု |
+| phModule | <span class="sal sal-out">[out]</span> | HMODULE* | handle ထည့်ပေးမယ့် နေရာ |
 
 | Flag | အဓိပ္ပာယ် |
 |---|---|

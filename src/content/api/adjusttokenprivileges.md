@@ -36,14 +36,14 @@ BOOL AdjustTokenPrivileges(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | `TOKEN_ADJUST_PRIVILEGES` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ handle |
-| DisableAllPrivileges | BOOL | `TRUE` ဆိုရင် privilege အကုန်ပိတ်, `NewState` ကို လျစ်လျူရှုတယ်။ ပုံမှန် `FALSE` |
-| NewState | PTOKEN_PRIVILEGES | ဘယ် privilege ကို ဖွင့် (`SE_PRIVILEGE_ENABLED`) / ပိတ် (0) မလဲ ဆိုတဲ့ စာရင်း။ LUID ကို `LookupPrivilegeValueW` နဲ့ အရင်ရှာရတယ် |
-| BufferLength | DWORD | `PreviousState` buffer အရွယ်။ မလိုရင် 0 |
-| PreviousState | PTOKEN_PRIVILEGES | အရင်အခြေအနေ ပြန်သိမ်းချင်ရင် buffer ပေး, မလိုရင် `NULL` |
-| ReturnLength | PDWORD | `PreviousState` မှာ ရေးလိုက်တဲ့ အရွယ်။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | `TOKEN_ADJUST_PRIVILEGES` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ handle |
+| DisableAllPrivileges | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် privilege အကုန်ပိတ်, `NewState` ကို လျစ်လျူရှုတယ်။ ပုံမှန် `FALSE` |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_PRIVILEGES | ဘယ် privilege ကို ဖွင့် (`SE_PRIVILEGE_ENABLED`) / ပိတ် (0) မလဲ ဆိုတဲ့ စာရင်း။ LUID ကို `LookupPrivilegeValueW` နဲ့ အရင်ရှာရတယ် |
+| BufferLength | <span class="sal sal-in">[in]</span> | DWORD | `PreviousState` buffer အရွယ်။ မလိုရင် 0 |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_PRIVILEGES | အရင်အခြေအနေ ပြန်သိမ်းချင်ရင် buffer ပေး, မလိုရင် `NULL` |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PDWORD | `PreviousState` မှာ ရေးလိုက်တဲ့ အရွယ်။ မလိုရင် `NULL` |
 
 ## Values
 

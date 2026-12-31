@@ -29,11 +29,11 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phProvider | NCRYPT_PROV_HANDLE* | ရလာမယ့် provider handle (OUT) |
-| pszProviderName | LPCWSTR | Provider နာမည် (အောက်ဇယား) |
-| dwFlags | DWORD | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phProvider | <span class="sal sal-out">[out]</span> | NCRYPT_PROV_HANDLE* | ရလာမယ့် provider handle (OUT) |
+| pszProviderName | <span class="sal sal-in">[in]</span> | LPCWSTR | Provider နာမည် (အောက်ဇယား) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
 
 ### Provider နာမည်တွေ
 

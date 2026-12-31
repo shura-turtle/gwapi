@@ -29,11 +29,11 @@ SOCKET accept(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | Listen လုပ်ထားတဲ့ socket |
-| addr | sockaddr* | Client ရဲ့ IP/port ပြန်ထည့်ပေးမယ့်နေရာ။ မလိုရင် `NULL` |
-| addrlen | int* | addr အရွယ်အစား။ NULL ပေးရင် ဒါလည်း NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | Listen လုပ်ထားတဲ့ socket |
+| addr | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | sockaddr* | Client ရဲ့ IP/port ပြန်ထည့်ပေးမယ့်နေရာ။ မလိုရင် `NULL` |
+| addrlen | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | int* | addr အရွယ်အစား။ NULL ပေးရင် ဒါလည်း NULL |
 
 ## Values
 

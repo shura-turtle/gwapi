@@ -28,9 +28,9 @@ HGDIOBJ GetStockObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| i | int | လိုချင်တဲ့ stock object အမျိုးအစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| i | <span class="sal sal-in">[in]</span> | int | လိုချင်တဲ့ stock object အမျိုးအစား |
 
 ## Values
 

@@ -30,10 +30,10 @@ HDC BeginPaint(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window to draw |
-| lpPaint | LPPAINTSTRUCT | Struct that receives information such as the area to draw (`rcPaint`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window to draw |
+| lpPaint | <span class="sal sal-out">[out]</span> | LPPAINTSTRUCT | Struct that receives information such as the area to draw (`rcPaint`) |
 
 ## Terms
 

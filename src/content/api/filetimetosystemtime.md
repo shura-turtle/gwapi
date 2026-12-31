@@ -28,10 +28,10 @@ BOOL FileTimeToSystemTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileTime | const FILETIME* | ပြောင်းမယ့် FILETIME ရဲ့ လိပ်စာ |
-| lpSystemTime | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileTime | <span class="sal sal-in">[in]</span> | const FILETIME* | ပြောင်းမယ့် FILETIME ရဲ့ လိပ်စာ |
+| lpSystemTime | <span class="sal sal-out">[out]</span> | LPSYSTEMTIME | အဖြေ SYSTEMTIME ရေးပေးမယ့် နေရာ |
 
 ## Values
 

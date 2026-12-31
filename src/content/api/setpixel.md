@@ -30,11 +30,11 @@ COLORREF SetPixel(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဆွဲမယ့် DC |
-| x, y | int | pixel နေရာ |
-| color | COLORREF | ချမယ့် အရောင် — RGB(r,g,b) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဆွဲမယ့် DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | pixel နေရာ |
+| color | <span class="sal sal-in">[in]</span> | COLORREF | ချမယ့် အရောင် — RGB(r,g,b) |
 
 ## Values
 

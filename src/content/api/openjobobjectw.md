@@ -32,11 +32,11 @@ HANDLE OpenJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ။ အောက်က JOB_OBJECT_* table ကြည့်။ `\|` နဲ့ တွဲတောင်းလို့ရတယ် |
-| bInheritHandle | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| lpName | LPCWSTR | ဖွင့်ချင်တဲ့ job ရဲ့ နာမည်။ CreateJobObjectW မှာ ပေးခဲ့တဲ့ နာမည်အတိအကျ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ။ အောက်က JOB_OBJECT_* table ကြည့်။ `\|` နဲ့ တွဲတောင်းလို့ရတယ် |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | ကိုယ် spawn လုပ်မယ့် child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်ချင်တဲ့ job ရဲ့ နာမည်။ CreateJobObjectW မှာ ပေးခဲ့တဲ့ နာမည်အတိအကျ |
 
 ## Values
 

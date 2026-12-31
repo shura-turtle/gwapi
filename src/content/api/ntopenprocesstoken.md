@@ -30,11 +30,11 @@ NTSTATUS NtOpenProcessToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Process ရဲ့ handle (PROCESS_QUERY_INFORMATION ပါရမယ်) |
-| DesiredAccess | ACCESS_MASK | Token မှာ တောင်းတဲ့ အခွင့် — အောက်က တန်ဖိုးများ ကြည့် |
-| TokenHandle | PHANDLE | ဖွင့်ရတဲ့ token ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Process ရဲ့ handle (PROCESS_QUERY_INFORMATION ပါရမယ်) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | Token မှာ တောင်းတဲ့ အခွင့် — အောက်က တန်ဖိုးများ ကြည့် |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ဖွင့်ရတဲ့ token ရဲ့ handle ဒီထဲ ထည့်ပေးတယ် (OUT) |
 
 ## Values
 

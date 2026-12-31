@@ -30,9 +30,9 @@ BOOL FlushFileBuffers(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | CreateFileW နဲ့ ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle |
 
 ## Values
 

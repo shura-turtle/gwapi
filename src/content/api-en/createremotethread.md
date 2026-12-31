@@ -34,15 +34,15 @@ HANDLE CreateRemoteThread(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | Handle to the target process — from OpenProcess |
-| lpThreadAttributes | Normally NULL |
-| dwStackSize | 0 means default |
-| lpStartAddress | Address where the thread starts — must be an address inside the target process. In DLL injection, the LoadLibraryW address |
-| lpParameter | Argument to give the thread function — for example the memory address where the DLL path was written |
-| dwCreationFlags | 0 = run immediately, CREATE_SUSPENDED = paused, ResumeThread later |
-| lpThreadId | Receives the thread ID. NULL if not needed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | Handle to the target process — from OpenProcess |
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | Normally NULL |
+| dwStackSize | <span class="sal sal-in">[in]</span> | 0 means default |
+| lpStartAddress | <span class="sal sal-in">[in]</span> | Address where the thread starts — must be an address inside the target process. In DLL injection, the LoadLibraryW address |
+| lpParameter | <span class="sal sal-in">[in]</span> | Argument to give the thread function — for example the memory address where the DLL path was written |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | 0 = run immediately, CREATE_SUSPENDED = paused, ResumeThread later |
+| lpThreadId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Receives the thread ID. NULL if not needed |
 
 ## Values
 

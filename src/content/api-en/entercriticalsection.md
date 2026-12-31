@@ -31,9 +31,9 @@ void EnterCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | A pointer to an already-initialized `CRITICAL_SECTION` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | A pointer to an already-initialized `CRITICAL_SECTION` |
 
 
 

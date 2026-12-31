@@ -35,14 +35,14 @@ HANDLE CreateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpThreadAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
-| dwStackSize | SIZE_T | Stack အရွယ်အစား။ `0` ဆိုရင် default (1 MB) |
-| lpStartAddress | LPTHREAD_START_ROUTINE | Thread စမယ့် function — `DWORD WINAPI Func(LPVOID)` ပုံစံ |
-| lpParameter | LPVOID | Function ကို ပေးမယ့် argument တစ်ခု |
-| dwCreationFlags | DWORD | `0` = ချက်ချင်း run။ `CREATE_SUSPENDED` = ရပ်ထားပြီး စတယ် |
-| lpThreadId | LPDWORD | Thread ID ပြန်ပြောတယ်။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
+| dwStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Stack အရွယ်အစား။ `0` ဆိုရင် default (1 MB) |
+| lpStartAddress | <span class="sal sal-in">[in]</span> | LPTHREAD_START_ROUTINE | Thread စမယ့် function — `DWORD WINAPI Func(LPVOID)` ပုံစံ |
+| lpParameter | <span class="sal sal-in">[in]</span> | LPVOID | Function ကို ပေးမယ့် argument တစ်ခု |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` = ချက်ချင်း run။ `CREATE_SUSPENDED` = ရပ်ထားပြီး စတယ် |
+| lpThreadId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Thread ID ပြန်ပြောတယ်။ မလိုရင် `NULL` |
 
 ## Values
 

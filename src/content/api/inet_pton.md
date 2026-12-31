@@ -30,11 +30,11 @@ INT inet_pton(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Family | INT | IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
-| pszAddrString | PCSTR | ပြောင်းမယ့် IP စာသား၊ ဥပမာ `"192.168.1.1"` |
-| pAddrBuf | PVOID | Binary ရလဒ် ထည့်မယ့်နေရာ — `in_addr` ဒါမှမဟုတ် `in6_addr` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Family | <span class="sal sal-in">[in]</span> | INT | IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
+| pszAddrString | <span class="sal sal-in">[in]</span> | PCSTR | ပြောင်းမယ့် IP စာသား၊ ဥပမာ `"192.168.1.1"` |
+| pAddrBuf | <span class="sal sal-out">[out]</span> | PVOID | Binary ရလဒ် ထည့်မယ့်နေရာ — `in_addr` ဒါမှမဟုတ် `in6_addr` |
 
 ## Values
 

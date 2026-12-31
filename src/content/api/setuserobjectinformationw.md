@@ -43,12 +43,12 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObj | HANDLE | Desktop (`HDESK`) / window station (`HWINSTA`) handle။ `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` ဆိုရင် `GetCurrentProcess()` pseudo handle |
-| nIndex | int | ဘာသတ်မှတ်မလဲ — `UOI_FLAGS` (1) ဒါမှမဟုတ် `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` (7) ပဲ ရတယ် |
-| pvInfo | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထားတဲ့ buffer။ UOI_FLAGS ဆိုရင် `USEROBJECTFLAGS` struct, TIMERPROC ဆိုရင် `BOOL` |
-| nLength | DWORD | Buffer အရွယ် (byte) — ဥပမာ `sizeof(USEROBJECTFLAGS)` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObj | <span class="sal sal-in">[in]</span> | HANDLE | Desktop (`HDESK`) / window station (`HWINSTA`) handle။ `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` ဆိုရင် `GetCurrentProcess()` pseudo handle |
+| nIndex | <span class="sal sal-in">[in]</span> | int | ဘာသတ်မှတ်မလဲ — `UOI_FLAGS` (1) ဒါမှမဟုတ် `UOI_TIMERPROC_EXCEPTION_SUPPRESSION` (7) ပဲ ရတယ် |
+| pvInfo | <span class="sal sal-in">[in]</span> | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထားတဲ့ buffer။ UOI_FLAGS ဆိုရင် `USEROBJECTFLAGS` struct, TIMERPROC ဆိုရင် `BOOL` |
+| nLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် (byte) — ဥပမာ `sizeof(USEROBJECTFLAGS)` |
 
 ## Values
 

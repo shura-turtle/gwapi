@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Playground from '../../components/Playground.astro';
+import { lurl } from '../../lib/url';
+---
+<Base title="Playground" current="playground" lang="en"
+  description="WinAPI Playground — run OpenProcess, CreateFileW, sockets, MessageBoxW and registry reads in your browser and learn by doing.">
+  <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / playground</div>
+  <Playground lang="en" />
+</Base>

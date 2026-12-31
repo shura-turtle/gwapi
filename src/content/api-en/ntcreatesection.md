@@ -34,15 +34,15 @@ NTSTATUS NtCreateSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SectionHandle | PHANDLE | Handle of the section you get back (OUT) |
-| DesiredAccess | ACCESS_MASK | SECTION_MAP_READ / SECTION_MAP_WRITE / SECTION_MAP_EXECUTE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — bundles the name (UNICODE_STRING), root directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes(). Use only if you want to give it a name |
-| MaximumSize | PLARGE_INTEGER | Section size |
-| SectionPageProtection | ULONG | PAGE_READWRITE / PAGE_EXECUTE_READWRITE, etc. |
-| AllocationAttributes | ULONG | SEC_COMMIT / SEC_IMAGE, etc. |
-| FileHandle | HANDLE | If file-backed, the handle of the opened file — from CreateFileW; NULL if anonymous |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SectionHandle | <span class="sal sal-out">[out]</span> | PHANDLE | Handle of the section you get back (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | SECTION_MAP_READ / SECTION_MAP_WRITE / SECTION_MAP_EXECUTE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — bundles the name (UNICODE_STRING), root directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes(). Use only if you want to give it a name |
+| MaximumSize | <span class="sal sal-in">[in]</span> | PLARGE_INTEGER | Section size |
+| SectionPageProtection | <span class="sal sal-in">[in]</span> | ULONG | PAGE_READWRITE / PAGE_EXECUTE_READWRITE, etc. |
+| AllocationAttributes | <span class="sal sal-in">[in]</span> | ULONG | SEC_COMMIT / SEC_IMAGE, etc. |
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | If file-backed, the handle of the opened file — from CreateFileW; NULL if anonymous |
 
 ## Values
 

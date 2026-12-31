@@ -48,10 +48,10 @@ typedef struct _PROFILEINFOW {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Token handle of the user whose profile is to be loaded. Must include all three of `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, and `TOKEN_DUPLICATE` access. Obtained from: LogonUserW, OpenProcessToken, DuplicateToken |
-| lpProfileInfo | LPPROFILEINFOW | Address of a PROFILEINFOW struct. On input fill in `dwSize`, `dwFlags`, and `lpUserName`; on success the hive handle is returned in `hProfile` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Token handle of the user whose profile is to be loaded. Must include all three of `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, and `TOKEN_DUPLICATE` access. Obtained from: LogonUserW, OpenProcessToken, DuplicateToken |
+| lpProfileInfo | <span class="sal sal-inout">[in, out]</span> | LPPROFILEINFOW | Address of a PROFILEINFOW struct. On input fill in `dwSize`, `dwFlags`, and `lpUserName`; on success the hive handle is returned in `hProfile` |
 
 ### PROFILEINFOW fields
 

@@ -30,10 +30,10 @@ BOOL GetExitCodeProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle of the process to check |
-| lpExitCode | LPDWORD | Receives the exit code. `STILL_ACTIVE` (259) if it has not died yet |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to check |
+| lpExitCode | <span class="sal sal-out">[out]</span> | LPDWORD | Receives the exit code. `STILL_ACTIVE` (259) if it has not died yet |
 
 ## Values
 

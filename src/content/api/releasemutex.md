@@ -29,9 +29,9 @@ BOOL ReleaseMutex(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hMutex | HANDLE | ကိုယ်ပိုင်ထားတဲ့ mutex ရဲ့ handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hMutex | <span class="sal sal-in">[in]</span> | HANDLE | ကိုယ်ပိုင်ထားတဲ့ mutex ရဲ့ handle |
 
 ## Values
 

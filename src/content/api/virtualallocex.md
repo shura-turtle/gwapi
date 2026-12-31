@@ -32,13 +32,13 @@ LPVOID VirtualAllocEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
-| lpAddress | လိုချင်တဲ့ address။ ပုံမှန် NULL ပေး — Windows က ရွေးပေးတယ် |
-| dwSize | တောင်းမယ့် အရွယ်အစား (bytes) |
-| flAllocationType | ပုံမှန် `MEM_COMMIT \| MEM_RESERVE` |
-| flProtect | Page protection — `PAGE_READWRITE` data အတွက်၊ code run မယ်ဆို `PAGE_EXECUTE_READWRITE` (antivirus သံသယအများဆုံး) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
+| lpAddress | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | လိုချင်တဲ့ address။ ပုံမှန် NULL ပေး — Windows က ရွေးပေးတယ် |
+| dwSize | <span class="sal sal-in">[in]</span> | တောင်းမယ့် အရွယ်အစား (bytes) |
+| flAllocationType | <span class="sal sal-in">[in]</span> | ပုံမှန် `MEM_COMMIT \| MEM_RESERVE` |
+| flProtect | <span class="sal sal-in">[in]</span> | Page protection — `PAGE_READWRITE` data အတွက်၊ code run မယ်ဆို `PAGE_EXECUTE_READWRITE` (antivirus သံသယအများဆုံး) |
 
 ## Values
 

@@ -32,11 +32,11 @@ DWORD QueueUserAPC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pfnAPC | PAPCFUNC | The function you want to run — of the form `VOID CALLBACK Func(ULONG_PTR)`. It must be an address inside the target process |
-| hThread | HANDLE | Handle of the target thread — obtained from OpenThread / CreateThread |
-| dwData | ULONG_PTR | One argument to pass to the function |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pfnAPC | <span class="sal sal-in">[in]</span> | PAPCFUNC | The function you want to run — of the form `VOID CALLBACK Func(ULONG_PTR)`. It must be an address inside the target process |
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target thread — obtained from OpenThread / CreateThread |
+| dwData | <span class="sal sal-in">[in]</span> | ULONG_PTR | One argument to pass to the function |
 
 ## Values
 

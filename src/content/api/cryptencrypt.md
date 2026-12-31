@@ -38,15 +38,15 @@ BOOL CryptEncrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | HCRYPTKEY | CryptGenKey / CryptImportKey က ရတဲ့ key ရဲ့ handle |
-| hHash | HCRYPTHASH | တစ်ပြိုင်တည်း hash လုပ်ချင်မှ ထည့်၊ ပုံမှန် `0` |
-| Final | BOOL | နောက်ဆုံးအပိုင်းဆို `TRUE` (padding ထည့်မယ်) |
-| dwFlags | DWORD | ပုံမှန် `0` |
-| pbData | BYTE* | Plaintext ရှိတဲ့ buffer — ဒီနေရာမှာပဲ ciphertext ဖြစ်သွားတယ်။ အရွယ်မေးချင်ရင် `NULL` |
-| pdwDataLen | DWORD* | ဝင်မှာ plaintext အရွယ်၊ ထွက်မှာ ciphertext အရွယ် (IN/OUT) |
-| dwBufLen | DWORD | Buffer စုစုပေါင်း အရွယ် (padding နေရာအပါအဝင်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | HCRYPTKEY | CryptGenKey / CryptImportKey က ရတဲ့ key ရဲ့ handle |
+| hHash | <span class="sal sal-in">[in]</span> | HCRYPTHASH | တစ်ပြိုင်တည်း hash လုပ်ချင်မှ ထည့်၊ ပုံမှန် `0` |
+| Final | <span class="sal sal-in">[in]</span> | BOOL | နောက်ဆုံးအပိုင်းဆို `TRUE` (padding ထည့်မယ်) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
+| pbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | BYTE* | Plaintext ရှိတဲ့ buffer — ဒီနေရာမှာပဲ ciphertext ဖြစ်သွားတယ်။ အရွယ်မေးချင်ရင် `NULL` |
+| pdwDataLen | <span class="sal sal-inout">[in, out]</span> | DWORD* | ဝင်မှာ plaintext အရွယ်၊ ထွက်မှာ ciphertext အရွယ် (IN/OUT) |
+| dwBufLen | <span class="sal sal-in">[in]</span> | DWORD | Buffer စုစုပေါင်း အရွယ် (padding နေရာအပါအဝင်) |
 
 ## Values
 

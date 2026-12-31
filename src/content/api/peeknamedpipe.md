@@ -34,14 +34,14 @@ BOOL PeekNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | Pipe handle |
-| lpBuffer | LPVOID | ချောင်းကြည့်တဲ့ data ထည့်ဖို့ (မလိုရင် NULL) |
-| nBufferSize | DWORD | Buffer အရွယ် |
-| lpBytesRead | LPDWORD | တကယ် ကူးရတဲ့ byte |
-| lpTotalBytesAvail | LPDWORD | Pipe ထဲမှာ စုစုပေါင်း ရှိတဲ့ byte |
-| lpBytesLeftThisMessage | LPDWORD | ဒီ message ထဲ ကျန်တဲ့ byte (message mode) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | Pipe handle |
+| lpBuffer | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | ချောင်းကြည့်တဲ့ data ထည့်ဖို့ (မလိုရင် NULL) |
+| nBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် |
+| lpBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | တကယ် ကူးရတဲ့ byte |
+| lpTotalBytesAvail | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | Pipe ထဲမှာ စုစုပေါင်း ရှိတဲ့ byte |
+| lpBytesLeftThisMessage | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ဒီ message ထဲ ကျန်တဲ့ byte (message mode) |
 
 ## Values
 

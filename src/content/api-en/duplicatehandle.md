@@ -35,15 +35,15 @@ BOOL DuplicateHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSourceProcessHandle | HANDLE | The process holding the original handle |
-| hSourceHandle | HANDLE | The handle to duplicate |
-| hTargetProcessHandle | HANDLE | The process the duplicate will end up in |
-| lpTargetHandle | LPHANDLE | Where the new handle is written |
-| dwDesiredAccess | DWORD | The new handle's access (not needed with SAME_ACCESS) |
-| bInheritHandle | BOOL | Whether to let a child inherit it |
-| dwOptions | DWORD | DUPLICATE_* flags |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSourceProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | The process holding the original handle |
+| hSourceHandle | <span class="sal sal-in">[in]</span> | HANDLE | The handle to duplicate |
+| hTargetProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | The process the duplicate will end up in |
+| lpTargetHandle | <span class="sal sal-out">[out]</span> | LPHANDLE | Where the new handle is written |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | The new handle's access (not needed with SAME_ACCESS) |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Whether to let a child inherit it |
+| dwOptions | <span class="sal sal-in">[in]</span> | DWORD | DUPLICATE_* flags |
 
 ## Values
 

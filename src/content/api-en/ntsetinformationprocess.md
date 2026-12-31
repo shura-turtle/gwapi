@@ -30,12 +30,12 @@ NTSTATUS NtSetInformationProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
-| ProcessInformationClass | PROCESSINFOCLASS | The number saying what to set |
-| ProcessInformation | PVOID | Buffer holding the value to set |
-| ProcessInformationLength | ULONG | Buffer size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
+| ProcessInformationClass | <span class="sal sal-in">[in]</span> | PROCESSINFOCLASS | The number saying what to set |
+| ProcessInformation | <span class="sal sal-in">[in]</span> | PVOID | Buffer holding the value to set |
+| ProcessInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size |
 
 ## Values
 

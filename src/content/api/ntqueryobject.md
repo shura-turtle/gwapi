@@ -31,13 +31,13 @@ NTSTATUS NtQueryObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Handle | HANDLE | မေးချင်တဲ့ ပစ္စည်းရဲ့ handle — ဖိုင်/process/thread ဘာဖြစ်ဖြစ် ရတယ် |
-| ObjectInformationClass | OBJECT_INFORMATION_CLASS | 0 = basic, 1 = name, 2 = type |
-| ObjectInformation | PVOID | အဖြေ buffer |
-| ObjectInformationLength | ULONG | Buffer အရွယ်အစား |
-| ReturnLength | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Handle | <span class="sal sal-in">[in]</span> | HANDLE | မေးချင်တဲ့ ပစ္စည်းရဲ့ handle — ဖိုင်/process/thread ဘာဖြစ်ဖြစ် ရတယ် |
+| ObjectInformationClass | <span class="sal sal-in">[in]</span> | OBJECT_INFORMATION_CLASS | 0 = basic, 1 = name, 2 = type |
+| ObjectInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ buffer |
+| ObjectInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | တကယ်လိုတဲ့ အရွယ်အစား |
 
 ## Values
 

@@ -27,9 +27,9 @@ BOOL DeleteDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဖျက်မယ့် DC — ကိုယ်ဆောက်ထားတာပဲ ဖြစ်ရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဖျက်မယ့် DC — ကိုယ်ဆောက်ထားတာပဲ ဖြစ်ရမယ် |
 
 ## Terms
 

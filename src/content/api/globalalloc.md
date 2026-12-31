@@ -27,10 +27,10 @@ HGLOBAL GlobalAlloc(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| uFlags | `GMEM_FIXED` = pointer တိုက်ရိုက်ပေး၊ `GMEM_MOVEABLE` = ရွှေ့လို့ရတဲ့ block (lock လုပ်ရတယ်)၊ `GMEM_ZEROINIT` = 0 ဖြည့် |
-| dwBytes | အရွယ်အစား (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| uFlags | <span class="sal sal-in">[in]</span> | `GMEM_FIXED` = pointer တိုက်ရိုက်ပေး၊ `GMEM_MOVEABLE` = ရွှေ့လို့ရတဲ့ block (lock လုပ်ရတယ်)၊ `GMEM_ZEROINIT` = 0 ဖြည့် |
+| dwBytes | <span class="sal sal-in">[in]</span> | အရွယ်အစား (bytes) |
 
 ## Values
 

@@ -33,15 +33,15 @@ int SetDIBits(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ကိုးကား DC |
-| hbm | HBITMAP | ထည့်မယ့် bitmap |
-| start | UINT | စ scan line |
-| cLines | UINT | scan line အရေအတွက် |
-| lpBits | const VOID* | pixel buffer |
-| lpbmi | BITMAPINFO* | buffer ရဲ့ format ဖော်ပြချက် |
-| ColorUse | UINT | DIB_RGB_COLORS |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ကိုးကား DC |
+| hbm | <span class="sal sal-in">[in]</span> | HBITMAP | ထည့်မယ့် bitmap |
+| start | <span class="sal sal-in">[in]</span> | UINT | စ scan line |
+| cLines | <span class="sal sal-in">[in]</span> | UINT | scan line အရေအတွက် |
+| lpBits | <span class="sal sal-in">[in]</span> | const VOID* | pixel buffer |
+| lpbmi | <span class="sal sal-in">[in]</span> | BITMAPINFO* | buffer ရဲ့ format ဖော်ပြချက် |
+| ColorUse | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS |
 
 ## Values
 

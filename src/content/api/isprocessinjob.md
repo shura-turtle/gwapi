@@ -30,11 +30,11 @@ BOOL IsProcessInJob(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | စစ်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
-| JobHandle | HANDLE | စစ်ချင်တဲ့ job ရဲ့ handle (`JOB_OBJECT_QUERY` `0x0004` access လိုတယ်)။ `NULL` ပေးရင် "ဘယ် job ထဲမှာမဆို ရှိနေလား" လို့ မေးတာ ဖြစ်တယ် |
-| Result | PBOOL | အဖြေ ရေးထည့်ပေးမယ့် BOOL variable ရဲ့ လိပ်စာ။ Job ထဲရှိရင် `TRUE`၊ မရှိရင် `FALSE` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | စစ်ချင်တဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) access ပါရမယ် |
+| JobHandle | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | စစ်ချင်တဲ့ job ရဲ့ handle (`JOB_OBJECT_QUERY` `0x0004` access လိုတယ်)။ `NULL` ပေးရင် "ဘယ် job ထဲမှာမဆို ရှိနေလား" လို့ မေးတာ ဖြစ်တယ် |
+| Result | <span class="sal sal-in">[in]</span> | PBOOL | အဖြေ ရေးထည့်ပေးမယ့် BOOL variable ရဲ့ လိပ်စာ။ Job ထဲရှိရင် `TRUE`၊ မရှိရင် `FALSE` |
 
 ## Values
 

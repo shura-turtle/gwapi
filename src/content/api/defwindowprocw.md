@@ -29,12 +29,12 @@ LRESULT DefWindowProcW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | Message ရတဲ့ window |
-| Msg | UINT | Message အမျိုးအစား။ ဥပမာ `WM_CLOSE`၊ `WM_PAINT` |
-| wParam | WPARAM | Message နဲ့ပါလာတဲ့ ပထမ data |
-| lParam | LPARAM | Message နဲ့ပါလာတဲ့ ဒုတိယ data |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | Message ရတဲ့ window |
+| Msg | <span class="sal sal-in">[in]</span> | UINT | Message အမျိုးအစား။ ဥပမာ `WM_CLOSE`၊ `WM_PAINT` |
+| wParam | <span class="sal sal-in">[in]</span> | WPARAM | Message နဲ့ပါလာတဲ့ ပထမ data |
+| lParam | <span class="sal sal-in">[in]</span> | LPARAM | Message နဲ့ပါလာတဲ့ ဒုတိယ data |
 
 
 

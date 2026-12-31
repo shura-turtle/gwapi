@@ -29,10 +29,10 @@ NTSTATUS NtTerminateProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process to terminate |
-| ExitStatus | NTSTATUS | Value recorded as the exit code |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to terminate |
+| ExitStatus | <span class="sal sal-in">[in]</span> | NTSTATUS | Value recorded as the exit code |
 
 ## Values
 

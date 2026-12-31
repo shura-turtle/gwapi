@@ -35,15 +35,15 @@ BOOL DuplicateHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSourceProcessHandle | HANDLE | မူရင်း handle ရှိတဲ့ process |
-| hSourceHandle | HANDLE | ပွားမယ့် handle |
-| hTargetProcessHandle | HANDLE | ပွားထားတာ ရောက်သွားမယ့် process |
-| lpTargetHandle | LPHANDLE | Handle အသစ် ရေးပေးမယ့် နေရာ |
-| dwDesiredAccess | DWORD | Handle အသစ်ရဲ့ access (SAME_ACCESS ဆို မလို) |
-| bInheritHandle | BOOL | Child ကို အမွေ ပေးမလား |
-| dwOptions | DWORD | DUPLICATE_* flag တွေ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSourceProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | မူရင်း handle ရှိတဲ့ process |
+| hSourceHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပွားမယ့် handle |
+| hTargetProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပွားထားတာ ရောက်သွားမယ့် process |
+| lpTargetHandle | <span class="sal sal-out">[out]</span> | LPHANDLE | Handle အသစ် ရေးပေးမယ့် နေရာ |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Handle အသစ်ရဲ့ access (SAME_ACCESS ဆို မလို) |
+| bInheritHandle | <span class="sal sal-in">[in]</span> | BOOL | Child ကို အမွေ ပေးမလား |
+| dwOptions | <span class="sal sal-in">[in]</span> | DWORD | DUPLICATE_* flag တွေ |
 
 ## Values
 

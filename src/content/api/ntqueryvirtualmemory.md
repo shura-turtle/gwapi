@@ -32,14 +32,14 @@ NTSTATUS NtQueryVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
-| BaseAddress | PVOID | မေးချင်တဲ့ address |
-| MemoryInformationClass | MEMORY_INFORMATION_CLASS | 0 = MemoryBasicInformation |
-| MemoryInformation | PVOID | အဖြေ buffer (MEMORY_BASIC_INFORMATION) |
-| MemoryInformationLength | SIZE_T | Buffer အရွယ်အစား |
-| ReturnLength | PSIZE_T | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပစ်မှတ် process ရဲ့ handle — NtOpenProcess / OpenProcess ကရတာ |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | မေးချင်တဲ့ address |
+| MemoryInformationClass | <span class="sal sal-in">[in]</span> | MEMORY_INFORMATION_CLASS | 0 = MemoryBasicInformation |
+| MemoryInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ buffer (MEMORY_BASIC_INFORMATION) |
+| MemoryInformationLength | <span class="sal sal-in">[in]</span> | SIZE_T | Buffer အရွယ်အစား |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSIZE_T | တကယ်လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
 ## Values
 

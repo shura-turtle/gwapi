@@ -34,12 +34,12 @@ NTSTATUS BCryptFinishHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hHash | BCRYPT_HASH_HANDLE | Handle from BCryptCreateHash |
-| pbOutput | PUCHAR | Buffer for the hash |
-| cbOutput | ULONG | Buffer size — exactly the hash size |
-| dwFlags | ULONG | Must be `0` (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hHash | <span class="sal sal-in">[in]</span> | BCRYPT_HASH_HANDLE | Handle from BCryptCreateHash |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | Buffer for the hash |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer size — exactly the hash size |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Must be `0` (reserved) |
 
 ## Values
 

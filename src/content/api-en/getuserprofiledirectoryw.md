@@ -35,11 +35,11 @@ BOOL GetUserProfileDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Token handle of the user whose profile you want. Must include `TOKEN_QUERY` access. Obtained from: OpenProcessToken, LogonUserW, WTSQueryUserToken |
-| lpProfileDir | LPWSTR | Buffer the path string is written into. If you do not know the size yet, pass `NULL` and ask for the size first |
-| lpcchSize | LPDWORD | On input, the buffer size (in characters, not bytes). On return, the size actually written, or the required size if the buffer was too small |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Token handle of the user whose profile you want. Must include `TOKEN_QUERY` access. Obtained from: OpenProcessToken, LogonUserW, WTSQueryUserToken |
+| lpProfileDir | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Buffer the path string is written into. If you do not know the size yet, pass `NULL` and ask for the size first |
+| lpcchSize | <span class="sal sal-inout">[in, out]</span> | LPDWORD | On input, the buffer size (in characters, not bytes). On return, the size actually written, or the required size if the buffer was too small |
 
 ## Values
 

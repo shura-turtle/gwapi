@@ -33,15 +33,15 @@ BOOL WinHttpSendRequest(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hRequest | HINTERNET | Handle of the HTTP request — from WinHttpOpenRequest |
-| lpszHeaders | LPCWSTR | Extra headers. If none, `WINHTTP_NO_ADDITIONAL_HEADERS` |
-| dwHeadersLength | DWORD | Header length. -1 = null-terminated |
-| lpOptional | LPVOID | POST body. If none, `WINHTTP_NO_REQUEST_DATA` |
-| dwOptionalLength | DWORD | Size of the body sent this time |
-| dwTotalLength | DWORD | Total body size |
-| dwContext | DWORD_PTR | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hRequest | <span class="sal sal-in">[in]</span> | HINTERNET | Handle of the HTTP request — from WinHttpOpenRequest |
+| lpszHeaders | <span class="sal sal-in">[in]</span> | LPCWSTR | Extra headers. If none, `WINHTTP_NO_ADDITIONAL_HEADERS` |
+| dwHeadersLength | <span class="sal sal-in">[in]</span> | DWORD | Header length. -1 = null-terminated |
+| lpOptional | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | POST body. If none, `WINHTTP_NO_REQUEST_DATA` |
+| dwOptionalLength | <span class="sal sal-in">[in]</span> | DWORD | Size of the body sent this time |
+| dwTotalLength | <span class="sal sal-in">[in]</span> | DWORD | Total body size |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | Normally `0` |
 
 ## Values
 

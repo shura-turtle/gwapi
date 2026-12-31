@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const structs = (await getCollection('structures')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+
+<Base title="Structures" current="structures" description="Windows API struct များ — field တစ်ခုချင်း ရှင်းပြချက်။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / structures</div>
+  <h1 class="plain">Structures ({structs.length})</h1>
+  <p>Windows API တွေမှာ ပေးရ/ပြန်ရတဲ့ struct တွေ — field တစ်ခုချင်း ဘာအဓိပ္ပာယ်လဲ၊ ဘယ် API က သုံးလဲ။</p>
+  <div style="display:grid;gap:.6rem;margin-top:1rem">
+    {structs.map((s) => (
+      <a href={url(`/structures/${s.id}/`)} style="display:block;padding:.7rem .9rem;border:1px solid rgba(128,128,160,.35);border-radius:10px;text-decoration:none">
+        <b>{s.data.name}</b> <span class="badge">{s.data.header}</span>
+        <span style="display:block;opacity:.85;margin-top:.25rem" set:html={codeify(s.data.summary)} />
+      </a>
+    ))}
+  </div>
+</Base>

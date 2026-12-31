@@ -30,11 +30,11 @@ HPEN CreatePen(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| iStyle | int | မျဉ်းပုံစံ PS_* |
-| cWidth | int | အထူ pixel — 0 ဆို 1px |
-| color | COLORREF | pen အရောင် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| iStyle | <span class="sal sal-in">[in]</span> | int | မျဉ်းပုံစံ PS_* |
+| cWidth | <span class="sal sal-in">[in]</span> | int | အထူ pixel — 0 ဆို 1px |
+| color | <span class="sal sal-in">[in]</span> | COLORREF | pen အရောင် |
 
 ## Values
 

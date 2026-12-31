@@ -30,12 +30,12 @@ int recv(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ချိတ်ထားတဲ့ socket |
-| buf | char* | လက်ခံမယ့် buffer |
-| len | int | Buffer အရွယ်အစား |
-| flags | int | ပုံမှန် `0`။ `MSG_PEEK` ဆိုရင် မဖျက်ဘဲ ကြည့်ရုံ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ချိတ်ထားတဲ့ socket |
+| buf | <span class="sal sal-out">[out]</span> | char* | လက်ခံမယ့် buffer |
+| len | <span class="sal sal-in">[in]</span> | int | Buffer အရွယ်အစား |
+| flags | <span class="sal sal-in">[in]</span> | int | ပုံမှန် `0`။ `MSG_PEEK` ဆိုရင် မဖျက်ဘဲ ကြည့်ရုံ |
 
 ## Values
 

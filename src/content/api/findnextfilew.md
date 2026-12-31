@@ -31,10 +31,10 @@ BOOL FindNextFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFindFile | HANDLE | FindFirstFileW ကရတဲ့ ရှာဖွေမှုရဲ့ handle |
-| lpFindFileData | LPWIN32_FIND_DATAW | နောက်ဖိုင်ရဲ့ နာမည်၊ အရွယ်အစား၊ attribute တွေ ပြန်ထည့်ပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFindFile | <span class="sal sal-in">[in]</span> | HANDLE | FindFirstFileW ကရတဲ့ ရှာဖွေမှုရဲ့ handle |
+| lpFindFileData | <span class="sal sal-out">[out]</span> | LPWIN32_FIND_DATAW | နောက်ဖိုင်ရဲ့ နာမည်၊ အရွယ်အစား၊ attribute တွေ ပြန်ထည့်ပေးတယ် |
 
 ## Values
 

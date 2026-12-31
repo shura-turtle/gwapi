@@ -29,9 +29,9 @@ BOOL SetDllDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | ထပ်ထည့်မယ့် folder လမ်းကြောင်း။ `L""` = လက်ရှိ folder ကို ဖယ်၊ `NULL` = ပုံမှန်အတိုင်း ပြန်ထား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ထပ်ထည့်မယ့် folder လမ်းကြောင်း။ `L""` = လက်ရှိ folder ကို ဖယ်၊ `NULL` = ပုံမှန်အတိုင်း ပြန်ထား |
 
 ## Values
 

@@ -32,14 +32,14 @@ LSTATUS RegQueryValueExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle of the open key |
-| lpValueName | Value name. NULL/"" means the default value |
-| lpReserved | Just pass NULL |
-| lpType | Returns the type — `REG_SZ`, `REG_DWORD`, `REG_BINARY` |
-| lpData | Buffer to put the data in. If NULL, only the size is asked for |
-| lpcbData | Buffer size in, the size actually needed/written out |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle of the open key |
+| lpValueName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | Value name. NULL/"" means the default value |
+| lpReserved | <span class="sal sal-reserved">[reserved]</span> | Just pass NULL |
+| lpType | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Returns the type — `REG_SZ`, `REG_DWORD`, `REG_BINARY` |
+| lpData | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Buffer to put the data in. If NULL, only the size is asked for |
+| lpcbData | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | Buffer size in, the size actually needed/written out |
 
 ## Values
 

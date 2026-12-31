@@ -36,13 +36,13 @@ HANDLE CreateFileMappingW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle to the open file to map — from CreateFileW. `INVALID_HANDLE_VALUE` for shared memory |
-| lpFileMappingAttributes | LPSECURITY_ATTRIBUTES | Normally NULL |
-| flProtect | DWORD | `PAGE_READONLY` / `PAGE_READWRITE` — must match the access the file was opened with |
-| dwMaximumSizeHigh / Low | DWORD | Mapping size. 0 / 0 for the file's own size |
-| lpName | LPCWSTR | Name. Other processes can open it by this name. NULL if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the open file to map — from CreateFileW. `INVALID_HANDLE_VALUE` for shared memory |
+| lpFileMappingAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally NULL |
+| flProtect | <span class="sal sal-in">[in]</span> | DWORD | `PAGE_READONLY` / `PAGE_READWRITE` — must match the access the file was opened with |
+| dwMaximumSizeHigh / Low | <span class="sal sal-in">[in]</span> | DWORD | Mapping size. 0 / 0 for the file's own size |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Name. Other processes can open it by this name. NULL if not needed |
 
 ## Values
 

@@ -42,18 +42,18 @@ NTSTATUS BCryptDecrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Encrypt တုန်းက key ရဲ့ handle (ဒါမှမဟုတ် key bytes အတူတူနဲ့ ဆောက်ထားတာ) |
-| pbInput | PUCHAR | Ciphertext |
-| cbInput | ULONG | Ciphertext အရွယ် |
-| pPaddingInfo | VOID* | CBC/ECB ဆို `NULL`။ GCM/CCM ဆို auth info struct |
-| pbIV | PUCHAR | Encrypt တုန်းက IV — **API က ပြင်ပစ်လို့ copy ပေးပါ** |
-| cbIV | ULONG | IV အရွယ် |
-| pbOutput | PUCHAR | Plaintext ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbOutput | ULONG | Output buffer အရွယ် |
-| pcbResult | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ output အရွယ် (OUT) |
-| dwFlags | ULONG | Padding ပါခဲ့ရင် `BCRYPT_BLOCK_PADDING` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Encrypt တုန်းက key ရဲ့ handle (ဒါမှမဟုတ် key bytes အတူတူနဲ့ ဆောက်ထားတာ) |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Ciphertext |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Ciphertext အရွယ် |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | CBC/ECB ဆို `NULL`။ GCM/CCM ဆို auth info struct |
+| pbIV | <span class="sal sal-inout">[in, out]</span> | PUCHAR | Encrypt တုန်းက IV — **API က ပြင်ပစ်လို့ copy ပေးပါ** |
+| cbIV | <span class="sal sal-in">[in]</span> | ULONG | IV အရွယ် |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Plaintext ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ output အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Padding ပါခဲ့ရင် `BCRYPT_BLOCK_PADDING` |
 
 ## Values
 

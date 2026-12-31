@@ -35,11 +35,11 @@ BOOL GetUserProfileDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Profile ရှာချင်တဲ့ user ရဲ့ token handle။ `TOKEN_QUERY` access ပါရမယ်။ ရတဲ့နေရာ: OpenProcessToken, LogonUserW, WTSQueryUserToken |
-| lpProfileDir | LPWSTR | လမ်းကြောင်း စာသား ပြန်ရေးပေးမယ့် buffer။ အရွယ် မသိသေးရင် `NULL` ပေးပြီး အရွယ်အရင် မေးလို့ရတယ် |
-| lpcchSize | LPDWORD | ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်ဘူး)။ ပြန်ထွက်တဲ့အခါ တကယ် ရေးလိုက်တဲ့ အရွယ်၊ buffer မလောက်ရင် လိုတဲ့ အရွယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Profile ရှာချင်တဲ့ user ရဲ့ token handle။ `TOKEN_QUERY` access ပါရမယ်။ ရတဲ့နေရာ: OpenProcessToken, LogonUserW, WTSQueryUserToken |
+| lpProfileDir | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | လမ်းကြောင်း စာသား ပြန်ရေးပေးမယ့် buffer။ အရွယ် မသိသေးရင် `NULL` ပေးပြီး အရွယ်အရင် မေးလို့ရတယ် |
+| lpcchSize | <span class="sal sal-inout">[in, out]</span> | LPDWORD | ဝင်တဲ့အခါ buffer အရွယ် (စာလုံးအရေအတွက်၊ byte မဟုတ်ဘူး)။ ပြန်ထွက်တဲ့အခါ တကယ် ရေးလိုက်တဲ့ အရွယ်၊ buffer မလောက်ရင် လိုတဲ့ အရွယ် |
 
 ## Values
 

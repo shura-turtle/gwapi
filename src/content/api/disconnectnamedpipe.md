@@ -30,9 +30,9 @@ BOOL DisconnectNamedPipe(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hNamedPipe | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hNamedPipe | <span class="sal sal-in">[in]</span> | HANDLE | CreateNamedPipeW က ပြန်ပေးတဲ့ server pipe handle |
 
 ## Values
 

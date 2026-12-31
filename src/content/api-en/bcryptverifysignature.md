@@ -33,15 +33,15 @@ NTSTATUS BCryptVerifySignature(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Key handle containing the public key (containing the private key also works) |
-| pPaddingInfo | VOID* | Same as when signing — PKCS1/PSS struct, `NULL` for ECDSA |
-| pbHash | PUCHAR | Hash you recomputed yourself |
-| cbHash | ULONG | Hash size (32 for SHA-256) |
-| pbSignature | PUCHAR | Signature to check |
-| cbSignature | ULONG | Signature size |
-| dwFlags | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / `0` for ECDSA |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Key handle containing the public key (containing the private key also works) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | Same as when signing — PKCS1/PSS struct, `NULL` for ECDSA |
+| pbHash | <span class="sal sal-in">[in]</span> | PUCHAR | Hash you recomputed yourself |
+| cbHash | <span class="sal sal-in">[in]</span> | ULONG | Hash size (32 for SHA-256) |
+| pbSignature | <span class="sal sal-in">[in]</span> | PUCHAR | Signature to check |
+| cbSignature | <span class="sal sal-in">[in]</span> | ULONG | Signature size |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `BCRYPT_PAD_PKCS1` (0x2) / `BCRYPT_PAD_PSS` (0x8) / `0` for ECDSA |
 
 ## Values
 

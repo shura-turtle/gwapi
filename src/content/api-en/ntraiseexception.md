@@ -30,11 +30,11 @@ NTSTATUS NtRaiseException(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExceptionRecord | PEXCEPTION_RECORD | Exception details — code, flags, parameters |
-| Context | PCONTEXT | Register state at the point where the exception occurred |
-| FirstChance | BOOLEAN | TRUE notifies the debugger first |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExceptionRecord | <span class="sal sal-in">[in]</span> | PEXCEPTION_RECORD | Exception details — code, flags, parameters |
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | Register state at the point where the exception occurred |
+| FirstChance | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE notifies the debugger first |
 
 ## Values
 

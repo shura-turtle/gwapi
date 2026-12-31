@@ -26,9 +26,9 @@ SHORT GetKeyState(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nVirtKey | int | Virtual-key code. For example `VK_SHIFT`, `VK_CAPITAL` (Caps Lock) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nVirtKey | <span class="sal sal-in">[in]</span> | int | Virtual-key code. For example `VK_SHIFT`, `VK_CAPITAL` (Caps Lock) |
 
 ## Values
 

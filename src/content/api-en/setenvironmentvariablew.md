@@ -30,10 +30,10 @@ BOOL SetEnvironmentVariableW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Variable name. Must not contain an `=` character |
-| lpValue | LPCWSTR | The new value. `NULL` deletes the variable |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Variable name. Must not contain an `=` character |
+| lpValue | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The new value. `NULL` deletes the variable |
 
 
 

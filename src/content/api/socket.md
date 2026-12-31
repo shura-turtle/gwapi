@@ -29,11 +29,11 @@ SOCKET socket(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| af | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
-| type | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
-| protocol | int | ပုံမှန် `IPPROTO_TCP` / `IPPROTO_UDP`၊ ဒါမှမဟုတ် `0` (type ကနေ မှန်းပေးတယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| af | <span class="sal sal-in">[in]</span> | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
+| type | <span class="sal sal-in">[in]</span> | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
+| protocol | <span class="sal sal-in">[in]</span> | int | ပုံမှန် `IPPROTO_TCP` / `IPPROTO_UDP`၊ ဒါမှမဟုတ် `0` (type ကနေ မှန်းပေးတယ်) |
 
 ## Values
 

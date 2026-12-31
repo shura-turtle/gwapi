@@ -31,12 +31,12 @@ NTSTATUS NtSetInformationThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Thread ရဲ့ handle (THREAD_SET_INFORMATION ပါရမယ်) |
-| ThreadInformationClass | THREADINFOCLASS | ဘာပြောင်းမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
-| ThreadInformation | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ buffer/struct |
-| ThreadInformationLength | ULONG | Buffer အရွယ်အစား (byte) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Thread ရဲ့ handle (THREAD_SET_INFORMATION ပါရမယ်) |
+| ThreadInformationClass | <span class="sal sal-in">[in]</span> | THREADINFOCLASS | ဘာပြောင်းမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| ThreadInformation | <span class="sal sal-in">[in]</span> | PVOID | သတ်မှတ်မယ့် တန်ဖိုး ထည့်ထားတဲ့ buffer/struct |
+| ThreadInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (byte) |
 
 ## Values
 

@@ -30,11 +30,11 @@ NTSTATUS RtlUpcaseUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PUNICODE_STRING | အဖြေ UNICODE_STRING (OUT) |
-| SourceString | PCUNICODE_STRING | ပြောင်းမယ့် မူရင်း |
-| AllocateDestinationString | BOOLEAN | TRUE ဆို buffer ခွဲပေး (RtlFreeUnicodeString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-inout">[in, out]</span> | PUNICODE_STRING | အဖြေ UNICODE_STRING (OUT) |
+| SourceString | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | ပြောင်းမယ့် မူရင်း |
+| AllocateDestinationString | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို buffer ခွဲပေး (RtlFreeUnicodeString နဲ့ လွှတ်)၊ FALSE ဆို ကိုယ့် buffer |
 
 ## Values
 

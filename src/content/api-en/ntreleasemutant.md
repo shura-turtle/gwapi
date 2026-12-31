@@ -28,10 +28,10 @@ NTSTATUS NtReleaseMutant(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| MutantHandle | HANDLE | Handle of the mutex |
-| PreviousCount | PLONG | Writes back the count before the release (1 means this release frees it); NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| MutantHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the mutex |
+| PreviousCount | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLONG | Writes back the count before the release (1 means this release frees it); NULL if you do not need it |
 
 ## Values
 

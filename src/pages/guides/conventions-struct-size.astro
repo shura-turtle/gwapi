@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// ပုံစံ: {} နဲ့ အကုန် 0 ထား -> size field ထည့် -> သုံး
+STARTUPINFOW si = { sizeof(si) };        // cb = ကိုယ့် struct အရွယ်
+PROCESS_INFORMATION pi = {};
+CreateProcessW(NULL, cmdLine, NULL, NULL, FALSE,
+               0, NULL, NULL, &si, &pi);
+
+WNDCLASSEXW wc = {};
+wc.cbSize = sizeof(wc);                  // ဒါမပါရင် RegisterClassExW ကျရှုံးတယ်
+wc.lpfnWndProc = WndProc;
+wc.hInstance = hInstance;
+wc.lpszClassName = L"MyWindowClass";
+RegisterClassExW(&wc);
+
+// SECURITY_ATTRIBUTES — nLength က size field
+SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };`;
+---
+
+<Base title="Conventions: Struct Size Fields (cbSize)" current="conventions-struct-size"
+  description="cbSize/dwSize pattern — struct ပထမ field မှာ အရွယ်ထည့်ရတာ ဘာလို့လဲ၊ zero-init ပုံစံ မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-struct-size</div>
+  <h1 class="plain">Conventions: Struct Size Fields (cbSize)</h1>
+  <p>
+    <b>WinAPI struct တော်တော်များများရဲ့ ပထမ field က <code>cbSize</code> — “ဒီ struct က
+    byte ဘယ်လောက်ကြီးတယ်” လို့ ကိုယ်က ပြောပြရတာ။</b> မထည့်ရင် API က
+    <code>ERROR_INVALID_PARAMETER</code> နဲ့ ကျရှုံးတယ်။ ဒါက beginner တွေ အဖြစ်အများဆုံး
+    “ဘာလို့ မရတာလဲ” အကြောင်းတွေထဲက တစ်ခု။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    ဖောင်ဖြည့်သလိုပဲ — ဖောင်ထိပ်မှာ “ဒါ 2024 ခုနှစ် ဖောင်ပုံစံ” လို့ ရေးထားမှ
+    ရုံးက ဘယ်အကွက်တွေ ဖတ်ရမလဲ သိတယ်။ Windows အသစ်ထွက်တိုင်း struct တွေမှာ
+    field အသစ်တွေ တိုးလာတယ်။ ကိုယ့် program က struct အဟောင်းပုံစံနဲ့ ဆောက်ထားရင်
+    အရွယ်က သေးတယ် — Windows က အရွယ်ကြည့်ပြီး “ဒီ program က field အသစ်တွေ မသိဘူး၊
+    အဟောင်းအတိုင်းပဲ ဖတ်မယ်” လို့ ဆုံးဖြတ်တယ်။ ဒါကြောင့် program အဟောင်းတွေက
+    Windows အသစ်ပေါ်မှာလည်း ဆက် run လို့ရတာ — <b>size field က version နံပါတ်ပဲ</b>။
+  </p>
+
+  <h2>ပုံစံက အမြဲတမ်း ဒီသုံးဆင့်</h2>
+  <ol>
+    <li>Struct ကို အကုန် 0 နဲ့ စထား — <code>= {'{}'}</code> ဒါမှမဟုတ် <code>ZeroMemory</code></li>
+    <li>Size field မှာ <code>sizeof(struct)</code> ထည့်</li>
+    <li>ကိုယ်လိုတဲ့ field တွေ ဖြည့်ပြီး API ကို ပေး</li>
+  </ol>
+  <pre><code>{code}</code></pre>
+
+  <h2>Size field နာမည်တွေ — struct အလိုက် ကွာတယ်</h2>
+  <table>
+    <thead><tr><th>Struct</th><th>Size field</th><th>သုံးတဲ့ API</th></tr></thead>
+    <tbody>
+      <tr><td><a href={url('/structures/startupinfow/')}>STARTUPINFOW</a></td><td>cb</td><td><a href={url('/api/createprocessw/')}>CreateProcessW</a></td></tr>
+      <tr><td>WNDCLASSEXW</td><td>cbSize</td><td><a href={url('/api/registerclassexw/')}>RegisterClassExW</a></td></tr>
+      <tr><td><a href={url('/structures/security_attributes/')}>SECURITY_ATTRIBUTES</a></td><td>nLength</td><td class="plain">CreateFileW စသည်</td></tr>
+      <tr><td>OSVERSIONINFOEXW</td><td>dwOSVersionInfoSize</td><td class="plain">Version စစ်တာ</td></tr>
+      <tr><td>OPENFILENAMEW</td><td>lStructSize</td><td class="plain">File ဖွင့်/သိမ်း dialog</td></tr>
+      <tr><td>NOTIFYICONDATAW</td><td>cbSize</td><td class="plain">System tray icon</td></tr>
+      <tr><td>INITCOMMONCONTROLSEX</td><td>dwSize</td><td class="plain">Common controls စတာ</td></tr>
+    </tbody>
+  </table>
+  <p>
+    နာမည်တွေ မတူပေမဲ့ အဓိပ္ပာယ်က အတူတူပဲ — <code>cb</code> က “count of bytes”
+    (<a href={url('/guides/conventions-hungarian/')}>Hungarian guide</a> ကြည့်)။
+    Struct page တစ်ခုဖတ်ရင် ပထမ field က size လား အရင်ကြည့်။
+  </p>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li><b>Zero-init မလုပ်ရင်</b> ကျန် field တွေမှာ အမှိုက်တန်ဖိုးတွေ ပါနေတယ် — Windows က အဲဒါတွေကို တကယ်လို့ ယူပြီး ထူးဆန်းစွာ ပျက်တတ်တယ်။ <code>= {'{}'}</code> က အမြဲထည့်။</li>
+    <li><code>sizeof(si)</code> လို့ ရေးပါ၊ နံပါတ် တိုက်ရိုက်မရေးနဲ့ — struct ပြောင်းရင် အလိုအလျောက် လိုက်ပြောင်းတယ်။</li>
+    <li>Pointer ရဲ့ sizeof ကို မထည့်မိစေနဲ့ — <code>sizeof(&amp;si)</code> က 8 ပဲ ရှိတယ် (x64)၊ struct အရွယ် မဟုတ်ဘူး။</li>
+    <li>Size ကို API ခေါ်ပြီးမှ ထည့်လို့ မရဘူး — မခေါ်ခင် ထည့်ထားရတယ်။ တချို့ API က size ကို ပြန်ပြင်ပေးတတ်လို့ ထပ်ခေါ်ရင် ပြန်စစ်ပါ။</li>
+    <li>Struct အဟောင်းပုံစံ (ဥပမာ WNDCLASSW နဲ့ WNDCLASSEXW) ရောမသုံးနဲ့ — API နဲ့ struct က တွဲရမယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/api/createprocessw/')}>CreateProcessW</a> ·
+    <a href={url('/api/registerclassexw/')}>RegisterClassExW</a> ·
+    <a href={url('/api/createwindowexw/')}>CreateWindowExW</a> ·
+    <a href={url('/structures/startupinfow/')}>STARTUPINFOW</a> ·
+    <a href={url('/guides/conventions-hungarian/')}>Conventions: Hungarian Notation</a>
+  </p>
+</Base>

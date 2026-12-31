@@ -32,12 +32,12 @@ DWORD WaitForMultipleObjects(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nCount | DWORD | handle ဘယ်နှခု စောင့်မလဲ (အများဆုံး 64) |
-| lpHandles | const HANDLE* | စောင့်မယ့် handle တွေ စုထားတဲ့ array |
-| bWaitAll | BOOL | `TRUE` = အကုန် signaled ဖြစ်မှ ပြန်။ `FALSE` = တစ်ခုဖြစ်ရင် ပြန် |
-| dwMilliseconds | DWORD | Timeout (ms)။ `INFINITE` လည်း ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nCount | <span class="sal sal-in">[in]</span> | DWORD | handle ဘယ်နှခု စောင့်မလဲ (အများဆုံး 64) |
+| lpHandles | <span class="sal sal-in">[in]</span> | const HANDLE* | စောင့်မယ့် handle တွေ စုထားတဲ့ array |
+| bWaitAll | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = အကုန် signaled ဖြစ်မှ ပြန်။ `FALSE` = တစ်ခုဖြစ်ရင် ပြန် |
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | Timeout (ms)။ `INFINITE` လည်း ရတယ် |
 
 ## Values
 

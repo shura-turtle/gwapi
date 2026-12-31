@@ -40,12 +40,12 @@ HWINSTA CreateWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpwinsta | LPCWSTR | Window station နာမည်။ Case မခွဲဘူး, backslash ပါလို့ မရဘူး။ `NULL`/အလွတ် ဆိုရင် Windows က နာမည် ဆောက်ပေးတယ်။ နာမည် ပေးချင်ရင် admin ဖြစ်ရမယ် |
-| dwFlags | DWORD | `0` ဒါမှမဟုတ် `CWF_CREATE_ONLY` |
-| dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
-| lpsa | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို handle ဆက်ပေးမလား။ `NULL` ဆိုရင် user အကုန် GENERIC_ALL ရတယ် (သတိထား) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpwinsta | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Window station နာမည်။ Case မခွဲဘူး, backslash ပါလို့ မရဘူး။ `NULL`/အလွတ် ဆိုရင် Windows က နာမည် ဆောက်ပေးတယ်။ နာမည် ပေးချင်ရင် admin ဖြစ်ရမယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` ဒါမှမဟုတ် `CWF_CREATE_ONLY` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
+| lpsa | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security သတ်မှတ်ချက် + child process ကို handle ဆက်ပေးမလား။ `NULL` ဆိုရင် user အကုန် GENERIC_ALL ရတယ် (သတိထား) |
 
 ## Values
 

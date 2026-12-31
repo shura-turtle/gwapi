@@ -36,10 +36,10 @@ BOOL WTSQueryUserToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SessionId | ULONG | Number of the session whose token you want. How to find it: `WTSGetActiveConsoleSessionId()` (the current console user) or `WTSEnumerateSessionsW` (list of all sessions) |
-| phToken | PHANDLE | Address of the HANDLE variable the token handle is written back into. On success you get a primary token |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SessionId | <span class="sal sal-in">[in]</span> | ULONG | Number of the session whose token you want. How to find it: `WTSGetActiveConsoleSessionId()` (the current console user) or `WTSEnumerateSessionsW` (list of all sessions) |
+| phToken | <span class="sal sal-out">[out]</span> | PHANDLE | Address of the HANDLE variable the token handle is written back into. On success you get a primary token |
 
 ## Values
 

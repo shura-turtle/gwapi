@@ -29,9 +29,9 @@ void DeleteCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | A pointer to the `CRITICAL_SECTION` to delete |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | A pointer to the `CRITICAL_SECTION` to delete |
 
 
 

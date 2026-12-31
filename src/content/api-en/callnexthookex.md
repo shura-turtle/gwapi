@@ -32,11 +32,11 @@ LRESULT CallNextHookEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hhk | HHOOK | Your hook handle (in practice, passing `NULL` also works) |
-| nCode | int | Pass on the nCode the callback received, unchanged |
-| wParam / lParam | WPARAM / LPARAM | Pass on exactly as the callback received them |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hhk | <span class="sal sal-in">[in]</span> | HHOOK | Your hook handle (in practice, passing `NULL` also works) |
+| nCode | <span class="sal sal-in">[in]</span> | int | Pass on the nCode the callback received, unchanged |
+| wParam / lParam | <span class="sal sal-in">[in]</span> | WPARAM / LPARAM | Pass on exactly as the callback received them |
 
 ## Values
 

@@ -32,10 +32,10 @@ HANDLE FindFirstFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | Pattern to search for. For example `L"C:\\data\\*.txt"`, or `L"C:\\data\\*"` for everything |
-| lpFindFileData | LPWIN32_FIND_DATAW | Filled in with the first file's details — name (`cFileName`), size, and attributes |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pattern to search for. For example `L"C:\\data\\*.txt"`, or `L"C:\\data\\*"` for everything |
+| lpFindFileData | <span class="sal sal-out">[out]</span> | LPWIN32_FIND_DATAW | Filled in with the first file's details — name (`cFileName`), size, and attributes |
 
 ## Values
 

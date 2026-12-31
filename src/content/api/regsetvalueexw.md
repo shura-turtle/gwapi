@@ -32,14 +32,14 @@ LSTATUS RegSetValueExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | KEY_WRITE နဲ့ ဖွင့်ထားတဲ့ handle |
-| lpValueName | Value နာမည် |
-| Reserved | 0 |
-| dwType | `REG_SZ` စာလုံး၊ `REG_DWORD` နံပါတ်၊ `REG_EXPAND_SZ` %PATH% လို expand ရတဲ့ စာလုံး၊ `REG_BINARY` |
-| lpData | ရေးမယ့် data |
-| cbData | Data အရွယ်အစား (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | KEY_WRITE နဲ့ ဖွင့်ထားတဲ့ handle |
+| lpValueName | <span class="sal sal-in">[in]</span> | Value နာမည် |
+| Reserved | <span class="sal sal-reserved">[reserved]</span> | 0 |
+| dwType | <span class="sal sal-in">[in]</span> | `REG_SZ` စာလုံး၊ `REG_DWORD` နံပါတ်၊ `REG_EXPAND_SZ` %PATH% လို expand ရတဲ့ စာလုံး၊ `REG_BINARY` |
+| lpData | <span class="sal sal-in">[in]</span> | ရေးမယ့် data |
+| cbData | <span class="sal sal-in">[in]</span> | Data အရွယ်အစား (bytes) |
 
 ## Values
 

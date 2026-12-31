@@ -27,10 +27,10 @@ int ReleaseDC(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | GetDC တုန်းက ပေးခဲ့တဲ့ window |
-| hDC | HDC | ပြန်ပေးမယ့် DC |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | GetDC တုန်းက ပေးခဲ့တဲ့ window |
+| hDC | <span class="sal sal-in">[in]</span> | HDC | ပြန်ပေးမယ့် DC |
 
 
 

@@ -28,9 +28,9 @@ BOOL SetLocalTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTime | const SYSTEMTIME* | သတ်မှတ်မယ့် local အချိန် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTime | <span class="sal sal-in">[in]</span> | const SYSTEMTIME* | သတ်မှတ်မယ့် local အချိန် |
 
 ## Values
 

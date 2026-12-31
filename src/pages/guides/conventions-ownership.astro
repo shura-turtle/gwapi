@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// C++ RAII — scope က ထွက်တာနဲ့ အလိုအလျောက် ပိတ်ပေးတယ်
+struct HandleCloser {
+    void operator()(HANDLE h) const {
+        if (h && h != INVALID_HANDLE_VALUE) CloseHandle(h);
+    }
+};
+using UniqueHandle =
+    std::unique_ptr<void, HandleCloser>;
+
+UniqueHandle hFile(CreateFileW(L"data.txt", GENERIC_READ,
+                               0, NULL, OPEN_EXISTING, 0, NULL));
+if (!hFile) return 1;
+// ဒီနေရာမှာ return လုပ်လုပ်၊ exception တက်တက် — handle ပိတ်ပြီးသား
+
+// C မှာ ဆိုရင် goto cleanup ပုံစံ သုံး
+HANDLE h = NULL;
+HKEY hk = NULL;
+h = CreateFileW(/* ... */);
+if (h == INVALID_HANDLE_VALUE) goto done;
+if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\\\App",
+                  0, KEY_READ, &hk) != ERROR_SUCCESS) goto done;
+/* ... အလုပ်လုပ် ... */
+done:
+if (hk) RegCloseKey(hk);
+if (h && h != INVALID_HANDLE_VALUE) CloseHandle(h);`;
+---
+
+<Base title="Conventions: Ownership — Who Closes What" current="conventions-ownership"
+  description="Handle ကို ဘယ်သူပိတ်ရမလဲ — CloseHandle/DeleteObject/RegCloseKey/closesocket၊ double-close နဲ့ leak၊ RAII ပုံစံ မြန်မာလို။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-ownership</div>
+  <h1 class="plain">Conventions: Ownership — Who Closes What</h1>
+  <p>
+    <b>Windows က ပေးလိုက်တဲ့ ပစ္စည်းတိုင်းမှာ “ပိုင်ရှင်” ရှိတယ် — ပိုင်ရှင်က သုံးပြီးရင်
+    ပြန်အပ်ရတယ်၊ ပိုင်ရှင်မဟုတ်သူက မပိတ်ရဘူး။</b> ဒါကို ownership လို့ ခေါ်တယ်။
+    <a href={url('/guides/what-is-a-handle/')}>Handle guide</a> မှာ handle ဆိုတာ ဘာလဲ ရှိတယ် —
+    ဒီ guide က “ဘယ်ဟာကို ဘယ်လို ပိတ်ရမလဲ၊ ဘယ်ဟာကို မပိတ်ရဘူးလဲ” ဆိုတာ။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    စာကြည့်တိုက်က စာအုပ်ငှားသလိုပဲ — ငှားတဲ့သူက ပြန်အပ်ရတယ်။ မအပ်ရင် ဒဏ်ကြေး စုလာတယ် (leak)။
+    အပ်ပြီးသားစာအုပ်ကို ထပ်အပ်ဖို့ သွားရင် မှတ်တမ်းတွေ ရှုပ်ကုန်တယ် (double-close)။
+    သူများငှားထားတဲ့စာအုပ်ကို ကိုယ်က သွားအပ်လိုက်ရင်လည်း သူများ ဒုက္ခရောက်တယ်။
+    တချို့စာအုပ်ကတော့ စာကြည့်တိုက်ထဲမှာပဲ ဖတ်ရတာ — အပြင်ယူသွားလို့ မရဘူး၊ အပ်စရာလည်း မလိုဘူး (ငှားထားတဲ့ handle)။
+  </p>
+
+  <h2>ဘယ်ဟာကို ဘယ်လို ပိတ်ရမလဲ</h2>
+  <table>
+    <thead><tr><th>ရလာတာ</th><th>ပိတ်နည်း</th><th>မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td class="plain">File / process / thread / mutex / event / token handle</td><td><a href={url('/api/closehandle/')}>CloseHandle</a></td><td class="plain">အများစုက ဒါပဲ</td></tr>
+      <tr><td class="plain">Registry key (HKEY)</td><td><a href={url('/api/regclosekey/')}>RegCloseKey</a></td><td class="plain">CloseHandle မဟုတ်ဘူး</td></tr>
+      <tr><td class="plain">Socket (SOCKET)</td><td><a href={url('/api/closesocket/')}>closesocket</a></td><td class="plain">Handle မဟုတ်ဘူး — Winsock သီးသန့်</td></tr>
+      <tr><td class="plain">GDI object (pen/brush/font/bitmap/region)</td><td><a href={url('/api/deleteobject/')}>DeleteObject</a></td><td class="plain">DC ထဲ select လုပ်ထားတုန်း မဖျက်နဲ့ — အရင် ပြန်ထုတ်</td></tr>
+      <tr><td class="plain">ကိုယ်ဆောက်တဲ့ DC</td><td><a href={url('/api/deletedc/')}>DeleteDC</a></td><td class="plain"><a href={url('/api/getdc/')}>GetDC</a> နဲ့ ငှားတာဆိုရင် <a href={url('/api/releasedc/')}>ReleaseDC</a></td></tr>
+      <tr><td class="plain">Service handle</td><td><a href={url('/api/closeservicehandle/')}>CloseServiceHandle</a></td><td class="plain">SCM handle လည်း ဒါပဲ</td></tr>
+      <tr><td class="plain">FindFirstFileW ရဲ့ handle</td><td>FindClose</td><td class="plain">CloseHandle မဟုတ်ဘူး — သတိထား</td></tr>
+      <tr><td class="plain">LoadLibraryW ရဲ့ HMODULE</td><td><a href={url('/api/freelibrary/')}>FreeLibrary</a></td><td class="plain">တင်တုန်းက အရေအတွက်အတိုင်း ပြန်ချ</td></tr>
+      <tr><td class="plain">HeapAlloc / VirtualAlloc memory</td><td><a href={url('/api/heapfree/')}>HeapFree</a> / <a href={url('/api/virtualfree/')}>VirtualFree</a></td><td class="plain">တောင်းတဲ့နည်းနဲ့ ပြန်ပေးတဲ့နည်း တွဲရမယ် — malloc ကို HeapFree မလုပ်နဲ့</td></tr>
+      <tr><td class="plain">FormatMessageW (ALLOCATE_BUFFER) စာသား</td><td>LocalFree</td><td class="plain">Windows က တောင်းပေးထားတာ — ကိုယ်က ပြန်လွှတ်ရတယ်</td></tr>
+      <tr><td class="plain">BCrypt algorithm / key handle</td><td><a href={url('/api/bcryptclosealgorithmprovider/')}>BCryptCloseAlgorithmProvider</a> / BCryptDestroyKey</td><td class="plain">CloseHandle မဟုတ်ဘူး</td></tr>
+    </tbody>
+  </table>
+
+  <h2>မပိတ်ရတာတွေ — ငှားထားတဲ့ handle တွေ</h2>
+  <ul>
+    <li><a href={url('/api/getcurrentprocess/')}>GetCurrentProcess</a> / GetCurrentThread — pseudo-handle (အတု)၊ ပိတ်စရာမလိုဘူး</li>
+    <li><a href={url('/api/getmodulehandlew/')}>GetModuleHandleW</a> — ငှားထားတာ၊ FreeLibrary မလုပ်နဲ့ (LoadLibraryW နဲ့ ကိုယ်တင်တာမှ ပိုင်တာ)</li>
+    <li><code>HKEY_CURRENT_USER</code> လို ကြိုသတ်မှတ်ထားတဲ့ registry key တွေ — RegCloseKey မလုပ်နဲ့</li>
+    <li><code>GetStockObject</code> က GDI object တွေ — DeleteObject မလုပ်နဲ့</li>
+    <li>Window handle (HWND) — CloseHandle နဲ့ မပိတ်ဘူး၊ window ကို ဖျက်ချင်ရင် DestroyWindow</li>
+  </ul>
+  <p>
+    ပြောင်းပြန်အနေနဲ့ <a href={url('/api/createprocessw/')}>CreateProcessW</a> က
+    <code>PROCESS_INFORMATION</code> ထဲမှာ process handle ရော thread handle ပါ ပေးတယ် —
+    <b>နှစ်ခုလုံး ကိုယ်ပိုင်တာ၊ နှစ်ခုလုံး ပိတ်ရတယ်</b>။ Thread handle ပိတ်ဖို့ မေ့တာ အဖြစ်များတယ်။
+    ပိတ်လိုက်တာက လက်မှတ်ပဲ — process က ဆက် run နေတယ်။
+  </p>
+
+  <h2>Double-close နဲ့ leak — အန္တရာယ် နှစ်ခု</h2>
+  <p>
+    <b>Leak:</b> မပိတ်ဘဲ ထားရင် handle တွေ စုလာတယ်။ Program ပိတ်ရင် Windows က အကုန်
+    ရှင်းပေးပေမဲ့ ကြာကြာ run တဲ့ program (service လို) မှာ handle ကုန်သွားပြီး
+    ဘာမှ ထပ်ဖွင့်လို့ မရတော့ဘူး။
+  </p>
+  <p>
+    <b>Double-close:</b> ပိတ်ပြီးသား handle ကို ထပ်ပိတ်တာ ပိုအန္တရာယ်ကြီးတယ်။
+    Handle နံပါတ်က တခြားဖိုင်/process အတွက် ပြန်သုံးပြီးသား ဖြစ်နေနိုင်လို့
+    <b>သူများပစ္စည်းကို ပိတ်မိသွားနိုင်တယ်</b>။ ဒါကြောင့် ပိတ်ပြီးရင် variable ကို
+    <code>NULL</code> ပြန်ထားတာ အကျင့်ကောင်းပဲ။
+  </p>
+
+  <h2>RAII — ပိတ်ဖို့ မမေ့အောင် လုပ်နည်း</h2>
+  <p>
+    C++ မှာ handle ကို object ထဲ ထည့်ထားလိုက်ရင် scope က ထွက်တာနဲ့ destructor က
+    အလိုအလျောက် ပိတ်ပေးတယ် — ဒါကို RAII လို့ ခေါ်တယ်။ Return ဘယ်နေရာက လုပ်လုပ်၊
+    exception တက်တက် ပိတ်ပြီးသား ဖြစ်နေတယ်။
+  </p>
+  <pre><code>{code}</code></pre>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>API page မှာ “သုံးပြီးရင် ဘာနဲ့ ပိတ်ရမလဲ” ရေးထားတယ် — ဖွင့်တဲ့ API ဖတ်တိုင်း အဲဒါကို အရင်ရှာ။</li>
+    <li>Function က handle ပြန်ပေးရင် ပိုင်ရှင်က ခေါ်တဲ့သူ။ Parameter အနေနဲ့ လက်ခံရင် ပိုင်ရှင် မဟုတ်ဘူး — မပိတ်နဲ့ (စာချုပ်မှာ တခြားလို မပြောထားရင်)။</li>
+    <li><a href={url('/api/duplicatehandle/')}>DuplicateHandle</a> နဲ့ ပွားထားတဲ့ handle က သီးသန့်ပိုင်တာ — မူရင်းပိတ်လည်း ပွားထားတာ ဆက်သုံးလို့ရတယ်၊ သူ့ကိုလည်း သီးသန့် ပိတ်ရတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/guides/what-is-a-handle/')}>What is a Handle</a> ·
+    <a href={url('/guides/what-is-heap/')}>What is Heap</a> ·
+    <a href={url('/api/closehandle/')}>CloseHandle</a> · <a href={url('/api/regclosekey/')}>RegCloseKey</a> ·
+    <a href={url('/api/closesocket/')}>closesocket</a> · <a href={url('/api/deleteobject/')}>DeleteObject</a> ·
+    <a href={url('/api/createprocessw/')}>CreateProcessW</a>
+  </p>
+</Base>

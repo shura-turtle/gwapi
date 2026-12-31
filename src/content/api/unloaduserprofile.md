@@ -34,10 +34,10 @@ BOOL UnloadUserProfile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hToken | HANDLE | Profile load တုန်းက သုံးခဲ့တဲ့ user token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access ပါရမယ် |
-| hProfile | HANDLE | LoadUserProfileW က `PROFILEINFO.hProfile` ထဲ ပြန်ပေးထားတဲ့ registry hive handle။ ဒီ API က သူ့ကို ပိတ်ပေးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hToken | <span class="sal sal-in">[in]</span> | HANDLE | Profile load တုန်းက သုံးခဲ့တဲ့ user token handle။ `TOKEN_QUERY`, `TOKEN_IMPERSONATE`, `TOKEN_DUPLICATE` access ပါရမယ် |
+| hProfile | <span class="sal sal-in">[in]</span> | HANDLE | LoadUserProfileW က `PROFILEINFO.hProfile` ထဲ ပြန်ပေးထားတဲ့ registry hive handle။ ဒီ API က သူ့ကို ပိတ်ပေးတယ် |
 
 ## Values
 

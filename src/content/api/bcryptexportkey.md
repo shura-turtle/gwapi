@@ -33,15 +33,15 @@ NTSTATUS BCryptExportKey(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | ထုတ်မယ့် key ရဲ့ handle (finalize ပြီးသား) |
-| hExportKey | BCRYPT_KEY_HANDLE | Blob ကို wrap လုပ်မယ့် key — ပုံမှန် `NULL` |
-| pszBlobType | LPCWSTR | လိုချင်တဲ့ blob ပုံစံ (BCryptImportKeyPair page က ဇယားနဲ့ အတူတူ) |
-| pbOutput | PUCHAR | Blob ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| cbOutput | ULONG | Buffer အရွယ် |
-| pcbResult | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ blob အရွယ် (OUT) |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | ထုတ်မယ့် key ရဲ့ handle (finalize ပြီးသား) |
+| hExportKey | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | BCRYPT_KEY_HANDLE | Blob ကို wrap လုပ်မယ့် key — ပုံမှန် `NULL` |
+| pszBlobType | <span class="sal sal-in">[in]</span> | LPCWSTR | လိုချင်တဲ့ blob ပုံစံ (BCryptImportKeyPair page က ဇယားနဲ့ အတူတူ) |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Blob ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ် |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | လိုတဲ့ / တကယ်ရတဲ့ blob အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ### အသုံးများတဲ့ blob type တွေ
 

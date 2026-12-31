@@ -31,11 +31,11 @@ BOOL StartServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | Handle from OpenServiceW / CreateServiceW (must include SERVICE_START) |
-| dwNumServiceArgs | DWORD | Number of arguments to pass to ServiceMain |
-| lpServiceArgVectors | LPCWSTR* | Array of those arguments — `NULL` with count 0 if none |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | Handle from OpenServiceW / CreateServiceW (must include SERVICE_START) |
+| dwNumServiceArgs | <span class="sal sal-in">[in]</span> | DWORD | Number of arguments to pass to ServiceMain |
+| lpServiceArgVectors | <span class="sal sal-in">[in]</span> | LPCWSTR* | Array of those arguments — `NULL` with count 0 if none |
 
 ## Values
 

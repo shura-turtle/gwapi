@@ -38,18 +38,18 @@ BOOL EnumServicesStatusExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_ENUMERATE_SERVICE ပါရမယ်) |
-| InfoLevel | SC_ENUM_TYPE | ပုံမှန် `SC_ENUM_PROCESS_INFO` — PID ပါ ပါတဲ့ အချက်အလက် |
-| dwServiceType | DWORD | `SERVICE_WIN32` = ပုံမှန် service တွေ၊ `SERVICE_DRIVER` = driver တွေ |
-| dwServiceState | DWORD | `SERVICE_STATE_ALL` = အကုန်၊ `SERVICE_ACTIVE` = run နေတာပဲ၊ `SERVICE_INACTIVE` = ရပ်နေတာပဲ |
-| lpServices | LPBYTE | ရလဒ်ထည့်မယ့် buffer — `ENUM_SERVICE_STATUS_PROCESSW` array အဖြစ် ဖတ်ရတယ် |
-| cbBufSize | DWORD | Buffer အရွယ် (byte) |
-| pcbBytesNeeded | LPDWORD | Buffer မလုံလောက်ရင် လိုတဲ့အရွယ်ကို ဒီထဲ ထည့်ပေးတယ် |
-| lpServicesReturned | LPDWORD | ပြန်ရတဲ့ service အရေအတွက် |
-| lpResumeHandle | LPDWORD | ဆက်ခေါ်ဖို့ အမှတ် — ပထမအခေါ်မှာ 0 ထားရတယ် |
-| pszGroupName | LPCWSTR | ပုံမှန် `NULL` (group မခွဲဘူး) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenSCManagerW က ရတဲ့ handle (SC_MANAGER_ENUMERATE_SERVICE ပါရမယ်) |
+| InfoLevel | <span class="sal sal-in">[in]</span> | SC_ENUM_TYPE | ပုံမှန် `SC_ENUM_PROCESS_INFO` — PID ပါ ပါတဲ့ အချက်အလက် |
+| dwServiceType | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_WIN32` = ပုံမှန် service တွေ၊ `SERVICE_DRIVER` = driver တွေ |
+| dwServiceState | <span class="sal sal-in">[in]</span> | DWORD | `SERVICE_STATE_ALL` = အကုန်၊ `SERVICE_ACTIVE` = run နေတာပဲ၊ `SERVICE_INACTIVE` = ရပ်နေတာပဲ |
+| lpServices | <span class="sal sal-out">[out]</span> | LPBYTE | ရလဒ်ထည့်မယ့် buffer — `ENUM_SERVICE_STATUS_PROCESSW` array အဖြစ် ဖတ်ရတယ် |
+| cbBufSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် (byte) |
+| pcbBytesNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | Buffer မလုံလောက်ရင် လိုတဲ့အရွယ်ကို ဒီထဲ ထည့်ပေးတယ် |
+| lpServicesReturned | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ပြန်ရတဲ့ service အရေအတွက် |
+| lpResumeHandle | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ဆက်ခေါ်ဖို့ အမှတ် — ပထမအခေါ်မှာ 0 ထားရတယ် |
+| pszGroupName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ပုံမှန် `NULL` (group မခွဲဘူး) |
 
 ## Values
 

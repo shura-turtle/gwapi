@@ -32,13 +32,13 @@ int select(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| nfds | int | Windows မှာ အသုံးမဝင်ဘူး၊ `0` ထားလို့ရတယ် |
-| readfds | fd_set* | Data ဖတ်လို့ရပြီလား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
-| writefds | fd_set* | ပို့လို့ရပြီလား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
-| exceptfds | fd_set* | Error ဖြစ်လား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
-| timeout | const timeval* | အကြာဆုံး ဘယ်လောက်စောင့်မလဲ။ `NULL` ဆို အမြဲစောင့်တယ်၊ 0 ဆို ချက်ချင်းပြန်တယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| nfds | <span class="sal sal-in">[in]</span> | int | Windows မှာ အသုံးမဝင်ဘူး၊ `0` ထားလို့ရတယ် |
+| readfds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | Data ဖတ်လို့ရပြီလား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
+| writefds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | ပို့လို့ရပြီလား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
+| exceptfds | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | fd_set* | Error ဖြစ်လား စောင့်မယ့် socket များ။ မလိုရင် `NULL` |
+| timeout | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | const timeval* | အကြာဆုံး ဘယ်လောက်စောင့်မလဲ။ `NULL` ဆို အမြဲစောင့်တယ်၊ 0 ဆို ချက်ချင်းပြန်တယ် |
 
 ## Values
 

@@ -32,10 +32,10 @@ BOOL AssignProcessToJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Handle of the job. Must have `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access |
-| hProcess | HANDLE | Handle of the process to assign. Must have both `PROCESS_SET_QUOTA` (`0x0100`) and `PROCESS_TERMINATE` (`0x0001`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the job. Must have `JOB_OBJECT_ASSIGN_PROCESS` (`0x0001`) access |
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to assign. Must have both `PROCESS_SET_QUOTA` (`0x0100`) and `PROCESS_TERMINATE` (`0x0001`) |
 
 All processes in a job must be in the same session.
 

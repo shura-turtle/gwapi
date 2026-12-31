@@ -31,11 +31,11 @@ SC_HANDLE OpenServiceW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSCManager | SC_HANDLE | OpenSCManagerW က ရထားတဲ့ handle |
-| lpServiceName | LPCWSTR | Service ရဲ့ နာမည် (display name မဟုတ်) — ဥပမာ `L"wuauserv"` |
-| dwDesiredAccess | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SERVICE_START`, `SERVICE_STOP`, `SERVICE_QUERY_STATUS`, `SERVICE_CHANGE_CONFIG`, `DELETE`, `SERVICE_ALL_ACCESS` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSCManager | <span class="sal sal-in">[in]</span> | SC_HANDLE | OpenSCManagerW က ရထားတဲ့ handle |
+| lpServiceName | <span class="sal sal-in">[in]</span> | LPCWSTR | Service ရဲ့ နာမည် (display name မဟုတ်) — ဥပမာ `L"wuauserv"` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | ဘာလုပ်ခွင့်တောင်းလဲ — `SERVICE_START`, `SERVICE_STOP`, `SERVICE_QUERY_STATUS`, `SERVICE_CHANGE_CONFIG`, `DELETE`, `SERVICE_ALL_ACCESS` |
 
 ## Values
 

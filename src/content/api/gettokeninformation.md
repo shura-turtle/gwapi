@@ -34,13 +34,13 @@ BOOL GetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | `TOKEN_QUERY` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ handle |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | ဘာမေးချင်လဲ။ `TokenUser` = user SID, `TokenGroups` = group စာရင်း, `TokenPrivileges` = privilege စာရင်း, `TokenElevation` = admin အနေနဲ့ run နေလား |
-| TokenInformation | LPVOID | အဖြေထည့်ပေးမယ့် buffer။ ပထမအခေါက်မှာ `NULL` ထားလို့ရတယ် |
-| TokenInformationLength | DWORD | Buffer အရွယ် (byte) |
-| ReturnLength | PDWORD | တကယ်လိုတဲ့ / ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ရမယ့် variable |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | `TOKEN_QUERY` access နဲ့ ဖွင့်ထားတဲ့ token ရဲ့ handle |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | ဘာမေးချင်လဲ။ `TokenUser` = user SID, `TokenGroups` = group စာရင်း, `TokenPrivileges` = privilege စာရင်း, `TokenElevation` = admin အနေနဲ့ run နေလား |
+| TokenInformation | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | အဖြေထည့်ပေးမယ့် buffer။ ပထမအခေါက်မှာ `NULL` ထားလို့ရတယ် |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် (byte) |
+| ReturnLength | <span class="sal sal-out">[out]</span> | PDWORD | တကယ်လိုတဲ့ / ရေးလိုက်တဲ့ byte အရေအတွက် ပြန်ရမယ့် variable |
 
 ## Values
 

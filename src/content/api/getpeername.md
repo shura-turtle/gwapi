@@ -29,11 +29,11 @@ int getpeername(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ချိတ်ထားတဲ့ socket |
-| name | sockaddr* | တစ်ဖက် address လက်ခံမယ့် buffer။ လက်တွေ့မှာ `sockaddr_in` ပေးပြီး cast လုပ်တယ် |
-| namelen | int* | ဝင်တဲ့အခါ buffer အရွယ်အစား၊ ထွက်တဲ့အခါ တကယ်ဖြည့်လိုက်တဲ့ အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ချိတ်ထားတဲ့ socket |
+| name | <span class="sal sal-out">[out]</span> | sockaddr* | တစ်ဖက် address လက်ခံမယ့် buffer။ လက်တွေ့မှာ `sockaddr_in` ပေးပြီး cast လုပ်တယ် |
+| namelen | <span class="sal sal-inout">[in, out]</span> | int* | ဝင်တဲ့အခါ buffer အရွယ်အစား၊ ထွက်တဲ့အခါ တကယ်ဖြည့်လိုက်တဲ့ အရွယ်အစား |
 
 ## Values
 

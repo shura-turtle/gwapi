@@ -37,14 +37,14 @@ BOOL DuplicateTokenEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hExistingToken | HANDLE | မိတ္တူကူးချင်တဲ့ မူလ token (`TOKEN_DUPLICATE` access လို) |
-| dwDesiredAccess | DWORD | Token အသစ်အတွက် access rights။ 0 ထားရင် မူလ token ရဲ့ access အတိုင်းရတယ် |
-| lpTokenAttributes | LPSECURITY_ATTRIBUTES | Security descriptor / inherit လုပ်မလား။ ပုံမှန် `NULL` |
-| ImpersonationLevel | SECURITY_IMPERSONATION_LEVEL | ဘယ်လောက် ဟန်ဆောင်ခွင့်ပေးမလဲ။ ပုံမှန် `SecurityImpersonation` |
-| TokenType | TOKEN_TYPE | `TokenPrimary` (process စဖို့) ဒါမှမဟုတ် `TokenImpersonation` (thread ဟန်ဆောင်ဖို့) |
-| phNewToken | PHANDLE | Token အသစ် handle ပြန်ရမယ့် variable |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hExistingToken | <span class="sal sal-in">[in]</span> | HANDLE | မိတ္တူကူးချင်တဲ့ မူလ token (`TOKEN_DUPLICATE` access လို) |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Token အသစ်အတွက် access rights။ 0 ထားရင် မူလ token ရဲ့ access အတိုင်းရတယ် |
+| lpTokenAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security descriptor / inherit လုပ်မလား။ ပုံမှန် `NULL` |
+| ImpersonationLevel | <span class="sal sal-in">[in]</span> | SECURITY_IMPERSONATION_LEVEL | ဘယ်လောက် ဟန်ဆောင်ခွင့်ပေးမလဲ။ ပုံမှန် `SecurityImpersonation` |
+| TokenType | <span class="sal sal-in">[in]</span> | TOKEN_TYPE | `TokenPrimary` (process စဖို့) ဒါမှမဟုတ် `TokenImpersonation` (thread ဟန်ဆောင်ဖို့) |
+| phNewToken | <span class="sal sal-out">[out]</span> | PHANDLE | Token အသစ် handle ပြန်ရမယ့် variable |
 
 ## Values
 

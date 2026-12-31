@@ -5,9 +5,43 @@ import { categories, catalog } from '../data/catalog';
 import { url } from '../lib/url';
 
 const written = new Set((await getCollection('api')).map((e) => e.id));
+const writtenCount = catalog.filter((e) => written.has(e.slug)).length;
+const undocCount = catalog.filter((e) => e.status === 'undocumented').length;
+const guideCount = Object.keys(import.meta.glob('./guides/*.astro')).length;
+const entries = [
+  { href: url('/playground/'), title: 'Playground', desc: 'API code စမ်းရေးကြည့်ရန် နေရာ', hot: false },
+  { href: url('/structures/'), title: 'Structures', desc: 'struct field တွေ တစ်ခုချင်း ရှင်းပြထားတယ်', hot: false },
+  { href: url('/guides/sal-annotations/'), title: 'SAL Annotations', desc: '_In_ · _Out_ · _Reserved_ ဖတ်တတ်အောင်', hot: false },
+  { href: url('/guides/malicious-techniques/'), title: 'Malicious Techniques', desc: 'တိုက်ခိုက်ရာမှာ ဘယ်လိုသုံးလဲ၊ ဘယ်လိုကာကွယ်မလဲ', hot: true },
+];
+const startHere = [
+  { href: url('/guides/what-is-a-process/'), label: 'Process' },
+  { href: url('/guides/what-is-a-handle/'), label: 'Handle' },
+  { href: url('/guides/what-is-memory/'), label: 'Memory' },
+  { href: url('/guides/what-is-a-thread/'), label: 'Thread' },
+];
 ---
 
 <Base title="gwapi" current="home">
+  <section class="home-strip" aria-label="gwapi overview">
+    <div class="chip-row">
+      <span class="stat-chip"><b>{writtenCount}/{catalog.length}</b> API pages</span>
+      <span class="stat-chip"><b>{guideCount}</b> guides</span>
+      <span class="stat-chip"><b>{categories.length}</b> categories</span>
+      <span class="stat-chip gold"><b>{undocCount}</b> undocumented</span>
+    </div>
+    <nav class="entry-grid" aria-label="Featured sections">
+      {entries.map((e) => (
+        <a class:list={['entry-card', { hot: e.hot }]} href={e.href}>
+          <span class="entry-title">{e.title}</span>
+          <span class="entry-desc">{e.desc}</span>
+        </a>
+      ))}
+    </nav>
+    <p class="start-path"><span class="start-label">Start here</span>
+      {startHere.map((s, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">→</span>}<a href={s.href}>{s.label}</a></>))}
+    </p>
+  </section>
   {categories.map((cat) => {
     const entries = catalog.filter((e) => e.category === cat.slug);
     const done = entries.filter((e) => written.has(e.slug)).length;

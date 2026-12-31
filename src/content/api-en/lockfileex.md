@@ -35,13 +35,13 @@ BOOL LockFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle to the open file — from CreateFileW |
-| dwFlags | DWORD | `LOCKFILE_EXCLUSIVE_LOCK` = only I will use it. `LOCKFILE_FAIL_IMMEDIATELY` = if it cannot be obtained, fail immediately without waiting. 0 = shared lock (many can read) |
-| dwReserved | DWORD | Pass only 0 |
-| nNumberOfBytesToLockLow / High | DWORD | Number of bytes to lock (a 64-bit value split in two) |
-| lpOverlapped | LPOVERLAPPED | Put the offset where the lock starts in `Offset` / `OffsetHigh` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the open file — from CreateFileW |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `LOCKFILE_EXCLUSIVE_LOCK` = only I will use it. `LOCKFILE_FAIL_IMMEDIATELY` = if it cannot be obtained, fail immediately without waiting. 0 = shared lock (many can read) |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | Pass only 0 |
+| nNumberOfBytesToLockLow / High | <span class="sal sal-in">[in]</span> | DWORD | Number of bytes to lock (a 64-bit value split in two) |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | Put the offset where the lock starts in `Offset` / `OffsetHigh` |
 
 ## Values
 

@@ -35,11 +35,11 @@ HANDLE CreateMutexW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpMutexAttributes | LPSECURITY_ATTRIBUTES | Security and handle-inheritance settings. Normally `NULL` |
-| bInitialOwner | BOOL | `TRUE` = the creating thread owns the mutex immediately. `FALSE` = nobody owns it yet |
-| lpName | LPCWSTR | Mutex name. Name it to share between processes; `NULL` for your own process only. Prefix with `Global\` and all sessions can see it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpMutexAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security and handle-inheritance settings. Normally `NULL` |
+| bInitialOwner | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = the creating thread owns the mutex immediately. `FALSE` = nobody owns it yet |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Mutex name. Name it to share between processes; `NULL` for your own process only. Prefix with `Global\` and all sessions can see it |
 
 ## Values
 

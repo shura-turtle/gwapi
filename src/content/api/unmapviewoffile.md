@@ -29,9 +29,9 @@ BOOL UnmapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBaseAddress | LPCVOID | MapViewOfFile ပြန်ပေးခဲ့တဲ့ pointer အတိအကျ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | LPCVOID | MapViewOfFile ပြန်ပေးခဲ့တဲ့ pointer အတိအကျ |
 
 ## Values
 

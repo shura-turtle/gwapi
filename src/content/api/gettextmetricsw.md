@@ -28,10 +28,10 @@ BOOL GetTextMetricsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | font ထည့်ထားတဲ့ DC |
-| lptm | LPTEXTMETRICW | အတိုင်းအတာ ထည့်ပေးမယ့် struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | font ထည့်ထားတဲ့ DC |
+| lptm | <span class="sal sal-out">[out]</span> | LPTEXTMETRICW | အတိုင်းအတာ ထည့်ပေးမယ့် struct |
 
 ## Values
 

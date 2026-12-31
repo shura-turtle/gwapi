@@ -31,11 +31,11 @@ DWORD ExpandEnvironmentStringsW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSrc | LPCWSTR | The original text containing `%VAR%` |
-| lpDst | LPWSTR | The buffer to receive the replaced text |
-| nSize | DWORD | The buffer size (characters) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSrc | <span class="sal sal-in">[in]</span> | LPCWSTR | The original text containing `%VAR%` |
+| lpDst | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | The buffer to receive the replaced text |
+| nSize | <span class="sal sal-in">[in]</span> | DWORD | The buffer size (characters) |
 
 ## Values
 

@@ -34,12 +34,12 @@ HANDLE CreateEventW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEventAttributes | LPSECURITY_ATTRIBUTES | Security / inheritance သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
-| bManualReset | BOOL | `TRUE` = manual-reset (ResetEvent လုပ်မှ အလံကျတယ်၊ စောင့်သူအကုန် လွတ်တယ်)။ `FALSE` = auto-reset (တစ်ယောက်လွတ်ပြီးတာနဲ့ အလံက သူ့ဘာသာ ကျတယ်) |
-| bInitialState | BOOL | `TRUE` ဆိုရင် စစချင်း signaled (အလံထောင်ထား)၊ `FALSE` ဆိုရင် non-signaled |
-| lpName | LPCWSTR | Event နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEventAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security / inheritance သတ်မှတ်ချက်။ ပုံမှန် `NULL` |
+| bManualReset | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` = manual-reset (ResetEvent လုပ်မှ အလံကျတယ်၊ စောင့်သူအကုန် လွတ်တယ်)။ `FALSE` = auto-reset (တစ်ယောက်လွတ်ပြီးတာနဲ့ အလံက သူ့ဘာသာ ကျတယ်) |
+| bInitialState | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် စစချင်း signaled (အလံထောင်ထား)၊ `FALSE` ဆိုရင် non-signaled |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Event နာမည်။ Process အချင်းချင်း သုံးချင်ရင် နာမည်ပေး၊ မဟုတ်ရင် `NULL` |
 
 ## Values
 

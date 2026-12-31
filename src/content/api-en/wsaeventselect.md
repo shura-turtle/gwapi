@@ -30,11 +30,11 @@ int WSAAPI WSAEventSelect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The socket to watch |
-| hEventObject | WSAEVENT | The event to signal when something happens (create it with `WSACreateEvent()`) |
-| lNetworkEvents | long | The events to watch. Combine `FD_READ` (data has arrived), `FD_WRITE` (can send), `FD_ACCEPT` (a connection has come in), `FD_CONNECT` (connected), `FD_CLOSE` (the other side closed) with `\|` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The socket to watch |
+| hEventObject | <span class="sal sal-in">[in]</span> | WSAEVENT | The event to signal when something happens (create it with `WSACreateEvent()`) |
+| lNetworkEvents | <span class="sal sal-in">[in]</span> | long | The events to watch. Combine `FD_READ` (data has arrived), `FD_WRITE` (can send), `FD_ACCEPT` (a connection has come in), `FD_CONNECT` (connected), `FD_CLOSE` (the other side closed) with `\|` |
 
 ## Values
 

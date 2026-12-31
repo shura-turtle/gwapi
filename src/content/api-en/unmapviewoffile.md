@@ -29,9 +29,9 @@ BOOL UnmapViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBaseAddress | LPCVOID | Exactly the pointer MapViewOfFile returned |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | LPCVOID | Exactly the pointer MapViewOfFile returned |
 
 ## Values
 

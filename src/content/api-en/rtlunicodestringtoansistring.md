@@ -30,11 +30,11 @@ NTSTATUS RtlUnicodeStringToAnsiString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| DestinationString | PANSI_STRING | Result ANSI_STRING (OUT) — with FALSE, fill Buffer/MaximumLength in advance |
-| SourceString | PCUNICODE_STRING | UNICODE_STRING to convert |
-| AllocateDestinationString | BOOLEAN | TRUE: it allocates the buffer (free with RtlFreeAnsiString); FALSE: use your own buffer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| DestinationString | <span class="sal sal-inout">[in, out]</span> | PANSI_STRING | Result ANSI_STRING (OUT) — with FALSE, fill Buffer/MaximumLength in advance |
+| SourceString | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | UNICODE_STRING to convert |
+| AllocateDestinationString | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE: it allocates the buffer (free with RtlFreeAnsiString); FALSE: use your own buffer |
 
 ## Values
 

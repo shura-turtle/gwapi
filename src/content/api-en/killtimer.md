@@ -27,10 +27,10 @@ BOOL KillTimer(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window that owns the timer (what was given to SetTimer) |
-| uIDEvent | UINT_PTR | ID of the timer to stop |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window that owns the timer (what was given to SetTimer) |
+| uIDEvent | <span class="sal sal-in">[in]</span> | UINT_PTR | ID of the timer to stop |
 
 ## Values
 

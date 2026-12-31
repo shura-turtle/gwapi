@@ -35,16 +35,16 @@ NTSTATUS NtWriteFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the file to write to — obtained from NtCreateFile / NtOpenFile |
-| Event | HANDLE | Async event; NULL for synchronous use |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Normally NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Information = the number of bytes actually written |
-| Buffer | PVOID | The data to write |
-| Length | ULONG | Number of bytes |
-| ByteOffset | PLARGE_INTEGER | Where to write. NULL = current position |
-| Key | PULONG | Normally NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file to write to — obtained from NtCreateFile / NtOpenFile |
+| Event | <span class="sal sal-in">[in]</span> | HANDLE | Async event; NULL for synchronous use |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | Normally NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Information = the number of bytes actually written |
+| Buffer | <span class="sal sal-in">[in]</span> | PVOID | The data to write |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Number of bytes |
+| ByteOffset | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Where to write. NULL = current position |
+| Key | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Normally NULL |
 
 ## Values
 

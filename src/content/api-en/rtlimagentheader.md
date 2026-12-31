@@ -27,9 +27,9 @@ PIMAGE_NT_HEADERS RtlImageNtHeader(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Base | PVOID | Base address of the PE image (for example an HMODULE) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Base | <span class="sal sal-in">[in]</span> | PVOID | Base address of the PE image (for example an HMODULE) |
 
 ## Values
 

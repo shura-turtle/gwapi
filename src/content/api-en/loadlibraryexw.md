@@ -34,11 +34,11 @@ HMODULE LoadLibraryExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpLibFileName | LPCWSTR | DLL name or full path |
-| hFile | HANDLE | Always leave as `NULL`. Reserved for the future |
-| dwFlags | DWORD | Combination of the flags below. `0` is the same as `LoadLibraryW` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpLibFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | DLL name or full path |
+| hFile | <span class="sal sal-reserved">[reserved]</span> | HANDLE | Always leave as `NULL`. Reserved for the future |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Combination of the flags below. `0` is the same as `LoadLibraryW` |
 
 Commonly used flags —
 

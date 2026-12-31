@@ -27,9 +27,9 @@ NTSTATUS NtQuerySystemTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemTime | PLARGE_INTEGER | Writes back the current UTC time (100-ns units since 1601-01-01) (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemTime | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | Writes back the current UTC time (100-ns units since 1601-01-01) (OUT) |
 
 ## Values
 

@@ -33,12 +33,12 @@ UINT GetTempFileNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | Temp folder လမ်းကြောင်း။ GetTempPathW ကရတာ ပေးတာ များတယ် |
-| lpPrefixString | LPCWSTR | နာမည်အစ စာလုံး။ ဥပမာ `L"gw"` |
-| uUnique | UINT | 0 ပေးရင် နာမည်ရွေးပြီး ဖိုင်ဆောက်ပေးတယ်။ နံပါတ်ပေးရင် အဲဒီနံပါတ်နဲ့ နာမည်ပဲ ထုတ်ပေးတယ်၊ ဖိုင်မဆောက်ဘူး |
-| lpTempFileName | LPWSTR | ဖိုင်လမ်းကြောင်းအပြည့် ပြန်ထည့်ပေးတယ် (MAX_PATH buffer) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> | LPCWSTR | Temp folder လမ်းကြောင်း။ GetTempPathW ကရတာ ပေးတာ များတယ် |
+| lpPrefixString | <span class="sal sal-in">[in]</span> | LPCWSTR | နာမည်အစ စာလုံး။ ဥပမာ `L"gw"` |
+| uUnique | <span class="sal sal-in">[in]</span> | UINT | 0 ပေးရင် နာမည်ရွေးပြီး ဖိုင်ဆောက်ပေးတယ်။ နံပါတ်ပေးရင် အဲဒီနံပါတ်နဲ့ နာမည်ပဲ ထုတ်ပေးတယ်၊ ဖိုင်မဆောက်ဘူး |
+| lpTempFileName | <span class="sal sal-out">[out]</span> | LPWSTR | ဖိုင်လမ်းကြောင်းအပြည့် ပြန်ထည့်ပေးတယ် (MAX_PATH buffer) |
 
 ## Values
 

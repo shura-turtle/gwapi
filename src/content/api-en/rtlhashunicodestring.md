@@ -31,12 +31,12 @@ NTSTATUS RtlHashUnicodeString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| String | PCUNICODE_STRING | String to hash |
-| CaseInSensitive | BOOLEAN | If TRUE, hash without distinguishing upper/lower case |
-| HashAlgorithm | ULONG | 0 = default, 1 = X65599 — see the values below |
-| HashValue | PULONG | Writes back the hash value (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| String | <span class="sal sal-in">[in]</span> | PCUNICODE_STRING | String to hash |
+| CaseInSensitive | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, hash without distinguishing upper/lower case |
+| HashAlgorithm | <span class="sal sal-in">[in]</span> | ULONG | 0 = default, 1 = X65599 — see the values below |
+| HashValue | <span class="sal sal-out">[out]</span> | PULONG | Writes back the hash value (OUT) |
 
 ## Values
 

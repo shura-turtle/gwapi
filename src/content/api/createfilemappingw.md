@@ -35,13 +35,13 @@ HANDLE CreateFileMappingW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Map လုပ်မယ့် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ။ Shared memory ဆိုရင် `INVALID_HANDLE_VALUE` |
-| lpFileMappingAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် NULL |
-| flProtect | DWORD | `PAGE_READONLY` / `PAGE_READWRITE` — ဖိုင်ကို ဘယ်လို access နဲ့ ဖွင့်ထားလဲနဲ့ ကိုက်ရမယ် |
-| dwMaximumSizeHigh / Low | DWORD | Mapping အရွယ်အစား။ ဖိုင်အရွယ်အတိုင်းဆိုရင် 0 / 0 |
-| lpName | LPCWSTR | နာမည်။ တခြား process က ဒီနာမည်နဲ့ ဖွင့်လို့ရတယ်။ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Map လုပ်မယ့် ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ။ Shared memory ဆိုရင် `INVALID_HANDLE_VALUE` |
+| lpFileMappingAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် NULL |
+| flProtect | <span class="sal sal-in">[in]</span> | DWORD | `PAGE_READONLY` / `PAGE_READWRITE` — ဖိုင်ကို ဘယ်လို access နဲ့ ဖွင့်ထားလဲနဲ့ ကိုက်ရမယ် |
+| dwMaximumSizeHigh / Low | <span class="sal sal-in">[in]</span> | DWORD | Mapping အရွယ်အစား။ ဖိုင်အရွယ်အတိုင်းဆိုရင် 0 / 0 |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | နာမည်။ တခြား process က ဒီနာမည်နဲ့ ဖွင့်လို့ရတယ်။ မလိုရင် NULL |
 
 ## Values
 

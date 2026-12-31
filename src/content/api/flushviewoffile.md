@@ -30,10 +30,10 @@ BOOL FlushViewOfFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBaseAddress | LPCVOID | Flush လုပ်ချင်တဲ့ view ထဲက address |
-| dwNumberOfBytesToFlush | SIZE_T | Byte အရေအတွက်။ 0 ဆိုရင် view တစ်ခုလုံး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | LPCVOID | Flush လုပ်ချင်တဲ့ view ထဲက address |
+| dwNumberOfBytesToFlush | <span class="sal sal-in">[in]</span> | SIZE_T | Byte အရေအတွက်။ 0 ဆိုရင် view တစ်ခုလုံး |
 
 ## Values
 

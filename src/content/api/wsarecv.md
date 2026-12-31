@@ -34,15 +34,15 @@ int WSAAPI WSARecv(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ချိတ်ထားတဲ့ socket |
-| lpBuffers | LPWSABUF | လက်ခံမယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
-| dwBufferCount | DWORD | `WSABUF` အရေအတွက် |
-| lpNumberOfBytesRecvd | LPDWORD | ရတဲ့ byte အရေအတွက် ပြန်ပေးတယ်။ Overlapped မှာ `NULL` ထားလို့ရတယ် |
-| lpFlags | LPDWORD | Flag တွေရဲ့ pointer။ ပုံမှန် `0` ထည့်ထားတဲ့ variable ရဲ့ လိပ်စာ ပေး |
-| lpOverlapped | LPWSAOVERLAPPED | Async လက်ခံဖို့ overlapped struct။ Blocking ဆို `NULL` |
-| lpCompletionRoutine | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ရပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ချိတ်ထားတဲ့ socket |
+| lpBuffers | <span class="sal sal-inout">[in, out]</span> | LPWSABUF | လက်ခံမယ့် `WSABUF` array။ တစ်ခုချင်းမှာ `buf` နဲ့ `len` ပါတယ် |
+| dwBufferCount | <span class="sal sal-in">[in]</span> | DWORD | `WSABUF` အရေအတွက် |
+| lpNumberOfBytesRecvd | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | ရတဲ့ byte အရေအတွက် ပြန်ပေးတယ်။ Overlapped မှာ `NULL` ထားလို့ရတယ် |
+| lpFlags | <span class="sal sal-inout">[in, out]</span> | LPDWORD | Flag တွေရဲ့ pointer။ ပုံမှန် `0` ထည့်ထားတဲ့ variable ရဲ့ လိပ်စာ ပေး |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED | Async လက်ခံဖို့ overlapped struct။ Blocking ဆို `NULL` |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAOVERLAPPED_COMPLETION_ROUTINE | ရပြီးရင် ခေါ်မယ့် function။ မလိုရင် `NULL` |
 
 ## Values
 

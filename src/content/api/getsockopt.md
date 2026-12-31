@@ -31,13 +31,13 @@ int getsockopt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | ဖတ်မယ့် socket |
-| level | int | `SOL_SOCKET` ဒါမှမဟုတ် `IPPROTO_TCP` စတဲ့ အလွှာ |
-| optname | int | ဖတ်မယ့် option။ ဥပမာ `SO_REUSEADDR`၊ `SO_ERROR` |
-| optval | char* | တန်ဖိုး လက်ခံမယ့် buffer ရဲ့ address |
-| optlen | int* | ဝင်တဲ့အခါ buffer အရွယ်အစား၊ ထွက်တဲ့အခါ တကယ်ရတဲ့ တန်ဖိုးရဲ့ အရွယ်အစား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | ဖတ်မယ့် socket |
+| level | <span class="sal sal-in">[in]</span> | int | `SOL_SOCKET` ဒါမှမဟုတ် `IPPROTO_TCP` စတဲ့ အလွှာ |
+| optname | <span class="sal sal-in">[in]</span> | int | ဖတ်မယ့် option။ ဥပမာ `SO_REUSEADDR`၊ `SO_ERROR` |
+| optval | <span class="sal sal-out">[out]</span> | char* | တန်ဖိုး လက်ခံမယ့် buffer ရဲ့ address |
+| optlen | <span class="sal sal-inout">[in, out]</span> | int* | ဝင်တဲ့အခါ buffer အရွယ်အစား၊ ထွက်တဲ့အခါ တကယ်ရတဲ့ တန်ဖိုးရဲ့ အရွယ်အစား |
 
 ## Values
 

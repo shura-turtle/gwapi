@@ -31,13 +31,13 @@ NTSTATUS NtReadVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
-| BaseAddress | PVOID | The address inside the target to read from |
-| Buffer | PVOID | Buffer on your side to receive the data |
-| BufferSize | SIZE_T | Number of bytes to read |
-| NumberOfBytesRead | PSIZE_T | The number actually read; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — obtained from NtOpenProcess / OpenProcess |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | The address inside the target to read from |
+| Buffer | <span class="sal sal-out">[out]</span> | PVOID | Buffer on your side to receive the data |
+| BufferSize | <span class="sal sal-in">[in]</span> | SIZE_T | Number of bytes to read |
+| NumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PSIZE_T | The number actually read; NULL if you do not need it |
 
 ## Values
 

@@ -32,13 +32,13 @@ NTSTATUS NtQueryInformationToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of the token (must include TOKEN_QUERY) |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | What to ask — see the values below |
-| TokenInformation | PVOID | Buffer where the answer is placed — the struct differs by class |
-| TokenInformationLength | ULONG | Buffer size (bytes) |
-| ReturnLength | PULONG | Writes back the size actually needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the token (must include TOKEN_QUERY) |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | What to ask — see the values below |
+| TokenInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer where the answer is placed — the struct differs by class |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Writes back the size actually needed |
 
 ## Values
 

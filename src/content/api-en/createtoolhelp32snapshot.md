@@ -33,10 +33,10 @@ HANDLE CreateToolhelp32Snapshot(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | Which list to snapshot. `TH32CS_SNAPPROCESS` = all processes, `TH32CS_SNAPMODULE` = modules, `TH32CS_SNAPTHREAD` = threads. Can be combined with `\|` |
-| th32ProcessID | DWORD | Target PID for a module/heap snapshot. For a process snapshot pass `0` (it is ignored); for modules, `0` means your own process |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Which list to snapshot. `TH32CS_SNAPPROCESS` = all processes, `TH32CS_SNAPMODULE` = modules, `TH32CS_SNAPTHREAD` = threads. Can be combined with `\|` |
+| th32ProcessID | <span class="sal sal-in">[in]</span> | DWORD | Target PID for a module/heap snapshot. For a process snapshot pass `0` (it is ignored); for modules, `0` means your own process |
 
 ## Values
 

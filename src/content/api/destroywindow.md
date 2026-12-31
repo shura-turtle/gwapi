@@ -26,9 +26,9 @@ BOOL DestroyWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | ဖျက်မယ့် window |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | ဖျက်မယ့် window |
 
 
 

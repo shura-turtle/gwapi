@@ -32,13 +32,13 @@ NTSTATUS NtQueryInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | ဖိုင်/folder ရဲ့ handle |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် — Information က တကယ် ရေးလိုက်တဲ့ (ဒါမှမဟုတ် လိုတဲ့) byte အရေအတွက် |
-| FileInformation | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ပုံစံကွာတယ် |
-| Length | ULONG | Buffer အရွယ်အစား (byte) |
-| FileInformationClass | FILE_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | ဖိုင်/folder ရဲ့ handle |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် — Information က တကယ် ရေးလိုက်တဲ့ (ဒါမှမဟုတ် လိုတဲ့) byte အရေအတွက် |
+| FileInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ပုံစံကွာတယ် |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (byte) |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 
 ## Values
 

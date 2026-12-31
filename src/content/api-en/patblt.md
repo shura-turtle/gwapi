@@ -32,12 +32,12 @@ BOOL PatBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to fill |
-| x, y | int | Top-left corner |
-| w, h | int | Width/height |
-| rop | DWORD | PATCOPY / WHITENESS, etc. |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to fill |
+| x, y | <span class="sal sal-in">[in]</span> | int | Top-left corner |
+| w, h | <span class="sal sal-in">[in]</span> | int | Width/height |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | PATCOPY / WHITENESS, etc. |
 
 ## Values
 

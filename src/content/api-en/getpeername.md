@@ -29,11 +29,11 @@ int getpeername(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The connected socket |
-| name | sockaddr* | Buffer that receives the other party's address. In practice you pass a `sockaddr_in` and cast it |
-| namelen | int* | On the way in, the buffer size; on the way out, the size actually filled in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The connected socket |
+| name | <span class="sal sal-out">[out]</span> | sockaddr* | Buffer that receives the other party's address. In practice you pass a `sockaddr_in` and cast it |
+| namelen | <span class="sal sal-inout">[in, out]</span> | int* | On the way in, the buffer size; on the way out, the size actually filled in |
 
 ## Values
 

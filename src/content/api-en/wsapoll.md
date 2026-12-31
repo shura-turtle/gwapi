@@ -30,11 +30,11 @@ int WSAPoll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| fdArray | WSAPOLLFD* | Array of sockets to wait on. Each one has `fd` (socket), `events` (what you want to wait for), `revents` (what actually happened) |
-| fds | ULONG | Count in the array |
-| timeout | INT | Wait time in milliseconds. `-1` waits forever, `0` returns immediately |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| fdArray | <span class="sal sal-inout">[in, out]</span> | WSAPOLLFD* | Array of sockets to wait on. Each one has `fd` (socket), `events` (what you want to wait for), `revents` (what actually happened) |
+| fds | <span class="sal sal-in">[in]</span> | ULONG | Count in the array |
+| timeout | <span class="sal sal-in">[in]</span> | INT | Wait time in milliseconds. `-1` waits forever, `0` returns immediately |
 
 ## Values
 

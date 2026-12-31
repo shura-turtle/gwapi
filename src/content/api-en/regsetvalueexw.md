@@ -32,14 +32,14 @@ LSTATUS RegSetValueExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Handle opened with KEY_WRITE |
-| lpValueName | Value name |
-| Reserved | 0 |
-| dwType | `REG_SZ` string, `REG_DWORD` number, `REG_EXPAND_SZ` expandable string like %PATH%, `REG_BINARY` |
-| lpData | Data to write |
-| cbData | Data size (bytes) |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Handle opened with KEY_WRITE |
+| lpValueName | <span class="sal sal-in">[in]</span> | Value name |
+| Reserved | <span class="sal sal-reserved">[reserved]</span> | 0 |
+| dwType | <span class="sal sal-in">[in]</span> | `REG_SZ` string, `REG_DWORD` number, `REG_EXPAND_SZ` expandable string like %PATH%, `REG_BINARY` |
+| lpData | <span class="sal sal-in">[in]</span> | Data to write |
+| cbData | <span class="sal sal-in">[in]</span> | Data size (bytes) |
 
 ## Values
 

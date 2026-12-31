@@ -30,10 +30,10 @@ BOOL GetComputerNameW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPWSTR | Buffer that receives the name |
-| nSize | LPDWORD | On input, the buffer size (in characters, including the terminating `\0`); on output, the number of characters actually written (not counting `\0`) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | Buffer that receives the name |
+| nSize | <span class="sal sal-inout">[in, out]</span> | LPDWORD | On input, the buffer size (in characters, including the terminating `\0`); on output, the number of characters actually written (not counting `\0`) |
 
 A buffer size of `MAX_COMPUTERNAME_LENGTH + 1` (16) is enough.
 

@@ -32,13 +32,13 @@ BOOL ReadFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | A handle opened with FILE_FLAG_OVERLAPPED |
-| lpBuffer | LPVOID | Buffer that receives the data |
-| nNumberOfBytesToRead | DWORD | Maximum bytes to read |
-| lpOverlapped | LPOVERLAPPED | OVERLAPPED struct containing the Offset |
-| lpCompletionRoutine | function pointer | Callback to call when done |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | A handle opened with FILE_FLAG_OVERLAPPED |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPVOID | Buffer that receives the data |
+| nNumberOfBytesToRead | <span class="sal sal-in">[in]</span> | DWORD | Maximum bytes to read |
+| lpOverlapped | <span class="sal sal-inout">[in, out]</span> | LPOVERLAPPED | OVERLAPPED struct containing the Offset |
+| lpCompletionRoutine | <span class="sal sal-in">[in]</span> | function pointer | Callback to call when done |
 
 ## Values
 

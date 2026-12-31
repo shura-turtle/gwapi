@@ -34,12 +34,12 @@ Link လုပ်ရင် `psapi.lib` လိုတယ်။
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Module ရှိနေတဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) နှစ်ခုလုံး ပါရမယ် |
-| hModule | HMODULE | Module ရဲ့ handle။ `EnumProcessModules` ကနေ ရတယ်။ ကိုယ့် process ဆိုရင် `GetModuleHandleW(NULL)` က exe ကိုယ်တိုင် |
-| lpmodinfo | LPMODULEINFO | အဖြေ ရေးထည့်ပေးမယ့် `MODULEINFO` struct ရဲ့ လိပ်စာ |
-| cb | DWORD | `MODULEINFO` struct ရဲ့ အရွယ်အစား — `sizeof(MODULEINFO)` ပဲ ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Module ရှိနေတဲ့ process ရဲ့ handle။ `PROCESS_QUERY_INFORMATION` (`0x0400`) ဒါမှမဟုတ် `PROCESS_QUERY_LIMITED_INFORMATION` (`0x1000`) နဲ့ `PROCESS_VM_READ` (`0x0010`) နှစ်ခုလုံး ပါရမယ် |
+| hModule | <span class="sal sal-in">[in]</span> | HMODULE | Module ရဲ့ handle။ `EnumProcessModules` ကနေ ရတယ်။ ကိုယ့် process ဆိုရင် `GetModuleHandleW(NULL)` က exe ကိုယ်တိုင် |
+| lpmodinfo | <span class="sal sal-out">[out]</span> | LPMODULEINFO | အဖြေ ရေးထည့်ပေးမယ့် `MODULEINFO` struct ရဲ့ လိပ်စာ |
+| cb | <span class="sal sal-in">[in]</span> | DWORD | `MODULEINFO` struct ရဲ့ အရွယ်အစား — `sizeof(MODULEINFO)` ပဲ ပေးရတယ် |
 
 ## Values
 

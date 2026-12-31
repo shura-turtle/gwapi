@@ -37,18 +37,18 @@ NTSTATUS RtlCreateUserThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process to create the thread in (needs access such as PROCESS_CREATE_THREAD) |
-| ThreadSecurityDescriptor | PSECURITY_DESCRIPTOR | Security descriptor, usually NULL |
-| CreateSuspended | BOOLEAN | If TRUE, create it in a suspended state |
-| ZeroBits | ULONG | Stack address restriction, usually 0 |
-| MaximumStackSize | SIZE_T | Maximum stack size, 0 = default |
-| CommittedStackSize | SIZE_T | Initial committed stack size, 0 = default |
-| StartAddress | PUSER_THREAD_START_ROUTINE | Address of the function where the thread starts (inside the target process) |
-| Parameter | PVOID | Parameter to pass to the start function |
-| ThreadHandle | PHANDLE | The created thread's handle is put in here (OUT); NULL if not needed |
-| ClientId | PCLIENT_ID | Writes back the process/thread IDs; NULL if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to create the thread in (needs access such as PROCESS_CREATE_THREAD) |
+| ThreadSecurityDescriptor | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PSECURITY_DESCRIPTOR | Security descriptor, usually NULL |
+| CreateSuspended | <span class="sal sal-in">[in]</span> | BOOLEAN | If TRUE, create it in a suspended state |
+| ZeroBits | <span class="sal sal-in">[in]</span> | ULONG | Stack address restriction, usually 0 |
+| MaximumStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Maximum stack size, 0 = default |
+| CommittedStackSize | <span class="sal sal-in">[in]</span> | SIZE_T | Initial committed stack size, 0 = default |
+| StartAddress | <span class="sal sal-in">[in]</span> | PUSER_THREAD_START_ROUTINE | Address of the function where the thread starts (inside the target process) |
+| Parameter | <span class="sal sal-in">[in]</span> | PVOID | Parameter to pass to the start function |
+| ThreadHandle | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PHANDLE | The created thread's handle is put in here (OUT); NULL if not needed |
+| ClientId | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PCLIENT_ID | Writes back the process/thread IDs; NULL if not needed |
 
 ## Values
 

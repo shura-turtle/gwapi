@@ -30,12 +30,12 @@ BOOL VirtualProtect(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| lpAddress | Address of the place to change |
-| dwSize | Size (bytes). Every page touched changes |
-| flNewProtect | The new protection — `PAGE_READWRITE`, `PAGE_EXECUTE_READ`, `PAGE_EXECUTE_READWRITE`, etc. |
-| lpflOldProtect | The previous protection is written back in here. Keep it if you want to restore it later. You cannot pass NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| lpAddress | <span class="sal sal-in">[in]</span> | Address of the place to change |
+| dwSize | <span class="sal sal-in">[in]</span> | Size (bytes). Every page touched changes |
+| flNewProtect | <span class="sal sal-in">[in]</span> | The new protection — `PAGE_READWRITE`, `PAGE_EXECUTE_READ`, `PAGE_EXECUTE_READWRITE`, etc. |
+| lpflOldProtect | <span class="sal sal-out">[out]</span> | The previous protection is written back in here. Keep it if you want to restore it later. You cannot pass NULL |
 
 ## Values
 

@@ -26,9 +26,9 @@ int WSAAPI WSAGetLastError(void);
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (မရှိ) | void | Parameter မလိုဘူး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (မရှိ) | <span class="sal sal-in">[in]</span> | void | Parameter မလိုဘူး |
 
 ## Values
 

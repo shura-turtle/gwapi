@@ -30,11 +30,11 @@ BOOL CopyFileW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpExistingFileName | LPCWSTR | မူရင်းဖိုင် လမ်းကြောင်း |
-| lpNewFileName | LPCWSTR | မိတ္တူသွားမယ့် လမ်းကြောင်း |
-| bFailIfExists | BOOL | `TRUE` ဆိုရင် ဖိုင်ရှိပြီးသားမှာ မကူးဘူး (ကျမယ်)။ `FALSE` ဆိုရင် အစားထိုးကူးတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpExistingFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | မူရင်းဖိုင် လမ်းကြောင်း |
+| lpNewFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | မိတ္တူသွားမယ့် လမ်းကြောင်း |
+| bFailIfExists | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` ဆိုရင် ဖိုင်ရှိပြီးသားမှာ မကူးဘူး (ကျမယ်)။ `FALSE` ဆိုရင် အစားထိုးကူးတယ် |
 
 ## Values
 

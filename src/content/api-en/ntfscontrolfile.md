@@ -37,15 +37,15 @@ NTSTATUS NtFsControlFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Handle of the file/folder/volume |
-| Event | HANDLE | Event signaled when async completes; normally NULL |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Callback and its context; normally NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result — Information is the output byte count |
-| FsControlCode | ULONG | FSCTL_* command code — see the values below |
-| InputBuffer / InputBufferLength | PVOID / ULONG | Data to send with the command and its size; NULL / 0 if not needed |
-| OutputBuffer / OutputBufferLength | PVOID / ULONG | Buffer the answer is put into and its size |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the file/folder/volume |
+| Event | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Event signaled when async completes; normally NULL |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | Callback and its context; normally NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result — Information is the output byte count |
+| FsControlCode | <span class="sal sal-in">[in]</span> | ULONG | FSCTL_* command code — see the values below |
+| InputBuffer / InputBufferLength | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID / ULONG | Data to send with the command and its size; NULL / 0 if not needed |
+| OutputBuffer / OutputBufferLength | <span class="sal sal-inout">[in, out]</span> | PVOID / ULONG | Buffer the answer is put into and its size |
 
 ## Values
 

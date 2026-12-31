@@ -35,12 +35,12 @@ HRESULT SHGetKnownFolderPath(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| rfid | REFKNOWNFOLDERID | Which folder — `FOLDERID_Desktop`, `FOLDERID_Documents`, `FOLDERID_Downloads`, `FOLDERID_RoamingAppData` (AppData\\Roaming), `FOLDERID_LocalAppData` (AppData\\Local), `FOLDERID_ProgramFiles`, etc. |
-| dwFlags | DWORD | Normally `0`. `KF_FLAG_CREATE` (0x00008000) creates the folder if it does not exist yet |
-| hToken | HANDLE | Give a token handle only if getting it for another user. Normally `NULL` |
-| ppszPath | PWSTR* | Returns the address of the path string. Free it with `CoTaskMemFree` when done |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| rfid | <span class="sal sal-in">[in]</span> | REFKNOWNFOLDERID | Which folder — `FOLDERID_Desktop`, `FOLDERID_Documents`, `FOLDERID_Downloads`, `FOLDERID_RoamingAppData` (AppData\\Roaming), `FOLDERID_LocalAppData` (AppData\\Local), `FOLDERID_ProgramFiles`, etc. |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0`. `KF_FLAG_CREATE` (0x00008000) creates the folder if it does not exist yet |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Give a token handle only if getting it for another user. Normally `NULL` |
+| ppszPath | <span class="sal sal-out">[out]</span> | PWSTR* | Returns the address of the path string. Free it with `CoTaskMemFree` when done |
 
 ## Values
 

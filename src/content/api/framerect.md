@@ -29,11 +29,11 @@ int FrameRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDC | HDC | DC |
-| lprc | const RECT* | ဘောင်ခတ်မယ့် ကွက် |
-| hbr | HBRUSH | ဘောင်အရောင် brush |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDC | <span class="sal sal-in">[in]</span> | HDC | DC |
+| lprc | <span class="sal sal-in">[in]</span> | const RECT* | ဘောင်ခတ်မယ့် ကွက် |
+| hbr | <span class="sal sal-in">[in]</span> | HBRUSH | ဘောင်အရောင် brush |
 
 ## Terms
 

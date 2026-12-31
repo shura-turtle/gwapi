@@ -27,9 +27,9 @@ NTSTATUS RtlGetVersion(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| VersionInformation | PRTL_OSVERSIONINFOW | Struct to put the version information in (fill dwOSVersionInfoSize in advance) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| VersionInformation | <span class="sal sal-inout">[in, out]</span> | PRTL_OSVERSIONINFOW | Struct to put the version information in (fill dwOSVersionInfoSize in advance) |
 
 ## Values
 

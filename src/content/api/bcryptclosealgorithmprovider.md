@@ -32,10 +32,10 @@ NTSTATUS BCryptCloseAlgorithmProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | ပိတ်မယ့် algorithm ရဲ့ handle |
-| dwFlags | ULONG | `0` ထားရတယ် (reserved) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | ပိတ်မယ့် algorithm ရဲ့ handle |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `0` ထားရတယ် (reserved) |
 
 ## Values
 

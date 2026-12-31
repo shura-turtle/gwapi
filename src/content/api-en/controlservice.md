@@ -32,11 +32,11 @@ BOOL ControlService(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | Handle from OpenServiceW (must include SERVICE_STOP to stop it) |
-| dwControl | DWORD | The command — `SERVICE_CONTROL_STOP`, `SERVICE_CONTROL_PAUSE`, `SERVICE_CONTROL_CONTINUE`, `SERVICE_CONTROL_INTERROGATE`. 128–255 are for custom commands |
-| lpServiceStatus | LPSERVICE_STATUS | Receives the service's latest status |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | Handle from OpenServiceW (must include SERVICE_STOP to stop it) |
+| dwControl | <span class="sal sal-in">[in]</span> | DWORD | The command — `SERVICE_CONTROL_STOP`, `SERVICE_CONTROL_PAUSE`, `SERVICE_CONTROL_CONTINUE`, `SERVICE_CONTROL_INTERROGATE`. 128–255 are for custom commands |
+| lpServiceStatus | <span class="sal sal-out">[out]</span> | LPSERVICE_STATUS | Receives the service's latest status |
 
 ## Values
 

@@ -32,12 +32,12 @@ HANDLE CreateMailslotW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Mailslot နာမည်။ ပုံစံ `\\.\mailslot\နာမည်` |
-| nMaxMessageSize | DWORD | Message တစ်ခု အကြီးဆုံး အရွယ် (byte)။ 0 = ကန့်သတ်မထား |
-| lReadTimeout | DWORD | ReadFile စောင့်မယ့် အချိန် (ms)။ `MAILSLOT_WAIT_FOREVER` = ထာဝရ၊ 0 = မစောင့် |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Mailslot နာမည်။ ပုံစံ `\\.\mailslot\နာမည်` |
+| nMaxMessageSize | <span class="sal sal-in">[in]</span> | DWORD | Message တစ်ခု အကြီးဆုံး အရွယ် (byte)။ 0 = ကန့်သတ်မထား |
+| lReadTimeout | <span class="sal sal-in">[in]</span> | DWORD | ReadFile စောင့်မယ့် အချိန် (ms)။ `MAILSLOT_WAIT_FOREVER` = ထာဝရ၊ 0 = မစောင့် |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
 
 ## Values
 

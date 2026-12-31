@@ -41,17 +41,17 @@ BOOL CreateRestrictedToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ExistingTokenHandle | HANDLE | မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
-| Flags | DWORD | `DISABLE_MAX_PRIVILEGE` စတဲ့ flag တွေ — အောက်က table ကြည့် |
-| DisableSidCount | DWORD | ပိတ်မယ့် group SID အရေအတွက် |
-| SidsToDisable | PSID_AND_ATTRIBUTES | ပိတ်မယ့် group SID စာရင်း (array)။ မရှိရင် `NULL` + count 0 |
-| DeletePrivilegeCount | DWORD | ဖြုတ်မယ့် privilege အရေအတွက် |
-| PrivilegesToDelete | PLUID_AND_ATTRIBUTES | ဖြုတ်မယ့် privilege (LUID) စာရင်း။ မရှိရင် `NULL` + count 0 |
-| RestrictedSidCount | DWORD | Restricting SID အရေအတွက် |
-| SidsToRestrict | PSID_AND_ATTRIBUTES | Restricting SID စာရင်း — access ရဖို့ ဒီ SID တွေပါ ခွင့်ပြုခံရမှ ရမယ် |
-| NewTokenHandle | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ExistingTokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | မူလ token ရဲ့ handle။ `TOKEN_DUPLICATE` access လိုတယ် |
+| Flags | <span class="sal sal-in">[in]</span> | DWORD | `DISABLE_MAX_PRIVILEGE` စတဲ့ flag တွေ — အောက်က table ကြည့် |
+| DisableSidCount | <span class="sal sal-in">[in]</span> | DWORD | ပိတ်မယ့် group SID အရေအတွက် |
+| SidsToDisable | <span class="sal sal-in">[in]</span> | PSID_AND_ATTRIBUTES | ပိတ်မယ့် group SID စာရင်း (array)။ မရှိရင် `NULL` + count 0 |
+| DeletePrivilegeCount | <span class="sal sal-in">[in]</span> | DWORD | ဖြုတ်မယ့် privilege အရေအတွက် |
+| PrivilegesToDelete | <span class="sal sal-in">[in]</span> | PLUID_AND_ATTRIBUTES | ဖြုတ်မယ့် privilege (LUID) စာရင်း။ မရှိရင် `NULL` + count 0 |
+| RestrictedSidCount | <span class="sal sal-in">[in]</span> | DWORD | Restricting SID အရေအတွက် |
+| SidsToRestrict | <span class="sal sal-in">[in]</span> | PSID_AND_ATTRIBUTES | Restricting SID စာရင်း — access ရဖို့ ဒီ SID တွေပါ ခွင့်ပြုခံရမှ ရမယ် |
+| NewTokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | [out] token အသစ်ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ လိပ်စာ |
 
 ## Values
 

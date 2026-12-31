@@ -29,9 +29,9 @@ BOOL DestroyEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnvironment | LPVOID | CreateEnvironmentBlock က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnvironment | <span class="sal sal-in">[in]</span> | LPVOID | CreateEnvironmentBlock က ပြန်ပေးခဲ့တဲ့ block ရဲ့ လိပ်စာ |
 
 ## Values
 

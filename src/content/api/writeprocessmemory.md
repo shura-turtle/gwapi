@@ -32,13 +32,13 @@ BOOL WriteProcessMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
-| lpBaseAddress | Target ထဲက ရေးချင်တဲ့ address။ VirtualAllocEx နဲ့ ယူထားတဲ့ နေရာဖြစ်တာ များတယ် |
-| lpBuffer | ရေးမယ့် data (ကိုယ့်ဘက်က) |
-| nSize | Byte အရေအတွက် |
-| lpNumberOfBytesWritten | တကယ်ရေးရတဲ့ အရေအတွက်။ မလိုရင် NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | Target ထဲက ရေးချင်တဲ့ address။ VirtualAllocEx နဲ့ ယူထားတဲ့ နေရာဖြစ်တာ များတယ် |
+| lpBuffer | <span class="sal sal-in">[in]</span> | ရေးမယ့် data (ကိုယ့်ဘက်က) |
+| nSize | <span class="sal sal-in">[in]</span> | Byte အရေအတွက် |
+| lpNumberOfBytesWritten | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | တကယ်ရေးရတဲ့ အရေအတွက်။ မလိုရင် NULL |
 
 ## Values
 

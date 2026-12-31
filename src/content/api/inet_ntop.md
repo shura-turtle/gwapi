@@ -30,12 +30,12 @@ PCSTR inet_ntop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Family | INT | IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
-| pAddr | PCVOID | ပြောင်းမယ့် binary address — `in_addr` ဒါမှမဟုတ် `in6_addr` |
-| pStringBuf | PSTR | စာသား ထည့်ပေးမယ့် buffer |
-| StringBufSize | size_t | Buffer အရွယ်အစား (byte) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Family | <span class="sal sal-in">[in]</span> | INT | IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
+| pAddr | <span class="sal sal-in">[in]</span> | PCVOID | ပြောင်းမယ့် binary address — `in_addr` ဒါမှမဟုတ် `in6_addr` |
+| pStringBuf | <span class="sal sal-out">[out]</span> | PSTR | စာသား ထည့်ပေးမယ့် buffer |
+| StringBufSize | <span class="sal sal-in">[in]</span> | size_t | Buffer အရွယ်အစား (byte) |
 
 ## Values
 

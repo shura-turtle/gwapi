@@ -36,17 +36,17 @@ NTSTATUS BCryptDeriveKeyPBKDF2(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hPrf | BCRYPT_ALG_HANDLE | Hash algorithm handle — `BCRYPT_SHA256_ALGORITHM` ကို `BCRYPT_ALG_HANDLE_HMAC_FLAG` နဲ့ ဖွင့်ထားတာ |
-| pbPassword | PUCHAR | Password byte တွေ |
-| cbPassword | ULONG | Password အရွယ် (bytes) |
-| pbSalt | PUCHAR | Salt byte တွေ (ကျပန်း၊ user တစ်ယောက်ချင်း မတူတာ) |
-| cbSalt | ULONG | Salt အရွယ် — 16 bytes အနည်းဆုံး အကြံပြု |
-| cIterations | ULONGLONG | ထပ်ခါထပ်ခါ hash လုပ်မယ့် အကြိမ်ရေ |
-| pbDerivedKey | PUCHAR | ထုတ်လာတဲ့ key ထည့်မယ့် buffer |
-| cbDerivedKey | ULONG | လိုချင်တဲ့ key အရွယ် (AES-256 ဆို 32) |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hPrf | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Hash algorithm handle — `BCRYPT_SHA256_ALGORITHM` ကို `BCRYPT_ALG_HANDLE_HMAC_FLAG` နဲ့ ဖွင့်ထားတာ |
+| pbPassword | <span class="sal sal-in">[in]</span> | PUCHAR | Password byte တွေ |
+| cbPassword | <span class="sal sal-in">[in]</span> | ULONG | Password အရွယ် (bytes) |
+| pbSalt | <span class="sal sal-in">[in]</span> | PUCHAR | Salt byte တွေ (ကျပန်း၊ user တစ်ယောက်ချင်း မတူတာ) |
+| cbSalt | <span class="sal sal-in">[in]</span> | ULONG | Salt အရွယ် — 16 bytes အနည်းဆုံး အကြံပြု |
+| cIterations | <span class="sal sal-in">[in]</span> | ULONGLONG | ထပ်ခါထပ်ခါ hash လုပ်မယ့် အကြိမ်ရေ |
+| pbDerivedKey | <span class="sal sal-out">[out]</span> | PUCHAR | ထုတ်လာတဲ့ key ထည့်မယ့် buffer |
+| cbDerivedKey | <span class="sal sal-in">[in]</span> | ULONG | လိုချင်တဲ့ key အရွယ် (AES-256 ဆို 32) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ## Values
 

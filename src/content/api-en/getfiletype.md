@@ -27,9 +27,9 @@ DWORD GetFileType(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle to check (file/pipe/console) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle to check (file/pipe/console) |
 
 ## Values
 

@@ -33,14 +33,14 @@ NTSTATUS NtAdjustPrivilegesToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Token ရဲ့ handle (TOKEN_ADJUST_PRIVILEGES ပါရမယ်) |
-| DisableAllPrivileges | BOOLEAN | TRUE ဆို အကုန် ပိတ်ပြီး NewState ကို လျစ်လျူရှုတယ် |
-| NewState | PTOKEN_PRIVILEGES | ဖွင့်/ပိတ် လုပ်မယ့် privilege စာရင်း (LUID + attribute) |
-| BufferLength | ULONG | PreviousState buffer အရွယ်အစား၊ မလိုရင် 0 |
-| PreviousState | PTOKEN_PRIVILEGES | အရင် အခြေအနေ ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
-| ReturnLength | PULONG | လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Token ရဲ့ handle (TOKEN_ADJUST_PRIVILEGES ပါရမယ်) |
+| DisableAllPrivileges | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို အကုန် ပိတ်ပြီး NewState ကို လျစ်လျူရှုတယ် |
+| NewState | <span class="sal sal-in">[in]</span> | PTOKEN_PRIVILEGES | ဖွင့်/ပိတ် လုပ်မယ့် privilege စာရင်း (LUID + attribute) |
+| BufferLength | <span class="sal sal-in">[in]</span> | ULONG | PreviousState buffer အရွယ်အစား၊ မလိုရင် 0 |
+| PreviousState | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PTOKEN_PRIVILEGES | အရင် အခြေအနေ ပြန်ရေးပေးတယ်၊ မလိုရင် NULL |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | လိုတဲ့ အရွယ်အစား၊ မလိုရင် NULL |
 
 ## Values
 

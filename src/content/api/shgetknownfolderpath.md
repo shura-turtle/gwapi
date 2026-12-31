@@ -35,12 +35,12 @@ HRESULT SHGetKnownFolderPath(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| rfid | REFKNOWNFOLDERID | ဘယ် folder လဲ — `FOLDERID_Desktop`၊ `FOLDERID_Documents`၊ `FOLDERID_Downloads`၊ `FOLDERID_RoamingAppData` (AppData\\Roaming)၊ `FOLDERID_LocalAppData` (AppData\\Local)၊ `FOLDERID_ProgramFiles` စသဖြင့် |
-| dwFlags | DWORD | ပုံမှန် `0`။ `KF_FLAG_CREATE` (0x00008000) ဆိုရင် folder မရှိသေးရင် ဆောက်ပေးတယ် |
-| hToken | HANDLE | တခြား user အတွက် ယူချင်မှ token handle ပေး။ ပုံမှန် `NULL` |
-| ppszPath | PWSTR* | လမ်းကြောင်း စာသားရဲ့ လိပ်စာ ပြန်ပေးတယ်။ သုံးပြီးရင် `CoTaskMemFree` နဲ့ လွှတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| rfid | <span class="sal sal-in">[in]</span> | REFKNOWNFOLDERID | ဘယ် folder လဲ — `FOLDERID_Desktop`၊ `FOLDERID_Documents`၊ `FOLDERID_Downloads`၊ `FOLDERID_RoamingAppData` (AppData\\Roaming)၊ `FOLDERID_LocalAppData` (AppData\\Local)၊ `FOLDERID_ProgramFiles` စသဖြင့် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0`။ `KF_FLAG_CREATE` (0x00008000) ဆိုရင် folder မရှိသေးရင် ဆောက်ပေးတယ် |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | တခြား user အတွက် ယူချင်မှ token handle ပေး။ ပုံမှန် `NULL` |
+| ppszPath | <span class="sal sal-out">[out]</span> | PWSTR* | လမ်းကြောင်း စာသားရဲ့ လိပ်စာ ပြန်ပေးတယ်။ သုံးပြီးရင် `CoTaskMemFree` နဲ့ လွှတ် |
 
 ## Values
 

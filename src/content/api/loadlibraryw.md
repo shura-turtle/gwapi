@@ -32,9 +32,9 @@ HMODULE LoadLibraryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpLibFileName | LPCWSTR | Load ချင်တဲ့ DLL နာမည် ဒါမှမဟုတ် path အပြည့်။ ဥပမာ `L"user32.dll"` ဒါမှမဟုတ် `L"C:\\MyApp\\plugin.dll"`။ Extension မပါရင် `.dll` လို့ ယူဆတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpLibFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Load ချင်တဲ့ DLL နာမည် ဒါမှမဟုတ် path အပြည့်။ ဥပမာ `L"user32.dll"` ဒါမှမဟုတ် `L"C:\\MyApp\\plugin.dll"`။ Extension မပါရင် `.dll` လို့ ယူဆတယ် |
 
 နာမည်ပဲပေးရင် Windows က ဒီအစဉ်အတိုင်း ရှာတယ် (SafeDllSearchMode ဖွင့်ထားတဲ့ ပုံမှန်အခြေအနေ) —
 

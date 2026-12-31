@@ -35,16 +35,16 @@ NTSTATUS NtWriteFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | ရေးမယ့်ဖိုင်ရဲ့ handle — NtCreateFile / NtOpenFile ကရတာ |
-| Event | HANDLE | Async event၊ sync ဆို NULL |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | ပုံမှန် NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | Information = တကယ်ရေးရတဲ့ byte အရေအတွက် |
-| Buffer | PVOID | ရေးမယ့် data |
-| Length | ULONG | Byte အရေအတွက် |
-| ByteOffset | PLARGE_INTEGER | ရေးမယ့်နေရာ။ NULL = လက်ရှိ position |
-| Key | PULONG | ပုံမှန် NULL |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | ရေးမယ့်ဖိုင်ရဲ့ handle — NtCreateFile / NtOpenFile ကရတာ |
+| Event | <span class="sal sal-in">[in]</span> | HANDLE | Async event၊ sync ဆို NULL |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | ပုံမှန် NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Information = တကယ်ရေးရတဲ့ byte အရေအတွက် |
+| Buffer | <span class="sal sal-in">[in]</span> | PVOID | ရေးမယ့် data |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Byte အရေအတွက် |
+| ByteOffset | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | ရေးမယ့်နေရာ။ NULL = လက်ရှိ position |
+| Key | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PULONG | ပုံမှန် NULL |
 
 ## Values
 

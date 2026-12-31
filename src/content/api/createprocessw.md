@@ -40,18 +40,18 @@ BOOL CreateProcessW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpApplicationName | LPCWSTR | Run မယ့် exe လမ်းကြောင်း။ `NULL` ပေးရင် command line ရဲ့ ပထမစကားလုံးကို exe လို့ ယူတယ် |
-| lpCommandLine | LPWSTR | Command line တစ်ခုလုံး။ ပြင်လို့ရတဲ့ buffer ဖြစ်ရမယ် |
-| lpProcessAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
-| lpThreadAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
-| bInheritHandles | BOOL | ကိုယ့် handle တွေ child ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| dwCreationFlags | DWORD | `CREATE_SUSPENDED` ဆိုရင် thread ရပ်ထားပြီး စတယ်၊ `CREATE_NEW_CONSOLE` ဆိုရင် console အသစ် |
-| lpEnvironment | LPVOID | Environment variable တွေ။ `NULL` ဆိုရင် parent ဟာ ဆက်သုံးတယ် |
-| lpCurrentDirectory | LPCWSTR | Child ရဲ့ working directory။ `NULL` ဆိုရင် parent ဟာ |
-| lpStartupInfo | LPSTARTUPINFOW | Window ပြပုံ စတဲ့ startup အချက်အလက်။ `cb` field ဖြည့်ရမယ် |
-| lpProcessInformation | LPPROCESS_INFORMATION | အဖြေပြန်ပေးတယ် — hProcess, hThread, PID, TID |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpApplicationName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Run မယ့် exe လမ်းကြောင်း။ `NULL` ပေးရင် command line ရဲ့ ပထမစကားလုံးကို exe လို့ ယူတယ် |
+| lpCommandLine | <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Command line တစ်ခုလုံး။ ပြင်လို့ရတဲ့ buffer ဖြစ်ရမယ် |
+| lpProcessAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
+| lpThreadAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL` |
+| bInheritHandles | <span class="sal sal-in">[in]</span> | BOOL | ကိုယ့် handle တွေ child ကို ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| dwCreationFlags | <span class="sal sal-in">[in]</span> | DWORD | `CREATE_SUSPENDED` ဆိုရင် thread ရပ်ထားပြီး စတယ်၊ `CREATE_NEW_CONSOLE` ဆိုရင် console အသစ် |
+| lpEnvironment | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Environment variable တွေ။ `NULL` ဆိုရင် parent ဟာ ဆက်သုံးတယ် |
+| lpCurrentDirectory | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Child ရဲ့ working directory။ `NULL` ဆိုရင် parent ဟာ |
+| lpStartupInfo | <span class="sal sal-in">[in]</span> | LPSTARTUPINFOW | Window ပြပုံ စတဲ့ startup အချက်အလက်။ `cb` field ဖြည့်ရမယ် |
+| lpProcessInformation | <span class="sal sal-out">[out]</span> | LPPROCESS_INFORMATION | အဖြေပြန်ပေးတယ် — hProcess, hThread, PID, TID |
 
 ## Values
 

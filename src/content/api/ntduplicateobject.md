@@ -33,15 +33,15 @@ NTSTATUS NtDuplicateObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SourceProcessHandle | HANDLE | handle မူရင်းရှိတဲ့ process |
-| SourceHandle | HANDLE | ကူးမယ့် ပစ္စည်းရဲ့ handle |
-| TargetProcessHandle | HANDLE | လက်ခံမယ့် process ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ |
-| TargetHandle | PHANDLE | ကူးရတဲ့ handle အသစ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
-| DesiredAccess | ACCESS_MASK | အသစ် handle ရဲ့ access — DUPLICATE_SAME_ACCESS ဆိုရင် မူရင်းအတိုင်း |
-| HandleAttributes | ULONG | OBJ_INHERIT စသဖြင့် |
-| Options | ULONG | DUPLICATE_CLOSE_SOURCE (0x1) / DUPLICATE_SAME_ACCESS (0x2) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SourceProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | handle မူရင်းရှိတဲ့ process |
+| SourceHandle | <span class="sal sal-in">[in]</span> | HANDLE | ကူးမယ့် ပစ္စည်းရဲ့ handle |
+| TargetProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | လက်ခံမယ့် process ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ ရဲ့ handle — OpenProcess ကရတာ |
+| TargetHandle | <span class="sal sal-out">[out]</span> | PHANDLE | ကူးရတဲ့ handle အသစ် ဒီထဲ ထည့်ပေးတယ် (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | အသစ် handle ရဲ့ access — DUPLICATE_SAME_ACCESS ဆိုရင် မူရင်းအတိုင်း |
+| HandleAttributes | <span class="sal sal-in">[in]</span> | ULONG | OBJ_INHERIT စသဖြင့် |
+| Options | <span class="sal sal-in">[in]</span> | ULONG | DUPLICATE_CLOSE_SOURCE (0x1) / DUPLICATE_SAME_ACCESS (0x2) |
 
 ## Values
 

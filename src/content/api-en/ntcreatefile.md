@@ -39,18 +39,18 @@ NTSTATUS NtCreateFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | PHANDLE | The opened file's handle is put here (OUT) |
-| DesiredAccess | ACCESS_MASK | FILE_GENERIC_READ, etc. + do not forget to add SYNCHRONIZE |
-| ObjectAttributes | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — bundles the name (UNICODE_STRING), root directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes(). ObjectName is a UNICODE_STRING NT path |
-| IoStatusBlock | PIO_STATUS_BLOCK | Result details — the Information field says FILE_CREATED / FILE_OPENED, etc. |
-| AllocationSize | PLARGE_INTEGER | Normally NULL |
-| FileAttributes | ULONG | FILE_ATTRIBUTE_NORMAL, etc. |
-| ShareAccess | ULONG | FILE_SHARE_READ, etc. |
-| CreateDisposition | ULONG | FILE_OPEN / FILE_CREATE / FILE_OVERWRITE_IF, etc. |
-| CreateOptions | ULONG | FILE_SYNCHRONOUS_IO_NONALERT, etc. |
-| EaBuffer / EaLength | PVOID / ULONG | Extended attributes — normally NULL / 0 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-out">[out]</span> | PHANDLE | The opened file's handle is put here (OUT) |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | FILE_GENERIC_READ, etc. + do not forget to add SYNCHRONIZE |
+| ObjectAttributes | <span class="sal sal-in">[in]</span> | POBJECT_ATTRIBUTES | OBJECT_ATTRIBUTES struct — bundles the name (UNICODE_STRING), root directory handle, and attributes. For beginners: prepare it with InitializeObjectAttributes(). ObjectName is a UNICODE_STRING NT path |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | Result details — the Information field says FILE_CREATED / FILE_OPENED, etc. |
+| AllocationSize | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | Normally NULL |
+| FileAttributes | <span class="sal sal-in">[in]</span> | ULONG | FILE_ATTRIBUTE_NORMAL, etc. |
+| ShareAccess | <span class="sal sal-in">[in]</span> | ULONG | FILE_SHARE_READ, etc. |
+| CreateDisposition | <span class="sal sal-in">[in]</span> | ULONG | FILE_OPEN / FILE_CREATE / FILE_OVERWRITE_IF, etc. |
+| CreateOptions | <span class="sal sal-in">[in]</span> | ULONG | FILE_SYNCHRONOUS_IO_NONALERT, etc. |
+| EaBuffer / EaLength | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PVOID / ULONG | Extended attributes — normally NULL / 0 |
 
 ## Values
 

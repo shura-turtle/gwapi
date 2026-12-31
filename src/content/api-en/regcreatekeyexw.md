@@ -34,17 +34,17 @@ LSTATUS RegCreateKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | Starting key |
-| lpSubKey | Path to create |
-| Reserved | Just give 0 |
-| lpClass | Normally NULL |
-| dwOptions | Normally `REG_OPTION_NON_VOLATILE` (remains after restart) |
-| samDesired | Access such as `KEY_WRITE` |
-| lpSecurityAttributes | Normally NULL |
-| phkResult | The handle is put back here |
-| lpdwDisposition | Reports whether it is new or already existed. NULL if not needed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | Starting key |
+| lpSubKey | <span class="sal sal-in">[in]</span> | Path to create |
+| Reserved | <span class="sal sal-reserved">[reserved]</span> | Just give 0 |
+| lpClass | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | Normally NULL |
+| dwOptions | <span class="sal sal-in">[in]</span> | Normally `REG_OPTION_NON_VOLATILE` (remains after restart) |
+| samDesired | <span class="sal sal-in">[in]</span> | Access such as `KEY_WRITE` |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> | Normally NULL |
+| phkResult | <span class="sal sal-out">[out]</span> | The handle is put back here |
+| lpdwDisposition | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Reports whether it is new or already existed. NULL if not needed |
 
 ## Values
 

@@ -30,9 +30,9 @@ void ReleaseSRWLockExclusive(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SRWLock | PSRWLOCK | Exclusive ယူထားတဲ့ `SRWLOCK` ရဲ့ pointer |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SRWLock | <span class="sal sal-inout">[in, out]</span> | PSRWLOCK | Exclusive ယူထားတဲ့ `SRWLOCK` ရဲ့ pointer |
 
 
 

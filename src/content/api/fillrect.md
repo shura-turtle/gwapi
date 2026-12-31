@@ -29,11 +29,11 @@ int FillRect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDC | HDC | DC |
-| lprc | const RECT* | ဖြည့်မယ့် ကွက် |
-| hbr | HBRUSH | brush — stock/system color brush ဖြစ်နိုင် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDC | <span class="sal sal-in">[in]</span> | HDC | DC |
+| lprc | <span class="sal sal-in">[in]</span> | const RECT* | ဖြည့်မယ့် ကွက် |
+| hbr | <span class="sal sal-in">[in]</span> | HBRUSH | brush — stock/system color brush ဖြစ်နိုင် |
 
 ## Values
 

@@ -29,9 +29,9 @@ VOID Sleep(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwMilliseconds | DWORD | ရပ်ထားမယ့် ကြာချိန် (millisecond)။ `0` = CPU လွှဲပေး၊ `INFINITE` = ထာဝရ ရပ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwMilliseconds | <span class="sal sal-in">[in]</span> | DWORD | ရပ်ထားမယ့် ကြာချိန် (millisecond)။ `0` = CPU လွှဲပေး၊ `INFINITE` = ထာဝရ ရပ် |
 
 ## Values
 

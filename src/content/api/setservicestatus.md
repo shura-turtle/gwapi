@@ -30,10 +30,10 @@ BOOL SetServiceStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hServiceStatus | SERVICE_STATUS_HANDLE | RegisterServiceCtrlHandlerExW က ရထားတဲ့ handle |
-| lpServiceStatus | LPSERVICE_STATUS | အခြေအနေ အချက်အလက် — အောက်က field တွေ ဖြည့်ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hServiceStatus | <span class="sal sal-in">[in]</span> | SERVICE_STATUS_HANDLE | RegisterServiceCtrlHandlerExW က ရထားတဲ့ handle |
+| lpServiceStatus | <span class="sal sal-in">[in]</span> | LPSERVICE_STATUS | အခြေအနေ အချက်အလက် — အောက်က field တွေ ဖြည့်ပေးရတယ် |
 
 `SERVICE_STATUS` ရဲ့ အရေးကြီး field များ:
 

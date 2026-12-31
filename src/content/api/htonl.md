@@ -27,9 +27,9 @@ u_long htonl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hostlong | u_long | ပြောင်းမယ့် 32-bit တန်ဖိုး၊ ဥပမာ IPv4 address နံပါတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hostlong | <span class="sal sal-in">[in]</span> | u_long | ပြောင်းမယ့် 32-bit တန်ဖိုး၊ ဥပမာ IPv4 address နံပါတ် |
 
 
 

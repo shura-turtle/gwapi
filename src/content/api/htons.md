@@ -27,9 +27,9 @@ u_short htons(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hostshort | u_short | ပြောင်းမယ့် 16-bit တန်ဖိုး၊ ပုံမှန် port နံပါတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hostshort | <span class="sal sal-in">[in]</span> | u_short | ပြောင်းမယ့် 16-bit တန်ဖိုး၊ ပုံမှန် port နံပါတ် |
 
 
 

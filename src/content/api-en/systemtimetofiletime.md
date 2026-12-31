@@ -29,10 +29,10 @@ BOOL SystemTimeToFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemTime | const SYSTEMTIME* | The SYSTEMTIME to convert (treated as UTC) |
-| lpFileTime | LPFILETIME | Place where the resulting FILETIME is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemTime | <span class="sal sal-in">[in]</span> | const SYSTEMTIME* | The SYSTEMTIME to convert (treated as UTC) |
+| lpFileTime | <span class="sal sal-out">[out]</span> | LPFILETIME | Place where the resulting FILETIME is written |
 
 ## Values
 

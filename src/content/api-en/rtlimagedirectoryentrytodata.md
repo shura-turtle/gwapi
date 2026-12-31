@@ -30,12 +30,12 @@ PVOID RtlImageDirectoryEntryToData(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Base | PVOID | PE image base address |
-| MappedAsImage | BOOLEAN | TRUE = loaded in memory, FALSE = file buffer |
-| DirectoryEntry | USHORT | Which directory — see the values below |
-| Size | PULONG | Writes back the directory size (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Base | <span class="sal sal-in">[in]</span> | PVOID | PE image base address |
+| MappedAsImage | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE = loaded in memory, FALSE = file buffer |
+| DirectoryEntry | <span class="sal sal-in">[in]</span> | USHORT | Which directory — see the values below |
+| Size | <span class="sal sal-out">[out]</span> | PULONG | Writes back the directory size (OUT) |
 
 ## Values
 

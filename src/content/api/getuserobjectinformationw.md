@@ -43,13 +43,13 @@ typedef struct _USEROBJECTFLAGS {
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hObj | HANDLE | Desktop (`HDESK`) ဒါမှမဟုတ် window station (`HWINSTA`) handle |
-| nIndex | int | ဘာမေးမလဲ — `UOI_*` တန်ဖိုး (အောက်က table) |
-| pvInfo | PVOID | အဖြေ ရေးပေးမယ့် buffer။ အမျိုးအစားက nIndex ပေါ် မူတည်တယ် |
-| nLength | DWORD | Buffer အရွယ် (byte) |
-| lpnLengthNeeded | LPDWORD | လိုတဲ့/ရေးလိုက်တဲ့ အရွယ် (byte) ပြန်ရေးပေးမယ့်နေရာ။ မလိုရင် `NULL` ပေးလို့ရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hObj | <span class="sal sal-in">[in]</span> | HANDLE | Desktop (`HDESK`) ဒါမှမဟုတ် window station (`HWINSTA`) handle |
+| nIndex | <span class="sal sal-in">[in]</span> | int | ဘာမေးမလဲ — `UOI_*` တန်ဖိုး (အောက်က table) |
+| pvInfo | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PVOID | အဖြေ ရေးပေးမယ့် buffer။ အမျိုးအစားက nIndex ပေါ် မူတည်တယ် |
+| nLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer အရွယ် (byte) |
+| lpnLengthNeeded | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPDWORD | လိုတဲ့/ရေးလိုက်တဲ့ အရွယ် (byte) ပြန်ရေးပေးမယ့်နေရာ။ မလိုရင် `NULL` ပေးလို့ရတယ် |
 
 ## Values
 

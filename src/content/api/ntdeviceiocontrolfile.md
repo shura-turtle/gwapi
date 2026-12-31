@@ -37,15 +37,15 @@ NTSTATUS NtDeviceIoControlFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | Device ရဲ့ handle — ဥပမာ \\.\PhysicalDrive0 ကို ဖွင့်ထားတာ |
-| Event | HANDLE | Async ပြီးရင် signal လုပ်မယ့် event၊ ပုံမှန် NULL |
-| ApcRoutine / ApcContext | PIO_APC_ROUTINE / PVOID | Callback နဲ့ သူ့အချက်အလက်၊ ပုံမှန် NULL |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် — Information က output byte အရေအတွက် |
-| IoControlCode | ULONG | IOCTL_* အမိန့်ကုဒ် — အောက်က တန်ဖိုးများ ကြည့် |
-| InputBuffer / InputBufferLength | PVOID / ULONG | ပို့မယ့် data နဲ့ အရွယ် |
-| OutputBuffer / OutputBufferLength | PVOID / ULONG | အဖြေ buffer နဲ့ အရွယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | Device ရဲ့ handle — ဥပမာ \\.\PhysicalDrive0 ကို ဖွင့်ထားတာ |
+| Event | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Async ပြီးရင် signal လုပ်မယ့် event၊ ပုံမှန် NULL |
+| ApcRoutine / ApcContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PIO_APC_ROUTINE / PVOID | Callback နဲ့ သူ့အချက်အလက်၊ ပုံမှန် NULL |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် — Information က output byte အရေအတွက် |
+| IoControlCode | <span class="sal sal-in">[in]</span> | ULONG | IOCTL_* အမိန့်ကုဒ် — အောက်က တန်ဖိုးများ ကြည့် |
+| InputBuffer / InputBufferLength | <span class="sal sal-in">[in]</span> | PVOID / ULONG | ပို့မယ့် data နဲ့ အရွယ် |
+| OutputBuffer / OutputBufferLength | <span class="sal sal-inout">[in, out]</span> | PVOID / ULONG | အဖြေ buffer နဲ့ အရွယ် |
 
 ## Values
 

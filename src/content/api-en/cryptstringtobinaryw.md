@@ -34,15 +34,15 @@ BOOL CryptStringToBinaryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pszString | LPCWSTR | The text to decode (wide) |
-| cchString | DWORD | The text length (character count). `0` means up to \0 |
-| dwFlags | DWORD | The text form (table below) |
-| pbBinary | BYTE* | The buffer to put the bytes in. `NULL` if you want to ask the size |
-| pcbBinary | DWORD* | On input the buffer size, on output the needed/received size (IN/OUT) |
-| pdwSkip | DWORD* | The number of header characters skipped (`NULL` if not needed) |
-| pdwFlags | DWORD* | The form actually used (`NULL` if not needed) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pszString | <span class="sal sal-in">[in]</span> | LPCWSTR | The text to decode (wide) |
+| cchString | <span class="sal sal-in">[in]</span> | DWORD | The text length (character count). `0` means up to \0 |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | The text form (table below) |
+| pbBinary | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | BYTE* | The buffer to put the bytes in. `NULL` if you want to ask the size |
+| pcbBinary | <span class="sal sal-inout">[in, out]</span> | DWORD* | On input the buffer size, on output the needed/received size (IN/OUT) |
+| pdwSkip | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | DWORD* | The number of header characters skipped (`NULL` if not needed) |
+| pdwFlags | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | DWORD* | The form actually used (`NULL` if not needed) |
 
 ### dwFlags forms
 

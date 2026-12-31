@@ -35,12 +35,12 @@ NTSTATUS LdrLoadDll(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SearchPath | PWCHAR | DLL ရှာရမယ့် folder လမ်းကြောင်း။ မလိုရင် `NULL` — အဲဒါဆို ပုံမှန် search order အတိုင်း ရှာတယ် |
-| DllCharacteristics | PULONG | Load ပုံစံ flag တွေကို ညွှန်တဲ့ pointer။ မလိုရင် `NULL`။ Flag တန်ဖိုးတွေက undocumented မို့ version အလိုက် အဓိပ္ပာယ် ပြောင်းနိုင်တယ် |
-| DllName | PUNICODE_STRING | Load ချင်တဲ့ DLL နာမည် / path။ `UNICODE_STRING` ပုံစံနဲ့ ပေးရတယ် |
-| BaseAddress | PVOID* | အောင်မြင်ရင် DLL ရဲ့ base address ထည့်ပေးမယ့် နေရာ။ ဒါက `HMODULE` နဲ့ တူတူပဲ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SearchPath | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PWCHAR | DLL ရှာရမယ့် folder လမ်းကြောင်း။ မလိုရင် `NULL` — အဲဒါဆို ပုံမှန် search order အတိုင်း ရှာတယ် |
+| DllCharacteristics | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Load ပုံစံ flag တွေကို ညွှန်တဲ့ pointer။ မလိုရင် `NULL`။ Flag တန်ဖိုးတွေက undocumented မို့ version အလိုက် အဓိပ္ပာယ် ပြောင်းနိုင်တယ် |
+| DllName | <span class="sal sal-in">[in]</span> | PUNICODE_STRING | Load ချင်တဲ့ DLL နာမည် / path။ `UNICODE_STRING` ပုံစံနဲ့ ပေးရတယ် |
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID* | အောင်မြင်ရင် DLL ရဲ့ base address ထည့်ပေးမယ့် နေရာ။ ဒါက `HMODULE` နဲ့ တူတူပဲ |
 
 ## Values
 

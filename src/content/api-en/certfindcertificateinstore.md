@@ -32,14 +32,14 @@ PCCERT_CONTEXT CertFindCertificateInStore(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hCertStore | HCERTSTORE | Store handle from CertOpenStore |
-| dwCertEncodingType | DWORD | Normally `X509_ASN_ENCODING \| PKCS_7_ASN_ENCODING` |
-| dwFindFlags | DWORD | Normally `0`. `CERT_FIND_HAS_PRIVATE_KEY` etc. if needed |
-| dwFindType | DWORD | Search type (table below) |
-| pvFindPara | const void* | Value to search for — wide string / CRYPT_HASH_BLOB etc. depending on type |
-| pPrevCertContext | PCCERT_CONTEXT | `NULL` the first time; when searching for the next, the previously obtained context (the API frees it) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hCertStore | <span class="sal sal-in">[in]</span> | HCERTSTORE | Store handle from CertOpenStore |
+| dwCertEncodingType | <span class="sal sal-in">[in]</span> | DWORD | Normally `X509_ASN_ENCODING \| PKCS_7_ASN_ENCODING` |
+| dwFindFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0`. `CERT_FIND_HAS_PRIVATE_KEY` etc. if needed |
+| dwFindType | <span class="sal sal-in">[in]</span> | DWORD | Search type (table below) |
+| pvFindPara | <span class="sal sal-in">[in]</span> | const void* | Value to search for — wide string / CRYPT_HASH_BLOB etc. depending on type |
+| pPrevCertContext | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PCCERT_CONTEXT | `NULL` the first time; when searching for the next, the previously obtained context (the API frees it) |
 
 ### dwFindType values
 

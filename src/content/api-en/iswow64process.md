@@ -31,10 +31,10 @@ BOOL IsWow64Process(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hProcess | HANDLE | Handle to the process to check. Needs `PROCESS_QUERY_INFORMATION` (or `PROCESS_QUERY_LIMITED_INFORMATION`) access. To check yourself, `GetCurrentProcess()` |
-| Wow64Process | PBOOL | Address of the `BOOL` that receives the answer. `TRUE` = running under WOW64 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | HANDLE | Handle to the process to check. Needs `PROCESS_QUERY_INFORMATION` (or `PROCESS_QUERY_LIMITED_INFORMATION`) access. To check yourself, `GetCurrentProcess()` |
+| Wow64Process | <span class="sal sal-out">[out]</span> | PBOOL | Address of the `BOOL` that receives the answer. `TRUE` = running under WOW64 |
 
 ## Values
 

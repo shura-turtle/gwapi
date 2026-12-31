@@ -27,9 +27,9 @@ u_long htonl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hostlong | u_long | The 32-bit value to convert, for example an IPv4 address number |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hostlong | <span class="sal sal-in">[in]</span> | u_long | The 32-bit value to convert, for example an IPv4 address number |
 
 
 

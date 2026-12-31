@@ -32,12 +32,12 @@ HANDLE CreateIoCompletionPort(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | ချိတ်မယ့် ဖိုင်/pipe/socket handle။ Port အသစ်ဆောက်ရုံဆို `INVALID_HANDLE_VALUE` |
-| ExistingCompletionPort | HANDLE | ရှိပြီးသား port။ အသစ်ဆောက်ရင် `NULL` |
-| CompletionKey | ULONG_PTR | ဒီ handle အတွက် မှတ်သားကိန်း — ပြီးရင် ပြန်ပါလာမယ် |
-| NumberOfConcurrentThreads | DWORD | တပြိုင်နက် run ခွင့်ရတဲ့ thread အရေအတွက်။ 0 = CPU core အရေအတွက် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | ချိတ်မယ့် ဖိုင်/pipe/socket handle။ Port အသစ်ဆောက်ရုံဆို `INVALID_HANDLE_VALUE` |
+| ExistingCompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | ရှိပြီးသား port။ အသစ်ဆောက်ရင် `NULL` |
+| CompletionKey | <span class="sal sal-in">[in]</span> | ULONG_PTR | ဒီ handle အတွက် မှတ်သားကိန်း — ပြီးရင် ပြန်ပါလာမယ် |
+| NumberOfConcurrentThreads | <span class="sal sal-in">[in]</span> | DWORD | တပြိုင်နက် run ခွင့်ရတဲ့ thread အရေအတွက်။ 0 = CPU core အရေအတွက် |
 
 ## Values
 

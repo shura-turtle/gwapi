@@ -30,10 +30,10 @@ BOOL TerminateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | သတ်မယ့် thread ရဲ့ handle။ `THREAD_TERMINATE` access လိုတယ် |
-| dwExitCode | DWORD | Exit code အနေနဲ့ မှတ်မယ့် နံပါတ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | သတ်မယ့် thread ရဲ့ handle။ `THREAD_TERMINATE` access လိုတယ် |
+| dwExitCode | <span class="sal sal-in">[in]</span> | DWORD | Exit code အနေနဲ့ မှတ်မယ့် နံပါတ် |
 
 ## Values
 

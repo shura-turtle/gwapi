@@ -27,9 +27,9 @@ VOID RtlFreeAnsiString(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| AnsiString | PANSI_STRING | လွှတ်မယ့် ANSI_STRING ရဲ့ လိပ်စာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| AnsiString | <span class="sal sal-inout">[in, out]</span> | PANSI_STRING | လွှတ်မယ့် ANSI_STRING ရဲ့ လိပ်စာ |
 
 ## Values
 

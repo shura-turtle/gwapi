@@ -30,12 +30,12 @@ int recv(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | The connected socket |
-| buf | char* | Buffer that receives it |
-| len | int | Buffer size |
-| flags | int | Normally `0`. `MSG_PEEK` just looks without removing it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | The connected socket |
+| buf | <span class="sal sal-out">[out]</span> | char* | Buffer that receives it |
+| len | <span class="sal sal-in">[in]</span> | int | Buffer size |
+| flags | <span class="sal sal-in">[in]</span> | int | Normally `0`. `MSG_PEEK` just looks without removing it |
 
 ## Values
 

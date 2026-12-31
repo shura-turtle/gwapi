@@ -41,16 +41,16 @@ HANDLE CreateNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
-| dwOpenMode | DWORD | ဖတ်မယ်/ရေးမယ် — `PIPE_ACCESS_DUPLEX` (နှစ်ဖက်လုံး)၊ `PIPE_ACCESS_INBOUND` (လက်ခံပဲ)၊ `PIPE_ACCESS_OUTBOUND` (ပို့ပဲ)။ Async လိုရင် `FILE_FLAG_OVERLAPPED` တွဲ |
-| dwPipeMode | DWORD | `PIPE_TYPE_MESSAGE` ဆိုရင် စာတိုတစ်စောင်ချင်း ခွဲပို့တယ်၊ `PIPE_TYPE_BYTE` ဆိုရင် data စီးကြောင်း အနေနဲ့ ပို့တယ်။ `PIPE_WAIT` / `PIPE_NOWAIT` လည်း ဒီမှာ |
-| nMaxInstances | DWORD | တပြိုင်နက် ချိတ်နိုင်တဲ့ client အများဆုံး အရေအတွက်။ `PIPE_UNLIMITED_INSTANCES` (255) လည်း ရတယ် |
-| nOutBufferSize | DWORD | ပို့ဖို့ buffer အရွယ် (byte)။ 0 ဆိုရင် ပုံမှန်တန်ဖိုး |
-| nInBufferSize | DWORD | လက်ခံဖို့ buffer အရွယ် (byte)။ 0 ဆိုရင် ပုံမှန်တန်ဖိုး |
-| nDefaultTimeOut | DWORD | WaitNamedPipeW က စောင့်တဲ့ ပုံမှန်အချိန် (millisecond) |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL`။ ဘယ်သူ ချိတ်ခွင့်ရှိလဲ သတ်မှတ်ချင်မှ သုံး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe နာမည်။ ပုံစံက `\\.\pipe\နာမည်` |
+| dwOpenMode | <span class="sal sal-in">[in]</span> | DWORD | ဖတ်မယ်/ရေးမယ် — `PIPE_ACCESS_DUPLEX` (နှစ်ဖက်လုံး)၊ `PIPE_ACCESS_INBOUND` (လက်ခံပဲ)၊ `PIPE_ACCESS_OUTBOUND` (ပို့ပဲ)။ Async လိုရင် `FILE_FLAG_OVERLAPPED` တွဲ |
+| dwPipeMode | <span class="sal sal-in">[in]</span> | DWORD | `PIPE_TYPE_MESSAGE` ဆိုရင် စာတိုတစ်စောင်ချင်း ခွဲပို့တယ်၊ `PIPE_TYPE_BYTE` ဆိုရင် data စီးကြောင်း အနေနဲ့ ပို့တယ်။ `PIPE_WAIT` / `PIPE_NOWAIT` လည်း ဒီမှာ |
+| nMaxInstances | <span class="sal sal-in">[in]</span> | DWORD | တပြိုင်နက် ချိတ်နိုင်တဲ့ client အများဆုံး အရေအတွက်။ `PIPE_UNLIMITED_INSTANCES` (255) လည်း ရတယ် |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | ပို့ဖို့ buffer အရွယ် (byte)။ 0 ဆိုရင် ပုံမှန်တန်ဖိုး |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | လက်ခံဖို့ buffer အရွယ် (byte)။ 0 ဆိုရင် ပုံမှန်တန်ဖိုး |
+| nDefaultTimeOut | <span class="sal sal-in">[in]</span> | DWORD | WaitNamedPipeW က စောင့်တဲ့ ပုံမှန်အချိန် (millisecond) |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | ပုံမှန် `NULL`။ ဘယ်သူ ချိတ်ခွင့်ရှိလဲ သတ်မှတ်ချင်မှ သုံး |
 
 ## Values
 

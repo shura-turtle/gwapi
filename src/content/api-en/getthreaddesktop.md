@@ -29,9 +29,9 @@ HDESK GetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwThreadId | DWORD | The number (TID) of the thread whose desktop you're asking about. For your own thread, `GetCurrentThreadId()` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | The number (TID) of the thread whose desktop you're asking about. For your own thread, `GetCurrentThreadId()` |
 
 ## Values
 

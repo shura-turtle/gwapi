@@ -33,15 +33,15 @@ HINTERNET InternetConnectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hInternet | HINTERNET | Internet session ရဲ့ handle — InternetOpenW ကရတာ |
-| lpszServerName | LPCWSTR | Server နာမည်။ ဥပမာ `L"example.com"` (https:// မပါ) |
-| nServerPort | INTERNET_PORT | HTTP `80` / HTTPS `443`၊ ဒါမှမဟုတ် `INTERNET_DEFAULT_HTTP_PORT` |
-| lpszUserName / lpszPassword | LPCWSTR | Login လိုမှ။ ပုံမှန် `NULL` |
-| dwService | DWORD | HTTP ဆို `INTERNET_SERVICE_HTTP` |
-| dwFlags | DWORD | ပုံမှန် `0` |
-| dwContext | DWORD_PTR | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hInternet | <span class="sal sal-in">[in]</span> | HINTERNET | Internet session ရဲ့ handle — InternetOpenW ကရတာ |
+| lpszServerName | <span class="sal sal-in">[in]</span> | LPCWSTR | Server နာမည်။ ဥပမာ `L"example.com"` (https:// မပါ) |
+| nServerPort | <span class="sal sal-in">[in]</span> | INTERNET_PORT | HTTP `80` / HTTPS `443`၊ ဒါမှမဟုတ် `INTERNET_DEFAULT_HTTP_PORT` |
+| lpszUserName / lpszPassword | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Login လိုမှ။ ပုံမှန် `NULL` |
+| dwService | <span class="sal sal-in">[in]</span> | DWORD | HTTP ဆို `INTERNET_SERVICE_HTTP` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ပုံမှန် `0` |
+| dwContext | <span class="sal sal-in">[in]</span> | DWORD_PTR | ပုံမှန် `0` |
 
 ## Values
 

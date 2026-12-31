@@ -29,11 +29,11 @@ SECURITY_STATUS NCryptOpenStorageProvider(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| phProvider | NCRYPT_PROV_HANDLE* | The provider handle you get back (OUT) |
-| pszProviderName | LPCWSTR | Provider name (table below) |
-| dwFlags | DWORD | Normally `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| phProvider | <span class="sal sal-out">[out]</span> | NCRYPT_PROV_HANDLE* | The provider handle you get back (OUT) |
+| pszProviderName | <span class="sal sal-in">[in]</span> | LPCWSTR | Provider name (table below) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Normally `0` |
 
 ### Provider names
 

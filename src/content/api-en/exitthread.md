@@ -30,9 +30,9 @@ void ExitThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwExitCode | DWORD | The thread exit code. It can be looked at again with GetExitCodeThread |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwExitCode | <span class="sal sal-in">[in]</span> | DWORD | The thread exit code. It can be looked at again with GetExitCodeThread |
 
 
 

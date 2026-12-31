@@ -35,11 +35,11 @@ HWINSTA OpenWindowStationW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszWinSta | LPCWSTR | ဖွင့်ချင်တဲ့ window station နာမည် (ဥပမာ `L"WinSta0"`)။ Case မခွဲဘူး |
-| fInherit | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
-| dwDesiredAccess | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszWinSta | <span class="sal sal-in">[in]</span> | LPCWSTR | ဖွင့်ချင်တဲ့ window station နာမည် (ဥပမာ `L"WinSta0"`)။ Case မခွဲဘူး |
+| fInherit | <span class="sal sal-in">[in]</span> | BOOL | Child process ကို ဒီ handle ဆက်ပေးမလား။ ပုံမှန် `FALSE` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | ဘာလုပ်ခွင့်တောင်းလဲ — `WINSTA_*` access rights (အောက်က table) |
 
 ## Values
 

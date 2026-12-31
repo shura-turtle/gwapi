@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const code = `// Windows က ခေါ်မယ့် callback — CALLBACK မပါမဖြစ် (x86 မှာ __stdcall)
+BOOL CALLBACK EnumProc(HWND hwnd, LPARAM param) {
+    return TRUE;   // ဆက်ရှာပါ
+}
+EnumWindows(EnumProc, 0);
+
+// Thread စမယ့် function — WINAPI ပုံစံ
+DWORD WINAPI ThreadProc(LPVOID param) {
+    return 0;
+}
+CreateThread(NULL, 0, ThreadProc, NULL, 0, NULL);
+
+// ကိုယ့် function က ပုံမှန် __cdecl — printf လို ... ပါလို့ရတယ်
+int __cdecl Logf(const char *fmt, ...);`;
+---
+
+<Base title="Conventions: Calling Conventions" current="conventions-calling"
+  description="__stdcall / __cdecl / WINAPI / CALLBACK ဆိုတာ ဘာလဲ၊ မတူရင် ဘာလို့ crash လဲ — မြန်မာလို ရှင်းပြချက်။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-calling</div>
+  <h1 class="plain">Conventions: Calling Conventions</h1>
+  <p>
+    <b>Calling convention ဆိုတာ function ခေါ်တဲ့အခါ argument တွေကို ဘယ်လိုပို့မလဲ၊
+    ပြီးရင် stack ကို ဘယ်သူ ရှင်းမလဲ ဆိုတဲ့ သဘောတူညီချက်။</b>
+    <code>WINAPI</code>၊ <code>CALLBACK</code>၊ <code>__stdcall</code>၊ <code>__cdecl</code> ဆိုတာတွေ အကုန် ဒါပဲ။
+    ခေါ်တဲ့သူနဲ့ ခေါ်ခံရသူ သဘောတူညီချက် မတူရင် stack ပျက်ပြီး crash တယ်။
+  </p>
+
+  <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
+  <p>
+    စားပွဲပေါ်မှာ ပန်းကန်တွေ တင်ပေးပြီး စားပြီးရင် ဘယ်သူ သိမ်းမလဲ ဆိုတာလိုပဲ။
+    ဧည့်သည်က “ဆိုင်က သိမ်းလိမ့်မယ်” ထင်၊ ဆိုင်ကလည်း “ဧည့်သည်က သိမ်းလိမ့်မယ်” ထင်ရင်
+    ပန်းကန်တွေ စုလာမယ်။ နှစ်ယောက်လုံး သိမ်းရင်လည်း တခြားစားပွဲက ပန်းကန်ပါ ပါသွားမယ်။
+    Stack ပေါ်က argument တွေလည်း ဒီလိုပဲ — တစ်ယောက်တည်းက အတိအကျ ရှင်းရတယ်။
+    (<a href={url('/guides/what-is-stack/')}>Stack guide</a> မှာ အခြေခံ ရှိတယ်။)
+  </p>
+
+  <h2>အမျိုးအစားတွေ (x86 / 32-bit မှာ အရေးကြီးတာ)</h2>
+  <table>
+    <thead><tr><th>Convention</th><th>Stack ဘယ်သူ ရှင်းလဲ</th><th>ဘယ်နေရာ သုံးလဲ</th></tr></thead>
+    <tbody>
+      <tr><td>__cdecl</td><td class="plain">ခေါ်တဲ့သူ (caller)</td><td class="plain">C/C++ ပုံမှန် — <code>printf</code> လို argument အရေအတွက် မသေချာတဲ့ function တွေ ဒါပဲ ဖြစ်ရမယ် (ခေါ်တဲ့သူပဲ ဘယ်နှစ်ခု ပို့ခဲ့လဲ သိလို့)</td></tr>
+      <tr><td>__stdcall</td><td class="plain">ခေါ်ခံရသူ (callee) — <code>ret 8</code> လို</td><td class="plain">WinAPI အားလုံးနီးပါး</td></tr>
+      <tr><td>WINAPI</td><td class="plain">__stdcall ရဲ့ နာမည်ပြောင်</td><td class="plain">API declaration တွေမှာ — <code>BOOL WINAPI CreateFileW(...)</code></td></tr>
+      <tr><td>CALLBACK</td><td class="plain">__stdcall ရဲ့ နာမည်ပြောင်</td><td class="plain">Windows က ကိုယ့်ကို ပြန်ခေါ်မယ့် function တွေ — WndProc၊ EnumProc</td></tr>
+      <tr><td>__fastcall</td><td class="plain">ခေါ်ခံရသူ၊ ပထမ ၂ ခုကို register (ECX/EDX) နဲ့ ပို့</td><td class="plain">တချို့ internal / compiler-optimized code</td></tr>
+      <tr><td>__thiscall</td><td class="plain">ခေါ်ခံရသူ၊ <code>this</code> ကို ECX နဲ့ ပို့</td><td class="plain">C++ class method တွေ (x86)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>မတူရင် ဘာလို့ crash လဲ</h2>
+  <p>
+    x86 မှာ argument တွေကို stack ပေါ် တင်ပို့တယ်။ <code>__stdcall</code> function က
+    ပြန်လာတဲ့အခါ stack ကို ကိုယ်တိုင် ရှင်းပြီးသား။ ခေါ်တဲ့သူက <code>__cdecl</code> လို့
+    ထင်ပြီး ထပ်ရှင်းလိုက်ရင် stack pointer (ESP) က နေရာလွဲသွားတယ် — နောက်တစ်ခါ
+    return address ဖတ်တဲ့အခါ အမှိုက်လိပ်စာကို ခုန်သွားပြီး crash တယ်။
+    ပြောင်းပြန်ဆိုလည်း stack က မရှင်းဘဲ စုလာပြီး ပျက်တာပဲ။
+  </p>
+  <p>
+    အဖြစ်အများဆုံးက callback မှာ <code>CALLBACK</code> မေ့တာ၊ ဒါမှမဟုတ်
+    <a href={url('/api/getprocaddress/')}>GetProcAddress</a> နဲ့ ရလာတဲ့ လိပ်စာကို
+    function pointer type မှားပြီး cast လုပ်တာ။ Compiler က warning ပေးရင် မကျော်နဲ့။
+  </p>
+
+  <h2>x64 မှာတော့ တစ်မျိုးတည်း</h2>
+  <p>
+    64-bit Windows မှာ convention တစ်ခုတည်းပဲ ရှိတယ် — ပထမ argument ၄ ခုကို
+    register (RCX, RDX, R8, R9) နဲ့ ပို့တယ်၊ ကျန်တာ stack ပေါ်၊ ရှင်းတာက ခေါ်တဲ့သူ။
+    <code>__stdcall</code> / <code>__cdecl</code> / <code>__fastcall</code> လို့ ရေးထားလည်း
+    compiler က လျစ်လျူရှုလိုက်တယ်။ ဒါပေမဲ့ <code>WINAPI</code> / <code>CALLBACK</code> ကို
+    ဆက်ရေးထားတာ ကောင်းတယ် — code က 32-bit မှာလည်း compile ရပြီး၊ ဖတ်တဲ့သူက
+    “ဒါ Windows ပုံစံ” လို့ တန်းသိတယ်။ ARM64 မှာလည်း တစ်မျိုးတည်းပဲ။
+  </p>
+
+  <h2>Code မှာ ကြည့်ရအောင်</h2>
+  <pre><code>{code}</code></pre>
+
+  <h2>သိထားသင့်တာ</h2>
+  <ul>
+    <li>Windows က ခေါ်မယ့် function (callback၊ WndProc၊ thread proc) ဆိုရင် documentation က ပြောတဲ့ ပုံစံအတိုင်း အတိအကျ ရေးပါ — return type၊ parameter၊ <code>CALLBACK</code>/<code>WINAPI</code> အကုန်တူရမယ်။</li>
+    <li>DLL က function နာမည်မှာ <code>_CreateFileW@28</code> လို <code>@နံပါတ်</code> ပါရင် အဲဒါ __stdcall ရဲ့ လက္ခဏာ — နံပါတ်က argument byte စုစုပေါင်း။</li>
+    <li>Function pointer type ကို cast နဲ့ အတင်းပြောင်းရင် compiler ရဲ့ စစ်ဆေးမှုကို ကျော်သွားတာ — convention မတူတာ အဲဒီကမှ စတာ များတယ်။</li>
+  </ul>
+
+  <h2>ဆက်စပ်</h2>
+  <p>
+    <a href={url('/guides/what-is-a-callback/')}>What is a Callback</a> ·
+    <a href={url('/guides/what-is-stack/')}>What is Stack</a> ·
+    <a href={url('/api/enumwindows/')}>EnumWindows</a> ·
+    <a href={url('/api/createthread/')}>CreateThread</a> ·
+    <a href={url('/api/setwindowshookexw/')}>SetWindowsHookExW</a>
+  </p>
+</Base>

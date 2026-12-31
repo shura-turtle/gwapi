@@ -37,14 +37,14 @@ HBITMAP CreateDIBSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | Reference DC — can be NULL |
-| pbmi | BITMAPINFO* | Description of size/color format |
-| usage | UINT | DIB_RGB_COLORS (the usual value) |
-| ppvBits | VOID** | Where the pixel memory address is returned |
-| hSection | HANDLE | File mapping — normally NULL |
-| offset | DWORD | Offset within the section — normally 0 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HDC | Reference DC — can be NULL |
+| pbmi | <span class="sal sal-in">[in]</span> | BITMAPINFO* | Description of size/color format |
+| usage | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS (the usual value) |
+| ppvBits | <span class="sal sal-out">[out]</span> | VOID** | Where the pixel memory address is returned |
+| hSection | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | File mapping — normally NULL |
+| offset | <span class="sal sal-in">[in]</span> | DWORD | Offset within the section — normally 0 |
 
 ## Values
 

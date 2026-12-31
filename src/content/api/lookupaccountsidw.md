@@ -36,15 +36,15 @@ BOOL LookupAccountSidW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpSystemName | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
-| Sid | PSID | နာမည်ရှာချင်တဲ့ SID (ဥပမာ token ထဲက `TokenUser` SID) |
-| Name | LPWSTR | Account နာမည် ပြန်ရမယ့် buffer |
-| cchName | LPDWORD | ဝင်မှာ buffer အရွယ် (စာလုံး), ထွက်မှာ လိုတဲ့အရွယ် |
-| ReferencedDomainName | LPWSTR | Domain/computer နာမည် ပြန်ရမယ့် buffer |
-| cchReferencedDomainName | LPDWORD | Domain buffer အရွယ် (စာလုံး) |
-| peUse | PSID_NAME_USE | `SidTypeUser` / `SidTypeGroup` စတဲ့ အမျိုးအစား ပြန်ရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpSystemName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | ဘယ်စက်/domain မှာရှာမလဲ။ ကိုယ့်စက်ဆိုရင် `NULL` |
+| Sid | <span class="sal sal-in">[in]</span> | PSID | နာမည်ရှာချင်တဲ့ SID (ဥပမာ token ထဲက `TokenUser` SID) |
+| Name | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Account နာမည် ပြန်ရမယ့် buffer |
+| cchName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | ဝင်မှာ buffer အရွယ် (စာလုံး), ထွက်မှာ လိုတဲ့အရွယ် |
+| ReferencedDomainName | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | Domain/computer နာမည် ပြန်ရမယ့် buffer |
+| cchReferencedDomainName | <span class="sal sal-inout">[in, out]</span> | LPDWORD | Domain buffer အရွယ် (စာလုံး) |
+| peUse | <span class="sal sal-out">[out]</span> | PSID_NAME_USE | `SidTypeUser` / `SidTypeGroup` စတဲ့ အမျိုးအစား ပြန်ရမယ် |
 
 ## Values
 

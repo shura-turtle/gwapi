@@ -27,10 +27,10 @@ BOOL ShowWindow(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWnd | HWND | The window to show / hide |
-| nCmdShow | int | `SW_SHOW` show, `SW_HIDE` hide, `SW_MINIMIZE` shrink, `SW_MAXIMIZE` enlarge |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWnd | <span class="sal sal-in">[in]</span> | HWND | The window to show / hide |
+| nCmdShow | <span class="sal sal-in">[in]</span> | int | `SW_SHOW` show, `SW_HIDE` hide, `SW_MINIMIZE` shrink, `SW_MAXIMIZE` enlarge |
 
 ## Values
 

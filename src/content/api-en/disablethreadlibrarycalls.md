@@ -34,9 +34,9 @@ BOOL DisableThreadLibraryCalls(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hLibModule | HMODULE | The handle of the DLL whose notifications you want to turn off. Normally your own DLL itself — `hinstDLL`, the first parameter of `DllMain` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hLibModule | <span class="sal sal-in">[in]</span> | HMODULE | The handle of the DLL whose notifications you want to turn off. Normally your own DLL itself — `hinstDLL`, the first parameter of `DllMain` |
 
 The normal usage is to call it once inside the DLL's `DllMain` when `DLL_PROCESS_ATTACH` is received. After that, this DLL's `DllMain` is no longer called with thread notifications for new threads.
 

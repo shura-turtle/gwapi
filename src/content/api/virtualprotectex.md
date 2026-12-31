@@ -30,13 +30,13 @@ BOOL VirtualProtectEx(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
-| lpAddress | ပြောင်းမယ့် address (target ထဲက) |
-| dwSize | အရွယ်အစား (bytes) |
-| flNewProtect | အသစ် protection |
-| lpflOldProtect | အရင် protection ပြန်ထည့်ပေးတယ်။ NULL မရဘူး |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | ပစ်မှတ် process ရဲ့ handle — OpenProcess ကရတာ |
+| lpAddress | <span class="sal sal-in">[in]</span> | ပြောင်းမယ့် address (target ထဲက) |
+| dwSize | <span class="sal sal-in">[in]</span> | အရွယ်အစား (bytes) |
+| flNewProtect | <span class="sal sal-in">[in]</span> | အသစ် protection |
+| lpflOldProtect | <span class="sal sal-out">[out]</span> | အရင် protection ပြန်ထည့်ပေးတယ်။ NULL မရဘူး |
 
 ## Values
 

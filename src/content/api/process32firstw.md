@@ -31,10 +31,10 @@ BOOL Process32FirstW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hSnapshot | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` ကရတဲ့ handle |
-| lppe | LPPROCESSENTRY32W | Process အချက်အလက် လက်ခံမယ့် struct။ မခေါ်ခင် `dwSize` သတ်မှတ်ထားရမယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hSnapshot | <span class="sal sal-in">[in]</span> | HANDLE | `CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0)` ကရတဲ့ handle |
+| lppe | <span class="sal sal-inout">[in, out]</span> | LPPROCESSENTRY32W | Process အချက်အလက် လက်ခံမယ့် struct။ မခေါ်ခင် `dwSize` သတ်မှတ်ထားရမယ် |
 
 အရေးကြီးတဲ့ field တွေ — `th32ProcessID` (PID), `th32ParentProcessID` (parent PID), `cntThreads` (thread အရေအတွက်), `szExeFile` (exe နာမည်), `pcPriClassBase` (priority)။
 

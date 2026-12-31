@@ -34,17 +34,17 @@ LSTATUS RegCreateKeyExW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | အစ key |
-| lpSubKey | ဆောက်မယ့် လမ်းကြောင်း |
-| Reserved | 0 ပဲပေး |
-| lpClass | ပုံမှန် NULL |
-| dwOptions | ပုံမှန် `REG_OPTION_NON_VOLATILE` (restart လုပ်လည်း ကျန်မယ်) |
-| samDesired | `KEY_WRITE` စတဲ့ access |
-| lpSecurityAttributes | ပုံမှန် NULL |
-| phkResult | handle ပြန်ထည့်ပေးတယ် |
-| lpdwDisposition | အသစ်လား ရှိပြီးသားလား ပြန်ပြောတယ်။ မလိုရင် NULL |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | အစ key |
+| lpSubKey | <span class="sal sal-in">[in]</span> | ဆောက်မယ့် လမ်းကြောင်း |
+| Reserved | <span class="sal sal-reserved">[reserved]</span> | 0 ပဲပေး |
+| lpClass | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | ပုံမှန် NULL |
+| dwOptions | <span class="sal sal-in">[in]</span> | ပုံမှန် `REG_OPTION_NON_VOLATILE` (restart လုပ်လည်း ကျန်မယ်) |
+| samDesired | <span class="sal sal-in">[in]</span> | `KEY_WRITE` စတဲ့ access |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> | ပုံမှန် NULL |
+| phkResult | <span class="sal sal-out">[out]</span> | handle ပြန်ထည့်ပေးတယ် |
+| lpdwDisposition | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | အသစ်လား ရှိပြီးသားလား ပြန်ပြောတယ်။ မလိုရင် NULL |
 
 ## Values
 

@@ -32,9 +32,9 @@ HMODULE LoadLibraryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpLibFileName | LPCWSTR | Name or full path of the DLL to load. For example `L"user32.dll"` or `L"C:\\MyApp\\plugin.dll"`. If there is no extension, `.dll` is assumed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpLibFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | Name or full path of the DLL to load. For example `L"user32.dll"` or `L"C:\\MyApp\\plugin.dll"`. If there is no extension, `.dll` is assumed |
 
 Given only a name, Windows searches in this order (the normal state with SafeDllSearchMode on) —
 

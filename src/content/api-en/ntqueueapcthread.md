@@ -32,11 +32,11 @@ NTSTATUS NtQueueApcThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread |
-| ApcRoutine | PPS_APC_ROUTINE | Address of the function to run — it must be inside the target process |
-| ApcArgument1-3 | PVOID | Three arguments |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target thread — obtained from NtOpenThread / OpenThread |
+| ApcRoutine | <span class="sal sal-in">[in]</span> | PPS_APC_ROUTINE | Address of the function to run — it must be inside the target process |
+| ApcArgument1-3 | <span class="sal sal-in">[in]</span> | PVOID | Three arguments |
 
 ## Values
 

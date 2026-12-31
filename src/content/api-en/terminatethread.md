@@ -30,10 +30,10 @@ BOOL TerminateThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hThread | HANDLE | Handle of the thread to kill. Needs `THREAD_TERMINATE` access |
-| dwExitCode | DWORD | Number recorded as the exit code |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hThread | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the thread to kill. Needs `THREAD_TERMINATE` access |
+| dwExitCode | <span class="sal sal-in">[in]</span> | DWORD | Number recorded as the exit code |
 
 ## Values
 

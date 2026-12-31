@@ -35,12 +35,12 @@ NTSTATUS LdrGetProcedureAddress(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| BaseAddress | PVOID | DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
-| Name | PANSI_STRING | Function နာမည်။ `ANSI_STRING` ပုံစံနဲ့ ပေးရတယ်။ Ordinal နဲ့ ရှာမယ်ဆိုရင် `NULL` |
-| Ordinal | ULONG | Ordinal နံပါတ်။ `Name` က `NULL` ဖြစ်မှပဲ သုံးတယ် |
-| ProcedureAddress | PVOID* | Function address ထည့်ပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| BaseAddress | <span class="sal sal-in">[in]</span> | PVOID | DLL ရဲ့ base address။ `LdrLoadDll` က ရတာ ဒါမှမဟုတ် `HMODULE` ကို cast လုပ်ထားတာ |
+| Name | <span class="sal sal-in">[in]</span> | PANSI_STRING | Function နာမည်။ `ANSI_STRING` ပုံစံနဲ့ ပေးရတယ်။ Ordinal နဲ့ ရှာမယ်ဆိုရင် `NULL` |
+| Ordinal | <span class="sal sal-in">[in]</span> | ULONG | Ordinal နံပါတ်။ `Name` က `NULL` ဖြစ်မှပဲ သုံးတယ် |
+| ProcedureAddress | <span class="sal sal-out">[out]</span> | PVOID* | Function address ထည့်ပေးမယ့် နေရာ |
 
 Export က တခြား DLL ဆီ forward လုပ်ထားတာဆိုရင် loader က အဆုံးထိ လိုက်ပေးပြီး တကယ့် address ကို ပြန်ပေးတယ် — `GetProcAddress` နဲ့ အတူတူပဲ။
 

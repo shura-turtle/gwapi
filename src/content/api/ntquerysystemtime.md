@@ -27,9 +27,9 @@ NTSTATUS NtQuerySystemTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemTime | PLARGE_INTEGER | လက်ရှိ UTC အချိန် (1601-01-01 ကနေ 100-ns unit) ပြန်ရေးပေးတယ် (OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemTime | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | လက်ရှိ UTC အချိန် (1601-01-01 ကနေ 100-ns unit) ပြန်ရေးပေးတယ် (OUT) |
 
 ## Values
 

@@ -31,13 +31,13 @@ BOOL CryptBinaryToStringW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| pbBinary | const BYTE* | Encode လုပ်မယ့် byte တွေ |
-| cbBinary | DWORD | Byte အရွယ် |
-| dwFlags | DWORD | လိုချင်တဲ့ ပုံစံ (အောက်ဇယား) |
-| pszString | LPWSTR | စာသား ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
-| pcchString | DWORD* | ဝင်မှာ buffer စာလုံးရေ၊ ထွက်မှာ လိုတဲ့/ရတဲ့ စာလုံးရေ (\0 အပါ) (IN/OUT) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| pbBinary | <span class="sal sal-in">[in]</span> | const BYTE* | Encode လုပ်မယ့် byte တွေ |
+| cbBinary | <span class="sal sal-in">[in]</span> | DWORD | Byte အရွယ် |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | လိုချင်တဲ့ ပုံစံ (အောက်ဇယား) |
+| pszString | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSTR | စာသား ထည့်မယ့် buffer။ အရွယ်မေးချင်ရင် `NULL` |
+| pcchString | <span class="sal sal-inout">[in, out]</span> | DWORD* | ဝင်မှာ buffer စာလုံးရေ၊ ထွက်မှာ လိုတဲ့/ရတဲ့ စာလုံးရေ (\0 အပါ) (IN/OUT) |
 
 ### dwFlags ပုံစံတွေ
 

@@ -29,10 +29,10 @@ NTSTATUS NtTerminateProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | ပိတ်ချင်တဲ့ process ရဲ့ handle |
-| ExitStatus | NTSTATUS | Exit code အဖြစ် မှတ်မယ့် တန်ဖိုး |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | ပိတ်ချင်တဲ့ process ရဲ့ handle |
+| ExitStatus | <span class="sal sal-in">[in]</span> | NTSTATUS | Exit code အဖြစ် မှတ်မယ့် တန်ဖိုး |
 
 ## Values
 

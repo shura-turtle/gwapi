@@ -30,12 +30,12 @@ NTSTATUS NtFreeVirtualMemory(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the target process — from NtOpenProcess / OpenProcess |
-| BaseAddress | PVOID* | Address to free |
-| RegionSize | PSIZE_T | Must be 0 for MEM_RELEASE |
-| FreeType | ULONG | MEM_RELEASE (free everything) / MEM_DECOMMIT (free only the pages) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the target process — from NtOpenProcess / OpenProcess |
+| BaseAddress | <span class="sal sal-inout">[in, out]</span> | PVOID* | Address to free |
+| RegionSize | <span class="sal sal-inout">[in, out]</span> | PSIZE_T | Must be 0 for MEM_RELEASE |
+| FreeType | <span class="sal sal-in">[in]</span> | ULONG | MEM_RELEASE (free everything) / MEM_DECOMMIT (free only the pages) |
 
 ## Values
 

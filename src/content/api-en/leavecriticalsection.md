@@ -29,9 +29,9 @@ void LeaveCriticalSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCriticalSection | LPCRITICAL_SECTION | Pointer to the `CRITICAL_SECTION` you own |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCriticalSection | <span class="sal sal-inout">[in, out]</span> | LPCRITICAL_SECTION | Pointer to the `CRITICAL_SECTION` you own |
 
 
 

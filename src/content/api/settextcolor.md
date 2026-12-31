@@ -28,10 +28,10 @@ COLORREF SetTextColor(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC |
-| color | COLORREF | စာအရောင် RGB(r,g,b) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC |
+| color | <span class="sal sal-in">[in]</span> | COLORREF | စာအရောင် RGB(r,g,b) |
 
 ## Values
 

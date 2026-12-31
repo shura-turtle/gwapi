@@ -30,10 +30,10 @@ BOOL GetFileSizeEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | Handle of the open file — from CreateFileW |
-| lpFileSize | PLARGE_INTEGER | Place where the size (bytes) is returned. The 64-bit value is in the `QuadPart` field |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the open file — from CreateFileW |
+| lpFileSize | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | Place where the size (bytes) is returned. The 64-bit value is in the `QuadPart` field |
 
 
 

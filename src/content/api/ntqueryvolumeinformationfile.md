@@ -32,13 +32,13 @@ NTSTATUS NtQueryVolumeInformationFile(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| FileHandle | HANDLE | အဲဒီ volume ပေါ်က ဖိုင်/folder တစ်ခုခုရဲ့ handle (volume ကိုယ်တိုင် ဖွင့်ထားတာလည်း ရတယ်) |
-| IoStatusBlock | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် |
-| FsInformation | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ကွာတယ် |
-| Length | ULONG | Buffer အရွယ်အစား (byte) |
-| FsInformationClass | FS_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| FileHandle | <span class="sal sal-in">[in]</span> | HANDLE | အဲဒီ volume ပေါ်က ဖိုင်/folder တစ်ခုခုရဲ့ handle (volume ကိုယ်တိုင် ဖွင့်ထားတာလည်း ရတယ်) |
+| IoStatusBlock | <span class="sal sal-out">[out]</span> | PIO_STATUS_BLOCK | ရလဒ် အသေးစိတ် |
+| FsInformation | <span class="sal sal-out">[out]</span> | PVOID | အဖြေ ထည့်ပေးမယ့် buffer — class အလိုက် struct ကွာတယ် |
+| Length | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ်အစား (byte) |
+| FsInformationClass | <span class="sal sal-in">[in]</span> | FS_INFORMATION_CLASS | ဘာမေးမလဲ — အောက်က တန်ဖိုးများ ကြည့် |
 
 ## Values
 

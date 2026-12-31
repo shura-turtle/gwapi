@@ -33,11 +33,11 @@ BOOL OpenProcessToken(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Token ယူချင်တဲ့ process ရဲ့ handle။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
-| DesiredAccess | DWORD | Token ပေါ်မှာ ဘာလုပ်ခွင့်လိုလဲ။ `TOKEN_QUERY` = အချက်အလက်ဖတ်ရုံ၊ `TOKEN_ADJUST_PRIVILEGES` = privilege enable/disable လုပ်ဖို့၊ `TOKEN_DUPLICATE` = duplicate လုပ်ဖို့ |
-| TokenHandle | PHANDLE | အောင်မြင်ရင် token ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Token ယူချင်တဲ့ process ရဲ့ handle။ ကိုယ့် process ဆိုရင် `GetCurrentProcess()` |
+| DesiredAccess | <span class="sal sal-in">[in]</span> | DWORD | Token ပေါ်မှာ ဘာလုပ်ခွင့်လိုလဲ။ `TOKEN_QUERY` = အချက်အလက်ဖတ်ရုံ၊ `TOKEN_ADJUST_PRIVILEGES` = privilege enable/disable လုပ်ဖို့၊ `TOKEN_DUPLICATE` = duplicate လုပ်ဖို့ |
+| TokenHandle | <span class="sal sal-out">[out]</span> | PHANDLE | အောင်မြင်ရင် token ရဲ့ handle ပြန်ထည့်ပေးမယ့် variable ရဲ့ address |
 
 ## Values
 

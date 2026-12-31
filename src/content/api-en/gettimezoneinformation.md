@@ -28,9 +28,9 @@ DWORD GetTimeZoneInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpTimeZoneInformation | LPTIME_ZONE_INFORMATION | Where the answer struct is written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpTimeZoneInformation | <span class="sal sal-out">[out]</span> | LPTIME_ZONE_INFORMATION | Where the answer struct is written |
 
 ## Values
 

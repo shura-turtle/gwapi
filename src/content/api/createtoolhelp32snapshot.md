@@ -33,10 +33,10 @@ HANDLE CreateToolhelp32Snapshot(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| dwFlags | DWORD | ဘာစာရင်း ရိုက်မလဲ။ `TH32CS_SNAPPROCESS` = process အားလုံး၊ `TH32CS_SNAPMODULE` = module တွေ၊ `TH32CS_SNAPTHREAD` = thread တွေ။ `\|` နဲ့ တွဲလို့ရတယ် |
-| th32ProcessID | DWORD | Module/heap snapshot အတွက် target PID။ Process snapshot ဆိုရင် `0` ထည့် (လျစ်လျူရှုတယ်)၊ module မှာ `0` ဆိုရင် ကိုယ့် process |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | ဘာစာရင်း ရိုက်မလဲ။ `TH32CS_SNAPPROCESS` = process အားလုံး၊ `TH32CS_SNAPMODULE` = module တွေ၊ `TH32CS_SNAPTHREAD` = thread တွေ။ `\|` နဲ့ တွဲလို့ရတယ် |
+| th32ProcessID | <span class="sal sal-in">[in]</span> | DWORD | Module/heap snapshot အတွက် target PID။ Process snapshot ဆိုရင် `0` ထည့် (လျစ်လျူရှုတယ်)၊ module မှာ `0` ဆိုရင် ကိုယ့် process |
 
 ## Values
 

@@ -29,9 +29,9 @@ BOOL SetDllDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpPathName | LPCWSTR | Folder path to add. `L""` = remove the current folder, `NULL` = restore the default |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpPathName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Folder path to add. `L""` = remove the current folder, `NULL` = restore the default |
 
 ## Values
 

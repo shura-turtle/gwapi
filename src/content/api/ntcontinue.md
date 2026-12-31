@@ -29,10 +29,10 @@ NTSTATUS NtContinue(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| Context | PCONTEXT | ပြန်တင်မယ့် register အခြေအနေ (CONTEXT struct) |
-| TestAlert | BOOLEAN | TRUE ဆို pending APC/alert အရင် လုပ်ဆောင်ပြီးမှ ဆက်သွား |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| Context | <span class="sal sal-in">[in]</span> | PCONTEXT | ပြန်တင်မယ့် register အခြေအနေ (CONTEXT struct) |
+| TestAlert | <span class="sal sal-in">[in]</span> | BOOLEAN | TRUE ဆို pending APC/alert အရင် လုပ်ဆောင်ပြီးမှ ဆက်သွား |
 
 ## Values
 

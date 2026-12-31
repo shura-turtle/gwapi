@@ -30,11 +30,11 @@ COLORREF SetPixel(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | The DC to draw on |
-| x, y | int | Pixel position |
-| color | COLORREF | The color to set — RGB(r,g,b) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | The DC to draw on |
+| x, y | <span class="sal sal-in">[in]</span> | int | Pixel position |
+| color | <span class="sal sal-in">[in]</span> | COLORREF | The color to set — RGB(r,g,b) |
 
 ## Values
 

@@ -34,12 +34,12 @@ BOOL SetInformationJobObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hJob | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access ပါရမယ် |
-| JobObjectInformationClass | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား သတ်မှတ်မလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
-| lpJobObjectInformation | LPVOID | သတ်မှတ်ချက်တွေ ဖြည့်ထားတဲ့ struct ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
-| cbJobObjectInformationLength | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hJob | <span class="sal sal-in">[in]</span> | HANDLE | Job ရဲ့ handle။ `JOB_OBJECT_SET_ATTRIBUTES` (`0x0002`) access ပါရမယ် |
+| JobObjectInformationClass | <span class="sal sal-in">[in]</span> | JOBOBJECTINFOCLASS | ဘယ်အမျိုးအစား သတ်မှတ်မလဲ ရွေးတာ။ အောက်က enum table ကြည့် |
+| lpJobObjectInformation | <span class="sal sal-in">[in]</span> | LPVOID | သတ်မှတ်ချက်တွေ ဖြည့်ထားတဲ့ struct ရဲ့ လိပ်စာ။ Class အလိုက် struct အမျိုးအစား ကွာတယ် |
+| cbJobObjectInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Struct ရဲ့ အရွယ်အစား — `sizeof(...)` ပဲ ပေးရတယ် |
 
 ## Values
 

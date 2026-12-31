@@ -33,14 +33,14 @@ SOCKET WSAAPI WSASocketW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| af | int | Address family. `AF_INET` for IPv4, `AF_INET6` for IPv6 |
-| type | int | `SOCK_STREAM` for TCP, `SOCK_DGRAM` for UDP |
-| protocol | int | `IPPROTO_TCP` / `IPPROTO_UDP`, or `0` |
-| lpProtocolInfo | LPWSAPROTOCOL_INFOW | Details of the protocol provider you want to use. Normally `NULL` |
-| g | GROUP | For a socket group. Normally `0` |
-| dwFlags | DWORD | `WSA_FLAG_OVERLAPPED` for overlapped I/O, `0` if not needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| af | <span class="sal sal-in">[in]</span> | int | Address family. `AF_INET` for IPv4, `AF_INET6` for IPv6 |
+| type | <span class="sal sal-in">[in]</span> | int | `SOCK_STREAM` for TCP, `SOCK_DGRAM` for UDP |
+| protocol | <span class="sal sal-in">[in]</span> | int | `IPPROTO_TCP` / `IPPROTO_UDP`, or `0` |
+| lpProtocolInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAPROTOCOL_INFOW | Details of the protocol provider you want to use. Normally `NULL` |
+| g | <span class="sal sal-in">[in]</span> | GROUP | For a socket group. Normally `0` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `WSA_FLAG_OVERLAPPED` for overlapped I/O, `0` if not needed |
 
 ## Values
 

@@ -33,9 +33,9 @@ BOOL SetThreadDesktop(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hDesktop | HDESK | Handle of the desktop to assign to the thread. Where it comes from: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hDesktop | <span class="sal sal-in">[in]</span> | HDESK | Handle of the desktop to assign to the thread. Where it comes from: CreateDesktopW, OpenDesktopW, OpenInputDesktop, GetThreadDesktop |
 
 ## Values
 

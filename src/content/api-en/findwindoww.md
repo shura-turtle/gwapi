@@ -28,10 +28,10 @@ HWND FindWindowW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpClassName | LPCWSTR | Class name. Use `NULL` if you don't know it |
-| lpWindowName | LPCWSTR | Exact title text. Use `NULL` if you don't know it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpClassName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Class name. Use `NULL` if you don't know it |
+| lpWindowName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Exact title text. Use `NULL` if you don't know it |
 
 
 

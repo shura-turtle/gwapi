@@ -28,10 +28,10 @@ NTSTATUS NtQueryPerformanceCounter(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| PerformanceCounter | PLARGE_INTEGER | Writes back the current counter value (OUT) |
-| PerformanceFrequency | PLARGE_INTEGER | How much the counter increments per second; NULL if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| PerformanceCounter | <span class="sal sal-out">[out]</span> | PLARGE_INTEGER | Writes back the current counter value (OUT) |
+| PerformanceFrequency | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PLARGE_INTEGER | How much the counter increments per second; NULL if you do not need it |
 
 ## Values
 

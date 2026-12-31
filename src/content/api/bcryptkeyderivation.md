@@ -33,14 +33,14 @@ NTSTATUS BCryptKeyDerivation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | KDF algorithm နဲ့ ဆောက်ထားတဲ့ key handle (secret က အထဲမှာ ပါတယ်) |
-| pParameterList | BCryptBufferDesc* | KDF parameter စာရင်း (salt, iteration, hash နာမည် စသည်) |
-| pbDerivedKey | PUCHAR | ထုတ်လာတဲ့ key ထည့်မယ့် buffer |
-| cbDerivedKey | ULONG | လိုချင်တဲ့ key အရွယ် (bytes) |
-| pcbResult | ULONG* | တကယ်ရတဲ့ key အရွယ် (OUT) |
-| dwFlags | ULONG | ပုံမှန် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | KDF algorithm နဲ့ ဆောက်ထားတဲ့ key handle (secret က အထဲမှာ ပါတယ်) |
+| pParameterList | <span class="sal sal-in">[in]</span> | BCryptBufferDesc* | KDF parameter စာရင်း (salt, iteration, hash နာမည် စသည်) |
+| pbDerivedKey | <span class="sal sal-out">[out]</span> | PUCHAR | ထုတ်လာတဲ့ key ထည့်မယ့် buffer |
+| cbDerivedKey | <span class="sal sal-in">[in]</span> | ULONG | လိုချင်တဲ့ key အရွယ် (bytes) |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | တကယ်ရတဲ့ key အရွယ် (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | ပုံမှန် `0` |
 
 ### KDF algorithm နဲ့ parameter တွေ
 

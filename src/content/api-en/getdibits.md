@@ -34,15 +34,15 @@ int GetDIBits(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | Reference DC |
-| hbm | HBITMAP | Bitmap to read |
-| start | UINT | Starting scan line |
-| cLines | UINT | Number of scan lines |
-| lpvBits | LPVOID | Buffer that receives the pixels — NULL means only fill in the details |
-| lpbmi | LPBITMAPINFO | Desired format (in) + complete details (out) |
-| usage | UINT | DIB_RGB_COLORS |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | Reference DC |
+| hbm | <span class="sal sal-in">[in]</span> | HBITMAP | Bitmap to read |
+| start | <span class="sal sal-in">[in]</span> | UINT | Starting scan line |
+| cLines | <span class="sal sal-in">[in]</span> | UINT | Number of scan lines |
+| lpvBits | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Buffer that receives the pixels — NULL means only fill in the details |
+| lpbmi | <span class="sal sal-inout">[in, out]</span> | LPBITMAPINFO | Desired format (in) + complete details (out) |
+| usage | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS |
 
 ## Values
 

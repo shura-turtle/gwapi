@@ -39,15 +39,15 @@ NTSTATUS BCryptCreateHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Handle of the hash algorithm (e.g. SHA256) |
-| phHash | BCRYPT_HASH_HANDLE* | Handle of the resulting hash (OUT) |
-| pbHashObject | PUCHAR | Buffer you supply to hold the hash object |
-| cbHashObject | ULONG | Buffer size — obtained via `BCRYPT_OBJECT_LENGTH` |
-| pbSecret | PUCHAR | HMAC key. `NULL` for a plain hash |
-| cbSecret | ULONG | HMAC key size. `0` for a plain hash |
-| dwFlags | ULONG | `0`. `BCRYPT_HASH_REUSABLE_FLAG` if you want to duplicate the hash handle (Windows 8+) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Handle of the hash algorithm (e.g. SHA256) |
+| phHash | <span class="sal sal-out">[out]</span> | BCRYPT_HASH_HANDLE* | Handle of the resulting hash (OUT) |
+| pbHashObject | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer you supply to hold the hash object |
+| cbHashObject | <span class="sal sal-in">[in]</span> | ULONG | Buffer size — obtained via `BCRYPT_OBJECT_LENGTH` |
+| pbSecret | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | HMAC key. `NULL` for a plain hash |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | HMAC key size. `0` for a plain hash |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | `0`. `BCRYPT_HASH_REUSABLE_FLAG` if you want to duplicate the hash handle (Windows 8+) |
 
 ## Values
 

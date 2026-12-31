@@ -27,9 +27,9 @@ u_long ntohl(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| netlong | u_long | Network byte order နဲ့ ရှိနေတဲ့ 32-bit တန်ဖိုး။ ဥပမာ `sin_addr.s_addr` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| netlong | <span class="sal sal-in">[in]</span> | u_long | Network byte order နဲ့ ရှိနေတဲ့ 32-bit တန်ဖိုး။ ဥပမာ `sin_addr.s_addr` |
 
 
 

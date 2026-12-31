@@ -34,13 +34,13 @@ BOOL ReadProcessMemory(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hProcess | The handle obtained from OpenProcess |
-| lpBaseAddress | The address inside the target process that you want to read |
-| lpBuffer | Your buffer that receives it |
-| nSize | How many bytes to read |
-| lpNumberOfBytesRead | Reports the number of bytes actually read. NULL if not needed |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hProcess | <span class="sal sal-in">[in]</span> | The handle obtained from OpenProcess |
+| lpBaseAddress | <span class="sal sal-in">[in]</span> | The address inside the target process that you want to read |
+| lpBuffer | <span class="sal sal-out">[out]</span> | Your buffer that receives it |
+| nSize | <span class="sal sal-in">[in]</span> | How many bytes to read |
+| lpNumberOfBytesRead | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | Reports the number of bytes actually read. NULL if not needed |
 
 ## Values
 

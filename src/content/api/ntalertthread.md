@@ -27,9 +27,9 @@ NTSTATUS NtAlertThread(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ThreadHandle | HANDLE | Alert ပို့မယ့် thread ရဲ့ handle (THREAD_ALERT access ပါရမယ်) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ThreadHandle | <span class="sal sal-in">[in]</span> | HANDLE | Alert ပို့မယ့် thread ရဲ့ handle (THREAD_ALERT access ပါရမယ်) |
 
 ## Values
 

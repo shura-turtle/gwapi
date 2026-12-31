@@ -42,18 +42,18 @@ NTSTATUS BCryptEncrypt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hKey | BCRYPT_KEY_HANDLE | Handle of the key from BCryptGenerateSymmetricKey |
-| pbInput | PUCHAR | Plaintext to encrypt |
-| cbInput | ULONG | Plaintext size (bytes) |
-| pPaddingInfo | VOID* | `NULL` for CBC/ECB. BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO struct for GCM/CCM |
-| pbIV | PUCHAR | IV (16 bytes for CBC). **The API modifies this buffer** — pass a copy |
-| cbIV | ULONG | IV size |
-| pbOutput | PUCHAR | Buffer for the ciphertext. `NULL` to ask the required size |
-| cbOutput | ULONG | Output buffer size |
-| pcbResult | ULONG* | Required / actual output size (OUT) |
-| dwFlags | ULONG | Pass `BCRYPT_BLOCK_PADDING` to add padding |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | BCRYPT_KEY_HANDLE | Handle of the key from BCryptGenerateSymmetricKey |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Plaintext to encrypt |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Plaintext size (bytes) |
+| pPaddingInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | VOID* | `NULL` for CBC/ECB. BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO struct for GCM/CCM |
+| pbIV | <span class="sal sal-inout">[in, out]</span> | PUCHAR | IV (16 bytes for CBC). **The API modifies this buffer** — pass a copy |
+| cbIV | <span class="sal sal-in">[in]</span> | ULONG | IV size |
+| pbOutput | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | Buffer for the ciphertext. `NULL` to ask the required size |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Output buffer size |
+| pcbResult | <span class="sal sal-out">[out]</span> | ULONG* | Required / actual output size (OUT) |
+| dwFlags | <span class="sal sal-in">[in]</span> | ULONG | Pass `BCRYPT_BLOCK_PADDING` to add padding |
 
 ## Values
 

@@ -29,9 +29,9 @@ BOOL SetEvent(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hEvent | HANDLE | Signaled လုပ်မယ့် event ရဲ့ handle |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hEvent | <span class="sal sal-in">[in]</span> | HANDLE | Signaled လုပ်မယ့် event ရဲ့ handle |
 
 ## Values
 

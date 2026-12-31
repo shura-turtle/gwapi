@@ -27,9 +27,9 @@ NTSTATUS NtYieldExecution(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| (none) | VOID | It takes no parameters |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| (none) | — | VOID | It takes no parameters |
 
 ## Values
 

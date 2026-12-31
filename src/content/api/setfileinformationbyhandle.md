@@ -31,12 +31,12 @@ BOOL SetFileInformationByHandle(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
-| FileInformationClass | FILE_INFO_BY_HANDLE_CLASS | ဘာပြင်မလဲ ရွေးတာ (အောက်ဇယား) |
-| lpFileInformation | LPVOID | Class နဲ့ ကိုက်တဲ့ struct ရဲ့ လိပ်စာ |
-| dwBufferSize | DWORD | Struct ရဲ့ အရွယ်အစား (byte) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ ဖိုင် handle |
+| FileInformationClass | <span class="sal sal-in">[in]</span> | FILE_INFO_BY_HANDLE_CLASS | ဘာပြင်မလဲ ရွေးတာ (အောက်ဇယား) |
+| lpFileInformation | <span class="sal sal-in">[in]</span> | LPVOID | Class နဲ့ ကိုက်တဲ့ struct ရဲ့ လိပ်စာ |
+| dwBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Struct ရဲ့ အရွယ်အစား (byte) |
 
 ## Values
 

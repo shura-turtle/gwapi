@@ -33,10 +33,10 @@ HANDLE CreateJobObjectW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpJobAttributes | LPSECURITY_ATTRIBUTES | Security settings and whether the handle is passed to child processes. Normally `NULL` (default security, not inherited) |
-| lpName | LPCWSTR | The job's name. `NULL` means an unnamed job — usable only inside your own program. Named, other programs can open it with OpenJobObjectW |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpJobAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security settings and whether the handle is passed to child processes. Normally `NULL` (default security, not inherited) |
+| lpName | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | The job's name. `NULL` means an unnamed job — usable only inside your own program. Named, other programs can open it with OpenJobObjectW |
 
 ## Values
 

@@ -30,12 +30,12 @@ BOOL PostQueuedCompletionStatus(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| CompletionPort | HANDLE | Port handle |
-| dwNumberOfBytesTransferred | DWORD | The byte count you want to tell the worker (you define it) |
-| dwCompletionKey | ULONG_PTR | A marker value — e.g. a special key meaning stop |
-| lpOverlapped | LPOVERLAPPED | Normally `NULL` (to show it is not real I/O) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| CompletionPort | <span class="sal sal-in">[in]</span> | HANDLE | Port handle |
+| dwNumberOfBytesTransferred | <span class="sal sal-in">[in]</span> | DWORD | The byte count you want to tell the worker (you define it) |
+| dwCompletionKey | <span class="sal sal-in">[in]</span> | ULONG_PTR | A marker value — e.g. a special key meaning stop |
+| lpOverlapped | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | Normally `NULL` (to show it is not real I/O) |
 
 ## Values
 

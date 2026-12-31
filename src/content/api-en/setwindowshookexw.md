@@ -30,12 +30,12 @@ HHOOK SetWindowsHookExW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| idHook | int | Hook type. `WH_KEYBOARD_LL` = all keyboard, `WH_MOUSE_LL` = all mouse, `WH_GETMESSAGE` = messages |
-| lpfn | HOOKPROC | The callback function to be called in between |
-| hmod | HINSTANCE | Handle of the DLL containing the callback. For low-level hooks such as `WH_KEYBOARD_LL`, your own exe handle works |
-| dwThreadId | DWORD | Which thread to hook. 0 = the whole system (global) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| idHook | <span class="sal sal-in">[in]</span> | int | Hook type. `WH_KEYBOARD_LL` = all keyboard, `WH_MOUSE_LL` = all mouse, `WH_GETMESSAGE` = messages |
+| lpfn | <span class="sal sal-in">[in]</span> | HOOKPROC | The callback function to be called in between |
+| hmod | <span class="sal sal-in">[in]</span> | HINSTANCE | Handle of the DLL containing the callback. For low-level hooks such as `WH_KEYBOARD_LL`, your own exe handle works |
+| dwThreadId | <span class="sal sal-in">[in]</span> | DWORD | Which thread to hook. 0 = the whole system (global) |
 
 ## Values
 

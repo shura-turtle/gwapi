@@ -34,14 +34,14 @@ HBITMAP CreateDIBSection(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ကိုးကား DC — NULL ဖြစ်နိုင်တယ် |
-| pbmi | BITMAPINFO* | အရွယ်/အရောင် format ဖော်ပြချက် |
-| usage | UINT | DIB_RGB_COLORS (ပုံမှန်) |
-| ppvBits | VOID** | Pixel memory လိပ်စာ ပြန်ထည့်ပေးမယ့်နေရာ |
-| hSection | HANDLE | File mapping — ပုံမှန် NULL |
-| offset | DWORD | Section အတွင်း offset — ပုံမှန် 0 |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HDC | ကိုးကား DC — NULL ဖြစ်နိုင်တယ် |
+| pbmi | <span class="sal sal-in">[in]</span> | BITMAPINFO* | အရွယ်/အရောင် format ဖော်ပြချက် |
+| usage | <span class="sal sal-in">[in]</span> | UINT | DIB_RGB_COLORS (ပုံမှန်) |
+| ppvBits | <span class="sal sal-out">[out]</span> | VOID** | Pixel memory လိပ်စာ ပြန်ထည့်ပေးမယ့်နေရာ |
+| hSection | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | File mapping — ပုံမှန် NULL |
+| offset | <span class="sal sal-in">[in]</span> | DWORD | Section အတွင်း offset — ပုံမှန် 0 |
 
 ## Values
 

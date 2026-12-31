@@ -40,16 +40,16 @@ HANDLE CreateNamedPipeW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpName | LPCWSTR | Pipe name. Form `\\.\pipe\name` |
-| dwOpenMode | DWORD | Read/write — `PIPE_ACCESS_DUPLEX` (both ways), `PIPE_ACCESS_INBOUND` (receive only), `PIPE_ACCESS_OUTBOUND` (send only). Add `FILE_FLAG_OVERLAPPED` for async |
-| dwPipeMode | DWORD | `PIPE_TYPE_MESSAGE` sends one message at a time; `PIPE_TYPE_BYTE` sends a data stream. `PIPE_WAIT` / `PIPE_NOWAIT` also go here |
-| nMaxInstances | DWORD | Maximum number of clients that can connect at once. `PIPE_UNLIMITED_INSTANCES` (255) also works |
-| nOutBufferSize | DWORD | Send buffer size (bytes). 0 = default value |
-| nInBufferSize | DWORD | Receive buffer size (bytes). 0 = default value |
-| nDefaultTimeOut | DWORD | Default time WaitNamedPipeW waits (milliseconds) |
-| lpSecurityAttributes | LPSECURITY_ATTRIBUTES | Normally `NULL`. Only used to set who may connect |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpName | <span class="sal sal-in">[in]</span> | LPCWSTR | Pipe name. Form `\\.\pipe\name` |
+| dwOpenMode | <span class="sal sal-in">[in]</span> | DWORD | Read/write — `PIPE_ACCESS_DUPLEX` (both ways), `PIPE_ACCESS_INBOUND` (receive only), `PIPE_ACCESS_OUTBOUND` (send only). Add `FILE_FLAG_OVERLAPPED` for async |
+| dwPipeMode | <span class="sal sal-in">[in]</span> | DWORD | `PIPE_TYPE_MESSAGE` sends one message at a time; `PIPE_TYPE_BYTE` sends a data stream. `PIPE_WAIT` / `PIPE_NOWAIT` also go here |
+| nMaxInstances | <span class="sal sal-in">[in]</span> | DWORD | Maximum number of clients that can connect at once. `PIPE_UNLIMITED_INSTANCES` (255) also works |
+| nOutBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Send buffer size (bytes). 0 = default value |
+| nInBufferSize | <span class="sal sal-in">[in]</span> | DWORD | Receive buffer size (bytes). 0 = default value |
+| nDefaultTimeOut | <span class="sal sal-in">[in]</span> | DWORD | Default time WaitNamedPipeW waits (milliseconds) |
+| lpSecurityAttributes | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Normally `NULL`. Only used to set who may connect |
 
 ## Values
 

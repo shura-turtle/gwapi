@@ -30,10 +30,10 @@ UINT GetWindowsDirectoryW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpBuffer | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer |
-| uSize | UINT | Buffer အရွယ်အစား (စာလုံး) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPWSTR | လမ်းကြောင်း လက်ခံမယ့် buffer |
+| uSize | <span class="sal sal-in">[in]</span> | UINT | Buffer အရွယ်အစား (စာလုံး) |
 
 ## Values
 

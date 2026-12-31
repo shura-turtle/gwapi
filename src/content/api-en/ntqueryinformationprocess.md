@@ -33,13 +33,13 @@ NTSTATUS NtQueryInformationProcess(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| ProcessHandle | HANDLE | Handle of the process to query. Obtained from `OpenProcess`, or `(HANDLE)-1` for yourself |
-| ProcessInformationClass | PROCESSINFOCLASS | The number saying what to ask. `0` = basic info, `7` = debug port, `0x1B` = image file name |
-| ProcessInformation | PVOID | Buffer where the answer is placed. You provide the space |
-| ProcessInformationLength | ULONG | Buffer size (bytes) |
-| ReturnLength | PULONG | Reports the size actually needed. Pass `NULL` if you do not need it |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| ProcessHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of the process to query. Obtained from `OpenProcess`, or `(HANDLE)-1` for yourself |
+| ProcessInformationClass | <span class="sal sal-in">[in]</span> | PROCESSINFOCLASS | The number saying what to ask. `0` = basic info, `7` = debug port, `0x1B` = image file name |
+| ProcessInformation | <span class="sal sal-out">[out]</span> | PVOID | Buffer where the answer is placed. You provide the space |
+| ProcessInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size (bytes) |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | Reports the size actually needed. Pass `NULL` if you do not need it |
 
 ## Values
 

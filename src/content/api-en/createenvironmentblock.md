@@ -35,11 +35,11 @@ BOOL CreateEnvironmentBlock(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpEnvironment | LPVOID* | [out] Variable that receives the address of the built environment block. Declare `LPVOID env = NULL;` and pass `&env` |
-| hToken | HANDLE | Handle to the token of the user whose environment to build. `NULL` means the current user |
-| bInherit | BOOL | `TRUE` also merges in the current process's environment as a base. Normally `FALSE` (only the user's own environment) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpEnvironment | <span class="sal sal-out">[out]</span> | LPVOID* | [out] Variable that receives the address of the built environment block. Declare `LPVOID env = NULL;` and pass `&env` |
+| hToken | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | HANDLE | Handle to the token of the user whose environment to build. `NULL` means the current user |
+| bInherit | <span class="sal sal-in">[in]</span> | BOOL | `TRUE` also merges in the current process's environment as a base. Normally `FALSE` (only the user's own environment) |
 
 ## Values
 

@@ -39,15 +39,15 @@ NTSTATUS BCryptHash(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hAlgorithm | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ handle (ဥပမာ SHA256) |
-| pbSecret | PUCHAR | HMAC key။ ပုံမှန် hash ဆို `NULL` |
-| cbSecret | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
-| pbInput | PUCHAR | Hash လုပ်မယ့် data |
-| cbInput | ULONG | Data အရွယ် |
-| pbOutput | PUCHAR | Hash ထည့်မယ့် buffer |
-| cbOutput | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ (SHA-256 = 32) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hAlgorithm | <span class="sal sal-in">[in]</span> | BCRYPT_ALG_HANDLE | Hash algorithm ရဲ့ handle (ဥပမာ SHA256) |
+| pbSecret | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | PUCHAR | HMAC key။ ပုံမှန် hash ဆို `NULL` |
+| cbSecret | <span class="sal sal-in">[in]</span> | ULONG | HMAC key အရွယ်။ ပုံမှန်ဆို `0` |
+| pbInput | <span class="sal sal-in">[in]</span> | PUCHAR | Hash လုပ်မယ့် data |
+| cbInput | <span class="sal sal-in">[in]</span> | ULONG | Data အရွယ် |
+| pbOutput | <span class="sal sal-out">[out]</span> | PUCHAR | Hash ထည့်မယ့် buffer |
+| cbOutput | <span class="sal sal-in">[in]</span> | ULONG | Buffer အရွယ် — hash အရွယ်အတိအကျ (SHA-256 = 32) |
 
 ## Values
 

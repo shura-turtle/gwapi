@@ -34,13 +34,13 @@ BOOL GetTokenInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| TokenHandle | HANDLE | Handle of a token opened with `TOKEN_QUERY` access |
-| TokenInformationClass | TOKEN_INFORMATION_CLASS | What you want to ask. `TokenUser` = user SID, `TokenGroups` = group list, `TokenPrivileges` = privilege list, `TokenElevation` = running as admin? |
-| TokenInformation | LPVOID | Buffer the answer goes into. Can be left `NULL` on the first call |
-| TokenInformationLength | DWORD | Buffer size (bytes) |
-| ReturnLength | PDWORD | Variable that receives the byte count actually needed / written |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| TokenHandle | <span class="sal sal-in">[in]</span> | HANDLE | Handle of a token opened with `TOKEN_QUERY` access |
+| TokenInformationClass | <span class="sal sal-in">[in]</span> | TOKEN_INFORMATION_CLASS | What you want to ask. `TokenUser` = user SID, `TokenGroups` = group list, `TokenPrivileges` = privilege list, `TokenElevation` = running as admin? |
+| TokenInformation | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPVOID | Buffer the answer goes into. Can be left `NULL` on the first call |
+| TokenInformationLength | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (bytes) |
+| ReturnLength | <span class="sal sal-out">[out]</span> | PDWORD | Variable that receives the byte count actually needed / written |
 
 ## Values
 

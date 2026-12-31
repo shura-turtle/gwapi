@@ -33,10 +33,10 @@ LPWSTR* CommandLineToArgvW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpCmdLine | LPCWSTR | ခွဲမယ့် command line စာသား။ ပုံမှန် `GetCommandLineW()` က ရတာ ပေးတယ် |
-| pNumArgs | int* | Argument အရေအတွက် ပြန်ပေးတယ် (argc နဲ့ အတူတူပဲ) |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpCmdLine | <span class="sal sal-in">[in]</span> | LPCWSTR | ခွဲမယ့် command line စာသား။ ပုံမှန် `GetCommandLineW()` က ရတာ ပေးတယ် |
+| pNumArgs | <span class="sal sal-out">[out]</span> | int* | Argument အရေအတွက် ပြန်ပေးတယ် (argc နဲ့ အတူတူပဲ) |
 
 ## Terms
 

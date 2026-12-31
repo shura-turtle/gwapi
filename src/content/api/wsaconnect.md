@@ -33,15 +33,15 @@ int WSAAPI WSAConnect(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| s | SOCKET | မချိတ်ရသေးတဲ့ socket |
-| name | const sockaddr* | ချိတ်မယ့် server ရဲ့ address နဲ့ port |
-| namelen | int | `name` ရဲ့ အရွယ်အစား (byte) |
-| lpCallerData | LPWSABUF | ချိတ်နေတုန်း ပို့ချင်တဲ့ data။ မလိုရင် `NULL` |
-| lpCalleeData | LPWSABUF | တစ်ဖက်က ပြန်ပို့တဲ့ data လက်ခံဖို့။ မလိုရင် `NULL` |
-| lpSQOS | LPQOS | ဒီ connection အတွက် QOS။ မလိုရင် `NULL` |
-| lpGQOS | LPQOS | Socket group အတွက် QOS။ မလိုရင် `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| s | <span class="sal sal-in">[in]</span> | SOCKET | မချိတ်ရသေးတဲ့ socket |
+| name | <span class="sal sal-in">[in]</span> | const sockaddr* | ချိတ်မယ့် server ရဲ့ address နဲ့ port |
+| namelen | <span class="sal sal-in">[in]</span> | int | `name` ရဲ့ အရွယ်အစား (byte) |
+| lpCallerData | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSABUF | ချိတ်နေတုန်း ပို့ချင်တဲ့ data။ မလိုရင် `NULL` |
+| lpCalleeData | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | LPWSABUF | တစ်ဖက်က ပြန်ပို့တဲ့ data လက်ခံဖို့။ မလိုရင် `NULL` |
+| lpSQOS | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPQOS | ဒီ connection အတွက် QOS။ မလိုရင် `NULL` |
+| lpGQOS | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPQOS | Socket group အတွက် QOS။ မလိုရင် `NULL` |
 
 ## Values
 

@@ -30,11 +30,11 @@ BOOL DosDateTimeToFileTime(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| wFatDate | WORD | DOS ရက်စွဲ 16-bit |
-| wFatTime | WORD | DOS အချိန် 16-bit |
-| lpFileTime | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် နေရာ |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| wFatDate | <span class="sal sal-in">[in]</span> | WORD | DOS ရက်စွဲ 16-bit |
+| wFatTime | <span class="sal sal-in">[in]</span> | WORD | DOS အချိန် 16-bit |
+| lpFileTime | <span class="sal sal-out">[out]</span> | LPFILETIME | အဖြေ FILETIME ရေးပေးမယ့် နေရာ |
 
 ## Values
 

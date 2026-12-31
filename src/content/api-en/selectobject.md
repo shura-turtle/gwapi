@@ -29,10 +29,10 @@ HGDIOBJ SelectObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | DC to draw with |
-| h | HGDIOBJ | Pen/brush/font/bitmap/region to put in |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | DC to draw with |
+| h | <span class="sal sal-in">[in]</span> | HGDIOBJ | Pen/brush/font/bitmap/region to put in |
 
 ## Values
 

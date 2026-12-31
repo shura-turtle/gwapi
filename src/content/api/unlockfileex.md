@@ -32,12 +32,12 @@ BOOL UnlockFileEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
-| dwReserved | DWORD | 0 ပဲပေး |
-| nNumberOfBytesToUnlockLow / High | DWORD | လွှတ်မယ့် byte အရေအတွက် — lock ချခဲ့တာနဲ့ တူရမယ် |
-| lpOverlapped | LPOVERLAPPED | Lock စခဲ့တဲ့ offset ထည့်ထားတဲ့ struct |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | ဖွင့်ထားတဲ့ဖိုင်ရဲ့ handle — CreateFileW ကရတာ |
+| dwReserved | <span class="sal sal-reserved">[reserved]</span> | DWORD | 0 ပဲပေး |
+| nNumberOfBytesToUnlockLow / High | <span class="sal sal-in">[in]</span> | DWORD | လွှတ်မယ့် byte အရေအတွက် — lock ချခဲ့တာနဲ့ တူရမယ် |
+| lpOverlapped | <span class="sal sal-in">[in]</span> | LPOVERLAPPED | Lock စခဲ့တဲ့ offset ထည့်ထားတဲ့ struct |
 
 ## Values
 

@@ -33,14 +33,14 @@ SOCKET WSAAPI WSASocketW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| af | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
-| type | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
-| protocol | int | `IPPROTO_TCP` / `IPPROTO_UDP`၊ ဒါမှမဟုတ် `0` |
-| lpProtocolInfo | LPWSAPROTOCOL_INFOW | သုံးချင်တဲ့ protocol provider ရဲ့ အချက်အလက်။ ပုံမှန် `NULL` |
-| g | GROUP | Socket group အတွက်။ ပုံမှန် `0` |
-| dwFlags | DWORD | Overlapped I/O ဆို `WSA_FLAG_OVERLAPPED`၊ မလိုရင် `0` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| af | <span class="sal sal-in">[in]</span> | int | Address family။ IPv4 ဆို `AF_INET`၊ IPv6 ဆို `AF_INET6` |
+| type | <span class="sal sal-in">[in]</span> | int | TCP ဆို `SOCK_STREAM`၊ UDP ဆို `SOCK_DGRAM` |
+| protocol | <span class="sal sal-in">[in]</span> | int | `IPPROTO_TCP` / `IPPROTO_UDP`၊ ဒါမှမဟုတ် `0` |
+| lpProtocolInfo | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPWSAPROTOCOL_INFOW | သုံးချင်တဲ့ protocol provider ရဲ့ အချက်အလက်။ ပုံမှန် `NULL` |
+| g | <span class="sal sal-in">[in]</span> | GROUP | Socket group အတွက်။ ပုံမှန် `0` |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | Overlapped I/O ဆို `WSA_FLAG_OVERLAPPED`၊ မလိုရင် `0` |
 
 ## Values
 

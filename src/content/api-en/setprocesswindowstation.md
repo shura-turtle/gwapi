@@ -34,9 +34,9 @@ BOOL SetProcessWindowStation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hWinSta | HWINSTA | Handle of the window station to attach the process to. Where it comes from: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hWinSta | <span class="sal sal-in">[in]</span> | HWINSTA | Handle of the window station to attach the process to. Where it comes from: CreateWindowStationW, OpenWindowStationW, GetProcessWindowStation |
 
 ## Values
 

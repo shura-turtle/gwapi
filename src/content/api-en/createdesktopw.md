@@ -40,14 +40,14 @@ HDESK CreateDesktopW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpszDesktop | LPCWSTR | Desktop name (e.g. `L"MyDesktop"`). Case-insensitive, no backslashes |
-| lpszDevice | LPCWSTR | Normally `NULL`. Only supplied to name a display device |
-| pDevmode | DEVMODEW* | Normally `NULL`. Only supplied to set a display mode (resolution, etc.) |
-| dwFlags | DWORD | `0` or `DF_ALLOWOTHERACCOUNTHOOK` |
-| dwDesiredAccess | ACCESS_MASK | What access to request — `DESKTOP_*` access rights (table below) |
-| lpsa | LPSECURITY_ATTRIBUTES | Security settings + whether the handle is inherited by child processes. Normally `NULL` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpszDesktop | <span class="sal sal-in">[in]</span> | LPCWSTR | Desktop name (e.g. `L"MyDesktop"`). Case-insensitive, no backslashes |
+| lpszDevice | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPCWSTR | Normally `NULL`. Only supplied to name a display device |
+| pDevmode | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | DEVMODEW* | Normally `NULL`. Only supplied to set a display mode (resolution, etc.) |
+| dwFlags | <span class="sal sal-in">[in]</span> | DWORD | `0` or `DF_ALLOWOTHERACCOUNTHOOK` |
+| dwDesiredAccess | <span class="sal sal-in">[in]</span> | ACCESS_MASK | What access to request — `DESKTOP_*` access rights (table below) |
+| lpsa | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPSECURITY_ATTRIBUTES | Security settings + whether the handle is inherited by child processes. Normally `NULL` |
 
 ## Values
 

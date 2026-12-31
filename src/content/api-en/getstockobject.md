@@ -28,9 +28,9 @@ HGDIOBJ GetStockObject(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| i | int | The type of stock object you want |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| i | <span class="sal sal-in">[in]</span> | int | The type of stock object you want |
 
 ## Values
 

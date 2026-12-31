@@ -31,10 +31,10 @@ BOOL SetFileAttributesW(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| lpFileName | LPCWSTR | File/folder path |
-| dwFileAttributes | DWORD | The attribute flags to set, e.g. `FILE_ATTRIBUTE_READONLY` |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| lpFileName | <span class="sal sal-in">[in]</span> | LPCWSTR | File/folder path |
+| dwFileAttributes | <span class="sal sal-in">[in]</span> | DWORD | The attribute flags to set, e.g. `FILE_ATTRIBUTE_READONLY` |
 
 ## Values
 

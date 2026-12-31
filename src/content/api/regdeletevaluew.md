@@ -27,10 +27,10 @@ LSTATUS RegDeleteValueW(
 
 ## Parameters
 
-| Parameter | Meaning |
-|---|---|
-| hKey | KEY_WRITE နဲ့ ဖွင့်ထားတဲ့ handle |
-| lpValueName | ဖျက်မယ့် value နာမည် |
+| Parameter | Direction | Meaning |
+|---|---|---|
+| hKey | <span class="sal sal-in">[in]</span> | KEY_WRITE နဲ့ ဖွင့်ထားတဲ့ handle |
+| lpValueName | <span class="sal sal-in">[in]</span> | ဖျက်မယ့် value နာမည် |
 
 ## Values
 

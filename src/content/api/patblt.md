@@ -32,12 +32,12 @@ BOOL PatBlt(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hdc | HDC | ဖြည့်မယ့် DC |
-| x, y | int | အပေါ်ဘယ် ထောင့် |
-| w, h | int | အကျယ်/အမြင့် |
-| rop | DWORD | PATCOPY / WHITENESS စသဖြင့် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hdc | <span class="sal sal-in">[in]</span> | HDC | ဖြည့်မယ့် DC |
+| x, y | <span class="sal sal-in">[in]</span> | int | အပေါ်ဘယ် ထောင့် |
+| w, h | <span class="sal sal-in">[in]</span> | int | အကျယ်/အမြင့် |
+| rop | <span class="sal sal-in">[in]</span> | DWORD | PATCOPY / WHITENESS စသဖြင့် |
 
 ## Values
 

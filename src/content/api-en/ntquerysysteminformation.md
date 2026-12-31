@@ -31,12 +31,12 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| SystemInformationClass | SYSTEM_INFORMATION_CLASS | 5 = SystemProcessInformation, 16 = SystemHandleInformation, 11 = SystemModuleInformation |
-| SystemInformation | PVOID | Result buffer |
-| SystemInformationLength | ULONG | Buffer size |
-| ReturnLength | PULONG | The size actually needed |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| SystemInformationClass | <span class="sal sal-in">[in]</span> | SYSTEM_INFORMATION_CLASS | 5 = SystemProcessInformation, 16 = SystemHandleInformation, 11 = SystemModuleInformation |
+| SystemInformation | <span class="sal sal-out">[out]</span> | PVOID | Result buffer |
+| SystemInformationLength | <span class="sal sal-in">[in]</span> | ULONG | Buffer size |
+| ReturnLength | <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span> | PULONG | The size actually needed |
 
 ## Values
 

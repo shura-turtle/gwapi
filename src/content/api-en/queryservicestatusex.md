@@ -34,13 +34,13 @@ BOOL QueryServiceStatusEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hService | SC_HANDLE | The handle obtained from OpenServiceW (must include SERVICE_QUERY_STATUS) |
-| InfoLevel | SC_STATUS_TYPE | Normally `SC_STATUS_PROCESS_INFO` — information that includes the PID |
-| lpBuffer | LPBYTE | Buffer to put the result in — normally one `SERVICE_STATUS_PROCESS` |
-| cbBufSize | DWORD | Buffer size (bytes) |
-| pcbBytesNeeded | LPDWORD | If the buffer is not enough, the required size is put in here |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hService | <span class="sal sal-in">[in]</span> | SC_HANDLE | The handle obtained from OpenServiceW (must include SERVICE_QUERY_STATUS) |
+| InfoLevel | <span class="sal sal-in">[in]</span> | SC_STATUS_TYPE | Normally `SC_STATUS_PROCESS_INFO` — information that includes the PID |
+| lpBuffer | <span class="sal sal-out">[out]</span> | LPBYTE | Buffer to put the result in — normally one `SERVICE_STATUS_PROCESS` |
+| cbBufSize | <span class="sal sal-in">[in]</span> | DWORD | Buffer size (bytes) |
+| pcbBytesNeeded | <span class="sal sal-out">[out]</span> | LPDWORD | If the buffer is not enough, the required size is put in here |
 
 ## Values
 

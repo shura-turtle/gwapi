@@ -29,10 +29,10 @@ BOOL CancelIoEx(
 
 ## Parameters
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| hFile | HANDLE | I/O စထားတဲ့ handle |
-| lpOverlapped | LPOVERLAPPED | ပယ်မယ့် I/O ရဲ့ OVERLAPPED။ `NULL` = ဒီ handle ရဲ့ အကုန်ပယ် |
+| Parameter | Direction | Type | Meaning |
+|---|---|---|---|
+| hFile | <span class="sal sal-in">[in]</span> | HANDLE | I/O စထားတဲ့ handle |
+| lpOverlapped | <span class="sal sal-in">[in]</span> <span class="sal sal-optional">[optional]</span> | LPOVERLAPPED | ပယ်မယ့် I/O ရဲ့ OVERLAPPED။ `NULL` = ဒီ handle ရဲ့ အကုန်ပယ် |
 
 ## Values
 
