@@ -24,6 +24,7 @@ const byCategory = categories.map((cat) => ({
   entries: catalog.filter((e) => e.category === cat.slug),
   done: catalog.filter((e) => e.category === cat.slug && written.has(e.slug)).length,
 }));
+const fullTitle = title === 'gwapi' ? 'gwapi' : `${title} — gwapi`;
 const currentCat = catalog.find((e) => e.slug === current)?.category;
 ---
 
@@ -32,12 +33,12 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — gwapi</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="gwapi" />
-    <meta property="og:title" content={`${title} — gwapi`} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:image" content={new URL(url('/logo.png'), Astro.site)} />
