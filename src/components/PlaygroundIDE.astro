@@ -1,8 +1,5 @@
 ---
-// gwapi Playground IDE — side-by-side: examples/explanation left, big free-code editor right.
-// Run = WASM shim (process APIs, real execution) + simulated calls. "Run in your Windows"
-// = honest bridge (download .c + build.bat / PowerShell one-liner); browsers cannot run
-// native Windows code directly.
+// gwapi API Usage IDE — examples left, free-code editor right.
 const { lang = 'my' } = Astro.props;
 const en = lang === 'en';
 const T = (my, e) => (en ? e : my);
@@ -10,8 +7,8 @@ const T = (my, e) => (en ? e : my);
 <section class="ide" id="gwapi-ide" data-lang={lang}>
   <div class="ide-head">
     <h1>API Usage</h1>
-    <p>{T('Example ရွေး၊ code ရေး၊ Run နှိပ်။',
-          'Pick an example, write code, press Run.')}</p>
+    <p>{T('Example ရွေး၊ code ရေး။',
+          'Pick an example, write code.')}</p>
   </div>
   <div class="ide-grid">
     <aside class="ide-left">
@@ -20,29 +17,6 @@ const T = (my, e) => (en ? e : my);
       <button id="ide-copy-ex" class="ide-btn ide-copy-ex">Copy</button>
     </aside>
     <div class="ide-right">
-      <div class="ide-toolbar">
-        <button id="ide-run" class="ide-btn primary">▶ Run</button>
-        <label class="ide-win-toggle" title={T('ကိုယ့် Windows မှာ run မယ်', 'Run in your Windows')}>
-          <input type="checkbox" id="ide-win" />
-          <span>{T('🪟 Run in your Windows', '🪟 Run in your Windows')}</span>
-        </label>
-        <button id="ide-clear" class="ide-btn">{T('Output ရှင်း', 'Clear output')}</button>
-        <button id="ide-copy" class="ide-btn">{T('Code ကူး', 'Copy code')}</button>
-        <span class="ide-file">main.c</span>
-      </div>
-      <div class="ide-win-panel" id="ide-win-panel" hidden>
-        <strong>{T('Browser မှာ Windows code run မရဘူး', 'No native Windows code in the browser')}</strong>
-        <p>{T('Download ချပြီး ကိုယ့်စက်မှာ compile လုပ်:',
-              'Download and compile on your machine:')}</p>
-        <div class="ide-win-btns">
-          <button id="ide-dl-c" class="ide-btn primary">⬇ main.c</button>
-          <button id="ide-dl-bat" class="ide-btn">⬇ build.bat</button>
-          <button id="ide-copy-ps" class="ide-btn">{T('PowerShell command ကူး', 'Copy PowerShell command')}</button>
-        </div>
-        <pre class="ide-ps" id="ide-ps"></pre>
-        <p class="ide-note">{T('build.bat: cl.exe မရှိရင် MinGW gcc။',
-              'build.bat: cl.exe, else MinGW gcc.')}</p>
-      </div>
       <div class="ide-editor">
         <div class="ide-lines" id="ide-lines">1</div>
         <div class="ide-codewrap">
@@ -51,8 +25,6 @@ const T = (my, e) => (en ? e : my);
             aria-label={T('C code editor', 'C code editor')}></textarea>
         </div>
       </div>
-      <div class="ide-out-head">{T('Output', 'Output')} <span id="ide-status"></span></div>
-      <pre class="ide-out" id="ide-out"></pre>
     </div>
   </div>
 </section>
@@ -86,20 +58,9 @@ const T = (my, e) => (en ? e : my);
   @media(prefers-reduced-motion:reduce){.ide-ex{transition:none}.ide-ex:hover{transform:none}}
   .ide-copy-ex{margin-top:12px;padding:5px 12px;font-size:12px}
   .ide-right{min-width:0}
-  .ide-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
   .ide-btn{background:var(--panel,#121218);color:inherit;border:1px solid var(--border,#2a2a33);border-radius:8px;
     padding:7px 14px;cursor:pointer;font:inherit;font-size:13px}
   .ide-btn:hover{border-color:#4cc3ff}
-  .ide-btn.primary{background:rgba(229,72,77,.16);border-color:#e5484d;font-weight:700}
-  .ide-win-toggle{display:flex;gap:7px;align-items:center;border:1px solid var(--border,#2a2a33);border-radius:8px;
-    padding:6px 12px;cursor:pointer;font-size:13px}
-  .ide-win-toggle:has(input:checked){border-color:#4cc3ff;background:rgba(76,195,255,.10)}
-  .ide-file{margin-left:auto;font-family:monospace;font-size:12px;color:var(--muted,#9aa)}
-  .ide-win-panel{border:1px solid #4cc3ff;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13px;line-height:1.6}
-  .ide-win-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-  .ide-ps{background:#0b0b0f;border:1px solid var(--border,#2a2a33);border-radius:8px;padding:9px 11px;
-    font-size:12px;overflow-x:auto;white-space:pre}
-  .ide-note{color:var(--muted,#9aa);font-size:12.5px;margin:6px 0 0}
   .ide-editor{display:flex;border:1px solid var(--border,#2a2a33);border-radius:10px;overflow:hidden;background:#0d0d13;min-height:460px}
   .ide-lines{padding:12px 8px;text-align:right;font:12.5px/1.55 monospace;color:#5b5b6b;user-select:none;
     border-right:1px solid var(--border,#2a2a33);min-width:38px;white-space:pre;overflow:hidden}
@@ -111,10 +72,6 @@ const T = (my, e) => (en ? e : my);
     color:transparent;caret-color:#fff;border:0;outline:none;resize:vertical}
   .ide-hl .kw{color:#e5484d}.ide-hl .ty{color:#4cc3ff}.ide-hl .fn{color:#e0aa3e}
   .ide-hl .st{color:#9ece6a}.ide-hl .cm{color:#5b5b6b;font-style:italic}.ide-hl .nm{color:#bb9af7}
-  .ide-out-head{margin:12px 0 6px;font-size:12px;color:var(--muted,#9aa)}
-  .ide-out{background:#0b0b0f;border:1px solid var(--border,#2a2a33);border-radius:10px;padding:12px 14px;
-    font:12.5px/1.6 ui-monospace,Consolas,monospace;min-height:120px;max-height:340px;overflow:auto;white-space:pre-wrap}
-  .ide-out .ok{color:#9ece6a}.ide-out .err{color:#e5484d}.ide-out .inf{color:#4cc3ff}.ide-out .dim{color:#8a8a9a}
 </style>
 
 <script define:vars={{ lang }}>
@@ -122,7 +79,7 @@ const T = (my, e) => (en ? e : my);
   var en = lang === 'en';
   function T(my, e){ return en ? e : my; }
   var $ = function(id){ return document.getElementById(id); };
-  var codeEl = $('ide-code'), hlEl = $('ide-hl').querySelector('code'), linesEl = $('ide-lines'), outEl = $('ide-out');
+  var codeEl = $('ide-code'), hlEl = $('ide-hl').querySelector('code'), linesEl = $('ide-lines');
 
   var EXAMPLES = [
     { id:'hello', lvl:'Easy', title:T('MessageBox — ပထမဆုံး WinAPI','MessageBox — your first WinAPI'),
@@ -180,7 +137,6 @@ const T = (my, e) => (en ? e : my);
     linesEl.textContent = s;
     $('ide-hl').scrollTop = codeEl.scrollTop; $('ide-hl').scrollLeft = codeEl.scrollLeft;
     linesEl.scrollTop = codeEl.scrollTop;
-    updatePs();
   }
   codeEl.addEventListener('input', sync);
   codeEl.addEventListener('scroll', sync);
@@ -189,205 +145,6 @@ const T = (my, e) => (en ? e : my);
       var s = codeEl.selectionStart;
       codeEl.setRangeText('    ', s, codeEl.selectionEnd, 'end'); sync(); }
   });
-
-  // ---- output ----
-  function log(msg, cls){
-    var d = document.createElement('span');
-    if (cls) d.className = cls;
-    d.textContent = msg + '\n';
-    outEl.appendChild(d); outEl.scrollTop = outEl.scrollHeight;
-  }
-  $('ide-clear').onclick = function(){ outEl.textContent = ''; };
-  $('ide-copy').onclick = function(){ navigator.clipboard.writeText(codeEl.value); $('ide-status').textContent = T('ကူးပြီး ✓','copied ✓'); };
-
-  // ---- constants + tiny evaluator ----
-  var CONSTS = { NULL:0, TRUE:1, FALSE:0, INVALID_HANDLE_VALUE:-1,
-    PROCESS_VM_READ:0x10, PROCESS_VM_WRITE:0x20, PROCESS_VM_OPERATION:0x8, PROCESS_CREATE_THREAD:2,
-    PROCESS_QUERY_INFORMATION:0x400, PROCESS_ALL_ACCESS:0x1FFFFF, GENERIC_READ:0x80000000, GENERIC_WRITE:0x40000000,
-    FILE_SHARE_READ:1, OPEN_EXISTING:3, CREATE_ALWAYS:2, FILE_ATTRIBUTE_NORMAL:0x80,
-    MEM_COMMIT:0x1000, MEM_RESERVE:0x2000, PAGE_READWRITE:4, PAGE_EXECUTE_READWRITE:0x40,
-    MB_OK:0, MB_OKCANCEL:1, MB_ICONINFORMATION:0x40, IDOK:1, KEY_READ:0x20019, HKEY_CURRENT_USER:0x80000001,
-    ERROR_SUCCESS:0, AF_INET:2, SOCK_STREAM:1, IPPROTO_TCP:6 };
-  function evalExpr(expr, vars){
-    expr = String(expr).trim().replace(/^[A-Za-z_][\w\s\*]*\*\s*\)/, '').replace(/^\((?:LPVOID|LPCVOID|LPTHREAD_START_ROUTINE|struct sockaddr \*|LPBYTE)\)/, '');
-    if (/^L?"/.test(expr)) return expr;
-    if (/^&/.test(expr)) return { addrOf: expr.slice(1).trim() };
-    var parts = expr.split('|'), val = 0, known = true;
-    parts.forEach(function(p){
-      p = p.trim().replace(/^\(|\)$/g, '');
-      if (/^0x[0-9a-fA-F]+$/.test(p)) val |= parseInt(p, 16);
-      else if (/^-?\d+$/.test(p)) val |= parseInt(p, 10);
-      else if (p in CONSTS) val |= CONSTS[p];
-      else if (p in vars && typeof vars[p] === 'number') val |= vars[p];
-      else if (/^sizeof\(/.test(p)) val |= 64;
-      else if (/^strlen\(/.test(p)) val |= 16;
-      else if (/^MAKEWORD/.test(p)) val |= 0x202;
-      else if (/^htons\(/.test(p)) val |= 80;
-      else known = false;
-    });
-    return known ? val : expr;
-  }
-  function splitArgs(s){
-    var out = [], depth = 0, cur = '', inStr = false;
-    for (var i = 0; i < s.length; i++){
-      var c = s[i];
-      if (inStr){ cur += c; if (c === '"' && s[i-1] !== '\\') inStr = false; continue; }
-      if (c === '"') inStr = true;
-      if (c === '(') depth++; if (c === ')') depth--;
-      if (c === ',' && depth === 0){ out.push(cur); cur = ''; continue; }
-      cur += c;
-    }
-    if (cur.trim()) out.push(cur);
-    return out;
-  }
-
-  var wasm = null;
-  async function loadWasm(){
-    if (wasm) return wasm;
-    var base = location.pathname.replace(/\/(en\/)?playground\/?.*$/, '');
-    var r = await fetch(base + '/winapi_shim.wasm');
-    var inst = (await WebAssembly.instantiate(await r.arrayBuffer(), {})).instance;
-    wasm = inst.exports;
-    return wasm;
-  }
-  function hexDump(bytes, n){
-    var s = '';
-    for (var i = 0; i < n; i += 16){
-      var hex = '', asc = '';
-      for (var j = 0; j < 16 && i + j < n; j++){
-        hex += bytes[i+j].toString(16).padStart(2,'0') + ' ';
-        asc += (bytes[i+j] >= 32 && bytes[i+j] < 127) ? String.fromCharCode(bytes[i+j]) : '.';
-      }
-      s += '  ' + i.toString(16).padStart(4,'0') + '  ' + hex.padEnd(48) + ' ' + asc + '\n';
-    }
-    return s;
-  }
-
-  var SIM = {
-    MessageBoxW:function(a){ log('🪟 [MessageBox] ' + (a[2]||'') + ' — ' + (a[1]||''), 'inf'); return 1; },
-    MessageBoxA:function(a){ return SIM.MessageBoxW(a); },
-    CreateFileW:function(a){ log('📄 CreateFileW(' + (a[0]||'') + ') → handle 0x2A4', 'ok'); return 0x2A4; },
-    CreateFileA:function(a){ return SIM.CreateFileW(a); },
-    ReadFile:function(){ log('📄 ReadFile → 42 bytes: "[fonts] ..." (simulated)', 'dim'); return 1; },
-    WriteFile:function(){ log('📄 WriteFile → ok (simulated)', 'dim'); return 1; },
-    GetCurrentProcessId:function(){ return 4241; },
-    GetModuleHandleW:function(a){ log('🧩 GetModuleHandleW(' + (a[0]||'') + ') → 0x7FF60000', 'dim'); return 0x7FF60000; },
-    GetModuleHandleA:function(a){ return SIM.GetModuleHandleW(a); },
-    GetProcAddress:function(a){ log('🧩 GetProcAddress(' + (a[1]||'') + ') → 0x7FF61234', 'dim'); return 0x7FF61234; },
-    RegOpenKeyExW:function(){ log('🗝 RegOpenKeyExW → ERROR_SUCCESS, HKEY 0x1F4', 'ok'); return 0; },
-    RegQueryValueExW:function(){ log('🗝 RegQueryValueExW → 2 (ERROR_FILE_NOT_FOUND, value မရှိ)', 'dim'); return 2; },
-    RegCloseKey:function(){ log('🗝 RegCloseKey → ok', 'dim'); return 0; },
-    WSAStartup:function(){ log('🌐 WSAStartup(2.2) → ok', 'ok'); return 0; },
-    socket:function(){ log('🌐 socket(AF_INET, SOCK_STREAM, TCP) → SOCKET 0x3C', 'ok'); return 0x3C; },
-    connect:function(){ log('🌐 connect → 0 (connected, simulated)', 'ok'); return 0; },
-    closesocket:function(){ log('🌐 closesocket → ok', 'dim'); return 0; },
-    WSACleanup:function(){ return 0; },
-    WSAGetLastError:function(){ return 0; },
-    inet_pton:function(){ return 1; },
-    CreateProcessW:function(a){ log('🚀 CreateProcessW(' + (a[0]||'') + ') → ok, pid 5678 (simulated)', 'ok'); return 1; },
-    CreateMutexW:function(){ log('🔒 CreateMutexW → handle 0x2B0', 'ok'); return 0x2B0; },
-    Sleep:function(a){ log('💤 Sleep(' + (a[0]||'') + ')', 'dim'); return 0; },
-    printf:function(a, vars){
-      var fmt = String(a[0] || '').replace(/^L?"/, '').replace(/"$/, '').replace(/\\n/g, '');
-      var i = 1;
-      fmt = fmt.replace(/%[#0\- +]*\d*(?:\.\d+)?(?:ll|l|z|I64)?[diuxXpscf%]/g, function(m){
-        if (m === '%%') return '%';
-        var v = a[i++];
-        if (v === undefined) return m;
-        var ev = evalExpr(v, vars);
-        if (typeof ev === 'number') return /x/i.test(m) ? ev.toString(16) : (/p/.test(m) ? '0x' + ev.toString(16).toUpperCase() : String(ev));
-        return String(ev).replace(/^L?"/,'').replace(/"$/,'');
-      });
-      log(fmt); return fmt.length;
-    }
-  };
-
-  async function run(){
-    outEl.textContent = '';
-    var src = codeEl.value.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
-    var vars = {}, lastError = 0, w = null;
-    var declRe = /\b(?:DWORD|int|long|unsigned|SIZE_T|HANDLE|LPVOID|BOOL|WORD)\s+([A-Za-z_]\w*)\s*=\s*(0x[0-9a-fA-F]+|\d+|[A-Z_][A-Z0-9_]*(?:\s*\|\s*[A-Z_][A-Z0-9_]*)*)\s*;/g, dm;
-    while ((dm = declRe.exec(src)) !== null){ var dv = evalExpr(dm[2], vars); if (typeof dv === 'number') vars[dm[1]] = dv; }
-    log(T('▶ Run — WASM shim + simulation (control flow ကို linear အတိုင်း execute လုပ်တယ်)',
-          '▶ Run — WASM shim + simulation (calls executed linearly, in order)'), 'inf');
-    var re = /(?:^|[;{}]\s*)(?:[\w\s\*]+?\s+)?([A-Za-z_]\w*)\s*=\s*([A-Z][A-Za-z0-9_]*)\s*\(([^;]*?)\)\s*;|(?:^|[;{}]\s*)([A-Z][A-Za-z0-9_]*|printf)\s*\(([^;]*?)\)\s*;/g;
-    var m, count = 0;
-    while ((m = re.exec(src)) !== null){
-      var assignVar = m[1], fn = m[2] || m[4], argStr = (m[3] !== undefined ? m[3] : m[5]) || '';
-      if (['if','for','while','return','sizeof','main'].indexOf(fn) >= 0) continue;
-      var args = splitArgs(argStr), vals = args.map(function(a){ return evalExpr(a, vars); });
-      count++;
-      try {
-        var ret;
-        if (['OpenProcess','VirtualAllocEx','WriteProcessMemory','ReadProcessMemory','CreateRemoteThread','CloseHandle','GetLastError'].indexOf(fn) >= 0){
-          if (!w){ w = await loadWasm(); log('⚡ winapi_shim.wasm loaded — ' + T('တကယ် execute ဖြစ်နေတယ်','really executing'), 'inf'); }
-          if (fn === 'OpenProcess') ret = w.OpenProcess(vals[0]||0, vals[1]||0, vals[2]||0);
-          else if (fn === 'VirtualAllocEx') ret = w.VirtualAllocEx(vals[0]||0, 0, vals[2]||4096, vals[3]||0, vals[4]||0);
-          else if (fn === 'CreateRemoteThread') ret = w.CreateRemoteThread(vals[0]||0, typeof vals[3]==='number'?vals[3]:0x11000, 0);
-          else if (fn === 'CloseHandle') ret = w.CloseHandle(vals[0]||0);
-          else if (fn === 'GetLastError') ret = w.GetLastError();
-          else if (fn === 'ReadProcessMemory' || fn === 'WriteProcessMemory'){
-            var scratch = w.scratch(), n = Math.min(typeof vals[3]==='number'?vals[3]:64, 256);
-            var mem = new Uint8Array(w.memory.buffer);
-            if (fn === 'WriteProcessMemory'){
-              var txt = String(args[2]||'').replace(/^L?"/,'').replace(/"$/,'');
-              if (!/^L?"/.test(String(args[2]||'').trim())) txt = 'hello from gwapi';
-              for (var i = 0; i < n; i++) mem[scratch+i] = txt.charCodeAt(i % txt.length);
-              ret = w.WriteProcessMemory(vals[0]||0, vals[1]||0x11000, scratch, n, scratch+512);
-            } else {
-              ret = w.ReadProcessMemory(vals[0]||0, vals[1]||0, scratch, n, scratch+512);
-              if (ret) log('🧠 ' + T('memory အစစ် (WASM linear memory):','real memory (WASM linear memory):') + '\n' + hexDump(mem.slice(scratch, scratch+n), n), 'dim');
-            }
-          }
-          lastError = w.GetLastError();
-          log('⚡ ' + fn + '(' + args.join(', ').slice(0, 70) + ') → ' + (typeof ret==='number' ? '0x'+ret.toString(16).toUpperCase()+' ('+ret+')' : ret) +
-              (lastError ? '  GetLastError=' + lastError : ''), ret ? 'ok' : 'err');
-          if (fn === 'CreateRemoteThread' && ret) log('🛡 Defender: Sysmon Event 8 (CreateRemoteThread) + Event 10 (ProcessAccess)', 'dim');
-        } else if (SIM[fn]) {
-          ret = SIM[fn](args, vars);
-          if (fn !== 'printf') log('• ' + fn + ' → ' + ret, 'dim');
-        } else {
-          log('? ' + fn + ' — ' + T('ဒီမှာ မသိသေးဘူး','not known here yet'), 'err');
-          ret = 0;
-        }
-        if (assignVar && typeof ret === 'number') vars[assignVar] = ret;
-      } catch (e) {
-        log('✗ ' + fn + ': ' + e.message, 'err');
-      }
-    }
-    if (!count) log(T('API call မတွေ့ဘူး — example ရွေးပြီး Run။','No API calls — pick an example, Run.'), 'err');
-    else log(T('■ ပြီးပြီ — call ','■ Done — ') + count + T(' ခု execute လုပ်ပြီးပြီ',' calls executed'), 'inf');
-    $('ide-status').textContent = new Date().toLocaleTimeString();
-  }
-  $('ide-run').onclick = function(){
-    if ($('ide-win').checked){ $('ide-win-panel').hidden = false; $('ide-win-panel').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
-    run();
-  };
-
-  // ---- Run in your Windows bridge ----
-  function fullC(){
-    var c = codeEl.value;
-    if (/#include\s*<windows\.h>/.test(c) && /int\s+main/.test(c)) return c;
-    return '#include <windows.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n' +
-      c.split('\n').map(function(l){ return '    ' + l; }).join('\n') + '\n    return 0;\n}\n';
-  }
-  function download(name, text){
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], {type:'text/plain'}));
-    a.download = name; a.click(); URL.revokeObjectURL(a.href);
-  }
-  var BAT = '@echo off\r\nrem gwapi api usage — build + run main.c on your Windows\r\n' +
-    'where cl >nul 2>nul && (cl /nologo main.c /Fe:main.exe && main.exe & pause & exit /b)\r\n' +
-    'where gcc >nul 2>nul && (gcc main.c -o main.exe -lws2_32 && main.exe & pause & exit /b)\r\n' +
-    'echo No compiler found. Install Visual Studio Build Tools or MinGW-w64, then run again.\r\npause\r\n';
-  function updatePs(){
-    $('ide-ps').textContent = 'cl main.c /Fe:main.exe; .\\main.exe   # ' + T('Visual Studio ရှိရင်','with Visual Studio') +
-      '\n# ' + T('သို့မဟုတ် MinGW:','or MinGW:') + '\ngcc main.c -o main.exe -lws2_32; .\\main.exe';
-  }
-  $('ide-win').onchange = function(){ $('ide-win-panel').hidden = !this.checked; };
-  $('ide-dl-c').onclick = function(){ download('main.c', fullC()); };
-  $('ide-dl-bat').onclick = function(){ download('build.bat', BAT); };
-  $('ide-copy-ps').onclick = function(){ navigator.clipboard.writeText($('ide-ps').textContent); $('ide-status').textContent = T('PowerShell command ကူးပြီး ✓','PowerShell command copied ✓'); };
 
   // init with OpenProcess example
   codeEl.value = EXAMPLES[1].code;
