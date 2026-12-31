@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { vxTechs, vxCats } from '../data/vxapi';
+import { lurl } from '../lib/url';
+interface Props { lang?: 'my' | 'en' }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+const L = (p: string) => lurl(lang, p);
+---
+<Base title="VX-API" current="vx-api" lang={lang}
+  description={en ? 'Malware technique catalog — attacker view, defender view, MITRE, detection.' : 'Malware technique စာရင်း — attacker view, defender view, MITRE, detection။'}>
+  <div class="crumb">gwapi / vx-api</div>
+  <h1 class="plain">VX-API</h1>
+  <p class="vx-note">{en ? 'Techniques, own words. No copied code.' : 'Technique များ၊ ကိုယ်ပိုင်စာ။ Code copy မဟုတ်။'}</p>
+  <div class="vx-controls">
+    <input id="vx-q" type="search" placeholder={en ? 'Search technique / API / MITRE…' : 'Technique / API / MITRE ရှာရန်…'} aria-label="Search" />
+    <div class="vx-cats" role="group" aria-label="Category">
+      <button type="button" data-cat="" class="on">All</button>
+      {vxCats.map((c) => <button type="button" data-cat={c}>{c}</button>)}
+    </div>
+  </div>
+  <div id="vx-list">
+    {vxCats.map((c) => (
+      <section data-group={c}>
+        <h2>{c}</h2>
+        {vxTechs.filter((t) => t.cat === c).map((t) => (
+          <article class="vx-card" data-cat={t.cat} data-search={`${t.name} ${t.cat} ${t.mitre} ${t.apis.join(' ')}`.toLowerCase()}>
+            <div class="vx-top"><h3>{t.name}</h3><span class="vx-mitre">{t.mitre}</span></div>
+            <p><b>Attacker view</b> — {en ? t.atkEn : t.atkMy}</p>
+            <p><b>Defender view</b> — {en ? t.defEn : t.defMy}</p>
+            <p class="vx-apis">{t.apis.map((a) => <a href={L(`/api/${a}/`)}>{a}</a>)}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+  <p id="vx-empty" hidden>{en ? 'No match.' : 'မတွေ့ဘူး။'}</p>
+  <script>
+    const q = document.getElementById('vx-q');
+    const cards = [...document.querySelectorAll('.vx-card')];
+    const groups = [...document.querySelectorAll('[data-group]')];
+    const empty = document.getElementById('vx-empty');
+    let cat = '';
+    function apply() {
+      const s = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const ok = (!cat || card.dataset.cat === cat) && (!s || card.dataset.search.includes(s));
+        card.hidden = !ok; if (ok) shown++;
+      }
+      for (const g of groups) g.hidden = ![...g.querySelectorAll('.vx-card')].some((c) => !c.hidden);
+      empty.hidden = shown > 0;
+    }
+    q.addEventListener('input', apply);
+    for (const b of document.querySelectorAll('.vx-cats button')) b.addEventListener('click', () => {
+      cat = b.dataset.cat;
+      for (const x of document.querySelectorAll('.vx-cats button')) x.classList.toggle('on', x === b);
+      apply();
+    });
+  </script>
+  <style>
+    .vx-note{color:var(--muted,#9a9aa5);margin:.2rem 0 1rem}
+    .vx-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+    .vx-controls input{flex:1 1 260px;background:#101017;border:1px solid #262633;color:#d8d8e0;padding:.5rem .7rem;border-radius:6px;font:inherit}
+    .vx-cats{display:flex;flex-wrap:wrap;gap:.35rem}
+    .vx-cats button{background:none;border:1px solid #262633;color:#9a9aa5;padding:.3rem .6rem;border-radius:6px;cursor:pointer;font:inherit;font-size:.85em}
+    .vx-cats button.on{color:#4cc3ff;border-color:#4cc3ff}
+    .vx-card{border:1px solid #262633;border-left:3px solid #e5484d;border-radius:8px;padding:.7rem .9rem;margin:.5rem 0;background:#101017}
+    .vx-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+    .vx-card h3{margin:0;font-size:1em}
+    .vx-mitre{font-family:monospace;font-size:.8em;color:#e0aa3e;white-space:nowrap}
+    .vx-card p{margin:.35rem 0}
+    .vx-apis a{font-family:monospace;font-size:.82em;margin-right:.7rem;color:#7dd3fc}
+  </style>
+</Base>

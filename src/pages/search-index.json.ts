@@ -39,6 +39,15 @@ export async function GET() {
     href: url('/offsets/'),
     search: 'offsets kernel structure eprocess ethread kthread kprocess peb teb object_header driver_object device_object irp mdl handle_table kpcr kprcb system module vergilius',
   });
+  items.push({
+    name: 'VX-API',
+    dll: 'techniques',
+    category: 'Techniques',
+    aliases: ['vx-api','malware','injection','anti-debug','evasion'],
+    written: true,
+    href: url('/vx-api/'),
+    search: 'vx-api malware technique anti-debug evasion injection shellcode callback enumdesktops process creation fingerprinting lsass mitre attacker defender',
+  });
 items.push({
     name: 'Process Access guide',
     dll: 'guide',
