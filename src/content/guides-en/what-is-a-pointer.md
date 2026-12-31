@@ -1,28 +1,20 @@
 ---
 title: "What is Pointer / Buffer"
-description: "A pointer is a value that stores a memory address — not the data itself, but a pointer to where the data is. A buffer is memory set aside in advance to hold data temporarily."
+description: "A pointer stores a memory address, not the data. A buffer is memory set aside to hold data."
 ---
 
-**A pointer is a value that stores a memory address.** It's not the data itself — it points to where the data is. A buffer is a piece of memory taken in advance to hold data temporarily.
-
-## Think of it this way
-
-Like a sheet of paper with a home address written on it — the paper isn't the house; you only reach the house by following the address. A buffer is a rented room where you set things down for a while.
-
-## The key points
+**A pointer stores a memory address** — not the data, where the data is. A **buffer** is memory set aside to hold data temporarily.
 
 | Item | Meaning |
 |---|---|
-| LPVOID | An address whose type isn't specified |
+| LPVOID | Address, type unspecified |
 | NULL | Points at nothing (0) |
-| Buffer size | The size of the room — write past it and things break |
-| Out parameter | A place the API will write its answer into |
+| Buffer size | Capacity — write past it and things break |
+| Out parameter | Place the API writes its answer into |
 
-## Things to know
-
-- Writing more than the buffer's size crashes the program (buffer overflow) — always state the size.
-- Touching a NULL pointer crashes — check before you use it.
-- Most APIs ask for "a buffer and its size" as a pair — ReadFile, for example.
+- Writing past buffer size = buffer overflow crash. Always state the size.
+- Touching a NULL pointer crashes — check first.
+- Most APIs take "buffer + size" as a pair, e.g. ReadFile.
 
 ## Related APIs
 

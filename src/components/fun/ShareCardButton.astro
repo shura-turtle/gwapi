@@ -24,7 +24,7 @@ const {
   category = '', status = '', url = '', slug = '', label,
 } = Astro.props;
 const en = lang === 'en';
-const text = label ?? (en ? 'Share card PNG' : 'Share card ထုတ်မယ်');
+const text = label ?? 'Share card';
 ---
 <span
   class="fun-share"
@@ -36,7 +36,7 @@ const text = label ?? (en ? 'Share card PNG' : 'Share card ထုတ်မယ်
 >
   <button type="button" class="fun-share-btn" data-fun-share-btn>➤ {text}</button>
   <a class="fun-share-preview" data-fun-share-preview hidden download>
-    <img alt={en ? 'Generated share card preview — click to download again' : 'Share card preview — download ထပ်လုပ်ရန် နှိပ်ပါ'} />
+    <img alt="Share card preview" />
   </a>
 </span>
 

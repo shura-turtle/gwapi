@@ -23,22 +23,14 @@ SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };`;
   description="cbSize/dwSize pattern — struct ပထမ field မှာ အရွယ်ထည့်ရတာ ဘာလို့လဲ၊ zero-init ပုံစံ မြန်မာလို။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-struct-size</div>
   <h1 class="plain">Conventions: Struct Size Fields (cbSize)</h1>
-  <p>
-    <b>WinAPI struct တော်တော်များများရဲ့ ပထမ field က <code>cbSize</code> — “ဒီ struct က
+  <p><b>WinAPI struct တော်တော်များများရဲ့ ပထမ field က <code>cbSize</code> — “ဒီ struct က
     byte ဘယ်လောက်ကြီးတယ်” လို့ ကိုယ်က ပြောပြရတာ။</b> မထည့်ရင် API က
-    <code>ERROR_INVALID_PARAMETER</code> နဲ့ ကျရှုံးတယ်။ ဒါက beginner တွေ အဖြစ်အများဆုံး
-    “ဘာလို့ မရတာလဲ” အကြောင်းတွေထဲက တစ်ခု။
-  </p>
+    <code>ERROR_INVALID_PARAMETER</code> နဲ့ ကျရှုံးတယ်။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
-  <p>
-    ဖောင်ဖြည့်သလိုပဲ — ဖောင်ထိပ်မှာ “ဒါ 2024 ခုနှစ် ဖောင်ပုံစံ” လို့ ရေးထားမှ
-    ရုံးက ဘယ်အကွက်တွေ ဖတ်ရမလဲ သိတယ်။ Windows အသစ်ထွက်တိုင်း struct တွေမှာ
-    field အသစ်တွေ တိုးလာတယ်။ ကိုယ့် program က struct အဟောင်းပုံစံနဲ့ ဆောက်ထားရင်
-    အရွယ်က သေးတယ် — Windows က အရွယ်ကြည့်ပြီး “ဒီ program က field အသစ်တွေ မသိဘူး၊
-    အဟောင်းအတိုင်းပဲ ဖတ်မယ်” လို့ ဆုံးဖြတ်တယ်။ ဒါကြောင့် program အဟောင်းတွေက
-    Windows အသစ်ပေါ်မှာလည်း ဆက် run လို့ရတာ — <b>size field က version နံပါတ်ပဲ</b>။
-  </p>
+  <p>ဖောင်ဖြည့်သလိုပဲ — ဖောင်ထိပ်မှာ “ဒါ 2024 ခုနှစ် ဖောင်ပုံစံ” လို့ ရေးထားမှ
+    ရုံးက ဘယ်အကွက်တွေ ဖတ်ရမလဲ သိတယ်။ ဒါကြောင့် program အဟောင်းတွေက
+    Windows အသစ်ပေါ်မှာလည်း ဆက် run လို့ရတာ — <b>size field က version နံပါတ်ပဲ</b>။</p>
 
   <h2>ပုံစံက အမြဲတမ်း ဒီသုံးဆင့်</h2>
   <ol>

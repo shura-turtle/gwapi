@@ -7,7 +7,7 @@ related: [GetMessageW, PeekMessageW, DispatchMessageW, PostMessageW]
 last_updated: "2026-12-31"
 ---
 
-Message loop ရဲ့ အဓိက struct။ TranslateMessage + DispatchMessageW နဲ့ window procedure ဆီ ပို့တယ်။
+Message-loop struct။ TranslateMessage + DispatchMessageW → window procedure။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 
@@ -36,5 +36,5 @@ typedef struct tagMSG {
 
 ## Pitfalls (သတိထားစရာ)
 
-- GetMessageW က WM_QUIT ရရင် 0 ပြန်တယ် — loop က ထွက်ရမယ်။ Error ဆိုရင် -1 — ဒါကို မစစ်ရင် loop အဆုံးမရှိ လည်နေမယ်။
+- GetMessageW: WM_QUIT ဆို 0 (loop ထွက်), error ဆို -1 — မစစ်ရင် အဆုံးမရှိ လည်။
 - lPrivate က winuser.h အစစ်မှာ `#ifdef _MAC` အောက်မှာပဲ ရှိတယ် (MSDN မှာတော့ ဖော်ပြထားတယ်) — မသုံးနဲ့။

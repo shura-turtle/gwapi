@@ -31,5 +31,5 @@ typedef struct _GUID {
 
 ## Pitfalls
 
-- Byte order in memory differs from the text form (Data1-3 little-endian) — careful when searching bytes.
+- Memory byte order ≠ text form (Data1-3 little-endian) — careful searching bytes.
 - Compare with IsEqualGUID/memcmp — not field by field.

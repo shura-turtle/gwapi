@@ -7,7 +7,7 @@ related: [CreateServiceW, QueryServiceStatusEx, EnumServicesStatusExW, OpenSCMan
 last_updated: "2026-12-31"
 ---
 
-SERVICE_STATUS / QUERY_SERVICE_CONFIGW ရဲ့ field တွေမှာ ဒီတန်ဖိုးတွေ ပါတယ်။ Type နဲ့ controls က bit flag — ပေါင်းသုံးလို့ရတယ်။ State နဲ့ start type က တစ်ခုတည်း ရွေးရတယ်။
+SERVICE_STATUS / QUERY_SERVICE_CONFIGW field တွေမှာ ပါ။ Type/controls = bit flag; state/start type = တစ်ခုရွေး။
 
 ## Service type (dwServiceType)
 

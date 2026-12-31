@@ -7,7 +7,7 @@ related: [GetWindowRect, GetClientRect, SetWindowPos]
 last_updated: "2026-12-31"
 ---
 
-Window နေရာ၊ client area၊ clip region စတာတွေမှာ နေရာတိုင်း သုံးတယ်။ right/bottom က exclusive (မပါဝင်) — width = right - left။
+Window နေရာ, client area, clip region။ right/bottom exclusive — width = right - left။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

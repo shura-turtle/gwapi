@@ -7,7 +7,7 @@ related: [NtQueryInformationFile, NtSetInformationFile, NtQueryDirectoryFile]
 last_updated: "2026-12-31"
 ---
 
-Ask a file handle for size, name, rename/delete disposition, and more. NtQueryDirectoryFile uses the same enum for directory listings.
+File handle: size, name, rename/delete disposition. NtQueryDirectoryFile uses it for listings.
 
 ## Values
 

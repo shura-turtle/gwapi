@@ -7,7 +7,7 @@ related: [LookupAccountSidW, LookupAccountNameW, ConvertSidToStringSidW, GetLeng
 last_updated: "2026-12-31"
 ---
 
-A SID is variable-length — its size depends on the SubAuthority count. The string form looks like `S-1-5-21-…-1001`, the last number being the RID that picks the user.
+Variable-length; size depends on SubAuthority count. String form `S-1-5-21-…-1001`; last number = RID (the user).
 
 ## Definition
 

@@ -27,6 +27,6 @@ typedef struct _FILETIME {
 
 ## Pitfalls
 
-- Combine both parts into a ULARGE_INTEGER/int64 before math — comparing parts separately is wrong.
+- Combine into ULARGE_INTEGER/int64 before math — separate comparison is wrong.
 - Not the Unix epoch (1970) — the difference is 11644473600 seconds.
 - The time is UTC — use FileTimeToLocalFileTime for local display.

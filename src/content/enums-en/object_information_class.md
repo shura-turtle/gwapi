@@ -7,7 +7,7 @@ related: [NtQueryObject, NtDuplicateObject]
 last_updated: "2026-12-31"
 ---
 
-Ask what type a handle is, its name, and its reference count — useful for hunting handle leaks.
+Handle type, name, reference count — hunt handle leaks.
 
 ## Values
 
@@ -26,4 +26,4 @@ Ask what type a handle is, its name, and its reference count — useful for hunt
 
 ## Pitfalls
 
-- ObjectNameInformation recovers a path from a file handle — but it can hang on pipe/device handles, so be careful.
+- ObjectNameInformation recovers a path from a file handle — can hang on pipe/device handles.

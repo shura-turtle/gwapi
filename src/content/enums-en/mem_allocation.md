@@ -7,7 +7,7 @@ related: [VirtualAlloc, VirtualFree, VirtualQuery, NtAllocateVirtualMemory]
 last_updated: "2026-12-31"
 ---
 
-Reserve and commit are two steps — reserve address space first, then commit to back it with physical pages when needed.
+Reserve then commit: reserve address space, commit backs it with physical pages.
 
 ## VirtualAlloc flags
 

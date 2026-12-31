@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Thread32First, Thread32Next, OpenThread]
 last_updated: "2026-12-31"
 ---
 
-TH32CS_SNAPTHREAD snapshot က စက်တစ်ခုလုံးက thread တွေ ပေးတယ် — ကိုယ်လိုတဲ့ PID နဲ့ စစ်ထုတ်ရတယ်။
+TH32CS_SNAPTHREAD: thread အားလုံး ပေး — PID နဲ့ စစ်ထုတ်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

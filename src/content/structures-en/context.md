@@ -7,7 +7,7 @@ related: [GetThreadContext, SetThreadContext, NtGetContextThread, SuspendThread]
 last_updated: "2026-12-31"
 ---
 
-Read/change registers of a suspended thread with GetThreadContext/SetThreadContext — core to debuggers and thread-hijack injection.
+GetThreadContext/SetThreadContext read/change a suspended thread's registers — debuggers, thread-hijack injection.
 
 ## Definition
 
@@ -44,4 +44,4 @@ typedef struct _CONTEXT {
 - Set ContextFlags first — otherwise registers contain garbage.
 - The struct needs alignment — use _aligned_malloc or CONTEXT_EX on the stack.
 - Suspend the thread first so registers are stable.
-- Pointing Rip at shellcode and resuming is thread hijack — defenders watch SetThreadContext.
+- Rip → shellcode + resume = thread hijack; defenders watch SetThreadContext.

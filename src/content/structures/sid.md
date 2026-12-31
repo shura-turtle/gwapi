@@ -7,7 +7,7 @@ related: [LookupAccountSidW, LookupAccountNameW, ConvertSidToStringSidW, GetLeng
 last_updated: "2026-12-31"
 ---
 
-SID က variable-length struct — SubAuthority အရေအတွက် အလိုက် အရွယ်ပြောင်းတယ်။ String ပုံစံက `S-1-5-21-…-1001` လို ဖြစ်ပြီး နောက်ဆုံး နံပါတ်က RID (user ကို ခွဲတဲ့ အပိုင်း)။
+Variable-length; SubAuthority အရေအတွက်အလိုက် အရွယ်ပြောင်း။ String `S-1-5-21-…-1001`; နောက်ဆုံးနံပါတ် = RID (user)။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

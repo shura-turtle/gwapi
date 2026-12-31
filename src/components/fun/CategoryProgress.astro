@@ -21,9 +21,9 @@ const rows = categories.map((cat) => ({
 const totalWritten = rows.reduce((n, r) => n + r.total, 0);
 ---
 <section class="fun-cats" data-fun-cats data-lang={lang} data-fun-total={totalWritten}
-  aria-label={en ? 'Reading progress by category' : 'Category အလိုက် ဖတ်ပြီးသား အခြေအနေ'}>
+  aria-label={en ? 'Category progress' : 'Category အလိုက် progress'}>
   <div class="fun-cats-head">
-    <h2>{en ? 'Your progress by category' : 'Category အလိုက် ကိုယ်ဖတ်ပြီးသား'}</h2>
+    <h2>{en ? 'Category progress' : 'Category အလိုက် progress'}</h2>
     <span class="fun-cats-total" data-fun-cats-total>0/{totalWritten}</span>
   </div>
   <div class="fun-cats-grid">

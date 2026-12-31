@@ -1,36 +1,24 @@
 ---
 title: "What is Mutex / Sync"
-description: "When many threads work at the same time they can collide with each other. Sync is the system that arranges for them to take turns."
+description: "Threads collide; sync makes them take turns. A mutex allows one holder at a time."
 ---
 
-**When many threads work at the same time, they can collide with each other. Sync is the system that arranges for them to take turns.**
+**Threads working at once collide. Sync makes them take turns.** A **mutex** is a single key: one thread holds it, the rest wait.
 
-## The bathroom-key example
-
-One bathroom, many people — and only one key. Whoever gets the key goes in; the rest wait. On the way out, you hand the key back. A **mutex** is that key — only one thread can hold it at a time.
-
-## Kinds of sync
-
-| Item | Meaning | Where it's used |
+| Item | Meaning | Use |
 |---|---|---|
-| Mutex | One key, only one goes in | Works across processes too, and can be given a name |
-| Critical Section | Like a mutex, but only within one process | Fast; for threads inside a single process |
-| Event | Raising a flag — signalling "done" | One side waits, the other side signals |
-| Semaphore | Based on a seat count — for example, up to 3 can enter | For limiting a count |
+| Mutex | One holder at a time | Across processes; can be named |
+| Critical Section | Mutex-like, one process only | Fast, threads in one process |
+| Event | Flag: "done" signal | One side waits, other signals |
+| Semaphore | Seat count, e.g. max 3 | Limiting count |
 
-## What a race condition is
+**Race condition:** two threads modify the same data; result depends on who finishes first. Two `counter++` at once may add 1, not 2. Lock to prevent it.
 
-When two threads modify the same data at the same time, the result depends on who finishes first. For example, if two threads both do counter++ at the same time, it might go up by only 1 instead of 2. That's why you lock.
+**Deadlock:** both sides wait on each other, nobody moves. Take multiple locks in the same order everywhere.
 
-## What a deadlock is
-
-Both sides waiting on each other and nobody moving — like two cars facing each other, stuck in a narrow street. If you take two locks, taking them in the same order is what prevents this.
-
-## Things to know
-
-- Once you take a lock, don't forget to give it back — if you don't, everyone else waits forever.
-- A named mutex is used to stop a program from being opened twice (single instance).
-- Waiting is done with WaitForSingleObject — you can set a timeout.
+- Always release a lock, or everyone waits forever.
+- Named mutex stops a program opening twice (single instance).
+- Wait with WaitForSingleObject; timeout optional.
 
 ## Related APIs
 

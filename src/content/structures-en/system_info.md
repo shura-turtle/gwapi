@@ -45,5 +45,5 @@ typedef struct _SYSTEM_INFO {
 
 ## Pitfalls
 
-- Under WOW64, GetSystemInfo reports the 32-bit view — use GetNativeSystemInfo for the real architecture.
+- WOW64: GetSystemInfo shows 32-bit view — GetNativeSystemInfo for real architecture.
 - dwNumberOfProcessors is logical CPUs — used for thread-pool sizing.

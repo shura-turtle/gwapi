@@ -7,7 +7,7 @@ related: [SetEntriesInAclW, GetSecurityInfo, SetSecurityInfo, InitializeAcl]
 last_updated: "2026-12-31"
 ---
 
-A security descriptor holds a DACL (permissions) and a SACL (auditing). Each ACE inside an ACL allows or denies one SID.
+Security descriptor: DACL (permissions) + SACL (auditing). Each ACE allows/denies one SID.
 
 ## Definition
 
@@ -32,6 +32,6 @@ typedef struct _ACL {
 
 ## Pitfalls
 
-- A NULL DACL means everyone has full access; an empty DACL (0 ACEs) means nobody does. Totally different.
+- NULL DACL = everyone full access; empty DACL (0 ACEs) = nobody. Totally different.
 - ACE order matters — deny ACEs must come before allow ACEs.
 - Prefer SetEntriesInAclW / AddAccessAllowedAce over hand-building one.

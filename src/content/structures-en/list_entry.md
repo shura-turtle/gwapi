@@ -7,7 +7,7 @@ related: [InitializeListHead, InsertTailList, RemoveEntryList]
 last_updated: "2026-12-31"
 ---
 
-Lists like the PEB loader list chain LIST_ENTRYs together. CONTAINING_RECORD recovers the owning struct from a node.
+Lists (e.g. PEB loader list) chain LIST_ENTRYs. CONTAINING_RECORD recovers the owning struct.
 
 ## Definition
 

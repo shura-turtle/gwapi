@@ -40,4 +40,4 @@ typedef struct _OSVERSIONINFOEXW {
 ## Pitfalls
 
 - You cannot tell Windows 11 from the major version — check build number 22000+.
-- Checking for a feature (does the API exist) beats checking the version.
+- Feature check (API exists?) beats version check.

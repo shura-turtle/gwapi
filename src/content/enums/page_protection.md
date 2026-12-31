@@ -34,5 +34,5 @@ last_updated: "2026-12-31"
 
 ## Pitfalls (သတိထားစရာ)
 
-- RWX (PAGE_EXECUTE_READWRITE) memory က shellcode/injection ရဲ့ လက္ခဏာ တစ်ခုအဖြစ် EDR တွေ စောင့်ကြည့်တယ် (defensive)။
+- RWX memory ကို EDR က injection လက္ခဏာအဖြစ် စောင့်ကြည့် (defensive)။
 - PAGE_GUARD က stack ကြီးလာဖို့နဲ့ guard page trick တွေမှာ သုံးတယ်။

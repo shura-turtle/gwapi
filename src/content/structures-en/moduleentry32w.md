@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Module32FirstW, Module32NextW]
 last_updated: "2026-12-31"
 ---
 
-Used with CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid). Add TH32CS_SNAPMODULE32 to also see 32-bit modules from a 64-bit process.
+CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid). Add TH32CS_SNAPMODULE32 for 32-bit modules from a 64-bit process.
 
 ## Definition
 

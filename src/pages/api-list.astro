@@ -37,9 +37,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
 <Base title="API List" current="api-list">
   <div class="crumb"><a href={url('/')}>gwapi</a> / api-list</div>
   <h1 class="plain">API List ({catalog.length})</h1>
-  <p>
-    ဒါက gwapi မှာ ထည့်မယ့် API List အပြည့်အစုံပါ။ Writtenတွေကို နှိပ်ဖတ်လို့ရတယ်၊ Not written yetတာတွေကို ဖုံးမထားဘဲ အခြေအနေအတိုင်း ပြထားတယ် — batch လိုက် ဆက်ဖြည့်မယ်။ စုစုပေါင်း ရေးပြီး {written.size} / {catalog.length}။
-  </p>
+  <p>ရေးပြီး {written.size} / {catalog.length}။</p>
 
   <section class="ux-recent" id="ux-recent" hidden data-api-base={url('/api/')}>
     <h2>မကြာသေးခင်က ကြည့်ခဲ့တာ <button type="button" class="ux-clear" id="ux-recent-clear">ရှင်းမယ်</button></h2>
@@ -47,7 +45,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
   </section>
 
   <div class="ux-filters" role="search">
-    <input type="search" id="ux-q" class="ux-input" placeholder="နာမည်နဲ့ စစ်မယ်… ဥပမာ CreateFile" aria-label="နာမည်နဲ့ စစ်မယ်… ဥပမာ CreateFile" />
+    <input type="search" id="ux-q" class="ux-input" placeholder="နာမည်… ဥပမာ CreateFile" aria-label="နာမည်… ဥပမာ CreateFile" />
     <select id="ux-dll" class="ux-select" aria-label="DLL">
       <option value="">All DLLs</option>
       {dlls.map((dll) => <option value={dll}>{dll}</option>)}
@@ -71,12 +69,12 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
     <select id="ux-page" class="ux-select" aria-label="Page">
       <option value="">ရေးပြီး + မရေးရသေး</option>
       <option value="written">Written</option>
-      <option value="todo">Not written yet</option>
+      <option value="todo">Not yet</option>
     </select>
-    <button type="button" class="ux-clear" id="ux-reset">Filter ရှင်းမယ်</button>
+    <button type="button" class="ux-clear" id="ux-reset">Filter ရှင်း</button>
     <span class="ux-count" id="ux-count" aria-live="polite"></span>
   </div>
-  <p class="ux-none" id="ux-none" hidden>ဒီ filter နဲ့ ကိုက်တဲ့ API မရှိဘူး။</p>
+  <p class="ux-none" id="ux-none" hidden>မတွေ့ဘူး။</p>
 
   {categories.map((cat) => {
     const entries = catalog.filter((e) => e.category === cat.slug);
@@ -101,7 +99,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
                   : e.status}</td>
                 <td class="plain">{written.has(e.slug)
                   ? <span class="status-done">Written</span>
-                  : <span class="status-todo">Not written yet</span>}</td>
+                  : <span class="status-todo">Not yet</span>}</td>
               </tr>
               );
             })}

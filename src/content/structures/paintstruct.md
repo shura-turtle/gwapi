@@ -7,7 +7,7 @@ related: [BeginPaint, EndPaint, InvalidateRect]
 last_updated: "2026-12-31"
 ---
 
-BeginPaint/EndPaint အတွဲနဲ့ သုံးတယ်။ hdc ကို ဆွဲဖို့သုံးပြီး rcPaint က invalid ဖြစ်နေတဲ့ အပိုင်း။
+BeginPaint/EndPaint အတွဲ။ hdc နဲ့ ဆွဲ; rcPaint = invalid အပိုင်း။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

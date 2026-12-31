@@ -27,5 +27,5 @@ typedef struct _CLIENT_ID {
 
 ## Pitfalls
 
-- Despite the HANDLE type these are not real handles — cast as (HANDLE)(ULONG_PTR)pid.
+- HANDLE type but not real handles — cast (HANDLE)(ULONG_PTR)pid.
 - It also comes back as ClientId inside THREAD_BASIC_INFORMATION.

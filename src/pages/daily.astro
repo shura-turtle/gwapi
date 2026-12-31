@@ -8,7 +8,7 @@ import CategoryProgress from '../components/fun/CategoryProgress.astro';
 import KonamiDragon from '../components/fun/KonamiDragon.astro';
 ---
 <Base title="Daily" current="daily"
-  description="gwapi Daily — ဒီနေ့ API, streak, achievements နဲ့ category အလိုက် ကိုယ်ဖတ်ပြီးသား progress။">
+  description="ဒီနေ့ API, streak, achievements။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / daily</div>
   <h1 class="plain">Daily</h1>
 
@@ -16,7 +16,7 @@ import KonamiDragon from '../components/fun/KonamiDragon.astro';
 
   <p>
     <RandomApiButton lang="my" />
-    <a class="fun-daily-link" href={url('/api-list/')}>API List အကုန်ကြည့်မယ် →</a>
+    <a class="fun-daily-link" href={url('/api-list/')}>API List →</a>
     <a class="fun-daily-link" href={url('/playground/')}>Playground →</a>
   </p>
 
@@ -24,9 +24,8 @@ import KonamiDragon from '../components/fun/KonamiDragon.astro';
   <CategoryProgress lang="my" />
 
   <p class="fun-daily-hint">
-    Streak ဆိုတာ ဆက်တိုက်ရက် လာလည်တဲ့ အရေအတွက်ပါ — တစ်ရက် ပျက်ရင် ၁ ကနေ ပြန်စတယ်
-    (အကောင်းဆုံး streak ကတော့ မပျောက်ဘူး)။ မနက်ဖြန် API အသစ် တစ်ခု စောင့်နေတယ်။
-    <span class="fun-daily-secret">လျှို့ဝှက်ချက်: keyboard မှာ ↑ ↑ ↓ ↓ ← → ← → B A နှိပ်ကြည့်။</span>
+    တစ်ရက်ပျက်ရင် streak ၁ က ပြန်စ (best မပျောက်)။
+    <span class="fun-daily-secret">↑ ↑ ↓ ↓ ← → ← → B A</span>
   </p>
 
   <KonamiDragon lang="my" />

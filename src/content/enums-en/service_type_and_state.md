@@ -7,7 +7,7 @@ related: [CreateServiceW, QueryServiceStatusEx, EnumServicesStatusExW, OpenSCMan
 last_updated: "2026-12-31"
 ---
 
-These values appear in SERVICE_STATUS / QUERY_SERVICE_CONFIGW fields. Type and controls are bit flags you combine; state and start type are single choices.
+In SERVICE_STATUS / QUERY_SERVICE_CONFIGW fields. Type/controls = bit flags; state/start type = single choice.
 
 ## Service type (dwServiceType)
 

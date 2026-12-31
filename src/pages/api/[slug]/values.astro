@@ -13,7 +13,7 @@ const { Content } = await render(entry);
 <Base title={entry.data.title} current={entry.id}>
   <p class="crumb"><a href={url(`/api/${entry.id}/`)}>← {entry.data.api}</a></p>
   <h1 class="plain">{entry.data.api} — Values</h1>
-  <p>ဒီ API မှာ သုံးရတဲ့ constant တန်ဖိုးအကုန်။ နာမည်၊ hex တန်ဖိုး၊ မြန်မာလို အဓိပ္ပာယ်။</p>
+  <p>constant တန်ဖိုးအကုန်။</p>
   <Content />
   <p><a href={url(`/api/${entry.id}/`)}>← {entry.data.api} page</a></p>
 </Base>

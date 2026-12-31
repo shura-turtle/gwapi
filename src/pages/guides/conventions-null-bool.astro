@@ -27,19 +27,13 @@ if (!NT_SUCCESS(st)) { /* ကျရှုံး */ }`;
   description="NULL vs 0 vs nullptr, INVALID_HANDLE_VALUE, TRUE/FALSE/BOOL, S_OK/HRESULT, NTSTATUS — ဘယ်ဟာကို ဘယ်လိုစစ်ရမလဲ မြန်မာလို။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-null-bool</div>
   <h1 class="plain">Conventions: NULL, BOOL and Success Values</h1>
-  <p>
-    <b>“မရှိဘူး” နဲ့ “အောင်မြင်တယ်” ကို ပြောတဲ့ ပုံစံက WinAPI မှာ တစ်မျိုးတည်း မဟုတ်ဘူး။</b>
+  <p><b>“မရှိဘူး” နဲ့ “အောင်မြင်တယ်” ကို ပြောတဲ့ ပုံစံက WinAPI မှာ တစ်မျိုးတည်း မဟုတ်ဘူး။</b>
     <code>NULL</code>၊ <code>INVALID_HANDLE_VALUE</code>၊ <code>TRUE/FALSE</code>၊
-    <code>S_OK</code>၊ <code>NTSTATUS</code> — API မိသားစုတစ်ခုချင်းစီက ကိုယ့်ပုံစံနဲ့ ကိုယ်။
-    မှားစစ်ရင် ကျရှုံးနေတာကို အောင်မြင်တယ်ထင်ပြီး ဆက်သွားလို့ crash တယ်။
-  </p>
+    <code>S_OK</code>၊ <code>NTSTATUS</code> — API မိသားစုတစ်ခုချင်းစီက ကိုယ့်ပုံစံနဲ့ ကိုယ်။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
-  <p>
-    နိုင်ငံမတူရင် “ဟုတ်တယ်” လို့ ခေါင်းညိတ်ပုံ မတူသလိုပဲ — တချို့နေရာမှာ ခေါင်းညိတ်တာက
-    “မဟုတ်ဘူး” ဖြစ်နေတယ်။ API တစ်ခုခေါ်တိုင်း “ဒီ API က အောင်မြင်/ကျရှုံးကို ဘယ်လိုပြောလဲ”
-    အရင်ကြည့်ရတယ်။ gwapi page တိုင်းမှာ return value အပိုင်းမှာ ရေးထားတယ်။
-  </p>
+  <p>နိုင်ငံမတူရင် “ဟုတ်တယ်” လို့ ခေါင်းညိတ်ပုံ မတူသလိုပဲ — တချို့နေရာမှာ ခေါင်းညိတ်တာက
+    “မဟုတ်ဘူး” ဖြစ်နေတယ်။</p>
 
   <h2>NULL vs 0 vs nullptr</h2>
   <table>
@@ -52,27 +46,18 @@ if (!NT_SUCCESS(st)) { /* ကျရှုံး */ }`;
       <tr><td>INVALID_SOCKET</td><td class="plain">အကုန် 1 ဖြစ်နေတဲ့ တန်ဖိုး (~0)</td><td class="plain">Winsock <a href={url('/api/socket/')}>socket</a> ကျရှုံးရင်</td></tr>
     </tbody>
   </table>
-  <div class="note">
-    <b>အဖြစ်အများဆုံး အမှား:</b> <code>CreateFileW</code> ရလဒ်ကို <code>== NULL</code> လို့ စစ်တာ။
+  <div class="note"><b>အဖြစ်အများဆုံး အမှား:</b> <code>CreateFileW</code> ရလဒ်ကို <code>== NULL</code> လို့ စစ်တာ။
     ကျရှုံးရင် ပြန်လာတာက <code>INVALID_HANDLE_VALUE</code> (-1) မို့ စစ်ဆေးမှုက လွတ်သွားပြီး
-    -1 handle ကို ဆက်သုံးလို့ နောက်မှ ပျက်တယ်။ <a href={url('/guides/what-is-a-handle/')}>Handle guide</a> မှာလည်း ရှိတယ်။
-  </div>
+    -1 handle ကို ဆက်သုံးလို့ နောက်မှ ပျက်တယ်။</div>
 
   <h2>BOOL vs bool — TRUE နဲ့ မနှိုင်းနဲ့</h2>
-  <p>
-    <code>BOOL</code> က C++ <code>bool</code> မဟုတ်ဘူး — <code>int</code> ပဲ။
+  <p><code>BOOL</code> က C++ <code>bool</code> မဟုတ်ဘူး — <code>int</code> ပဲ။
     <code>FALSE</code> = 0၊ <code>TRUE</code> = 1 လို့ သတ်မှတ်ထားပေမဲ့
-    <b>0 မဟုတ်တဲ့ တန်ဖိုးမှန်သမျှ “ဟုတ်တယ်” လို့ ယူရတယ်</b>။
-    တချို့ API က အောင်မြင်ရင် 1 မဟုတ်တဲ့ တန်ဖိုး (ဥပမာ 2၊ ဒါမှမဟုတ် -1) ပြန်ပေးတတ်လို့
-    <code>if (result == TRUE)</code> လို့ စစ်ရင် အောင်မြင်နေတာကို ကျရှုံးတယ်ထင်သွားမယ်။
-    <code>if (result)</code> / <code>if (!result)</code> လို့ပဲ စစ်။
-  </p>
-  <p>
-    သတိထားရမယ့် ဥပမာ — <a href={url('/api/getmessagew/')}>GetMessageW</a> က
+    <b>0 မဟုတ်တဲ့ တန်ဖိုးမှန်သမျှ “ဟုတ်တယ်” လို့ ယူရတယ်</b>။</p>
+  <p>သတိထားရမယ့် ဥပမာ — <a href={url('/api/getmessagew/')}>GetMessageW</a> က
     message ရရင် 0 ထက်ကြီးတာ၊ <code>WM_QUIT</code> ဆိုရင် 0၊ ကျရှုံးရင် -1 ပြန်တယ်။
     -1 က “0 မဟုတ်ဘူး” မို့ <code>while (GetMessageW(...))</code> လို့ ရေးရင်
-    ကျရှုံးတဲ့အခါ loop က မရပ်ဘဲ လည်နေမယ်။ သုံးမျိုးလုံး ခွဲစစ်ရတယ်။
-  </p>
+    ကျရှုံးတဲ့အခါ loop က မရပ်ဘဲ လည်နေမယ်။</p>
 
   <h2>HRESULT နဲ့ NTSTATUS — အပေါင်း/အနှုတ်နဲ့ ဆုံးဖြတ်တာ</h2>
   <table>

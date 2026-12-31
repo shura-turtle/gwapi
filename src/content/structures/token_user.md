@@ -7,7 +7,7 @@ related: [GetTokenInformation, OpenProcessToken, LookupAccountSidW]
 last_updated: "2026-12-31"
 ---
 
-Process/thread token က ဘယ်သူ့အနေနဲ့ run နေလဲ သိချင်ရင် ဒါကို မေးတယ်။ SID က struct နောက်မှာ ကပ်ပါလာတယ် — pointer က အဲဒီနေရာကို ညွှန်တယ်။
+Process/thread token ဘယ်သူ့အနေနဲ့ run လဲ။ SID က struct နောက် ကပ်ပါ; pointer က ညွှန်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

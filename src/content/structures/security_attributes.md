@@ -30,4 +30,4 @@ typedef struct _SECURITY_ATTRIBUTES {
 ## Pitfalls (သတိထားစရာ)
 
 - nLength မဖြည့်ရင် error ကျတတ်တယ်။
-- lpSecurityDescriptor NULL နဲ့ ဆောက်တဲ့ named pipe/mutex က တခြား user တွေ ဝင်နိုင်တဲ့ အန္တရာယ် ရှိတယ် — DACL သတ်မှတ်ပါ။
+- NULL descriptor named pipe/mutex: တခြား user ဝင်နိုင် — DACL သတ်မှတ်။

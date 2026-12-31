@@ -29,4 +29,4 @@ typedef struct _STARTUPINFOEXW {
 
 - StartupInfo.cb ကို sizeof(STARTUPINFOEXW) မထားရင် attribute list ကို လျစ်လျူရှုတယ်။
 - Attribute list ကို DeleteProcThreadAttributeList နဲ့ ပြန်ဖျက်ရမယ်။
-- Parent process အတုလုပ်တာက PPID spoofing — EDR တွေ စောင့်ကြည့်တဲ့ technique ဖြစ်တယ် (defensive အမြင်)။
+- Parent အတု = PPID spoofing; EDR စောင့်ကြည့် (defensive)။

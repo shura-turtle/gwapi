@@ -40,5 +40,5 @@ typedef struct tagBITMAPINFOHEADER {
 
 ## Pitfalls (သတိထားစရာ)
 
-- biHeight အပေါင်းဆိုရင် bottom-up (အောက်ကနေ စသိမ်း) — DIB ရဲ့ ရှေးဟောင်း ပုံစံ။ Screenshot ရိုက်ရင် အများစု top-down လိုချင်လို့ အနှုတ် ထားတယ်။
+- biHeight အပေါင်း = bottom-up (DIB ရှေးဟောင်းပုံစံ)။ Screenshot အများစု top-down လိုလို့ အနှုတ် ထား။
 - Row တစ်ခုချင်းစီက 4 byte boundary အထိ padding ပါတတ်တယ် (stride)။

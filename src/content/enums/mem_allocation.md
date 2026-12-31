@@ -7,7 +7,7 @@ related: [VirtualAlloc, VirtualFree, VirtualQuery, NtAllocateVirtualMemory]
 last_updated: "2026-12-31"
 ---
 
-Reserve နဲ့ commit က အဆင့်နှစ်ဆင့် — address space ကို အရင် reserve လုပ်၊ လိုမှ commit လုပ်ပြီး physical page ချိတ်တယ်။
+Reserve ပြီးမှ commit: address space reserve, commit က physical page ချိတ်။
 
 ## VirtualAlloc flags
 

@@ -1,40 +1,29 @@
 ---
 title: "What is a Callback"
-description: "A callback is handing someone your function's address and saying: when something happens, call this function back."
+description: "Give Windows your function's address; it calls you back when something happens."
 ---
 
-**A callback is handing someone your function's address and saying, "when something happens, call this function back."** Normally you call other people; a callback is the reverse — they call you back.
-
-## The phone-number example
-
-It's like ordering something at a shop and leaving your number: "call this phone when it arrives." You don't sit and wait; the shop calls when it's ready. A callback works the same way — Windows calls your function when the event happens.
-
-## Where callbacks are used
+**A callback: you give Windows your function's address, it calls it when something happens** — reverse of normal calling.
 
 | Place | How it works |
 |---|---|
-| Window procedure | When a click or key press happens, Windows calls your WndProc |
-| EnumWindows | Every time it finds a window, it calls your callback |
-| SetWindowsHookEx | It calls the callback on every keyboard/mouse event |
-| Timer / APC | It calls when the time comes, or when the thread is free |
-
-## What the shape looks like
+| Window procedure | Click/key → Windows calls your WndProc |
+| EnumWindows | Calls your callback per window found |
+| SetWindowsHookEx | Calls on every keyboard/mouse event |
+| Timer / APC | Calls when time comes / thread is free |
 
 ```c
 BOOL CALLBACK MyCallback(HWND hwnd, LPARAM param) {
-    // you land here once for each window
     return TRUE; // keep searching
 }
-EnumWindows(MyCallback, 0); // you just pass the function name
+EnumWindows(MyCallback, 0); // pass the function name
 ```
 
-**CALLBACK** is a calling convention — the agreement on how arguments are passed. Since Windows is the one doing the calling, the shape has to match exactly; if it doesn't, it crashes.
+**CALLBACK** = calling convention. Windows does the calling, so the shape must match exactly or it crashes.
 
-## Things to know
-
-- Don't do long work inside a callback — the caller is stuck waiting, and for a window that means it stutters.
-- Know which thread the callback runs on — some are called from a different thread.
-- A function pointer is just a variable that holds a function's address.
+- No long work in a callback — caller waits; window stutters.
+- Know which thread it runs on; some run on another thread.
+- A function pointer is a variable holding a function's address.
 
 ## Related APIs
 

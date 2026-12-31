@@ -7,7 +7,7 @@ related: [NtCreateFile, NtReadFile, NtWriteFile, NtQueryInformationFile]
 last_updated: "2026-12-31"
 ---
 
-NtCreateFile/NtReadFile စသည်မှာ မဖြစ်မနေ ပေးရတယ် — Win32 API တွေက ဒါကို အတွင်းမှာ သုံးပြီး error ပြောင်းပေးတယ်။
+NtCreateFile/NtReadFile စသည်မှာ မဖြစ်မနေ ပေး။ Win32 က အတွင်းမှာ သုံး၊ error ပြောင်းပေး။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

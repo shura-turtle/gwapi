@@ -37,9 +37,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
 <Base title="API List" current="api-list" lang="en">
   <div class="crumb"><a href={lurl('en','/')}>gwapi</a> / api-list</div>
   <h1 class="plain">API List ({catalog.length})</h1>
-  <p>
-    The full gwapi API catalog. Written pages are linked; not-yet-written entries are shown honestly, not hidden. Written so far: {written.size} / {catalog.length}။
-  </p>
+  <p>Written {written.size} / {catalog.length}.</p>
 
   <section class="ux-recent" id="ux-recent" hidden data-api-base={lurl('en','/api/')}>
     <h2>Recently viewed <button type="button" class="ux-clear" id="ux-recent-clear">Clear</button></h2>
@@ -47,7 +45,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
   </section>
 
   <div class="ux-filters" role="search">
-    <input type="search" id="ux-q" class="ux-input" placeholder="Filter by name… e.g. CreateFile" aria-label="Filter by name… e.g. CreateFile" />
+    <input type="search" id="ux-q" class="ux-input" placeholder="Name… e.g. CreateFile" aria-label="Name… e.g. CreateFile" />
     <select id="ux-dll" class="ux-select" aria-label="DLL">
       <option value="">All DLLs</option>
       {dlls.map((dll) => <option value={dll}>{dll}</option>)}
@@ -71,12 +69,12 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
     <select id="ux-page" class="ux-select" aria-label="Page">
       <option value="">Written + not yet</option>
       <option value="written">Written</option>
-      <option value="todo">Not written yet</option>
+      <option value="todo">Not yet</option>
     </select>
-    <button type="button" class="ux-clear" id="ux-reset">Reset filters</button>
+    <button type="button" class="ux-clear" id="ux-reset">Reset</button>
     <span class="ux-count" id="ux-count" aria-live="polite"></span>
   </div>
-  <p class="ux-none" id="ux-none" hidden>No API matches these filters.</p>
+  <p class="ux-none" id="ux-none" hidden>No match.</p>
 
   {categories.map((cat) => {
     const entries = catalog.filter((e) => e.category === cat.slug);
@@ -101,7 +99,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
                   : e.status}</td>
                 <td class="plain">{written.has(e.slug)
                   ? <span class="status-done">Written</span>
-                  : <span class="status-todo">Not written yet</span>}</td>
+                  : <span class="status-todo">Not yet</span>}</td>
               </tr>
               );
             })}

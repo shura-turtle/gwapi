@@ -43,8 +43,8 @@ const t = en
   ? { kicker: 'API OF THE DAY', read: 'Read this API', shuffle: 'Shuffle', back: "Back to today's",
       daily: 'Daily page', yesterday: 'Yesterday', tomorrow: 'Tomorrow', streak: 'day streak',
       loading: 'Loading summary…' }
-  : { kicker: 'API OF THE DAY · ဒီနေ့ API', read: 'ဒီ API ကို ဖတ်မယ်', shuffle: 'အခြားတစ်ခု လှန်မယ်',
-      back: 'ဒီနေ့ API ပြန်ပြပါ', daily: 'Daily page', yesterday: 'မနေ့က', tomorrow: 'မနက်ဖြန်',
+  : { kicker: 'ဒီနေ့ API', read: 'ဖတ်မယ်', shuffle: 'အခြားတစ်ခု',
+      back: 'ဒီနေ့ဟာ', daily: 'Daily page', yesterday: 'မနေ့က', tomorrow: 'မနက်ဖြန်',
       streak: 'ရက် ဆက်တိုက်', loading: 'Summary ယူနေတယ်…' };
 ---
 {today && (
@@ -90,7 +90,7 @@ const t = en
       <p class="fun-neighbours">
         <span>{t.yesterday}: <a data-fun-yesterday href={lurl(lang, '/daily/')}>…</a></span>
         <span aria-hidden="true">·</span>
-        <span>{t.tomorrow}: <span class="fun-spoiler" data-fun-tomorrow title={en ? 'Hover to peek' : 'ကြည့်ချင် hover လုပ်'}>…</span></span>
+        <span>{t.tomorrow}: <span class="fun-spoiler" data-fun-tomorrow title={en ? 'Hover to peek' : 'hover လုပ်'}>…</span></span>
       </p>
     )}
   </section>

@@ -30,4 +30,4 @@ typedef struct _SECURITY_ATTRIBUTES {
 ## Pitfalls
 
 - Forgetting nLength often errors.
-- A named pipe/mutex created with a NULL descriptor may be accessible to other users — set a DACL.
+- NULL descriptor on named pipe/mutex may allow other users — set a DACL.

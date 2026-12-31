@@ -7,7 +7,7 @@ related: [GetMessageW, PeekMessageW, DispatchMessageW, PostMessageW]
 last_updated: "2026-12-31"
 ---
 
-The core struct of the message loop. TranslateMessage + DispatchMessageW deliver it to the window procedure.
+Message-loop struct. TranslateMessage + DispatchMessageW → window procedure.
 
 ## Definition
 
@@ -36,5 +36,5 @@ typedef struct tagMSG {
 
 ## Pitfalls
 
-- GetMessageW returns 0 on WM_QUIT — exit the loop. It returns -1 on error; unchecked, that spins forever.
+- GetMessageW: 0 on WM_QUIT (exit loop), -1 on error — unchecked, spins forever.
 - lPrivate only exists in the real winuser.h under `#ifdef _MAC` (MSDN still lists it) — do not use it.

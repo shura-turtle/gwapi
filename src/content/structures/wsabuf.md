@@ -7,7 +7,7 @@ related: [WSASend, WSARecv, WSASendTo, WSARecvFrom]
 last_updated: "2026-12-31"
 ---
 
-WSASend/WSARecv က WSABUF array လက်ခံတယ် — scatter-gather I/O လုပ်လို့ရတယ် (header နဲ့ body ကို ကူးစရာမလိုဘဲ တစ်ခါတည်း ပို့တာ)။
+WSASend/WSARecv: WSABUF array — scatter-gather I/O (header+body တစ်ခါတည်း, copy မလို)။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

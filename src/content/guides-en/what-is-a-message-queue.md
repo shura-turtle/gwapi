@@ -1,47 +1,35 @@
 ---
 title: "What is Message Queue"
-description: "A message queue is the mailbox every thread with a window has. Every event — a click, a key press, a window move — arrives in the box as a message, and the thread takes them out one by one."
+description: "Events arrive as messages in a queue; the thread reads them one by one."
 ---
 
-**A message queue is the mailbox every thread with a window has.** A click, a key press, a window move — every event arrives in this box as a message, and the thread takes them out and reads them one by one.
-
-## The mailbox example
-
-Letters line up in the box. You take one out, read it, do what it asks, then take out the next — this is called the **message loop**. Leave the letters unread and the box fills up, and the program turns "Not Responding."
-
-## The shape of a message loop
+**A message queue is the mailbox of every thread with a window.** Click, key press, window move — each event arrives as a message; the thread reads them one by one (**message loop**). Unread queue = "Not Responding".
 
 ```c
 MSG msg;
-while (GetMessageW(&msg, NULL, 0, 0)) {   // take a letter from the box (wait if there is none)
-    TranslateMessage(&msg);                // turn a key into a character
-    DispatchMessageW(&msg);                // send it to the relevant WndProc
+while (GetMessageW(&msg, NULL, 0, 0)) {   // take next message (wait if none)
+    TranslateMessage(&msg);                // key -> character
+    DispatchMessageW(&msg);                // send to the WndProc
 }
 ```
 
-## Message examples
-
 | Message | Meaning |
 |---|---|
-| WM_LBUTTONDOWN | The left mouse button was pressed |
-| WM_KEYDOWN | A keyboard key was pressed |
-| WM_PAINT | The window needs to be redrawn |
-| WM_CLOSE | A request to close the window has arrived |
-| WM_QUIT | Stop the program — exit the loop |
-| WM_TIMER | The timer's time has come |
-
-## PostMessage vs SendMessage
+| WM_LBUTTONDOWN | Left mouse button pressed |
+| WM_KEYDOWN | Keyboard key pressed |
+| WM_PAINT | Window needs redraw |
+| WM_CLOSE | Close request |
+| WM_QUIT | Exit the loop |
+| WM_TIMER | Timer fired |
 
 | | PostMessage | SendMessage |
 |---|---|---|
-| How it works | Drops it in the box and comes back | Goes and says it directly, then waits for the answer |
-| Does it wait? | No | It only comes back once the other side has done the work |
+| How | Queues it, returns | Delivers directly, waits for answer |
+| Waits? | No | Yes, until handled |
 
-## Things to know
-
-- Only the thread that created a window receives that window's messages.
-- Doing long work inside the message loop makes the window stutter and go Not Responding — send long work to another thread.
-- GetMessage waits when there is no message (it doesn't burn CPU); PeekMessage just looks without waiting.
+- Only the thread that created a window gets its messages.
+- Long work in the loop = stutter / Not Responding. Use another thread.
+- GetMessage waits when empty (no CPU burn); PeekMessage only looks.
 
 ## Related APIs
 

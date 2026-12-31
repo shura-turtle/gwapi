@@ -7,7 +7,7 @@ related: [RegisterClassExW, CreateWindowExW, DefWindowProcW]
 last_updated: "2026-12-31"
 ---
 
-Before creating a window you register its class — window procedure, icon, cursor, background brush, and so on.
+Register the class before creating a window: procedure, icon, cursor, brush.
 
 ## Definition
 

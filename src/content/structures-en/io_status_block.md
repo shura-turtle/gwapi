@@ -7,7 +7,7 @@ related: [NtCreateFile, NtReadFile, NtWriteFile, NtQueryInformationFile]
 last_updated: "2026-12-31"
 ---
 
-Required by NtCreateFile/NtReadFile etc. — Win32 APIs use it internally and translate the error.
+Required by NtCreateFile/NtReadFile etc. Win32 uses it internally, translates errors.
 
 ## Definition
 

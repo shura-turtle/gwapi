@@ -1,28 +1,20 @@
 ---
 title: "What is Registry"
-description: "The registry is the big database where Windows stores settings, organized as folder-like keys holding values."
+description: "Windows settings database: folder-like keys holding values."
 ---
 
-**The registry is the big database where Windows stores settings.** It has folder-like keys and values. Programs often store their own settings here.
-
-## Think of it this way
-
-Like filing cabinets in an office — HKEY_LOCAL_MACHINE is the cabinet for the whole office, and HKEY_CURRENT_USER is the one on your own desk. A key is a folder; a value is a sheet of paper inside it.
-
-## Key points
+**The registry is where Windows stores settings**: folder-like keys holding values. Programs store their settings here too.
 
 | Item | Meaning |
 |---|---|
-| HKEY_LOCAL_MACHINE | Settings for the whole machine |
-| HKEY_CURRENT_USER | Settings for the logged-in user |
-| Key | Nested levels, like folders |
-| Value | A name + a value (text/number) |
+| HKEY_LOCAL_MACHINE | Whole-machine settings |
+| HKEY_CURRENT_USER | Logged-in user's settings |
+| Key | Nested, like folders |
+| Value | Name + data (text/number) |
 
-## Good to know
-
-- Open a key with RegOpenKeyExW, and read a value with RegQueryValueExW.
-- Writing to HKLM usually needs admin rights; HKCU is your own, so it is easy.
-- Malware often writes to the Run key so it runs automatically at startup — a place worth checking.
+- RegOpenKeyExW opens a key; RegQueryValueExW reads a value.
+- HKLM writes usually need admin; HKCU is yours.
+- Malware writes the Run key for startup persistence — check there.
 
 ## Related APIs
 

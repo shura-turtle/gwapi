@@ -72,7 +72,7 @@ const heads = {
 
 <div class="gwg" id="gwg" data-mode={mode}>
   <canvas class="gwg-confetti" id="gwg-confetti" aria-hidden="true"></canvas>
-  <div class="gwg-kicker">GWAPI GAMES · {en ? 'NO SOUND · SCORES STAY IN YOUR BROWSER' : 'အသံမပါ · SCORE က BROWSER ထဲမှာပဲ သိမ်းတယ်'}</div>
+  <div class="gwg-kicker">GWAPI GAMES · {en ? 'NO SOUND · SCORES IN BROWSER' : 'အသံမပါ · SCORE BROWSER ထဲမှာ'}</div>
   <h1 class="plain">{heads.h1}</h1>
 
   <nav class="gwg-tabs" aria-label={en ? 'Games' : 'ဂိမ်းများ'}>
@@ -88,8 +88,8 @@ const heads = {
         <span class="gwg-card-tag">QUIZ · 10 {en ? 'QUESTIONS' : 'ပုဒ်'}</span>
         <strong>{en ? 'Which API is it?' : 'ဘယ် API လဲ?'}</strong>
         <span>{en
-          ? 'Guess the API from its description, its DLL, its category — or from what it returns when it fails.'
-          : 'Description၊ DLL၊ category ကြည့်ပြီး မှန်းပါ — ကျရှုံးရင် ဘာပြန်ပေးလဲ ဆိုတာလည်း မေးမယ်။'}</span>
+          ? 'Guess from description, DLL, category, or failure return.'
+          : 'Description၊ DLL၊ category၊ failure return ကြည့်ပြီး မှန်းပါ။'}</span>
         <span class="gwg-card-best" data-best="quiz"></span>
         <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
       </a>
@@ -97,8 +97,8 @@ const heads = {
         <span class="gwg-card-tag">TYPING · 30–120s</span>
         <strong>{en ? 'API name typing race' : 'API နာမည် အမြန်ရိုက်ပြိုင်ပွဲ'}</strong>
         <span>{en
-          ? 'CreateRemoteThread, NtQueryInformationProcess… how many API names can you type before time runs out?'
-          : 'CreateRemoteThread, NtQueryInformationProcess… အချိန်မကုန်ခင် API နာမည် ဘယ်နှခု ရိုက်နိုင်မလဲ?'}</span>
+          ? 'How many API names can you type in time?'
+          : 'အချိန်အတွင်း API နာမည် ဘယ်နှခု ရိုက်နိုင်မလဲ?'}</span>
         <span class="gwg-card-best" data-best="typing"></span>
         <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
       </a>
@@ -106,8 +106,8 @@ const heads = {
         <span class="gwg-card-tag">MEMORY · 6–12 {en ? 'PAIRS' : 'စုံ'}</span>
         <strong>{en ? 'Memory match' : 'မှတ်ဉာဏ် တွဲဆက်ဂိမ်း'}</strong>
         <span>{en
-          ? 'Flip the cards and pair every API with its DLL and category — or hunt identical name pairs.'
-          : 'ကတ်လှန်ပြီး API တိုင်းကို သူ့ DLL၊ category နဲ့ တွဲပါ — ဒါမှမဟုတ် နာမည်တူ အစုံတွေ ရှာပါ။'}</span>
+          ? 'Pair each API with its DLL + category, or match names.'
+          : 'API ကို DLL + category နဲ့ တွဲ၊ ဒါမှမဟုတ် နာမည်တူ ရှာ။'}</span>
         <span class="gwg-card-best" data-best="memory"></span>
         <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
       </a>
@@ -115,12 +115,11 @@ const heads = {
     <section class="gwg-panel">
       <h2>{en ? 'How scoring works' : 'Score ဘယ်လို တွက်လဲ'}</h2>
       <ul class="gwg-rules">
-        <li>{en ? 'Quiz: 100 points per correct answer, +10 per streak step, plus up to 50 time bonus.' : 'Quiz: အဖြေမှန်တစ်ပုဒ် ၁၀၀ point၊ ဆက်တိုက်မှန်ရင် streak တစ်ခုကို +၁၀၊ အချိန်ကျန်ရင် bonus ၅၀ အထိ ရမယ်။'}</li>
-        <li>{en ? 'Typing: every correct character scores, finishing a name adds a bonus; speed is shown as CPM and WPM.' : 'Typing: မှန်တဲ့ စာလုံးတိုင်း point ရတယ်၊ နာမည်တစ်ခု ပြီးရင် bonus ထပ်ရမယ်။ အမြန်နှုန်းကို CPM နဲ့ WPM ပြပေးမယ်။'}</li>
-        <li>{en ? 'Memory: pairs score, extra moves and seconds cost points, Peek costs 50.' : 'Memory: အစုံတွဲမိရင် point ရတယ်၊ move ပိုတာနဲ့ အချိန်ကြာတာက point လျော့စေတယ်၊ Peek က ၅၀ လျော့မယ်။'}</li>
-        <li>{en ? 'Win a game and confetti falls — unless your system asks for reduced motion, then it stays still. No sound, ever.' : 'နိုင်ရင် confetti ကျမယ် — system မှာ reduced motion ဖွင့်ထားရင်တော့ ငြိမ်ငြိမ်လေးပဲ ပြမယ်။ အသံကတော့ လုံးဝ မပါဘူး။'}</li>
+        <li>{en ? 'Quiz: 100 per correct, +10 per streak, up to 50 time bonus.' : 'Quiz: မှန်တစ်ပုဒ် ၁၀၀၊ streak +၁၀၊ time bonus ၅၀ အထိ။'}</li>
+        <li>{en ? 'Typing: correct chars score, finished names bonus. CPM + WPM shown.' : 'Typing: မှန်စာလုံး point၊ နာမည်ပြီးရင် bonus။ CPM + WPM ပြမယ်။'}</li>
+        <li>{en ? 'Memory: pairs score; extra moves/seconds cost. Peek −50.' : 'Memory: အစုံတွဲ point၊ move/အချိန်ပို လျော့။ Peek −၅၀။'}</li>
       </ul>
-      <button type="button" class="gwg-btn gwg-btn-ghost" id="gwg-reset-best">{en ? 'Reset my best scores' : 'Best score တွေ ရှင်းပစ်ရန်'}</button>
+      <button type="button" class="gwg-btn gwg-btn-ghost" id="gwg-reset-best">{en ? 'Reset best scores' : 'Best score ရှင်း'}</button>
       <span class="gwg-note" id="gwg-reset-note" aria-live="polite"></span>
     </section>
   )}
@@ -141,8 +140,8 @@ const heads = {
       <div class="gwg-timerbar" aria-hidden="true"><span id="gwg-quiz-timer"></span></div>
       <div id="gwg-quiz-body" aria-live="polite">
         <p class="gwg-placeholder">{en
-          ? 'Press Start — 10 questions drawn from the whole catalog (or one category, if you pick it).'
-          : 'Start နှိပ်ပါ — catalog တစ်ခုလုံး (ဒါမှမဟုတ် ရွေးထားတဲ့ category) ကနေ မေးခွန်း ၁၀ ပုဒ် ထုတ်ပေးမယ်။'}</p>
+          ? 'Press Start — 10 questions.'
+          : 'Start နှိပ်ပါ — မေးခွန်း ၁၀ ပုဒ်။'}</p>
       </div>
     </section>
   )}
@@ -206,16 +205,16 @@ const heads = {
       </div>
       <div class="gwg-board" id="gwg-mem-board">
         <p class="gwg-placeholder">{en
-          ? 'Press “Deal cards” — the board is shuffled fresh every game.'
-          : '“ကတ် ဝေရန်” နှိပ်ပါ — ကစားတိုင်း အသစ် မွှေပေးမယ်။'}</p>
+          ? 'Press “Deal cards”.'
+          : '“ကတ် ဝေရန်” နှိပ်ပါ။'}</p>
       </div>
       <div id="gwg-mem-result" aria-live="polite"></div>
     </section>
   )}
 
   <p class="gwg-foot">{en
-    ? 'Every name, DLL and category here comes straight from the gwapi catalog, so a game is also a tour of the docs. After a quiz question, follow the API link and read the full page while the answer is fresh.'
-    : 'ဒီက နာမည်၊ DLL၊ category အားလုံးက gwapi catalog က တိုက်ရိုက်ယူထားတာမို့ ကစားရင်းနဲ့ docs ကိုပါ လှည့်ကြည့်ပြီးသား ဖြစ်သွားမယ်။ Quiz တစ်ပုဒ်ဖြေပြီးရင် API link ကို နှိပ်ပြီး အဖြေမှတ်မိနေတုန်း စာမျက်နှာအပြည့်ကို ဖတ်ကြည့်ပါ။'}</p>
+    ? 'Names, DLLs and categories come from the gwapi catalog.'
+    : 'နာမည်၊ DLL၊ category တွေက gwapi catalog က ယူထားတာ။'}</p>
 </div>
 
 <style is:global>
@@ -442,19 +441,19 @@ const heads = {
         why: { en: 'WAIT_TIMEOUT (0x102). WAIT_OBJECT_0 means the wait succeeded.', my: 'WAIT_TIMEOUT (0x102) ပြန်ပေးတယ်။ WAIT_OBJECT_0 ဆိုရင်တော့ စောင့်တာ အောင်မြင်တာပါ။' } },
       { api: 'RegOpenKeyExW', q: { en: 'RegOpenKeyExW succeeds. What does it return?', my: 'RegOpenKeyExW အောင်မြင်တယ်။ ဘာပြန်ပေးလဲ?' },
         choices: ['ERROR_SUCCESS (0)', 'TRUE', 'A valid HKEY as the return value', 'STATUS_SUCCESS'],
-        why: { en: 'Registry APIs return an LSTATUS directly: ERROR_SUCCESS (0) on success, the error code itself on failure — not GetLastError. The HKEY comes out through a pointer.', my: 'Registry API တွေက LSTATUS ကို တိုက်ရိုက်ပြန်ပေးတယ် — အောင်မြင်ရင် ERROR_SUCCESS (0)၊ ကျရင် error code ကိုယ်တိုင်။ GetLastError မဟုတ်ဘူး။ HKEY က pointer ကနေ ထွက်လာတာ။' } },
+        why: { en: 'Registry APIs return an LSTATUS directly: ERROR_SUCCESS (0) on success, the error code itself on failure — not GetLastError.', my: 'Registry API တွေက LSTATUS ကို တိုက်ရိုက်ပြန်ပေးတယ် — အောင်မြင်ရင် ERROR_SUCCESS (0)၊ ကျရင် error code ကိုယ်တိုင်။ GetLastError မဟုတ်ဘူး။' } },
       { api: 'BCryptEncrypt', q: { en: 'BCryptEncrypt succeeds. What kind of value does it return?', my: 'BCryptEncrypt အောင်မြင်တယ်။ ဘယ်လိုတန်ဖိုး ပြန်ပေးလဲ?' },
         choices: [{ en: 'NTSTATUS — STATUS_SUCCESS (0)', my: 'NTSTATUS — STATUS_SUCCESS (0)' }, { en: 'BOOL TRUE', my: 'BOOL TRUE' }, { en: 'Bytes written', my: 'ရေးလိုက်တဲ့ byte အရေအတွက်' }, { en: 'ERROR_SUCCESS via GetLastError', my: 'GetLastError က ERROR_SUCCESS' }],
         why: { en: 'BCrypt returns NTSTATUS: 0 (STATUS_SUCCESS) or a negative status code. Check with NT_SUCCESS(status).', my: 'BCrypt က NTSTATUS ပြန်ပေးတယ် — 0 (STATUS_SUCCESS) ဒါမှမဟုတ် အနှုတ် status code။ NT_SUCCESS(status) နဲ့ စစ်ရတယ်။' } },
       { api: 'NtCreateFile', q: { en: 'How do you check whether NtCreateFile succeeded?', my: 'NtCreateFile အောင်မြင်လား ဘယ်လိုစစ်မလဲ?' },
         choices: [{ en: 'NT_SUCCESS(status) on the returned NTSTATUS', my: 'ပြန်လာတဲ့ NTSTATUS ကို NT_SUCCESS(status) နဲ့ စစ်တယ်' }, { en: 'Handle != INVALID_HANDLE_VALUE', my: 'Handle != INVALID_HANDLE_VALUE လား စစ်တယ်' }, { en: 'GetLastError() == 0', my: 'GetLastError() == 0 လား စစ်တယ်' }, { en: 'Return value == TRUE', my: 'Return value == TRUE လား စစ်တယ်' }],
-        why: { en: 'NT Native APIs return NTSTATUS; the handle arrives through a pointer. NT_SUCCESS means the status is >= 0.', my: 'NT Native API တွေက NTSTATUS ပြန်ပေးပြီး handle က pointer ကနေ ထွက်လာတာ။ NT_SUCCESS ဆိုတာ status >= 0 ဖြစ်တာပါ။' } },
+        why: { en: 'NT Native APIs return NTSTATUS; the handle arrives through a pointer.', my: 'NT Native API တွေက NTSTATUS ပြန်ပေးပြီး handle က pointer ကနေ ထွက်လာတာ။' } },
       { api: 'GetLastError', q: { en: 'A Win32 call just succeeded. Is GetLastError() guaranteed to be 0?', my: 'Win32 call တစ်ခု အောင်မြင်သွားပြီ။ GetLastError() က 0 ဖြစ်ဖို့ သေချာလား?' },
         choices: [{ en: 'No — most APIs only set it on failure', my: 'မသေချာဘူး — API အများစုက ကျရှုံးမှပဲ set လုပ်တာ' }, { en: 'Yes, success always clears it', my: 'သေချာတယ်၊ အောင်မြင်ရင် အမြဲ ရှင်းပစ်တယ်' }, { en: 'Yes, but only in kernel32', my: 'သေချာတယ်၊ ဒါပေမယ့် kernel32 မှာပဲ' }, { en: 'It returns the thread id instead', my: 'အဲဒီအစား thread id ပြန်ပေးတာ' }],
         why: { en: 'Only read GetLastError after a call has actually failed. A stale value from an earlier failure can still be sitting there.', my: 'Call တကယ်ကျရှုံးပြီးမှ GetLastError ကို ဖတ်ပါ။ အရင် ကျရှုံးခဲ့တဲ့ တန်ဖိုးဟောင်း ကျန်နေနိုင်တယ်။' } },
       { api: 'CreateMutexW', q: { en: 'CreateMutexW returns a valid handle, but the named mutex already existed. How do you know?', my: 'CreateMutexW က handle ပြန်ပေးတယ်၊ ဒါပေမယ့် အဲဒီနာမည်နဲ့ mutex ရှိပြီးသား။ ဘယ်လိုသိမလဲ?' },
         choices: [{ en: 'GetLastError() == ERROR_ALREADY_EXISTS', my: 'GetLastError() == ERROR_ALREADY_EXISTS ဖြစ်နေမယ်' }, { en: 'The handle is INVALID_HANDLE_VALUE', my: 'Handle က INVALID_HANDLE_VALUE ဖြစ်နေမယ်' }, { en: 'It returns NULL', my: 'NULL ပြန်ပေးမယ်' }, { en: 'You cannot tell', my: 'သိလို့ မရဘူး' }],
-        why: { en: 'You get a handle to the existing mutex, and GetLastError reports ERROR_ALREADY_EXISTS. Single-instance apps rely on this.', my: 'ရှိပြီးသား mutex ရဲ့ handle ကို ရပြီး GetLastError က ERROR_ALREADY_EXISTS ပြမယ်။ Single-instance app တွေက ဒါကိုပဲ သုံးတာ။' } },
+        why: { en: 'You get a handle to the existing mutex, and GetLastError reports ERROR_ALREADY_EXISTS.', my: 'ရှိပြီးသား mutex ရဲ့ handle ကို ရပြီး GetLastError က ERROR_ALREADY_EXISTS ပြမယ်။' } },
       { api: 'MessageBoxW', q: { en: 'The user clicks OK in a MessageBoxW. What does it return?', my: 'User က MessageBoxW မှာ OK နှိပ်လိုက်တယ်။ ဘာပြန်ပေးလဲ?' },
         choices: ['IDOK', 'TRUE', 'MB_OK', 'ERROR_SUCCESS'],
         why: { en: 'The id of the button pressed: IDOK, IDCANCEL, IDYES, IDNO… MB_OK is the style you pass in, not the result.', my: 'နှိပ်လိုက်တဲ့ button ရဲ့ id ပြန်ပေးတာ — IDOK, IDCANCEL, IDYES, IDNO… MB_OK ဆိုတာက ထည့်ပေးရတဲ့ style ပါ၊ result မဟုတ်ဘူး။' } },
@@ -478,7 +477,7 @@ const heads = {
         why: { en: 'NULL means “the main executable” — its base address, handy for parsing your own PE headers.', my: 'NULL ဆိုတာ “main executable” ကို ဆိုလိုတာ — သူ့ base address ရတယ်၊ ကိုယ့် PE header ဖတ်ဖို့ အသုံးဝင်တယ်။' } },
       { api: 'CloseHandle', q: { en: 'CloseHandle fails (for example, the handle was already closed). What does it return?', my: 'CloseHandle ကျရှုံးတယ် (ဥပမာ handle က ပိတ်ပြီးသား)။ ဘာပြန်ပေးလဲ?' },
         choices: ['FALSE', 'NULL', 'INVALID_HANDLE_VALUE', 'ERROR_INVALID_HANDLE as the return value'],
-        why: { en: 'FALSE, with ERROR_INVALID_HANDLE waiting in GetLastError. Double-closing is a real bug — the handle value may have been reused.', my: 'FALSE ပြန်ပေးပြီး ERROR_INVALID_HANDLE က GetLastError ထဲမှာ ရှိမယ်။ နှစ်ခါပိတ်တာက တကယ့် bug ပါ — handle တန်ဖိုးကို တခြားနေရာ ပြန်သုံးထားနိုင်တယ်။' } },
+        why: { en: 'FALSE, with ERROR_INVALID_HANDLE waiting in GetLastError.', my: 'FALSE ပြန်ပေးပြီး ERROR_INVALID_HANDLE က GetLastError ထဲမှာ ရှိမယ်။' } },
       { api: 'bind', q: { en: 'bind() fails because the port is taken. What does it return?', my: 'bind() က port ကို တခြားသူ ယူထားလို့ ကျရှုံးတယ်။ ဘာပြန်ပေးလဲ?' },
         choices: [{ en: 'SOCKET_ERROR, then WSAGetLastError = WSAEADDRINUSE', my: 'SOCKET_ERROR၊ ပြီးရင် WSAGetLastError = WSAEADDRINUSE' }, { en: 'INVALID_SOCKET', my: 'INVALID_SOCKET' }, { en: 'FALSE', my: 'FALSE' }, { en: 'The port number', my: 'Port နံပါတ်' }],
         why: { en: 'Most Winsock calls return SOCKET_ERROR (-1) on failure; the detail is in WSAGetLastError.', my: 'Winsock call အများစုက ကျရှုံးရင် SOCKET_ERROR (-1) ပြန်ပေးတယ်။ အသေးစိတ်က WSAGetLastError ထဲမှာ။' } },

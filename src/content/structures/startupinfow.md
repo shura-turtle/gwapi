@@ -50,4 +50,4 @@ typedef struct _STARTUPINFOW {
 
 - cb မဖြည့်ရင် CreateProcessW ကျတယ် — အဖြစ်အများဆုံး အမှား။
 - hStd* သုံးရင် STARTF_USESTDHANDLES flag နဲ့ handle တွေမှာ inherit ခွင့် ပါရမယ်။
-- SW_HIDE + pipe redirect က reverse shell pattern — defender က ဒီ combination ကို စောင့်ကြည့်တယ်။
+- SW_HIDE + pipe redirect = reverse-shell pattern; defender စောင့်ကြည့်။

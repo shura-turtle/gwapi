@@ -7,36 +7,22 @@ import { url } from '../../lib/url';
   description="Handle ဆိုတာ Windows ကပေးတဲ့ handle — ဖိုင်/process ကိုယ်တိုင်မဟုတ်ဘူး။ Beginner အတွက် မြန်မာလို ရှင်းပြချက်။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-a-handle</div>
   <h1 class="plain">What is a Handle</h1>
-  <p>
-    <b>Handle ဆိုတာ Windows ကပေးတဲ့ နံပါတ်လက်မှတ်တစ်ခုပဲ။</b>
-    ဖိုင်ကိုယ်တိုင် မဟုတ်ဘူး၊ process ကိုယ်တိုင် မဟုတ်ဘူး။
-    “ဒီဖိုင်ကို သုံးမယ်” လို့ Windows ကို ပြရတဲ့ handleပဲ။
-  </p>
+  <p><b>Handle ဆိုတာ Windows ကပေးတဲ့ နံပါတ်လက်မှတ်တစ်ခုပဲ။</b>
+    ဖိုင်ကိုယ်တိုင် မဟုတ်ဘူး၊ process ကိုယ်တိုင် မဟုတ်ဘူး။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
-  <p>
-    ဘဏ်မှာ တန်းစီရင် နံပါတ်လက်မှတ် ရတယ်။ အဲဒီလက်မှတ်က ဘဏ်ကိုယ်တိုင် မဟုတ်ဘူး၊
-    ပိုက်ဆံလည်း မဟုတ်ဘူး။ ဒါပေမဲ့ အလှည့်ရောက်ရင် လက်မှတ်ပြမှ ဝန်ဆောင်မှု ရတယ်။
-    Handle ကလည်း အဲဒီအတိုင်းပဲ —
-  </p>
+  <p>ဘဏ်မှာ တန်းစီရင် နံပါတ်လက်မှတ် ရတယ်။
+    Handle ကလည်း အဲဒီအတိုင်းပဲ —</p>
   <ul>
     <li><a href={url('/api/createfilew/')}>CreateFileW</a> နဲ့ ဖိုင်ဖွင့်ရင် Windows က handle တစ်ခု ပြန်ပေးတယ်</li>
     <li><a href={url('/api/readfile/')}>ReadFile</a> / <a href={url('/api/writefile/')}>WriteFile</a> ခေါ်တိုင်း အဲဒီနံပါတ်ကို ပြရတယ် — “ခုနက ဖွင့်ထားတဲ့ဖိုင်ကို ဖတ်မယ်” လို့ ဆိုလိုတာ</li>
     <li>သုံးပြီးရင် <a href={url('/api/closehandle/')}>CloseHandle</a> နဲ့ လက်မှတ် ပြန်အပ်ရတယ်</li>
   </ul>
-  <p>
-    နံပါတ်ကိုယ်တိုင်က ဘာအဓိပ္ပာယ်မှ မရှိဘူး။ ကိုယ့် program အတွင်းမှာပဲ အသုံးဝင်တယ်။
-    တခြား program ကို ဒီနံပါတ် သွားပေးလို့ မရဘူး — သူတို့ဆီမှာ အဲဒီနံပါတ်က တခြားဟာ ဖြစ်နေနိုင်တယ်။
-  </p>
+  <p>နံပါတ်ကိုယ်တိုင်က ဘာအဓိပ္ပာယ်မှ မရှိဘူး။ ကိုယ့် program အတွင်းမှာပဲ အသုံးဝင်တယ်။</p>
 
   <h2>ဘာလို့ ဒီလိုလုပ်ထားတာလဲ</h2>
-  <p>
-    ဖိုင်တွေ၊ process တွေကို Windows ကိုယ်တိုင် စီမံတယ်။ ကိုယ့် program ကို တိုက်ရိုက်
-    ကိုင်ခွင့်ပေးလိုက်ရင် စနစ်တစ်ခုလုံး ပျက်သွားနိုင်တယ်။ ဒါကြောင့် Windows က
-    “လက်မှတ်ပဲ ယူထား၊ လုပ်ချင်တာရှိရင် လက်မှတ်ပြပြီး ငါ့ကို ခိုင်းပါ” ဆိုတဲ့ ပုံစံ သုံးတယ်။
-    လက်မှတ်ပေးတဲ့အချိန်မှာ ဘာလုပ်ခွင့်ပါလဲ ဆိုတာလည်း Windows က သတ်မှတ်ပေးလိုက်တယ် —
-    ဖတ်ခွင့်ပဲပါတဲ့ လက်မှတ်နဲ့ ရေးလို့ မရဘူး။
-  </p>
+  <p>ဖိုင်တွေ၊ process တွေကို Windows ကိုယ်တိုင် စီမံတယ်။ ကိုယ့် program ကို တိုက်ရိုက်
+    ကိုင်ခွင့်ပေးလိုက်ရင် စနစ်တစ်ခုလုံး ပျက်သွားနိုင်တယ်။</p>
 
   <h2>Handle အမျိုးအစားတွေ</h2>
   <table>
@@ -51,17 +37,12 @@ import { url } from '../../lib/url';
       <tr><td class="plain">Service</td><td class="plain">Windows service တစ်ခု</td><td>OpenServiceW</td></tr>
     </tbody>
   </table>
-  <div class="note">
-    <b>သတိထား:</b> Socket က handle မဟုတ်ဘူး။ ပုံစံဆင်ပေမဲ့ Winsock ရဲ့ သီးသန့်နံပါတ် —
-    ပိတ်ရင် <code>CloseHandle</code> မဟုတ်ဘဲ <a href={url('/api/closesocket/')}>closesocket</a> သုံးရတယ်။
-    Registry key ကလည်း <code>RegCloseKey</code>၊ service က <code>CloseServiceHandle</code> နဲ့ ပိတ်ရတယ်။
-  </div>
+  <div class="note"><b>သတိထား:</b> Socket က handle မဟုတ်ဘူး။ ပုံစံဆင်ပေမဲ့ Winsock ရဲ့ သီးသန့်နံပါတ် —
+    ပိတ်ရင် <code>CloseHandle</code> မဟုတ်ဘဲ <a href={url('/api/closesocket/')}>closesocket</a> သုံးရတယ်။ Registry key က <code>RegCloseKey</code>၊ service က <code>CloseServiceHandle</code>။</div>
 
   <h2>CloseHandle — လက်မှတ် ပြန်အပ်တာ</h2>
-  <p>
-    သုံးပြီးရင် လက်မှတ် ပြန်အပ်ရတယ်။ မအပ်ရင် Windows ဘက်မှာ မှတ်တမ်းတွေ စုလာပြီး
-    program ကြာကြာ run ရင် ကုန်သွားနိုင်တယ် (handle leak)။ ဒါပေမဲ့ —
-  </p>
+  <p>သုံးပြီးရင် လက်မှတ် ပြန်အပ်ရတယ်။ မအပ်ရင် Windows ဘက်မှာ မှတ်တမ်းတွေ စုလာပြီး
+    program ကြာကြာ run ရင် ကုန်သွားနိုင်တယ် (handle leak)။</p>
   <ul>
     <li>တစ်ခါပိတ်ပြီးသား လက်မှတ်ကို ထပ်မပိတ်နဲ့ — နံပါတ်က တခြားဟာအတွက် ပြန်သုံးပြီးသား ဖြစ်နေနိုင်တယ်</li>
     <li>ပိတ်လိုက်တာက လက်မှတ်ပဲ။ ဖိုင်ကို ဖျက်တာ မဟုတ်ဘူး၊ process ကို သတ်တာ မဟုတ်ဘူး</li>
@@ -82,17 +63,11 @@ import { url } from '../../lib/url';
   </p>
 
   <h2>Pseudo-handle — အတုလက်မှတ်</h2>
-  <p>
-    <a href={url('/api/getcurrentprocess/')}>GetCurrentProcess</a> က ပြန်ပေးတာက တကယ့်လက်မှတ် မဟုတ်ဘူး။
-    “ကိုယ့် process ကိုယ်တိုင်” လို့ ဆိုလိုတဲ့ အထူးတန်ဖိုး <code>(HANDLE)-1</code> ပဲ။
-    အလားတူ <code>GetCurrentThread</code> က <code>(HANDLE)-2</code>။
-    ဒါတွေကို <code>CloseHandle</code> နဲ့ ပိတ်စရာ မလိုဘူး၊ ပိတ်လည်း ဘာမှမဖြစ်ဘူး။
-  </p>
+  <p><a href={url('/api/getcurrentprocess/')}>GetCurrentProcess</a> က ပြန်ပေးတာက တကယ့်လက်မှတ် မဟုတ်ဘူး။
+    “ကိုယ့် process ကိုယ်တိုင်” လို့ ဆိုလိုတဲ့ အထူးတန်ဖိုး <code>(HANDLE)-1</code> ပဲ (<code>GetCurrentThread</code> က <code>-2</code>)။ <code>CloseHandle</code> မလိုဘူး။</p>
 
   <h2>နောက်တစ်ဆင့်</h2>
-  <p>
-    လက်မှတ် နားလည်ပြီဆိုရင် <a href={url('/guides/process-access/')}>Process Access guide</a> ကို ဆက်ဖတ် —
+  <p>လက်မှတ် နားလည်ပြီဆိုရင် <a href={url('/guides/process-access/')}>Process Access guide</a> ကို ဆက်ဖတ် —
     process လက်မှတ်ယူတဲ့အချိန်မှာ ဘာလုပ်ခွင့်တွေ တောင်းလို့ရလဲ ရှင်းပြထားတယ်။
-    ပြီးရင် <a href={url('/api/openprocess/')}>OpenProcess</a> page ကို သွား။
-  </p>
+    ပြီးရင် <a href={url('/api/openprocess/')}>OpenProcess</a> page ကို သွား။</p>
 </Base>

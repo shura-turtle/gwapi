@@ -7,7 +7,7 @@ related: [GetLastError, SetLastError, NtCurrentTeb]
 last_updated: "2026-12-31"
 ---
 
-On x64 the GS segment points at the TEB — GS:[0x30] is the TEB itself, GS:[0x60] the PEB. It holds LastError, TLS slots, and stack bounds.
+x64: GS points at TEB — GS:[0x30] = TEB, GS:[0x60] = PEB. Holds LastError, TLS slots, stack bounds.
 
 ## Definition
 

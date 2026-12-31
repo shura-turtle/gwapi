@@ -7,7 +7,7 @@ related: [VirtualQuery, VirtualQueryEx, VirtualAlloc, VirtualProtect]
 last_updated: "2026-12-31"
 ---
 
-Filled by VirtualQuery / VirtualQueryEx. Key for scanning process memory and finding RWX regions.
+Filled by VirtualQuery/VirtualQueryEx. Scan process memory, find RWX regions.
 
 ## Definition
 

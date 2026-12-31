@@ -7,7 +7,7 @@ related: [CreateFileW, NtCreateFile]
 last_updated: "2026-12-31"
 ---
 
-CreateFileW's dwCreationDisposition and NtCreateFile's CreateDisposition mean the same things but with different numbers — mixing them is a bug.
+CreateFileW dwCreationDisposition vs NtCreateFile CreateDisposition: same meaning, different numbers — mixing is a bug.
 
 ## Win32 — CreateFileW
 

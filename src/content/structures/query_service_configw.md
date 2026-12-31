@@ -7,7 +7,7 @@ related: [QueryServiceConfigW, OpenServiceW, ChangeServiceConfigW]
 last_updated: "2026-12-31"
 ---
 
-String field တွေက struct နောက်က buffer ထဲကို ညွှန်တယ် — two-call pattern နဲ့ buffer အရွယ်အရင် မေးရတယ်။
+String field တွေက struct နောက် buffer ထဲ ညွှန် — two-call pattern နဲ့ အရွယ်မေး။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

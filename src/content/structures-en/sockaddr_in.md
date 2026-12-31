@@ -31,6 +31,6 @@ typedef struct sockaddr_in {
 
 ## Pitfalls
 
-- Forgetting htons swaps the port (80 becomes 20480) — the most common socket bug.
+- Forgetting htons swaps port (80 → 20480) — most common socket bug.
 - Zero the struct first (for sin_zero).
 - For IPv6 use SOCKADDR_IN6.

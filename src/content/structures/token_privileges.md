@@ -33,6 +33,6 @@ typedef struct _LUID_AND_ATTRIBUTES {
 
 ## Pitfalls (သတိထားစရာ)
 
-- AdjustTokenPrivileges က TRUE ပြန်ပေမယ့် privilege တချို့ မရရင် GetLastError() = ERROR_NOT_ALL_ASSIGNED (1300) ဖြစ်တယ် — စစ်ရမယ်။
+- AdjustTokenPrivileges TRUE ပြန်ပေမယ့် privilege တချို့ မရနိုင် — ERROR_NOT_ALL_ASSIGNED (1300) စစ်။
 - Token မှာ မပါတဲ့ privilege ကို ဖွင့်လို့မရဘူး — အရင် GetTokenInformation နဲ့ စစ်။
 - SeDebugPrivilege ဖွင့်တာက injection/credential dumping ရဲ့ အစ — defender စောင့်ကြည့်တယ်။

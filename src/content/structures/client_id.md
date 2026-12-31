@@ -27,5 +27,5 @@ typedef struct _CLIENT_ID {
 
 ## Pitfalls (သတိထားစရာ)
 
-- HANDLE type ဖြစ်ပေမယ့် handle အစစ် မဟုတ်ဘူး — (HANDLE)(ULONG_PTR)pid လို့ cast လုပ်ရတယ်။
+- HANDLE type ဖြစ်ပေမယ့် handle အစစ် မဟုတ် — (HANDLE)(ULONG_PTR)pid cast လုပ်။
 - THREAD_BASIC_INFORMATION ထဲမှာလည်း ClientId အနေနဲ့ ပြန်ပါတယ်။

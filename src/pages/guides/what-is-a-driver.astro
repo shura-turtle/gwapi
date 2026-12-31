@@ -9,7 +9,7 @@ import { url } from '../../lib/url';
 
   <p><b>Windows မှာ အလွှာနှစ်လွှာ ရှိတယ် — program တွေ run တဲ့ user mode (Ring 3) နဲ့ Windows ကိုယ်တိုင် run တဲ့ kernel mode (Ring 0)။ Driver ဆိုတာ kernel ထဲမှာ run တဲ့ code။</b></p>
   <h2>အဆောက်အအုံ ဥပမာ</h2>
-  <p>User mode က ဧည့်ခန်းထဲက လူတွေ — ကိုယ့်အခန်းထဲမှာပဲ နေရတယ်၊ တခြားအခန်း ဝင်လို့မရဘူး။ Kernel က အဆောက်အအုံ စီမံသူ — သော့အကုန် ကိုင်ထားတယ်၊ အခန်းတိုင်း ဝင်လို့ရတယ်။ Driver က စီမံသူရဲ့ လက်ထောက် — သူ့လည်း သော့အကုန် ရှိတယ်။</p>
+  <p>User mode က ဧည့်ခန်းထဲက လူတွေ — ကိုယ့်အခန်းထဲမှာပဲ နေရတယ်၊ တခြားအခန်း ဝင်လို့မရဘူး။</p>
   <h2>Ring 0 vs Ring 3</h2>
   <table><thead><tr><th></th><th>User mode (Ring 3)</th><th>Kernel mode (Ring 0)</th></tr></thead><tbody>
   <tr><td>ဘယ်သူ run လဲ</td><td class="plain">Program တွေ (game, browser)</td><td class="plain">Windows kernel + driver တွေ</td></tr>
@@ -18,7 +18,7 @@ import { url } from '../../lib/url';
   <tr><td>Crash ရင်</td><td class="plain">အဲ့ program ပဲ ပိတ်တယ်</td><td class="plain">Blue screen (BSOD) — စက်တစ်ခုလုံး ကျတယ်</td></tr>
   </tbody></table>
   <h2>Syscall ဆိုတာ</h2>
-  <p>Program က file ဖွင့်ချင်ရင် ကိုယ်တိုင် မလုပ်နိုင်ဘူး — kernel ကို တောင်းဆိုရတယ်။ ဒီတောင်းဆိုမှုကို <b>syscall</b> လို့ခေါ်တယ်။ CreateFileW → NtCreateFile → kernel ဆိုပြီး ဆင်းသွားတာ။ Kernel က စစ်ဆေးပြီး ခွင့်ပြုမှ လုပ်ပေးတယ်။</p>
+  <p>Program က file ဖွင့်ချင်ရင် ကိုယ်တိုင် မလုပ်နိုင်ဘူး — kernel ကို တောင်းဆိုရတယ်။ ဒီတောင်းဆိုမှုကို <b>syscall</b> လို့ခေါ်တယ်။ Kernel က စစ်ဆေးပြီး ခွင့်ပြုမှ လုပ်ပေးတယ်။</p>
   <h2>Driver တွေ ဘာလို့လိုလဲ</h2>
   <ul>
   <li>Hardware ထိန်းဖို့ — GPU, network card, disk driver တွေ။</li>

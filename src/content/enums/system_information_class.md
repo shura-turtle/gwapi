@@ -7,7 +7,7 @@ related: [NtQuerySystemInformation, NtSetSystemInformation]
 last_updated: "2026-12-31"
 ---
 
-Task Manager လို tool တွေ အတွင်းမှာ သုံးတဲ့ API။ Buffer အရွယ်ကို အရင်မေးပြီး STATUS_INFO_LENGTH_MISMATCH ရရင် ပိုကြီးတဲ့ buffer နဲ့ ပြန်ခေါ်ရတယ်။
+Task Manager အတွင်းမှာ သုံးတဲ့ API။ အရွယ်အရင်မေး; STATUS_INFO_LENGTH_MISMATCH ဆို ပိုကြီးတာနဲ့ ပြန်ခေါ်။
 
 ## Values (တန်ဖိုးများ)
 

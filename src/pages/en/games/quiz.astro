@@ -4,7 +4,7 @@ import Games from '../../games/_Games.astro';
 import { lurl } from '../../../lib/url';
 ---
 <Base title="Quiz" current="games" lang="en"
-  description="gwapi Quiz — guess the Windows API from its description, DLL or category, and learn what APIs return when they fail. 10 questions from the full catalog.">
+  description="gwapi Quiz — guess the API. 10 questions.">
   <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / <a href={lurl('en', '/games/')}>games</a> / quiz</div>
   <Games lang="en" mode="quiz" />
 </Base>

@@ -27,6 +27,6 @@ typedef struct _FILETIME {
 
 ## Pitfalls (သတိထားစရာ)
 
-- နှစ်ပိုင်းကို ULARGE_INTEGER / int64 အဖြစ် ပေါင်းပြီးမှ တွက်ချက် — သီးခြား နှိုင်းယှဉ်ရင် လွဲတယ်။
+- ULARGE_INTEGER/int64 ပေါင်းပြီးမှ တွက် — သီးခြား နှိုင်းရင် လွဲ။
 - Unix epoch (1970) နဲ့ မတူဘူး — ကွာခြားချက် 11644473600 စက္ကန့်။
 - အချိန်က UTC — local ပြချင်ရင် FileTimeToLocalFileTime ပြောင်း။

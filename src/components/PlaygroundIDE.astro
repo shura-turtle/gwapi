@@ -15,7 +15,7 @@ const T = (my, e) => (en ? e : my);
   </div>
   <div class="ide-grid">
     <aside class="ide-left">
-      <div class="ide-left-title">{T('Examples — နှိပ်ရင် editor ထဲ ဝင်မယ်၊ ပြင်လို့ရတယ်', 'Examples — click to load into the editor, then edit freely')}</div>
+      <div class="ide-left-title">{T('Examples — နှိပ်ရင် editor ထဲ ဝင်မယ်', 'Examples — click to load, then edit')}</div>
       <div id="ide-examples"></div>
       <div class="ide-explain" id="ide-explain"></div>
     </aside>
@@ -31,17 +31,17 @@ const T = (my, e) => (en ? e : my);
         <span class="ide-file">main.c</span>
       </div>
       <div class="ide-win-panel" id="ide-win-panel" hidden>
-        <strong>{T('Browser က Windows code ကို တိုက်ရိုက် run လို့ မရဘူး — ဘာလို့လဲ?', 'Why can\'t the browser run Windows code directly?')}</strong>
-        <p>{T('Browser က native code run ခွင့် မပေးဘူး။ Download ချပြီး ကိုယ့်စက်မှာ compile လုပ်။',
-              'Browsers block native code. Download and compile it on your machine:')}</p>
+        <strong>{T('Browser မှာ Windows code run မရဘူး', 'No native Windows code in the browser')}</strong>
+        <p>{T('Download ချပြီး ကိုယ့်စက်မှာ compile လုပ်:',
+              'Download and compile on your machine:')}</p>
         <div class="ide-win-btns">
           <button id="ide-dl-c" class="ide-btn primary">⬇ main.c</button>
           <button id="ide-dl-bat" class="ide-btn">⬇ build.bat</button>
           <button id="ide-copy-ps" class="ide-btn">{T('PowerShell command ကူး', 'Copy PowerShell command')}</button>
         </div>
         <pre class="ide-ps" id="ide-ps"></pre>
-        <p class="ide-note">{T('build.bat: cl.exe ရှိရင် သုံး၊ မရှိရင် MinGW gcc။',
-              'build.bat uses cl.exe if present, else MinGW gcc.')}</p>
+        <p class="ide-note">{T('build.bat: cl.exe မရှိရင် MinGW gcc။',
+              'build.bat: cl.exe, else MinGW gcc.')}</p>
       </div>
       <div class="ide-editor">
         <div class="ide-lines" id="ide-lines">1</div>
@@ -115,44 +115,44 @@ const T = (my, e) => (en ? e : my);
 
   var EXAMPLES = [
     { id:'hello', lvl:'Easy', title:T('MessageBox — ပထမဆုံး WinAPI','MessageBox — your first WinAPI'),
-      sub:'MessageBoxW', explain:T('<code>MessageBoxW</code> က Windows dialog ပြတယ်။ <code>NULL</code> = parent window မရှိ၊ <code>L"..."</code> = Unicode စာ၊ <code>MB_OK</code> = OK button တစ်ခု။ Return တန်ဖိုးကို <code>int</code> variable ထဲ သိမ်းထားတယ်။',
-        '<code>MessageBoxW</code> shows a Windows dialog. <code>NULL</code> = no parent window, <code>L"..."</code> = Unicode text, <code>MB_OK</code> = one OK button. The return value is stored in an <code>int</code> variable.'),
+      sub:'MessageBoxW', explain:T('<code>MessageBoxW</code> က Windows dialog ပြတယ်။ <code>NULL</code> = parent window မရှိ၊ <code>L"..."</code> = Unicode စာ၊ <code>MB_OK</code> = OK button တစ်ခု။',
+        '<code>MessageBoxW</code> shows a Windows dialog. <code>NULL</code> = no parent window, <code>L"..."</code> = Unicode text, <code>MB_OK</code> = one OK button.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    int r = MessageBoxW(NULL, L"Hello from gwapi!", L"gwapi", MB_OK | MB_ICONINFORMATION);\n    printf("MessageBox returned %d (IDOK = 1)\\n", r);\n    return 0;\n}\n' },
     { id:'open', lvl:'Easy', title:T('OpenProcess ကြေညာနည်း','Declaring OpenProcess'),
-      sub:'HANDLE op = OpenProcess(...)', explain:T('<code>HANDLE op = OpenProcess(...)</code> — type က <code>HANDLE</code>၊ နာမည်က <code>op</code>၊ တန်ဖိုးက function return။ <code>PROCESS_VM_READ</code> က လိုတဲ့ access right၊ <code>FALSE</code> = inherit မလုပ်၊ နောက်ဆုံးက target PID။ ပြီးရင် <code>NULL</code> ဟုတ်မဟုတ် စစ်၊ သုံးပြီးရင် <code>CloseHandle</code>။ PID ကို 4 ပြောင်းပြီး Run ကြည့် — error 5 ရမယ်။',
-        '<code>HANDLE op = OpenProcess(...)</code> — type <code>HANDLE</code>, name <code>op</code>, value = function return. <code>PROCESS_VM_READ</code> is the access right, <code>FALSE</code> = no inherit, last is the target PID. Check for <code>NULL</code>, and <code>CloseHandle</code> when done. Try PID 4 — you get error 5.'),
+      sub:'HANDLE op = OpenProcess(...)', explain:T('<code>HANDLE op = OpenProcess(...)</code> — type <code>HANDLE</code>၊ နာမည် <code>op</code>။ <code>PROCESS_VM_READ</code> = access right၊ <code>FALSE</code> = inherit မလုပ်၊ နောက်ဆုံးက PID။ <code>NULL</code> စစ်၊ ပြီးရင် <code>CloseHandle</code>။',
+        '<code>HANDLE op = OpenProcess(...)</code> — type <code>HANDLE</code>, name <code>op</code>, value = function return. <code>PROCESS_VM_READ</code> is the access right, <code>FALSE</code> = no inherit, last is the target PID. Check <code>NULL</code>, then <code>CloseHandle</code>.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    DWORD pid = 4241;\n    HANDLE op = OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, FALSE, pid);\n    if (op == NULL) {\n        printf("OpenProcess failed, error %lu\\n", GetLastError());\n        return 1;\n    }\n    printf("handle = %p\\n", op);\n    CloseHandle(op);\n    return 0;\n}\n' },
     { id:'readmem', lvl:'Intermediate', title:T('ReadProcessMemory — တခြား process memory ဖတ်','ReadProcessMemory — read another process'),
-      sub:'OpenProcess + ReadProcessMemory', explain:T('Buffer ကြေညာ (<code>char buf[64]</code>)၊ <code>&got</code> က [out] — Windows က ဖတ်လိုက်တဲ့ byte အရေအတွက်ကို အဲ့ထဲ ရေးပေးတယ်။ WASM shim ထဲမှာ တကယ် execute ဖြစ်လို့ hex dump က memory အစစ်။',
-        'Declare a buffer (<code>char buf[64]</code>); <code>&got</code> is [out] — Windows writes how many bytes it read. This really executes in the WASM shim, so the hex dump is real memory.'),
+      sub:'OpenProcess + ReadProcessMemory', explain:T('Buffer ကြေညာ (<code>char buf[64]</code>)၊ <code>&got</code> က [out] — Windows က ဖတ်လိုက်တဲ့ byte အရေအတွက်ကို အဲ့ထဲ ရေးပေးတယ်။',
+        'Declare a buffer (<code>char buf[64]</code>); <code>&got</code> is [out] — Windows writes how many bytes it read.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    HANDLE op = OpenProcess(PROCESS_VM_READ, FALSE, 4241);\n    char buf[64] = {0};\n    SIZE_T got = 0;\n    BOOL ok = ReadProcessMemory(op, (LPCVOID)0, buf, sizeof(buf), &got);\n    printf("ok=%d got=%zu first bytes: %.16s\\n", ok, got, buf);\n    CloseHandle(op);\n    return 0;\n}\n' },
     { id:'file', lvl:'Easy', title:T('CreateFileW + ReadFile','CreateFileW + ReadFile'),
-      sub:'file handle', explain:T('File handle က <code>INVALID_HANDLE_VALUE</code> (-1) နဲ့ စစ်ရတယ်၊ <code>NULL</code> မဟုတ်ဘူး — ဒါ beginner အမှားအများဆုံး။ <code>GENERIC_READ</code> = ဖတ်ခွင့်၊ <code>OPEN_EXISTING</code> = ရှိမှဖွင့်။',
-        'File handles are checked against <code>INVALID_HANDLE_VALUE</code> (-1), not <code>NULL</code> — the classic beginner mistake. <code>GENERIC_READ</code> = read access, <code>OPEN_EXISTING</code> = only open if it exists.'),
+      sub:'file handle', explain:T('File handle က <code>INVALID_HANDLE_VALUE</code> (-1) နဲ့ စစ်ရတယ်၊ <code>NULL</code> မဟုတ်ဘူး — ဒါ beginner အမှားအများဆုံး။',
+        'File handles are checked against <code>INVALID_HANDLE_VALUE</code> (-1), not <code>NULL</code>.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    HANDLE f = CreateFileW(L"C:\\\\Windows\\\\win.ini", GENERIC_READ, FILE_SHARE_READ,\n                           NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);\n    if (f == INVALID_HANDLE_VALUE) {\n        printf("open failed, error %lu\\n", GetLastError());\n        return 1;\n    }\n    char buf[128] = {0};\n    DWORD got = 0;\n    ReadFile(f, buf, sizeof(buf) - 1, &got, NULL);\n    printf("read %lu bytes:\\n%s\\n", got, buf);\n    CloseHandle(f);\n    return 0;\n}\n' },
     { id:'alloc', lvl:'Intermediate', title:T('VirtualAllocEx + WriteProcessMemory','VirtualAllocEx + WriteProcessMemory'),
-      sub:'remote memory', explain:T('တခြား process ထဲမှာ memory ငှား (<code>MEM_COMMIT | MEM_RESERVE</code>)၊ <code>PAGE_READWRITE</code> နဲ့ ရေးခွင့်ပေး၊ ပြီးရင် data ရေး။ Access right သုံးခု လိုတယ် — တစ်ခုဖြုတ်ပြီး Run ကြည့်။',
-        'Reserve memory inside another process (<code>MEM_COMMIT | MEM_RESERVE</code>), make it writable (<code>PAGE_READWRITE</code>), then write data. Needs three access rights — remove one and Run.'),
+      sub:'remote memory', explain:T('တခြား process ထဲမှာ memory ငှား (<code>MEM_COMMIT | MEM_RESERVE</code>)၊ <code>PAGE_READWRITE</code> နဲ့ ရေးခွင့်ပေး၊ ပြီးရင် data ရေး။ Right တစ်ခု ဖြုတ်ပြီး Run ကြည့်။',
+        'Reserve memory inside another process (<code>MEM_COMMIT | MEM_RESERVE</code>), make it writable (<code>PAGE_READWRITE</code>), then write data. Remove one access right and Run.'),
       code:'#include <windows.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    HANDLE op = OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ, FALSE, 4241);\n    LPVOID mem = VirtualAllocEx(op, NULL, 4096, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);\n    const char *msg = "hello from gwapi";\n    SIZE_T written = 0;\n    WriteProcessMemory(op, mem, msg, strlen(msg) + 1, &written);\n    printf("wrote %zu bytes at %p\\n", written, mem);\n    CloseHandle(op);\n    return 0;\n}\n' },
     { id:'inject', lvl:'Advanced', title:T('Injection chain (defender view)','Injection chain (defender view)'),
-      sub:'Open → Alloc → Write → CreateRemoteThread', explain:T('Classic DLL injection chain အပြည့်။ Defender ဘက်က Sysmon Event 8 (CreateRemoteThread) + Event 10 (ProcessAccess) နဲ့ မြင်ရတယ်။ ပညာရေးအတွက်သာ — ကိုယ့် process/lab မှာပဲ စမ်း။',
-        'The full classic DLL injection chain. Defenders see it via Sysmon Event 8 (CreateRemoteThread) + Event 10 (ProcessAccess). Educational only — test in your own lab/processes.'),
+      sub:'Open → Alloc → Write → CreateRemoteThread', explain:T('Classic DLL injection chain အပြည့်။ Defender ဘက်က Sysmon Event 8 (CreateRemoteThread) + Event 10 (ProcessAccess) နဲ့ မြင်ရတယ်။ ကိုယ့် lab မှာပဲ စမ်း။',
+        'The full classic DLL injection chain. Defenders see it via Sysmon Event 8 (CreateRemoteThread) + Event 10 (ProcessAccess). Lab only.'),
       code:'#include <windows.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    DWORD pid = 4241;\n    HANDLE op = OpenProcess(PROCESS_ALL_ACCESS, FALSE, pid);\n    const char *dll = "C:\\\\lab\\\\test.dll";\n    LPVOID mem = VirtualAllocEx(op, NULL, strlen(dll) + 1, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);\n    WriteProcessMemory(op, mem, dll, strlen(dll) + 1, NULL);\n    HMODULE k32 = GetModuleHandleW(L"kernel32.dll");\n    FARPROC loadLib = GetProcAddress(k32, "LoadLibraryA");\n    HANDLE th = CreateRemoteThread(op, NULL, 0, (LPTHREAD_START_ROUTINE)loadLib, mem, 0, NULL);\n    printf("remote thread handle = %p\\n", th);\n    CloseHandle(th);\n    CloseHandle(op);\n    return 0;\n}\n' },
     { id:'registry', lvl:'Intermediate', title:T('Registry ဖတ်နည်း','Reading the registry'),
       sub:'RegOpenKeyExW + RegQueryValueExW', explain:T('Two-call pattern — ပထမ size မေး၊ ပြီးမှ buffer နဲ့ ဖတ်။ <code>HKEY</code> လည်း handle ပဲ၊ <code>RegCloseKey</code> နဲ့ ပိတ်ရတယ်။',
         'The two-call pattern — ask the size first, then read into a buffer. An <code>HKEY</code> is a handle too; close it with <code>RegCloseKey</code>.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    HKEY key;\n    LONG r = RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run",\n                           0, KEY_READ, &key);\n    if (r != ERROR_SUCCESS) { printf("open failed %ld\\n", r); return 1; }\n    WCHAR buf[256];\n    DWORD size = sizeof(buf);\n    r = RegQueryValueExW(key, L"gwapi", NULL, NULL, (LPBYTE)buf, &size);\n    printf("query result %ld (2 = value not found)\\n", r);\n    RegCloseKey(key);\n    return 0;\n}\n' },
     { id:'socket', lvl:'Intermediate', title:T('Socket connect','Socket connect'),
-      sub:'WSAStartup + socket + connect', explain:T('<code>WSAStartup</code> အရင်ခေါ်ရတယ်၊ မဟုတ်ရင် socket API အကုန် fail။ <code>SOCKET</code> က handle မဟုတ်ဘူး — <code>closesocket</code> နဲ့ ပိတ်၊ error က <code>WSAGetLastError</code>။',
-        '<code>WSAStartup</code> must come first or every socket call fails. A <code>SOCKET</code> is not a handle — close with <code>closesocket</code>, errors via <code>WSAGetLastError</code>.'),
+      sub:'WSAStartup + socket + connect', explain:T('<code>WSAStartup</code> အရင်ခေါ်ရတယ်၊ မဟုတ်ရင် socket API အကုန် fail။ <code>SOCKET</code> ကို <code>closesocket</code> နဲ့ ပိတ်။',
+        '<code>WSAStartup</code> must come first or every socket call fails. Close a <code>SOCKET</code> with <code>closesocket</code>.'),
       code:'#include <winsock2.h>\n#include <ws2tcpip.h>\n#include <stdio.h>\n#pragma comment(lib, "ws2_32.lib")\n\nint main(void) {\n    WSADATA wsa;\n    WSAStartup(MAKEWORD(2, 2), &wsa);\n    SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);\n    struct sockaddr_in addr = {0};\n    addr.sin_family = AF_INET;\n    addr.sin_port = htons(80);\n    inet_pton(AF_INET, "93.184.216.34", &addr.sin_addr);\n    int r = connect(s, (struct sockaddr *)&addr, sizeof(addr));\n    printf("connect = %d, error %d\\n", r, WSAGetLastError());\n    closesocket(s);\n    WSACleanup();\n    return 0;\n}\n' },
     { id:'process', lvl:'Intermediate', title:T('CreateProcessW — program ဖွင့်','CreateProcessW — launch a program'),
       sub:'STARTUPINFOW + PROCESS_INFORMATION', explain:T('Struct နှစ်ခု ပြင်ရတယ် — <code>si.cb = sizeof(si)</code> မေ့ရင် fail။ <code>pi.hProcess</code> / <code>pi.hThread</code> handle နှစ်ခုလုံး ပိတ်ရတယ်။',
-        'Prepare two structs — forget <code>si.cb = sizeof(si)</code> and it fails. Close both <code>pi.hProcess</code> and <code>pi.hThread</code>.'),
+        'Prepare two structs — forget <code>si.cb = sizeof(si)</code> and it fails. Close both handles.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    STARTUPINFOW si = {0};\n    si.cb = sizeof(si);\n    PROCESS_INFORMATION pi = {0};\n    BOOL ok = CreateProcessW(L"C:\\\\Windows\\\\System32\\\\notepad.exe", NULL, NULL, NULL,\n                             FALSE, 0, NULL, NULL, &si, &pi);\n    printf("ok=%d pid=%lu\\n", ok, pi.dwProcessId);\n    CloseHandle(pi.hThread);\n    CloseHandle(pi.hProcess);\n    return 0;\n}\n' },
     { id:'free', lvl:'Free', title:T('✎ Free code — ကြိုက်တာရေး','✎ Free code — write anything'),
-      sub:T('ကိုယ့် code ကိုယ်ရေး','your own code'), explain:T('Example မလိုဘူး — ကြိုက်တဲ့ WinAPI C code ရေး၊ Run နှိပ်။ Process API တွေက WASM ထဲ တကယ် run တယ်၊ ကျန်တာ simulate။ မသိတဲ့ function ဆို output မှာ ပြောပြမယ်။',
-        'No example needed — write any WinAPI C code and Run. Process APIs really execute in WASM, the rest are simulated. Unknown functions are reported in the output.'),
+      sub:T('ကိုယ့် code ကိုယ်ရေး','your own code'), explain:T('Example မလိုဘူး — ကြိုက်တဲ့ WinAPI C code ရေး၊ Run နှိပ်။ Process API တွေက WASM ထဲ တကယ် run တယ်၊ ကျန်တာ simulate။',
+        'No example needed — write any WinAPI C code and Run. Process APIs really execute in WASM, the rest are simulated.'),
       code:'#include <windows.h>\n#include <stdio.h>\n\nint main(void) {\n    // ' + T('ဒီမှာ ကြိုက်တာရေး','write anything here') + '\n    DWORD pid = GetCurrentProcessId();\n    printf("my pid = %lu\\n", pid);\n    return 0;\n}\n' }
   ];
 
@@ -357,7 +357,7 @@ const T = (my, e) => (en ? e : my);
           ret = SIM[fn](args, vars);
           if (fn !== 'printf') log('• ' + fn + ' → ' + ret, 'dim');
         } else {
-          log('? ' + fn + ' — ' + T('ဒီ playground မှာ မသိသေးဘူး (simulate မလုပ်နိုင်သေး)','not known to this playground yet (cannot simulate)'), 'err');
+          log('? ' + fn + ' — ' + T('ဒီ playground မှာ မသိသေးဘူး','not known here yet'), 'err');
           ret = 0;
         }
         if (assignVar && typeof ret === 'number') vars[assignVar] = ret;
@@ -365,7 +365,7 @@ const T = (my, e) => (en ? e : my);
         log('✗ ' + fn + ': ' + e.message, 'err');
       }
     }
-    if (!count) log(T('API call မတွေ့ဘူး — example တစ်ခု ရွေးပြီး Run ကြည့်။','No API calls found — pick an example and Run.'), 'err');
+    if (!count) log(T('API call မတွေ့ဘူး — example ရွေးပြီး Run။','No API calls — pick an example, Run.'), 'err');
     else log(T('■ ပြီးပြီ — call ','■ Done — ') + count + T(' ခု execute လုပ်ပြီးပြီ',' calls executed'), 'inf');
     $('ide-status').textContent = new Date().toLocaleTimeString();
   }

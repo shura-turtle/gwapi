@@ -7,7 +7,7 @@ related: [NtQueryObject, NtDuplicateObject]
 last_updated: "2026-12-31"
 ---
 
-Handle တစ်ခုက ဘာ type လဲ၊ နာမည် ဘာလဲ၊ reference count ဘယ်လောက်လဲ မေးဖို့ သုံးတယ် — handle leak ရှာဖို့ အသုံးဝင်တယ်။
+Handle type, နာမည်, reference count — handle leak ရှာ။
 
 ## Values (တန်ဖိုးများ)
 
@@ -26,4 +26,4 @@ Handle တစ်ခုက ဘာ type လဲ၊ နာမည် ဘာလဲ၊ 
 
 ## Pitfalls (သတိထားစရာ)
 
-- ObjectNameInformation က file handle ကနေ path ပြန်ရဖို့ သုံးတယ် — ဒါပေမယ့် pipe/device handle တွေမှာ hang ဖြစ်နိုင်တယ် (သတိထား)။
+- ObjectNameInformation: file handle ကနေ path ပြန်ရ — pipe/device handle မှာ hang ဖြစ်နိုင်။

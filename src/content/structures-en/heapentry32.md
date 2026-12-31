@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Heap32First, Heap32Next]
 last_updated: "2026-12-31"
 ---
 
-From a TH32CS_SNAPHEAPLIST snapshot, Heap32ListFirst lists heaps, then you walk each heap's blocks. Mainly a debug/leak-hunting tool.
+TH32CS_SNAPHEAPLIST snapshot → Heap32ListFirst lists heaps → walk each heap's blocks. Debug/leak hunting.
 
 ## Definition
 

@@ -7,7 +7,7 @@ related: [NtQueryInformationProcess, NtSetInformationProcess]
 last_updated: "2026-12-31"
 ---
 
-PEB address၊ command line၊ debug port၊ mitigation policy စတာ မေးဖို့ သုံးတယ်။ Undocumented class များပြီး Windows version အလိုက် အသစ်တွေ တိုးလာတယ်။
+PEB address, command line, debug port, mitigation policy။ Undocumented များ; version အလိုက် အသစ်တိုး။
 
 ## Values (တန်ဖိုးများ)
 

@@ -7,7 +7,7 @@ related: [NtQuerySystemInformation, NtSetSystemInformation]
 last_updated: "2026-12-31"
 ---
 
-The API tools like Task Manager use internally. Ask the size first; on STATUS_INFO_LENGTH_MISMATCH retry with a bigger buffer.
+What Task Manager uses internally. Ask size first; STATUS_INFO_LENGTH_MISMATCH → retry bigger.
 
 ## Values
 

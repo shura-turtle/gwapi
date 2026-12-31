@@ -7,7 +7,7 @@ related: [RegisterClassExW, CreateWindowExW, DefWindowProcW]
 last_updated: "2026-12-31"
 ---
 
-Window မဆောက်ခင် class ကို အရင် register လုပ်ရတယ် — window procedure၊ icon၊ cursor၊ background brush စတာတွေ သတ်မှတ်တယ်။
+Window မဆောက်ခင် class register: procedure, icon, cursor, brush။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

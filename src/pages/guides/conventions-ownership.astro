@@ -33,20 +33,12 @@ if (h && h != INVALID_HANDLE_VALUE) CloseHandle(h);`;
   description="Handle ကို ဘယ်သူပိတ်ရမလဲ — CloseHandle/DeleteObject/RegCloseKey/closesocket၊ double-close နဲ့ leak၊ RAII ပုံစံ မြန်မာလို။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-ownership</div>
   <h1 class="plain">Conventions: Ownership — Who Closes What</h1>
-  <p>
-    <b>Windows က ပေးလိုက်တဲ့ ပစ္စည်းတိုင်းမှာ “ပိုင်ရှင်” ရှိတယ် — ပိုင်ရှင်က သုံးပြီးရင်
-    ပြန်အပ်ရတယ်၊ ပိုင်ရှင်မဟုတ်သူက မပိတ်ရဘူး။</b> ဒါကို ownership လို့ ခေါ်တယ်။
-    <a href={url('/guides/what-is-a-handle/')}>Handle guide</a> မှာ handle ဆိုတာ ဘာလဲ ရှိတယ် —
-    ဒီ guide က “ဘယ်ဟာကို ဘယ်လို ပိတ်ရမလဲ၊ ဘယ်ဟာကို မပိတ်ရဘူးလဲ” ဆိုတာ။
-  </p>
+  <p><b>Windows က ပေးလိုက်တဲ့ ပစ္စည်းတိုင်းမှာ “ပိုင်ရှင်” ရှိတယ် — ပိုင်ရှင်က သုံးပြီးရင်
+    ပြန်အပ်ရတယ်၊ ပိုင်ရှင်မဟုတ်သူက မပိတ်ရဘူး။</b> ဒါကို ownership လို့ ခေါ်တယ်။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
-  <p>
-    စာကြည့်တိုက်က စာအုပ်ငှားသလိုပဲ — ငှားတဲ့သူက ပြန်အပ်ရတယ်။ မအပ်ရင် ဒဏ်ကြေး စုလာတယ် (leak)။
-    အပ်ပြီးသားစာအုပ်ကို ထပ်အပ်ဖို့ သွားရင် မှတ်တမ်းတွေ ရှုပ်ကုန်တယ် (double-close)။
-    သူများငှားထားတဲ့စာအုပ်ကို ကိုယ်က သွားအပ်လိုက်ရင်လည်း သူများ ဒုက္ခရောက်တယ်။
-    တချို့စာအုပ်ကတော့ စာကြည့်တိုက်ထဲမှာပဲ ဖတ်ရတာ — အပြင်ယူသွားလို့ မရဘူး၊ အပ်စရာလည်း မလိုဘူး (ငှားထားတဲ့ handle)။
-  </p>
+  <p>စာကြည့်တိုက်က စာအုပ်ငှားသလိုပဲ — ငှားတဲ့သူက ပြန်အပ်ရတယ်။
+    တချို့စာအုပ်ကတော့ စာကြည့်တိုက်ထဲမှာပဲ ဖတ်ရတာ — အပြင်ယူသွားလို့ မရဘူး၊ အပ်စရာလည်း မလိုဘူး (ငှားထားတဲ့ handle)။</p>
 
   <h2>ဘယ်ဟာကို ဘယ်လို ပိတ်ရမလဲ</h2>
   <table>
@@ -74,12 +66,9 @@ if (h && h != INVALID_HANDLE_VALUE) CloseHandle(h);`;
     <li><code>GetStockObject</code> က GDI object တွေ — DeleteObject မလုပ်နဲ့</li>
     <li>Window handle (HWND) — CloseHandle နဲ့ မပိတ်ဘူး၊ window ကို ဖျက်ချင်ရင် DestroyWindow</li>
   </ul>
-  <p>
-    ပြောင်းပြန်အနေနဲ့ <a href={url('/api/createprocessw/')}>CreateProcessW</a> က
+  <p>ပြောင်းပြန်အနေနဲ့ <a href={url('/api/createprocessw/')}>CreateProcessW</a> က
     <code>PROCESS_INFORMATION</code> ထဲမှာ process handle ရော thread handle ပါ ပေးတယ် —
-    <b>နှစ်ခုလုံး ကိုယ်ပိုင်တာ၊ နှစ်ခုလုံး ပိတ်ရတယ်</b>။ Thread handle ပိတ်ဖို့ မေ့တာ အဖြစ်များတယ်။
-    ပိတ်လိုက်တာက လက်မှတ်ပဲ — process က ဆက် run နေတယ်။
-  </p>
+    <b>နှစ်ခုလုံး ကိုယ်ပိုင်တာ၊ နှစ်ခုလုံး ပိတ်ရတယ်</b>။ Thread handle ပိတ်ဖို့ မေ့တာ အဖြစ်များတယ်။</p>
 
   <h2>Double-close နဲ့ leak — အန္တရာယ် နှစ်ခု</h2>
   <p>
@@ -87,12 +76,9 @@ if (h && h != INVALID_HANDLE_VALUE) CloseHandle(h);`;
     ရှင်းပေးပေမဲ့ ကြာကြာ run တဲ့ program (service လို) မှာ handle ကုန်သွားပြီး
     ဘာမှ ထပ်ဖွင့်လို့ မရတော့ဘူး။
   </p>
-  <p>
-    <b>Double-close:</b> ပိတ်ပြီးသား handle ကို ထပ်ပိတ်တာ ပိုအန္တရာယ်ကြီးတယ်။
+  <p><b>Double-close:</b> ပိတ်ပြီးသား handle ကို ထပ်ပိတ်တာ ပိုအန္တရာယ်ကြီးတယ်။
     Handle နံပါတ်က တခြားဖိုင်/process အတွက် ပြန်သုံးပြီးသား ဖြစ်နေနိုင်လို့
-    <b>သူများပစ္စည်းကို ပိတ်မိသွားနိုင်တယ်</b>။ ဒါကြောင့် ပိတ်ပြီးရင် variable ကို
-    <code>NULL</code> ပြန်ထားတာ အကျင့်ကောင်းပဲ။
-  </p>
+    <b>သူများပစ္စည်းကို ပိတ်မိသွားနိုင်တယ်</b>။</p>
 
   <h2>RAII — ပိတ်ဖို့ မမေ့အောင် လုပ်နည်း</h2>
   <p>

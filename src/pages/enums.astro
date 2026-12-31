@@ -7,10 +7,10 @@ const enums = (await getCollection('enums')).sort((a, b) => a.data.name.localeCo
 const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
 
-<Base title="Enums" current="enums" description="Windows API enum နဲ့ constant တန်ဖိုးများ — တစ်ခုချင်း ရှင်းပြချက်။">
+<Base title="Enums" current="enums" description="Windows API enum / constant တန်ဖိုးများ။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / enums</div>
   <h1 class="plain">Enums ({enums.length})</h1>
-  <p>API တွေမှာ ရွေးပေးရတဲ့ enum / constant တန်ဖိုးတွေ — တန်ဖိုးတစ်ခုချင်း ဘာအဓိပ္ပာယ်လဲ၊ ဘယ် API က သုံးလဲ။</p>
+  <p>enum / constant တန်ဖိုးများ။</p>
   <div style="display:grid;gap:.6rem;margin-top:1rem">
     {enums.map((s) => (
       <a href={url(`/enums/${s.id}/`)} style="display:block;padding:.7rem .9rem;border:1px solid rgba(128,128,160,.35);border-radius:10px;text-decoration:none">

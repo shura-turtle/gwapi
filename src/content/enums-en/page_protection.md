@@ -34,5 +34,5 @@ Pick one base protection and OR in modifier flags like PAGE_GUARD. The same valu
 
 ## Pitfalls
 
-- RWX (PAGE_EXECUTE_READWRITE) memory is something EDRs watch as an injection indicator (defensive).
+- EDRs watch RWX memory as an injection indicator (defensive).
 - PAGE_GUARD is used for stack growth and guard-page tricks.

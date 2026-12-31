@@ -26,5 +26,5 @@ typedef struct tagPOINT {
 
 ## Pitfalls (သတိထားစရာ)
 
-- Multi-monitor မှာ secondary monitor က primary ရဲ့ ဘယ်ဘက်/အပေါ်မှာ ရှိရင် coordinate အနှုတ် ဖြစ်နိုင်တယ်။
+- Multi-monitor: coordinate အနှုတ် ဖြစ်နိုင် (primary ဘယ်/အပေါ် monitor)။
 - POINTS (short version) နဲ့ မရောနဲ့ — lParam ထဲက mouse coordinate က POINTS ပုံစံ။

@@ -7,7 +7,7 @@ related: [WSASend, WSARecv, WSASendTo, WSARecvFrom]
 last_updated: "2026-12-31"
 ---
 
-WSASend/WSARecv take an array of WSABUFs — scatter-gather I/O, e.g. sending header and body in one call without copying.
+WSASend/WSARecv take WSABUF arrays — scatter-gather I/O (header+body, one call, no copy).
 
 ## Definition
 

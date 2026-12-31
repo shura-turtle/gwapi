@@ -26,5 +26,5 @@ typedef struct tagPOINT {
 
 ## Pitfalls
 
-- On multi-monitor setups coordinates can be negative if a monitor sits left of/above the primary.
+- Multi-monitor: coordinates can be negative (monitor left of/above primary).
 - Do not confuse with POINTS (the short version) — mouse coords in lParam use POINTS form.

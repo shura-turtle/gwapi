@@ -7,7 +7,7 @@ related: [InitializeCriticalSection, EnterCriticalSection, LeaveCriticalSection,
 last_updated: "2026-12-31"
 ---
 
-Initialize with InitializeCriticalSection, use EnterCriticalSection/LeaveCriticalSection. Not a kernel object, so it cannot cross processes.
+InitializeCriticalSection, then Enter/LeaveCriticalSection. Not a kernel object — cannot cross processes.
 
 ## Definition
 
@@ -33,6 +33,6 @@ typedef struct _RTL_CRITICAL_SECTION {
 
 ## Pitfalls
 
-- Never edit the fields directly — treat the struct as opaque and use the APIs.
+- Never edit fields directly — opaque struct, APIs only.
 - The same thread may re-enter (recursive) — an SRWLock may not.
 - Make sure nobody is using it before DeleteCriticalSection.

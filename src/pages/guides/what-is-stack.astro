@@ -7,9 +7,9 @@ import { url } from '../../lib/url';
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / what-is-stack</div>
   <h1 class="plain">What is Stack</h1>
 
-  <p><b>Stack ဆိုတာ function တွေ ခေါ်တိုင်း “ဘယ်ကနေ လာတယ်၊ ဘာတွေ သုံးနေတယ်” မှတ်ထားတဲ့ အထပ်ထပ် မှတ်စုပုံ။</b> Thread တစ်ခုချင်းစီမှာ ကိုယ်ပိုင် stack ရှိတယ်။ Function ခေါ်ရင် အပေါ်မှာ အထပ်အသစ် တင်တယ်၊ function ပြီးရင် အဲ့အထပ် ပြန်ဖြုတ်တယ်။</p>
+  <p><b>Stack ဆိုတာ function တွေ ခေါ်တိုင်း “ဘယ်ကနေ လာတယ်၊ ဘာတွေ သုံးနေတယ်” မှတ်ထားတဲ့ အထပ်ထပ် မှတ်စုပုံ။</b> Thread တစ်ခုချင်းစီမှာ ကိုယ်ပိုင် stack ရှိတယ်။</p>
   <h2>ပန်းကန်အထပ် ဥပမာ</h2>
-  <p>ပန်းကန်တွေ အထပ်လိုက် တင်ထားသလိုပဲ — နောက်ဆုံးတင်တဲ့ ပန်းကန်ကို အရင်ယူရတယ် (LIFO — Last In, First Out)။ အလယ်က ပန်းကန်ကို တိုက်ရိုက် ယူလို့ မရဘူး။ Function တွေလည်း ဒီလိုပဲ — နောက်ဆုံးခေါ်တဲ့ function အရင်ပြီးမှ အရင်ခေါ်တာ ဆက်လုပ်တယ်။</p>
+  <p>ပန်းကန်တွေ အထပ်လိုက် တင်ထားသလိုပဲ — နောက်ဆုံးတင်တဲ့ ပန်းကန်ကို အရင်ယူရတယ် (LIFO — Last In, First Out)။</p>
   <h2>Stack frame ဆိုတာ</h2>
   <p>Function တစ်ခုခေါ်တိုင်း stack ပေါ် တင်တဲ့ အထပ်တစ်ခုကို <b>stack frame</b> လို့ခေါ်တယ်။ အထဲမှာ ပါတာတွေက —</p>
   <table><thead><tr><th>Item</th><th>Meaning</th></tr></thead><tbody>
@@ -26,7 +26,7 @@ import { url } from '../../lib/url';
        foo ပြီး → frame ဖြုတ်၊ main ဆီ ပြန်</code></pre>
   <p><b>RSP</b> (stack pointer) က လက်ရှိ အထပ်ထိပ်ကို ညွှန်တယ်။ Windows မှာ stack က address အမြင့်ကနေ အနိမ့်ဘက်ကို ကြီးလာတယ် — frame အသစ်တင်တိုင်း RSP လျော့သွားတယ်။</p>
   <h2>Stack overflow ဆိုတာ</h2>
-  <p>Stack နေရာ ကုန်သွားတာ။ အဖြစ်များတဲ့ အကြောင်း — function က ကိုယ့်ကိုယ်ကို မရပ်ဘဲ ပြန်ခေါ်နေတာ (infinite recursion)၊ ဒါမှမဟုတ် local array အရမ်းကြီးတာ။ Default stack size က 1 MB ဝန်းကျင်ပဲ ရှိတယ်။ Overflow ဖြစ်ရင် program crash တယ် (0xC00000FD)။</p>
+  <p>Stack နေရာ ကုန်သွားတာ။ အဖြစ်များတဲ့ အကြောင်း — function က ကိုယ့်ကိုယ်ကို မရပ်ဘဲ ပြန်ခေါ်နေတာ (infinite recursion)၊ ဒါမှမဟုတ် local array အရမ်းကြီးတာ။</p>
   <h2>သိထားသင့်တာ</h2>
   <ul>
   <li>Local variable တွေက function ပြီးတာနဲ့ ပျောက်တယ် — သူတို့ရဲ့ address ကို အပြင်ကို ပြန်ပေးရင် အန္တရာယ်ရှိတယ် (dangling pointer)။</li>

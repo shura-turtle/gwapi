@@ -7,7 +7,7 @@ related: [NtQueryInformationFile, NtSetInformationFile, NtQueryDirectoryFile]
 last_updated: "2026-12-31"
 ---
 
-File အရွယ်၊ နာမည်၊ rename/delete disposition စတာ handle ကနေ မေးဖို့ သုံးတယ်။ NtQueryDirectoryFile ကလည်း directory စာရင်းအတွက် ဒီ enum ကိုပဲ သုံးတယ်။
+File handle: အရွယ်, နာမည်, rename/delete disposition။ NtQueryDirectoryFile လည်း ဒီ enum ပဲ။
 
 ## Values (တန်ဖိုးများ)
 

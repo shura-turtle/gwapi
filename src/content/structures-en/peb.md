@@ -7,7 +7,7 @@ related: [NtQueryInformationProcess, IsDebuggerPresent, GetModuleHandleW]
 last_updated: "2026-12-31"
 ---
 
-Holds loader data (module list), process parameters (command line, image path), heap pointer, and more. NtQueryInformationProcess(ProcessBasicInformation) returns its address. On x64 it is reachable via GS:[0x60] through the TEB.
+Loader data (module list), process parameters (command line, image path), heap pointer. Address from NtQueryInformationProcess(ProcessBasicInformation); x64: GS:[0x60] via TEB.
 
 ## Definition
 

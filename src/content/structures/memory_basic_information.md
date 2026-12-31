@@ -7,7 +7,7 @@ related: [VirtualQuery, VirtualQueryEx, VirtualAlloc, VirtualProtect]
 last_updated: "2026-12-31"
 ---
 
-VirtualQuery / VirtualQueryEx က ဖြည့်ပေးတယ်။ Process memory ကို scan လုပ်ဖို့၊ RWX region ရှာဖို့ အဓိက သုံးတယ်။
+VirtualQuery/VirtualQueryEx ဖြည့်ပေး။ Process memory scan, RWX region ရှာ။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

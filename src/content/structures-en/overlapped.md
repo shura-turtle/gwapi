@@ -7,7 +7,7 @@ related: [ReadFile, WriteFile, GetOverlappedResult, CreateFileW]
 last_updated: "2026-12-31"
 ---
 
-Used for async ReadFile/WriteFile on a file/pipe opened with FILE_FLAG_OVERLAPPED. Do not touch the struct until the operation completes.
+Async ReadFile/WriteFile on FILE_FLAG_OVERLAPPED file/pipe. Don't touch until completion.
 
 ## Definition
 

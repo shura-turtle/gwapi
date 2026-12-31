@@ -14,7 +14,7 @@ const en = lang === 'en';
 const written = new Set((await getCollection(en ? 'apiEn' : 'api')).map((e) => e.id));
 const slugs = catalog.filter((e) => written.has(e.slug)).map((e) => e.slug);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const text = label ?? (en ? 'Random API' : 'Random API · ကံစမ်းမယ်');
+const text = label ?? 'Random API';
 ---
 <button
   type="button"
@@ -24,7 +24,7 @@ const text = label ?? (en ? 'Random API' : 'Random API · ကံစမ်းမ�
   data-base={base}
   data-slugs={slugs.join(',')}
   data-fun-total={slugs.length}
-  title={en ? 'Open a random API page' : 'ကျပန်း API page တစ်ခု ဖွင့်မယ်'}
+  title={en ? 'Random API' : 'ကျပန်း API'}
 >⚄ {text}</button>
 
 <style>

@@ -14,15 +14,15 @@ const written = new Set((await getCollection(en ? 'apiEn' : 'api')).map((e) => e
 const totalWritten = catalog.filter((e) => written.has(e.slug)).length;
 const t = en
   ? { title: 'Achievements', streak: 'day streak', best: 'best', read: 'APIs read',
-      quiz: 'quiz wins', days: 'visit days', reset: 'Reset my progress',
-      confirm: 'Reset streak, reads and achievements on this browser?',
-      note: 'Progress lives only in this browser (localStorage). No account, nothing uploaded.',
+      quiz: 'quiz wins', days: 'visit days', reset: 'Reset progress',
+      confirm: 'Reset all progress?',
+      note: 'Browser only.',
       of: 'of' }
-  : { title: 'Achievements · ဆုတံဆိပ်များ', streak: 'ရက် ဆက်တိုက်', best: 'အကောင်းဆုံး',
+  : { title: 'Achievements', streak: 'ရက် ဆက်တိုက်', best: 'အကောင်းဆုံး',
       read: 'API ဖတ်ပြီး', quiz: 'quiz အနိုင်ရ', days: 'လာလည်တဲ့နေ့',
-      reset: 'Progress အကုန် ဖျက်မယ်',
-      confirm: 'ဒီ browser ထဲက streak၊ ဖတ်ပြီးသား၊ achievement အကုန် ဖျက်မလား?',
-      note: 'Progress က ဒီ browser ထဲမှာပဲ ရှိတယ် (localStorage)။ Account မလို၊ ဘယ်မှ မပို့ဘူး။',
+      reset: 'Progress ဖျက်',
+      confirm: 'Progress အကုန် ဖျက်မလား?',
+      note: 'Browser ထဲမှာပဲ သိမ်း။',
       of: '/' };
 ---
 <section class="fun-ach" data-fun-ach data-lang={lang} data-fun-total={totalWritten}

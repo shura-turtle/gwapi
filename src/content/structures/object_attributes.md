@@ -7,7 +7,7 @@ related: [NtCreateFile, NtOpenFile, NtOpenProcess, NtCreateSection]
 last_updated: "2026-12-31"
 ---
 
-NtCreateFile/NtOpenProcess စသည် Nt* API တွေရဲ့ အခြေခံ parameter။ InitializeObjectAttributes macro နဲ့ ဖြည့်တာ ပုံမှန်။
+Nt* အခြေခံ parameter (NtCreateFile/NtOpenProcess)။ InitializeObjectAttributes နဲ့ ဖြည့်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

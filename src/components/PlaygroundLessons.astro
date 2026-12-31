@@ -10,8 +10,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="pg-kicker">{en ? 'LESSONS — WRITE IT YOURSELF' : 'LESSONS — ကိုယ်တိုင်ရေးကြည့်'}</div>
       <h2>{en ? 'Easy → Intermediate → Advanced' : 'Easy → Intermediate → Advanced'}</h2>
       <p>{en
-        ? 'The checker is dynamic, not a single-answer match: it parses your code and checks the meaning — any variable name, spacing, DWORD or int, NULL or 0, hex or named constants, any if style. Write it your way; if the semantics are right, you pass.'
-        : 'Checker က အဖြေတစ်ခုတည်းနဲ့ တိုက်စစ်တာ မဟုတ်ဘူး — code ကို parse လုပ်ပြီး အဓိပ္ပာယ်ကို စစ်တာ။ Variable နာမည် ကြိုက်တာ၊ spacing ကြိုက်တာ၊ DWORD ဖြစ်ဖြစ် int ဖြစ်ဖြစ်၊ NULL ဖြစ်ဖြစ် 0 ဖြစ်ဖြစ်၊ hex ဖြစ်ဖြစ် constant နာမည်ဖြစ်ဖြစ်၊ if ပုံစံ ကြိုက်တာ — အဓိပ္ပာယ်မှန်ရင် အောင်တယ်။'}</p>
+        ? 'Any name, spacing or style works — the checker reads the meaning, not one fixed answer.'
+        : 'နာမည်၊ spacing၊ ပုံစံ ကြိုက်တာ ရေးလို့ရတယ် — checker က အဖြေတစ်ခုတည်း မဟုတ်ဘဲ အဓိပ္ပာယ်ကို စစ်တာ။'}</p>
     </div>
     <div class="ls-total" id="ls-total" aria-live="polite"></div>
   </div>
@@ -210,7 +210,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         '<ul class="ls-teach">' + l.teach.map((t) => '<li>' + codeSpans(L(t)) + '</li>').join('') + '</ul>' +
         '<div class="ls-grid"><div>' +
           '<div class="ls-editor-wrap"><div class="ls-editor-head"><span>main.c — ' +
-            T('ကိုယ့်ပုံစံနဲ့ ရေး၊ checker က အဓိပ္ပာယ်စစ်တယ်', 'write it your way, the checker reads meaning') +
+            T('ကိုယ့်ပုံစံနဲ့ ရေး', 'write it your way') +
             '</span><span id="ls-lines"></span></div>' +
           '<div class="ls-editor"><div class="ls-gutter" id="ls-gutter"></div>' +
           '<pre id="ls-hl" aria-hidden="true"></pre>' +
@@ -223,8 +223,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             '<button type="button" class="pg-btn" id="ls-reset">↺ ' + T('Starter ပြန်ထား', 'Reset starter') + '</button>' +
             '<button type="button" class="pg-btn" id="ls-next" hidden>' + T('နောက် lesson', 'Next lesson') + ' →</button>' +
           '</div>' +
-          '<div class="ls-console" id="ls-console">' + T('(Run နှိပ်ရင် ဒီမှာ ရလဒ်ပေါ်မယ်)', '(press Run and the output appears here)') + '</div>' +
-          (showSolution ? '<div class="ls-solution"><b>' + T('အဖြေနမူနာ — ဒီပုံစံတစ်ခုတည်း မဟုတ်ဘူး၊ တခြားပုံစံလည်း ရတယ်', 'Example solution — one valid style, not the only one') + '</b><pre>' + esc(l.solution) + '</pre></div>' : '') +
+          '<div class="ls-console" id="ls-console">' + T('(Run နှိပ်ရင် ရလဒ်ပေါ်မယ်)', '(Run to see output)') + '</div>' +
+          (showSolution ? '<div class="ls-solution"><b>' + T('အဖြေနမူနာ — တခြားပုံစံလည်း ရတယ်', 'Example solution — other styles work too') + '</b><pre>' + esc(l.solution) + '</pre></div>' : '') +
         '</div><div>' +
           '<div class="ls-score-line"><span>' + T('အမှတ်', 'Score') + '</span><span><b id="ls-score">0</b> / 100 ' +
           '<span class="ls-pass" id="ls-pass"></span></span></div>' +

@@ -7,10 +7,10 @@ const structs = (await getCollection('structuresEn')).sort((a, b) => a.data.name
 const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
 
-<Base title="Structures" current="structures" lang="en" description="Windows API structures — every field explained.">
+<Base title="Structures" current="structures" lang="en" description="Windows API structs — fields explained.">
   <div class="crumb"><a href={url('/en/')}>gwapi</a> / structures</div>
   <h1 class="plain">Structures ({structs.length})</h1>
-  <p>Structs you pass to and receive from Windows APIs — what each field means and which APIs use it.</p>
+  <p>Struct fields explained.</p>
   <div style="display:grid;gap:.6rem;margin-top:1rem">
     {structs.map((s) => (
       <a href={url(`/en/structures/${s.id}/`)} style="display:block;padding:.7rem .9rem;border:1px solid rgba(128,128,160,.35);border-radius:10px;text-decoration:none">

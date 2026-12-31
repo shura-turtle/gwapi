@@ -1,19 +1,13 @@
 ---
 title: "Conventions: Error Handling"
-description: "The check return -> GetLastError immediately -> FormatMessage pattern, and how HRESULT/NTSTATUS/WSAGetLastError differ."
+description: "Check return, GetLastError immediately, FormatMessage. HRESULT/NTSTATUS/WSA differ."
 ---
 
-**The WinAPI error-handling pattern is three steps — check the return value, call `GetLastError` immediately if it failed, then turn it into text.** The [error code guide](/gwapi/en/guides/what-is-an-error-code/) covers what an error code is; this guide is how to handle one in practice.
+**Pattern: check return → `GetLastError` immediately → text.** Any intervening API call can overwrite the code (per-thread, so other threads don't). ([What an error code is](/gwapi/en/guides/what-is-an-error-code/).)
 
-## Think of it this way
-
-It's like a doctor leaving the "latest test result" on the desk — the moment the next patient walks in, the sheet is replaced with a new one. `GetLastError` is the same — call one more API and the value may change. That's why you save it the instant you know something failed. (The error code is separate for each thread, so another thread won't wipe yours.)
-
-## The basic pattern
-
-1. Check the return value first — how to check differs per API (see the [NULL/BOOL guide](/gwapi/en/guides/conventions-null-bool/))
-2. If it failed, call [GetLastError](/gwapi/en/api/getlasterror/) **immediately** and save it in a variable — don't even call printf in between
-3. Turn the saved code into human-readable text with [FormatMessageW](/gwapi/en/api/formatmessagew/)
+1. Check the return value (per-API; [NULL/BOOL guide](/gwapi/en/guides/conventions-null-bool/))
+2. On failure, [GetLastError](/gwapi/en/api/getlasterror/) **immediately**, save it — not even printf in between
+3. [FormatMessageW](/gwapi/en/api/formatmessagew/) for text
 
 ```c
 void PrintLastError(const wchar_t *what) {
@@ -37,38 +31,36 @@ if (hFile == INVALID_HANDLE_VALUE) {
 }
 ```
 
-When something succeeds, the `GetLastError` value means nothing — it may be a stale code left over from an earlier failure. Only look at it after a failure.
+On success GetLastError means nothing (stale leftover). Only read after failure.
 
 ## Error systems by family
 
-| Family | Where the error comes from | Example |
+| Family | Error from | Example |
 |---|---|---|
-| Most of WinAPI | `GetLastError()` | CreateFileW failing gives ERROR_FILE_NOT_FOUND (2) |
-| Winsock (sockets) | [WSAGetLastError()](/gwapi/en/api/wsagetlasterror/) | WSAECONNREFUSED — don't mix it up with GetLastError |
-| Registry | The return value itself (LSTATUS) | If RegOpenKeyExW doesn't return ERROR_SUCCESS, that value is the error code |
-| COM | The return value (HRESULT) | Check with FAILED(hr) |
-| NT / BCrypt | The return value (NTSTATUS) | Check with NT_SUCCESS(st) |
-| C runtime (fopen etc.) | `errno` | Not the same as a WinAPI error |
+| Most WinAPI | `GetLastError()` | CreateFileW → ERROR_FILE_NOT_FOUND (2) |
+| Winsock | [WSAGetLastError()](/gwapi/en/api/wsagetlasterror/) | WSAECONNREFUSED; don't mix with GetLastError |
+| Registry | Return value (LSTATUS) | Non-ERROR_SUCCESS return is the code |
+| COM | Return value (HRESULT) | FAILED(hr) |
+| NT / BCrypt | Return value (NTSTATUS) | NT_SUCCESS(st) |
+| C runtime | `errno` | Not a WinAPI error |
 
-## "It succeeded but there's an error code"
+## "Succeeded, but there's a code"
 
-Some codes aren't failures — they're information. You have to tell them apart —
+Some codes are information, not failure:
 
 | Code | Meaning |
 |---|---|
-| ERROR_MORE_DATA | The buffer is too small; the needed size is reported — call again with a bigger one ([two-call guide](/gwapi/en/guides/conventions-two-call/)) |
-| ERROR_NO_MORE_ITEMS | The list is finished — the normal end of an enumeration, not an error |
-| ERROR_ALREADY_EXISTS | With things like [CreateMutexW](/gwapi/en/api/createmutexw/), "you got the one that already existed" — success, with a warning |
-| ERROR_IO_PENDING | Overlapped I/O has started and isn't finished yet — not a failure |
+| ERROR_MORE_DATA | Buffer too small, needed size reported; retry bigger ([two-call](/gwapi/en/guides/conventions-two-call/)) |
+| ERROR_NO_MORE_ITEMS | List finished — normal enumeration end |
+| ERROR_ALREADY_EXISTS | [CreateMutexW](/gwapi/en/api/createmutexw/): got the existing one — success with warning |
+| ERROR_IO_PENDING | Overlapped I/O started, not finished |
 
-With things like `ERROR_ALREADY_EXISTS`, the return says success but you still look at the error code. In such places, calling [SetLastError](/gwapi/en/api/setlasterror/)(0) just before the call makes sure "this code really came from this API".
+For these, call [SetLastError](/gwapi/en/api/setlasterror/)(0) before the API so the code provably came from it.
 
-## Things to know
-
-- Don't log just the error number — record which API and which file/path failed too. Whoever reads it later (including you) will be grateful.
-- Text that `FormatMessageW` allocates with `FORMAT_MESSAGE_ALLOCATE_BUFFER` must be freed with `LocalFree` — see the [ownership guide](/gwapi/en/guides/conventions-ownership/).
-- If your own function fails, follow the same pattern — leave a code with `SetLastError` and return FALSE/NULL — so callers can check it the usual way.
-- If you're going to ignore an error, write a comment saying why — so the next person knows "it's fine if this doesn't exist".
+- Log API + file/path, not just the number.
+- `FORMAT_MESSAGE_ALLOCATE_BUFFER` text → free with `LocalFree` ([ownership](/gwapi/en/guides/conventions-ownership/)).
+- Your own failing functions: `SetLastError` + return FALSE/NULL, same pattern.
+- Ignoring an error? Comment why.
 
 ## Related
 

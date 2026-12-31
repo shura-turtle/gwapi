@@ -29,4 +29,4 @@ typedef struct _STARTUPINFOEXW {
 
 - If StartupInfo.cb is not sizeof(STARTUPINFOEXW), the attribute list is ignored.
 - Free the list with DeleteProcThreadAttributeList.
-- Faking the parent is PPID spoofing — a technique EDRs watch for (defensive view).
+- Faking parent = PPID spoofing; EDRs watch it (defensive).

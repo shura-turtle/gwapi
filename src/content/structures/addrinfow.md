@@ -7,7 +7,7 @@ related: [GetAddrInfoW, FreeAddrInfoW, connect, bind]
 last_updated: "2026-12-31"
 ---
 
-Linked list ဖြစ်တယ် — ai_next နဲ့ လျှောက်ပြီး connect လုပ်လို့ ရတဲ့ address ကို စမ်းရတယ်။ သုံးပြီးရင် FreeAddrInfoW နဲ့ လွှတ်ရမယ်။
+Linked list — ai_next နဲ့ လျှောက်၊ connect ရတဲ့ address စမ်း။ ပြီးရင် FreeAddrInfoW နဲ့ လွှတ်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

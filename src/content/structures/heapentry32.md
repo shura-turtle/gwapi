@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Heap32First, Heap32Next]
 last_updated: "2026-12-31"
 ---
 
-TH32CS_SNAPHEAPLIST snapshot ကနေ Heap32ListFirst နဲ့ heap စာရင်းယူ၊ ပြီးမှ heap တစ်ခုချင်းစီရဲ့ block တွေကို လျှောက်ကြည့်တယ်။ Debug/leak ရှာဖို့ အဓိက သုံးတယ်။
+TH32CS_SNAPHEAPLIST → Heap32ListFirst heap စာရင်း → block တွေ လျှောက်ကြည့်။ Debug/leak ရှာဖို့။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

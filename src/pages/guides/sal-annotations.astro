@@ -7,32 +7,24 @@ import { url } from '../../lib/url';
   description="[in] ဆိုတာ ကိုယ်ဖြည့်ပေးရတာ၊ [out] ဆိုတာ Windows က ဖြည့်ပေးတာ။ Parameter direction ကို beginner အတွက် မြန်မာလို ရှင်းပြချက်။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / sal-annotations</div>
   <h1 class="plain">What is [in] / [out] / [in, out] / [optional]</h1>
-  <p>
-    API page တိုင်းရဲ့ Parameter table မှာ <b>Direction</b> column တစ်ခု ပါတယ်။
+  <p>API page တိုင်းရဲ့ Parameter table မှာ <b>Direction</b> column တစ်ခု ပါတယ်။
     အဲဒါက beginner တွေ အမှားအများဆုံး နေရာကို ပြပေးတာ —
     <b>ဒီ parameter ကို ခေါ်ခင်မှာ ကိုယ်က ဖြည့်ပေးရမှာလား၊ ခေါ်ပြီးရင် Windows က
-    ပြန်ဖြည့်ပေးမှာလား</b> ဆိုတာပဲ။ Type ကို သိရုံနဲ့ မလုံလောက်ဘူး။
-    Direction မှားရင် program crash ဖြစ်တယ်။
-  </p>
+    ပြန်ဖြည့်ပေးမှာလား</b> ဆိုတာပဲ။</p>
 
   <h2>ဘူးခွံ ဥပမာ — အလွတ်ဘူး နဲ့ ဖြည့်ပြီးသားဘူး</h2>
   <p>Parameter တစ်ခုချင်းစီကို ဘူးတစ်ဘူးလို့ စဉ်းစားကြည့် —</p>
   <ul>
     <li><span class="sal sal-in">[in]</span> <b>ဖြည့်ပြီးသားဘူး ကိုယ်က ပေးတာ။</b>
       “ဒီဖိုင်ကို ဖွင့်ပါ၊ ဖတ်ခွင့်ပဲ လိုတယ်” လို့ ရေးထားတဲ့ စာရွက်ကို ဘူးထဲထည့်ပြီး
-      Windows ကို ပေးလိုက်တာ။ Windows က ဖတ်ပြီး လုပ်ပေးတယ်၊ ဘူးထဲက အရာကို မပြင်ဘူး။</li>
+      Windows ကို ပေးလိုက်တာ။</li>
     <li><span class="sal sal-out">[out]</span> <b>အလွတ်ဘူး ကိုယ်က ပေးတာ၊ Windows က ဖြည့်ပေးတာ။</b>
-      ဘူးခွံပဲ ပေးလိုက်ရတယ်။ ခေါ်ပြီးရင် ဘူးထဲမှာ အဖြေ ရောက်နေပြီ။
       ဒါပေမဲ့ ဘူးကို ကိုယ်တိုင် ကြိုဆောက်ပေးရတယ် — ဘူးမရှိဘဲ “ဒီထဲ ထည့်ပါ” လို့
       ပြောလို့ မရဘူး၊ crash ဖြစ်မယ်။</li>
     <li><span class="sal sal-inout">[in, out]</span> <b>နှစ်ဖက်လုံး။</b>
-      ဖြည့်ပြီးသားဘူး ပေးလိုက်တယ်၊ Windows က အထဲကအရာကို ပြင်ပြီး ပြန်ပေးတယ်။
-      ဥပမာ “ငါ့ဘူးက ဒီလောက် ကြီးတယ်” လို့ ရေးပေးလိုက်ရင် Windows က
-      “တကယ်သုံးလိုက်တာ ဒီလောက်ပဲ” လို့ ပြန်ပြင်ရေးပေးတာ။</li>
+      ဖြည့်ပြီးသားဘူး ပေးလိုက်တယ်၊ Windows က အထဲကအရာကို ပြင်ပြီး ပြန်ပေးတယ်။</li>
     <li><span class="sal sal-optional">[optional]</span> <b>ဘူး မပေးလည်း ရတယ်။</b>
-      မလိုရင် <code>NULL</code> ပေးလိုက်လို့ ရတယ်။ Direction chip နဲ့ တွဲလာတယ် —
-      ဥပမာ <span class="sal sal-out">[out]</span> <span class="sal sal-optional">[optional]</span>
-      ဆိုတာ “အဖြေ လိုချင်ရင် အလွတ်ဘူး ပေး၊ မလိုရင် <code>NULL</code> ပဲ ပေး” လို့ ဆိုလိုတာ။</li>
+      မလိုရင် <code>NULL</code> ပေးလိုက်လို့ ရတယ်။</li>
     <li><span class="sal sal-reserved">[reserved]</span> <b>လက်မထိနဲ့။</b>
       အနာဂတ်အတွက် ချန်ထားတဲ့ နေရာ။ <code>NULL</code> (ဒါမှမဟုတ် 0) ပဲ ပေးရတယ်၊
       တခြားတန်ဖိုး ပေးရင် error ကျတတ်တယ်။</li>
@@ -53,67 +45,46 @@ import { url } from '../../lib/url';
       <tr><td>lpOverlapped</td><td><span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span></td><td class="plain">Async I/O အတွက် struct။ ပုံမှန်ဖတ်တာဆို <code>NULL</code></td></tr>
     </tbody>
   </table>
-  <p>
-    Beginner အမှား အဖြစ်အများဆုံးက <code>lpBuffer</code> ပဲ —
+  <p>Beginner အမှား အဖြစ်အများဆုံးက <code>lpBuffer</code> ပဲ —
     pointer ပေးလိုက်ရုံနဲ့ Windows က နေရာခွဲပေးမယ် ထင်တာ။
-    မဟုတ်ဘူး။ <span class="sal sal-out">[out]</span> ဆိုတာ
-    <b>နေရာကို ကိုယ်က ကြိုခွဲပေးရတယ်</b>၊ Windows က အဲဒီနေရာထဲ ရေးပေးရုံပဲ။
-    နေရာ မခွဲဘဲ <code>NULL</code> ဒါမှမဟုတ် အမှိုက်လိပ်စာ ပေးရင် crash ဖြစ်တယ်။
-  </p>
+    မဟုတ်ဘူး။ <b>နေရာကို ကိုယ်က ကြိုခွဲပေးရတယ်</b>၊ Windows က ရေးပေးရုံပဲ။
+    နေရာ မခွဲဘဲ <code>NULL</code> ဒါမှမဟုတ် အမှိုက်လိပ်စာ ပေးရင် crash ဖြစ်တယ်။</p>
 
   <h2>တကယ့် ဥပမာ — CreateFileW က အကုန် [in]</h2>
-  <p>
-    <a href={url('/api/createfilew/')}>CreateFileW</a> ရဲ့ parameter အားလုံးက
+  <p><a href={url('/api/createfilew/')}>CreateFileW</a> ရဲ့ parameter အားလုံးက
     <span class="sal sal-in">[in]</span> ပဲ — ဖိုင်လမ်းကြောင်း၊ ဖတ်မလား ရေးမလား၊
     ဘယ်လိုဖွင့်မလဲ ဆိုတာတွေ အကုန် ကိုယ်က ပြောပေးရတာ။
-    အဖြေ (handle) က parameter ထဲက မလာဘူး၊ return value အနေနဲ့ ပြန်လာတယ်။
-    ဒီလိုမျိုး API တွေက စဉ်းစားရတာ လွယ်တယ် — ဖြည့်ပြီးသားဘူးတွေ ပေးလိုက်၊
-    အဖြေကို return ကနေ ယူ။
-  </p>
-  <p>
-    အတွဲလိုက် မှတ်ထားရမှာက <a href={url('/api/regqueryvalueexw/')}>RegQueryValueExW</a> ရဲ့
+    အဖြေ (handle) က parameter ထဲက မလာဘူး၊ return value အနေနဲ့ ပြန်လာတယ်။</p>
+  <p>အတွဲလိုက် မှတ်ထားရမှာက <a href={url('/api/regqueryvalueexw/')}>RegQueryValueExW</a> ရဲ့
     <code>lpcbData</code> လိုမျိုး <span class="sal sal-inout">[in, out]</span> size parameter တွေ —
     ခေါ်ခင်မှာ “ငါ့ buffer က ဒီလောက် ကြီးတယ်” လို့ ဖြည့်ပေးရတယ်၊
     ခေါ်ပြီးရင် “တကယ်လိုတာ ဒီလောက်” လို့ Windows က ပြန်ပြင်ရေးပေးတယ်။
-    အဲဒီ အဝင်တန်ဖိုးကို မဖြည့်ဘဲ ခေါ်ရင် buffer သေးတယ်ဆိုပြီး error ကျမယ်။
-    အဲဒီ API မှာပဲ <code>lpReserved</code> က
-    <span class="sal sal-reserved">[reserved]</span> — <code>NULL</code> ပဲ ပေး။
-  </p>
+    အဲဒီ အဝင်တန်ဖိုးကို မဖြည့်ဘဲ ခေါ်ရင် buffer သေးတယ်ဆိုပြီး error ကျမယ်။</p>
 
   <h2>ဘာလို့ အရေးကြီးလဲ</h2>
   <ul>
     <li><b>Crash အများစုက ဒီကလာတယ်။</b> <span class="sal sal-out">[out]</span> buffer ကို
       ကြိုမဆောက်ဘဲ ပေးတာ၊ ဒါမှမဟုတ် သေးလွန်းတဲ့ buffer ပေးတာက
       access violation ရဲ့ အဖြစ်အများဆုံး အကြောင်းပဲ။</li>
-    <li><b>Buffer အရွယ်အစား အတွဲတွေ။</b> <span class="sal sal-out">[out]</span> buffer ပါရင်
-      ဘေးမှာ အရွယ်အစား ပြောတဲ့ <span class="sal sal-in">[in]</span> parameter
-      အမြဲလိုလို ပါတယ်။ အဲဒီ အရွယ်အစားကို လိမ်ပြောရင် (buffer ထက် ကြီးတယ်လို့ ပြောရင်)
+    <li><b>Buffer အရွယ်အစား အတွဲတွေ။</b> အဲဒီ အရွယ်အစားကို လိမ်ပြောရင် (buffer ထက် ကြီးတယ်လို့ ပြောရင်)
       Windows က buffer ကျော်ပြီး ရေးချလိုက်မယ် — memory ပျက်မယ်။</li>
     <li><b><span class="sal sal-optional">[optional]</span> မပါရင် <code>NULL</code> မပေးနဲ့။</b>
-      Optional မဟုတ်တဲ့ parameter ကို <code>NULL</code> ပေးရင် error ဒါမှမဟုတ် crash ပဲ။
-      Optional ပါရင်တော့ မလိုတဲ့အခါ <code>NULL</code> ပေးပြီး ရိုးရိုးရှင်းရှင်း ထားလို့ရတယ်။</li>
+      Optional မဟုတ်တဲ့ parameter ကို <code>NULL</code> ပေးရင် error ဒါမှမဟုတ် crash ပဲ။</li>
     <li><b>အဝင်တန်ဖိုး ကြိုဖြည့်ရတဲ့ struct တွေ။</b> တချို့
       <span class="sal sal-inout">[in, out]</span> struct တွေက
-      <code>dwSize</code> လို field ကို ကိုယ်က ကြိုဖြည့်ပေးမှ Windows က ကျန်တာ ဖြည့်ပေးတာ။
-      မဖြည့်ရင် error ကျတယ်။</li>
+      <code>dwSize</code> လို field ကို ကိုယ်က ကြိုဖြည့်ပေးမှ Windows က ကျန်တာ ဖြည့်ပေးတာ။</li>
   </ul>
 
-  <div class="note">
-    <b>မှတ်ချက်:</b> ဒီ အမှတ်အသားတွေကို Microsoft က SAL (Source-code Annotation Language)
+  <div class="note"><b>မှတ်ချက်:</b> ဒီ အမှတ်အသားတွေကို Microsoft က SAL (Source-code Annotation Language)
     လို့ ခေါ်တယ်။ တကယ့် header တွေထဲမှာ <code>_In_</code>, <code>_Out_</code>,
     <code>_Inout_</code>, <code>_Out_opt_</code> လို့ ရေးထားတာ မြင်ရလိမ့်မယ် —
-    အဓိပ္ပာယ် အတူတူပဲ။ gwapi မှာ beginner ဖတ်ရလွယ်အောင်
-    <span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span>
-    ပုံစံနဲ့ ပြထားတာ။
-  </div>
+    အဓိပ္ပာယ် အတူတူပဲ။</div>
 
   <h2>နောက်တစ်ဆင့်</h2>
-  <p>
-    Direction နားလည်ပြီဆိုရင် <a href={url('/api/readfile/')}>ReadFile</a> နဲ့
+  <p>Direction နားလည်ပြီဆိုရင် <a href={url('/api/readfile/')}>ReadFile</a> နဲ့
     <a href={url('/api/createfilew/')}>CreateFileW</a> page တွေကို ပြန်သွားဖတ်ကြည့် —
     Parameter table ကို အပေါ်ကနေ အောက်ကို ဖတ်သွားရုံနဲ့
     “ငါ ဘာပေးရမလဲ၊ Windows က ဘာပြန်ပေးမလဲ” ဆိုတာ တန်းမြင်ရလိမ့်မယ်။
     Pointer ကိုယ်တိုင် မရှင်းသေးရင်
-    <a href={url('/guides/what-is-a-pointer/')}>What is a Pointer</a> ကို အရင်ဖတ်။
-  </p>
+    <a href={url('/guides/what-is-a-pointer/')}>What is a Pointer</a> ကို အရင်ဖတ်။</p>
 </Base>

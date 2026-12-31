@@ -7,7 +7,7 @@ related: [NtQueryInformationProcess, IsDebuggerPresent, GetModuleHandleW]
 last_updated: "2026-12-31"
 ---
 
-Loader data (module စာရင်း)၊ process parameters (command line, image path)၊ heap pointer စတာတွေ ဒီမှာရှိတယ်။ NtQueryInformationProcess(ProcessBasicInformation) က PEB address ကို ပေးတယ်။ x64 မှာ GS:[0x60] ကနေ TEB ကနေတဆင့် ရတယ်။
+Loader data (module စာရင်း), process parameters (command line, image path), heap pointer။ Address: NtQueryInformationProcess(ProcessBasicInformation); x64: GS:[0x60] TEB ကနေ။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

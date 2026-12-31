@@ -7,7 +7,7 @@ related: [NtQueryInformationThread, NtSetInformationThread]
 last_updated: "2026-12-31"
 ---
 
-Thread ရဲ့ start address၊ TEB address၊ hide-from-debugger စတာ မေးဖို့/သတ်မှတ်ဖို့ သုံးတယ်။
+Thread start address, TEB address, hide-from-debugger: မေး/သတ်မှတ်။
 
 ## Values (တန်ဖိုးများ)
 

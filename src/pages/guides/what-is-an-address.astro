@@ -9,7 +9,7 @@ import { url } from '../../lib/url';
 
   <p><b>Address ဆိုတာ memory ထဲက နေရာတစ်ခုရဲ့ လိပ်စာနံပါတ်။</b> Pointer က ဒီလိပ်စာကို ကိုင်ထားတဲ့ variable။</p>
   <h2>အိမ်လိပ်စာ ဥပမာ</h2>
-  <p>မြို့ထဲက အိမ်တိုင်းမှာ လိပ်စာ ရှိသလိုပဲ memory byte တိုင်းမှာ address ရှိတယ်။ 64-bit မှာ address က 0x00007FF6_12345000 လို ရှည်တဲ့ နံပါတ်။</p>
+  <p>မြို့ထဲက အိမ်တိုင်းမှာ လိပ်စာ ရှိသလိုပဲ memory byte တိုင်းမှာ address ရှိတယ်။</p>
   <h2>သိရမယ့် စကားလုံးတွေ</h2>
   <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
   <tr><td>Virtual address (VA)</td><td class="plain">Process က မြင်ရတဲ့ လိပ်စာ အပြည့်အစုံ</td></tr>
@@ -20,7 +20,7 @@ import { url } from '../../lib/url';
   <pre><code>VA = Base address + RVA
 ဥပမာ: base 0x140000000 + RVA 0x1234 = 0x140001234</code></pre>
   <h2>ASLR ဆိုတာ</h2>
-  <p><b>ASLR (Address Space Layout Randomization)</b> — program run တိုင်း base address ကို ကျပန်း ပြောင်းပစ်တာ။ ဘာလို့လဲဆိုတော့ attacker က “code က ဒီလိပ်စာမှာ ရှိတယ်” လို့ ကြိုသိနေရင် တိုက်ခိုက်ရ လွယ်တယ်။ နေရာ ပြောင်းနေတော့ မှန်းရခက်သွားတယ်။</p>
+  <p><b>ASLR (Address Space Layout Randomization)</b> — program run တိုင်း base address ကို ကျပန်း ပြောင်းပစ်တာ။ ဘာလို့လဲဆိုတော့ attacker က “code က ဒီလိပ်စာမှာ ရှိတယ်” လို့ ကြိုသိနေရင် တိုက်ခိုက်ရ လွယ်တယ်။</p>
   <h2>သိထားသင့်တာ</h2>
   <ul>
   <li>Address က process တစ်ခုထဲမှာပဲ အဓိပ္ပာယ်ရှိတယ် — တခြား process မှာ အဲ့နံပါတ်က တခြားအရာကို ညွှန်နိုင်တယ်။</li>

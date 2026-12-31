@@ -100,21 +100,21 @@ function relatedLabel(name: string): string {
     <a href={url('/')}>gwapi</a> / {cat && <a href={url(`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
   </div>
   <h1>
-    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="အခက်အခဲ အဆင့် (ခန့်မှန်းချက်)">● {levelLabel}</span>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="အဆင့် (ခန့်မှန်း)">● {levelLabel}</span>
   </h1>
   <div class="meta">Header: {d.header} · {d.min_windows} · Updated: {d.last_updated}</div>
   <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
     <button type="button" class="ux-copy" data-copy={d.name}>နာမည် copy</button>
     {prototype && <button type="button" class="ux-copy" data-copy={prototype}>Prototype copy</button>}
     {usedBy.length > 0 && (
-      <span class="ux-usedby"><span class="ux-usedby-label">ဘယ်သူတွေ သုံးလဲ:</span>{usedBy.map((t) => <span class="ux-tag">{t}</span>)}</span>
+      <span class="ux-usedby"><span class="ux-usedby-label">သုံးသူများ:</span>{usedBy.map((t) => <span class="ux-tag">{t}</span>)}</span>
     )}
   </div>
 
   <p><span set:html={codeify(d.summary)} /></p>
   <div class="begin"><b class="t">Why:</b> <span set:html={codeify(d.why_use)} /></div>
 
-  <div class="sal-legend"><span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span> <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> <a href="/gwapi/guides/sal-annotations/">Direction ဆိုတာ ဘာလဲ — [in] ပေးတာ၊ [out] ပြန်ရတာ →</a></div>
+  <div class="sal-legend"><span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span> <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> <a href="/gwapi/guides/sal-annotations/">[in] ပေး · [out] ရ →</a></div>
   <Content />
 
   {d.pitfalls.length > 0 && (
@@ -126,7 +126,7 @@ function relatedLabel(name: string): string {
 
   {d.related.length > 0 && (
     <section id="related" class="ux-related">
-      <h2>ဆက်စပ် API တွေ — အတူတူ သုံးလေ့ရှိတယ်</h2>
+      <h2>ဆက်စပ် API</h2>
       <div class="ux-chain">
         <span class="ux-chip ux-chip-here" title="ဒီမှာရောက်နေတယ်">{d.name}</span>
         {d.related.map((r) => (
@@ -145,7 +145,7 @@ function relatedLabel(name: string): string {
       document.querySelectorAll('.ux-copy').forEach(function (b) {
         b.addEventListener('click', function () {
           var done = function () {
-            var old = b.textContent; b.textContent = 'Copy ရပြီ ✓';
+            var old = b.textContent; b.textContent = 'ရပြီ ✓';
             setTimeout(function () { b.textContent = old; }, 1500);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {

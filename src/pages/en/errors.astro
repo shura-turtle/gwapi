@@ -8,30 +8,20 @@ const hay = (...parts: (string | number)[]) => parts.join(' ').toLowerCase();
 ---
 
 <Base title="Error Codes" current="errors" lang="en"
-  description="Win32 error codes and NTSTATUS codes — searchable list with code, hex, name and meaning.">
+  description="Win32 error + NTSTATUS codes.">
   <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / errors</div>
   <h1 class="plain">Error Codes</h1>
-  <p>
-    The codes an API hands back when it fails. Win32 APIs report a number you
-    read with <code>GetLastError()</code> (for example <code>5</code> =
-    <code>ERROR_ACCESS_DENIED</code>), while the native <code>Nt*</code> /
-    <code>Zw*</code> APIs return an <code>NTSTATUS</code> value directly (for
-    example <code>0xC0000022</code> = <code>STATUS_ACCESS_DENIED</code>).
-    Search the common codes below by number, hex, name or meaning.
-  </p>
+  <p>Win32: <code>GetLastError()</code> number (<code>5</code> = <code>ERROR_ACCESS_DENIED</code>).
+    <code>Nt*</code>/<code>Zw*</code>: <code>NTSTATUS</code> directly (<code>0xC0000022</code> = <code>STATUS_ACCESS_DENIED</code>).</p>
   <p class="err-note">
-    Note: a value shaped like <code>0x8007xxxx</code> (for example
-    <code>0x80070005</code>) is an HRESULT, and the low <code>xxxx</code> is
-    the Win32 error number (<code>0x80070005</code> → <code>5</code>). In an
-    NTSTATUS the top nibble is the severity — <code>0x0…</code> success,
-    <code>0x4…</code> information, <code>0x8…</code> warning, <code>0xC…</code>
-    error. For the full error-handling story, read
-    <a href={lurl('en', '/guides/conventions-errors/')}>Conventions: Error Handling</a>.
+    <code>0x8007xxxx</code> = HRESULT, <code>xxxx</code> is the Win32 number.
+    NTSTATUS top nibble: <code>0</code> success, <code>4</code> info, <code>8</code> warning, <code>C</code> error.
+    <a href={lurl('en', '/guides/conventions-errors/')}>Conventions: Error Handling</a>
   </p>
 
   <div class="err-controls">
     <input id="err-q" class="err-search" type="search" autocomplete="off"
-      placeholder="Search — e.g. 5, 0xC0000022, access denied, buffer…"
+      placeholder="5, 0xC0000022, access denied…"
       aria-label="Search error codes" />
     <div class="err-tabs" role="tablist" aria-label="Error code type">
       <button type="button" role="tab" data-tab="all" aria-selected="true" class="on">All ({win32Errors.length + ntstatusCodes.length})</button>
@@ -93,8 +83,7 @@ const hay = (...parts: (string | number)[]) => parts.join(' ').toLowerCase();
   </section>
 
   <p id="err-none" class="err-none" hidden>
-    No matching code. Try a number, a hex value (for example
-    <code>0xC0000022</code>), or part of a name.
+    No match.
   </p>
 </Base>
 

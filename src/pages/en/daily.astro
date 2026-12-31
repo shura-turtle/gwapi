@@ -8,7 +8,7 @@ import CategoryProgress from '../../components/fun/CategoryProgress.astro';
 import KonamiDragon from '../../components/fun/KonamiDragon.astro';
 ---
 <Base title="Daily" current="daily" lang="en"
-  description="gwapi Daily — API of the day, reading streak, achievements and per-category progress.">
+  description="API of the day, streak, achievements.">
   <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / daily</div>
   <h1 class="plain">Daily</h1>
 
@@ -16,7 +16,7 @@ import KonamiDragon from '../../components/fun/KonamiDragon.astro';
 
   <p>
     <RandomApiButton lang="en" />
-    <a class="fun-daily-link" href={lurl('en', '/api-list/')}>Browse the full API List →</a>
+    <a class="fun-daily-link" href={lurl('en', '/api-list/')}>API List →</a>
     <a class="fun-daily-link" href={lurl('en', '/playground/')}>Playground →</a>
   </p>
 
@@ -24,9 +24,8 @@ import KonamiDragon from '../../components/fun/KonamiDragon.astro';
   <CategoryProgress lang="en" />
 
   <p class="fun-daily-hint">
-    Your streak counts consecutive visit days — miss a day and it restarts
-    at 1 (your best streak is kept). A new API is waiting tomorrow.
-    <span class="fun-daily-secret">Secret: try ↑ ↑ ↓ ↓ ← → ← → B A on your keyboard.</span>
+    Miss a day, streak restarts at 1 (best kept).
+    <span class="fun-daily-secret">↑ ↑ ↓ ↓ ← → ← → B A</span>
   </p>
 
   <KonamiDragon lang="en" />

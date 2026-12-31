@@ -7,7 +7,7 @@ related: [NtQueryPerformanceCounter, QueryPerformanceCounter, SetFilePointerEx]
 last_updated: "2026-12-31"
 ---
 
-Modern C can use `LONGLONG`/`int64_t` directly, but NT prototypes still ask for LARGE_INTEGER — e.g. NtQueryPerformanceCounter and file offsets.
+Modern C: `LONGLONG`/`int64_t` works, but NT prototypes ask LARGE_INTEGER — e.g. NtQueryPerformanceCounter, file offsets.
 
 ## Definition
 
@@ -35,5 +35,5 @@ typedef union _LARGE_INTEGER {
 
 ## Pitfalls
 
-- ULARGE_INTEGER is the unsigned twin — for values like file sizes that are never negative.
+- ULARGE_INTEGER = unsigned twin, for never-negative values like file sizes.
 - Editing LowPart/HighPart separately risks sign-extension bugs — prefer QuadPart.

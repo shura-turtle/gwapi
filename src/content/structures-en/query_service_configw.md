@@ -7,7 +7,7 @@ related: [QueryServiceConfigW, OpenServiceW, ChangeServiceConfigW]
 last_updated: "2026-12-31"
 ---
 
-The string fields point into the buffer after the struct — ask the size first with the two-call pattern.
+String fields point into the buffer after the struct — two-call pattern for size.
 
 ## Definition
 

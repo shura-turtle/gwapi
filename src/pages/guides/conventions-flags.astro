@@ -31,21 +31,14 @@ style |= WS_VISIBLE;        // ထပ်ထည့်`;
   description="Flags ကို OR နဲ့ ပေါင်း၊ & နဲ့ စစ်၊ ~ နဲ့ ဖြုတ် — dwDesiredAccess လို access rights ပေါင်းနည်း မြန်မာလို။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / conventions-flags</div>
   <h1 class="plain">Conventions: Bit Flags</h1>
-  <p>
-    <b>WinAPI parameter တော်တော်များများက နံပါတ်တစ်ခုတည်းထဲမှာ ရွေးချယ်စရာ အများကြီး
+  <p><b>WinAPI parameter တော်တော်များများက နံပါတ်တစ်ခုတည်းထဲမှာ ရွေးချယ်စရာ အများကြီး
     ထည့်ပေးတာ — bit တစ်ခုချင်းစီက ခလုတ်တစ်ခုပဲ။</b>
-    <code>GENERIC_READ | GENERIC_WRITE</code> လို <code>|</code> နဲ့ ပေါင်းရေးတာ ဒါကြောင့်ပဲ။
-    ဒါကို bit flags လို့ ခေါ်တယ်။
-  </p>
+    <code>GENERIC_READ | GENERIC_WRITE</code> လို <code>|</code> နဲ့ ပေါင်းရေးတာ ဒါကြောင့်ပဲ။</p>
 
   <h2>ဥပမာနဲ့ စဉ်းစားကြည့်</h2>
-  <p>
-    အခန်းထဲက မီးခလုတ်တန်းလိုပဲ — ခလုတ်တစ်ခုချင်းစီက မီးတစ်လုံးကို ဖွင့်/ပိတ် လုပ်တယ်။
-    ခလုတ်တန်းတစ်ခုလုံးရဲ့ အခြေအနေကို နံပါတ်တစ်ခုအနေနဲ့ မှတ်လို့ရတယ်။
-    “မီး ၁ နဲ့ ၃ ဖွင့်” ဆိုတာ ခလုတ် ၁ နဲ့ ၃ ကို ဖွင့်လိုက်တာ။
+  <p>အခန်းထဲက မီးခလုတ်တန်းလိုပဲ — ခလုတ်တစ်ခုချင်းစီက မီးတစ်လုံးကို ဖွင့်/ပိတ် လုပ်တယ်။
     Flag တစ်ခုချင်းစီရဲ့ တန်ဖိုးက 1, 2, 4, 8, 16... လို ၂ ဆ တက်သွားတာမို့
-    ဘယ်ပေါင်းစပ်မှုကမှ တခြားတစ်ခုနဲ့ မရောဘူး။
-  </p>
+    ဘယ်ပေါင်းစပ်မှုကမှ တခြားတစ်ခုနဲ့ မရောဘူး။</p>
 
   <h2>အခြေခံ လုပ်ဆောင်ချက် လေးခု</h2>
   <table>
@@ -64,16 +57,10 @@ style |= WS_VISIBLE;        // ထပ်ထည့်`;
   </div>
 
   <h2>Flags နဲ့ enum ကွာခြားချက်</h2>
-  <p>
-    Enum က “တစ်ခုပဲ ရွေး” — ဥပမာ <code>OPEN_EXISTING</code>၊ <code>CREATE_ALWAYS</code>
+  <p>Enum က “တစ်ခုပဲ ရွေး” — ဥပမာ <code>OPEN_EXISTING</code>၊ <code>CREATE_ALWAYS</code>
     (dwCreationDisposition) က တစ်ခုပဲ ရွေးရတယ်၊ ပေါင်းလို့ မရဘူး။
     Flags က “ကြိုက်သလောက် ပေါင်း” — <code>dwDesiredAccess</code>၊
-    <code>dwShareMode</code> လိုဟာတွေ။ ဘယ်ဟာက ဘယ်လိုလဲဆိုတာ API page ရဲ့
-    parameter ရှင်းချက်နဲ့ values page မှာ ရေးထားတယ်။
-    တချို့ flag အုပ်စုထဲမှာ အစိတ်အပိုင်းတစ်ခုက enum လို ဖြစ်နေတတ်တယ်
-    (ဥပမာ window style ထဲက အမျိုးအစား bit တွေ) — အဲဒါမျိုးမှာ mask နဲ့
-    ခွဲထုတ်ပြီး စစ်ရတယ်။
-  </p>
+    <code>dwShareMode</code> လိုဟာတွေ။</p>
 
   <h2>Code မှာ ကြည့်ရအောင်</h2>
   <pre><code>{code}</code></pre>

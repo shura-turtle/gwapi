@@ -7,7 +7,7 @@ related: [GetLastError, SetLastError, NtCurrentTeb]
 last_updated: "2026-12-31"
 ---
 
-x64 မှာ GS segment က TEB ကို ညွှန်တယ် — GS:[0x30] က TEB ကိုယ်တိုင်၊ GS:[0x60] က PEB။ LastError၊ TLS slot တွေ၊ stack အပိုင်းအခြား ဒီမှာရှိတယ်။
+x64: GS က TEB ညွှန် — GS:[0x30] = TEB, GS:[0x60] = PEB။ LastError, TLS slot, stack bounds ရှိ။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

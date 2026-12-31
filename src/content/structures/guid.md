@@ -31,5 +31,5 @@ typedef struct _GUID {
 
 ## Pitfalls (သတိထားစရာ)
 
-- Memory ထဲက byte အစဉ်က စာသားနဲ့ မတူတတ်ဘူး (Data1-3 က little-endian) — byte နဲ့ ရှာရင် သတိထား။
+- Memory byte အစဉ် ≠ စာသား (Data1-3 little-endian) — byte ရှာရင် သတိထား။
 - နှိုင်းယှဉ်ရင် IsEqualGUID / memcmp သုံး — field တစ်ခုချင်း မနှိုင်းနဲ့။

@@ -7,7 +7,7 @@ related: [GlobalMemoryStatusEx, GetSystemInfo]
 last_updated: "2026-12-31"
 ---
 
-RAM အခြေအနေ ကြည့်ချင်ရင် ဒါကိုသုံးတယ်။ မခေါ်ခင် `dwLength` ကို `sizeof(MEMORYSTATUSEX)` ထားရမယ် — မထားရင် API က fail ဖြစ်တယ်။
+RAM အခြေအနေ။ မခေါ်ခင် `dwLength = sizeof(MEMORYSTATUSEX)` ထား — မထားရင် fail။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

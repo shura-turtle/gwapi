@@ -7,7 +7,7 @@ related: [InitializeCriticalSection, EnterCriticalSection, LeaveCriticalSection,
 last_updated: "2026-12-31"
 ---
 
-InitializeCriticalSection နဲ့ စပြီး EnterCriticalSection/LeaveCriticalSection နဲ့ သုံးတယ်။ Kernel object မဟုတ်လို့ process ကျော်ပြီး သုံးလို့ မရဘူး။
+InitializeCriticalSection, ပြီးရင် Enter/LeaveCriticalSection။ Kernel object မဟုတ် — process ကျော် မရ။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 
@@ -33,6 +33,6 @@ typedef struct _RTL_CRITICAL_SECTION {
 
 ## Pitfalls (သတိထားစရာ)
 
-- Field တွေကို တိုက်ရိုက် မပြင်ရဘူး — API တွေနဲ့ပဲ သုံးရမယ်။ Struct က opaque လို့ သဘောထား။
+- Field တိုက်ရိုက် မပြင်ရ — opaque struct, API ပဲ သုံး။
 - တူညီ thread က ထပ်ဝင်လို့ရတယ် (recursive) — SRWLock က မရဘူး။
 - DeleteCriticalSection မလုပ်ခင် ဘယ်သူမှ မသုံးနေတာ သေချာရမယ်။

@@ -7,7 +7,7 @@ related: [GetAddrInfoW, FreeAddrInfoW, connect, bind]
 last_updated: "2026-12-31"
 ---
 
-It is a linked list — walk ai_next and try each address until connect succeeds. Free it with FreeAddrInfoW.
+Linked list — walk ai_next, try each address until connect succeeds. Free with FreeAddrInfoW.
 
 ## Definition
 

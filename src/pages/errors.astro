@@ -8,32 +8,20 @@ const hay = (...parts: (string | number)[]) => parts.join(' ').toLowerCase();
 ---
 
 <Base title="Error Codes" current="errors"
-  description="Win32 error codes နဲ့ NTSTATUS codes — code, hex, နာမည်နဲ့ အဓိပ္ပာယ်၊ ရှာလို့ရတဲ့ စာရင်း။">
+  description="Win32 error + NTSTATUS codes။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / errors</div>
   <h1 class="plain">Error Codes</h1>
-  <p>
-    API တစ်ခု ကျရှုံးသွားရင် ပြန်လာတဲ့ code တွေပါ။ Win32 API တွေက
-    <code>GetLastError()</code> နဲ့ ဖတ်ရတဲ့ နံပါတ် (ဥပမာ <code>5</code> =
-    <code>ERROR_ACCESS_DENIED</code>) ပြန်ပေးပြီး၊ native <code>Nt*</code> /
-    <code>Zw*</code> API တွေက <code>NTSTATUS</code> တန်ဖိုး (ဥပမာ
-    <code>0xC0000022</code> = <code>STATUS_ACCESS_DENIED</code>) ကို တိုက်ရိုက်
-    ပြန်ပေးတယ်။ အောက်မှာ အတွေ့များတဲ့ code တွေကို ရှာပြီး ကြည့်နိုင်တယ် —
-    နံပါတ်၊ hex၊ နာမည်၊ အဓိပ္ပာယ် တစ်ခုခုနဲ့ ရှာပါ။
-  </p>
+  <p>Win32: <code>GetLastError()</code> နံပါတ် (<code>5</code> = <code>ERROR_ACCESS_DENIED</code>)။
+    <code>Nt*</code>/<code>Zw*</code>: <code>NTSTATUS</code> တိုက်ရိုက် (<code>0xC0000022</code> = <code>STATUS_ACCESS_DENIED</code>)။</p>
   <p class="err-note">
-    မှတ်ချက်: <code>0x80070005</code> လို <code>0x8007xxxx</code> ပုံစံက
-    HRESULT ဖြစ်ပြီး အောက်ခြေ <code>xxxx</code> က Win32 error နံပါတ်ပဲ
-    (<code>0x80070005</code> → <code>5</code>)။ NTSTATUS မှာတော့ အပေါ်ဆုံး
-    nibble က severity ဖြစ်တယ် — <code>0x0…</code> success, <code>0x4…</code>
-    information, <code>0x8…</code> warning, <code>0xC…</code> error။
-    Error handling အကြောင်း အသေးစိတ်ကို
+    <code>0x8007xxxx</code> = HRESULT, <code>xxxx</code> က Win32 နံပါတ်။
+    NTSTATUS အပေါ်ဆုံး nibble: <code>0</code> success, <code>4</code> info, <code>8</code> warning, <code>C</code> error။
     <a href={url('/guides/conventions-errors/')}>Conventions: Error Handling</a>
-    မှာ ဖတ်ပါ။
   </p>
 
   <div class="err-controls">
     <input id="err-q" class="err-search" type="search" autocomplete="off"
-      placeholder="ရှာရန် — ဥပမာ 5, 0xC0000022, access denied, buffer…"
+      placeholder="5, 0xC0000022, access denied…"
       aria-label="Error code ရှာရန်" />
     <div class="err-tabs" role="tablist" aria-label="Error code အမျိုးအစား">
       <button type="button" role="tab" data-tab="all" aria-selected="true" class="on">All ({win32Errors.length + ntstatusCodes.length})</button>
@@ -95,8 +83,7 @@ const hay = (...parts: (string | number)[]) => parts.join(' ').toLowerCase();
   </section>
 
   <p id="err-none" class="err-none" hidden>
-    ကိုက်ညီတဲ့ code မတွေ့ဘူး။ နံပါတ်၊ hex (ဥပမာ <code>0xC0000022</code>) ဒါမှမဟုတ်
-    နာမည်ရဲ့ အပိုင်းတစ်ပိုင်းနဲ့ ထပ်ရှာကြည့်ပါ။
+    မတွေ့ဘူး။
   </p>
 </Base>
 

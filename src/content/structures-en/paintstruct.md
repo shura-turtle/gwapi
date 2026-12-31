@@ -7,7 +7,7 @@ related: [BeginPaint, EndPaint, InvalidateRect]
 last_updated: "2026-12-31"
 ---
 
-Used as a BeginPaint/EndPaint pair. Draw with hdc; rcPaint is the invalid region.
+BeginPaint/EndPaint pair. Draw with hdc; rcPaint = invalid region.
 
 ## Definition
 

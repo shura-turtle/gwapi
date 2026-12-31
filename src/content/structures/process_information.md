@@ -7,7 +7,7 @@ related: [CreateProcessW, CreateProcessAsUserW, OpenProcess]
 last_updated: "2026-12-31"
 ---
 
-CreateProcessW က ဒီထဲကို process handle၊ thread handle၊ PID၊ TID ရေးပေးတယ်။ Handle နှစ်ခုလုံးကို CloseHandle နဲ့ ပိတ်ရတယ်။
+CreateProcessW: process/thread handle, PID, TID ရေးပေး။ Handle နှစ်ခုလုံး ပိတ်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

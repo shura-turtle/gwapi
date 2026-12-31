@@ -40,5 +40,5 @@ typedef struct tagBITMAPINFOHEADER {
 
 ## Pitfalls
 
-- Positive biHeight means bottom-up storage — the legacy DIB layout. For screenshots you usually want top-down, so use a negative height.
+- Positive biHeight = bottom-up (legacy DIB). Screenshots usually want top-down: negative height.
 - Each row is padded to a 4-byte boundary (stride).

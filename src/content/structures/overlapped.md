@@ -7,7 +7,7 @@ related: [ReadFile, WriteFile, GetOverlappedResult, CreateFileW]
 last_updated: "2026-12-31"
 ---
 
-FILE_FLAG_OVERLAPPED နဲ့ ဖွင့်ထားတဲ့ file/pipe မှာ ReadFile/WriteFile ကို async လုပ်ဖို့ သုံးတယ်။ Operation မပြီးမချင်း struct ကို မထိရဘူး။
+FILE_FLAG_OVERLAPPED file/pipe မှာ async ReadFile/WriteFile။ မပြီးမချင်း struct မထိနဲ့။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

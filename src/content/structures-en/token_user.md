@@ -7,7 +7,7 @@ related: [GetTokenInformation, OpenProcessToken, LookupAccountSidW]
 last_updated: "2026-12-31"
 ---
 
-Ask for this to learn who a process/thread token runs as. The SID sits right after the struct — the pointer aims at it.
+Who a process/thread token runs as. SID sits right after the struct; pointer aims at it.
 
 ## Definition
 

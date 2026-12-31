@@ -65,8 +65,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="pg-panel pg-wasm" id="pg-wasm">
     <div class="pg-panel-head"><span>⚡ WebAssembly — {en ? 'real execution' : 'အစစ် run တာ'}</span><span>winapi_shim.wasm · 2.4 KB</span></div>
     <p class="pg-wasm-desc">{en
-      ? 'C WinAPI shim compiled to WebAssembly. Process APIs really execute in wasm memory — the hex dump is actual memory.'
-      : 'C WinAPI shim ကို WebAssembly compile ထားတာ။ Process API တွေ wasm memory ထဲ တကယ် run တယ် — hex dump က memory အစစ်။'}</p>
+      ? 'Process APIs really run in WASM — the hex dump is real memory.'
+      : 'Process API တွေ WASM ထဲ တကယ် run တယ် — hex dump က memory အစစ်။'}</p>
     <div class="pg-controls">
       <button type="button" class="pg-btn pg-btn-main" id="pg-wasm-run">⚡ {en ? 'Load WASM & run injection chain' : 'WASM load လုပ်ပြီး injection chain run'}</button>
       <button type="button" class="pg-btn" id="pg-wasm-bad">{en ? 'Try PID 4 (System)' : 'PID 4 (System) စမ်းကြည့်'}</button>
@@ -75,8 +75,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <pre class="pg-console pg-wasm-hex" id="pg-wasm-hex" hidden></pre>
   </section>
   <p class="pg-foot">{en
-    ? 'Tip: ← / → arrow keys step through.'
-    : 'Tip: ← / → arrow key နဲ့ တစ်ဆင့်ချင်း သွား။'}</p>
+    ? 'Tip: ← / → to step.'
+    : 'Tip: ← / → နဲ့ တစ်ဆင့်ချင်း သွား။'}</p>
 </div>
 
 <style is:global>
@@ -324,25 +324,25 @@ function buildProcess(v) {
     '    (LPCVOID)0x140000000, buf, 16, &got);',
     'CloseHandle(h);',
   ];
-  const intro = T('Process တစ်ခုရဲ့ memory ကို ဖတ်ဖို့ အရင် handle လိုတယ်။ ဒါပေမဲ့ handle ရတိုင်း ဖတ်ခွင့်ပါတာ မဟုတ်ဘူး — တောင်းတဲ့ access rights ပေါ် မူတည်တယ်။ အခု PROCESS_VM_READ မပါသေးဘူး။ ဒီအတိုင်း run ကြည့်ပြီး ဘာဖြစ်လဲ ကြည့်ပါ။',
-    'Reading another process starts with a handle — but a handle is only as powerful as the access rights you asked for. Right now PROCESS_VM_READ is not ticked. Run it as-is and watch what happens.');
-  const tryIt = T('PROCESS_VM_READ ကို tick ဖြုတ်/တပ် ကြည့်၊ Protected process ကိုလည်း ဖွင့်ကြည့် — ကျရှုံးတဲ့ နေရာ ပြောင်းသွားလိမ့်မယ်။',
-    'Toggle PROCESS_VM_READ off and on, then try Protected process — notice the failure moves to a different line.');
+  const intro = T('Handle ရတိုင်း ဖတ်ခွင့်မပါဘူး — access rights ပေါ် မူတည်တယ်။ အခု PROCESS_VM_READ မပါသေးဘူး။',
+    'A handle only does what its access rights allow. PROCESS_VM_READ is not ticked yet.');
+  const tryIt = T('PROCESS_VM_READ ကို tick ဖြုတ်/တပ် ကြည့်၊ Protected process ကိုလည်း ဖွင့်ကြည့်။',
+    'Toggle PROCESS_VM_READ off and on, then try Protected process.');
   const steps = [];
   if (!Number.isFinite(pid) || pid <= 0) {
     steps.push(S({ line:1, title:'OpenProcess(...)', ret:'h = NULL', err:errBad(87,'ERROR_INVALID_PARAMETER'),
       vars:[['pid', String(v.pid), true],['h','NULL',true]],
       console:['<err>OpenProcess failed, GetLastError = 87 (ERROR_INVALID_PARAMETER)</err>'],
-      explain:T('PID က 0 ဒါမှမဟုတ် အနှုတ်ဖြစ်နေတယ်။ အဲဒီ PID နဲ့ process မရှိလို့ Windows က handle မပေးဘဲ NULL ပြန်ပေးတယ်။ ကျရှုံးရင် အကြောင်းရင်းကို GetLastError() နဲ့ ချက်ချင်း စစ်ရတယ် — နောက် API ခေါ်လိုက်ရင် တန်ဖိုး ပျက်သွားနိုင်တယ်။',
-        'That PID is zero or negative, so there is no such process. Windows returns NULL instead of a handle. On failure, read GetLastError() immediately — the next API call can overwrite it.') }));
+      explain:T('PID က 0 ဒါမှမဟုတ် အနှုတ်ဖြစ်နေတယ်။ အဲဒီ PID နဲ့ process မရှိလို့ Windows က handle မပေးဘဲ NULL ပြန်ပေးတယ်။',
+        'That PID is zero or negative, so there is no such process. Windows returns NULL instead of a handle.') }));
     return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','getlasterror'] };
   }
   if (v.protected) {
     steps.push(S({ line:1, title:'OpenProcess(...)', ret:'h = NULL', err:errBad(5,'ERROR_ACCESS_DENIED'),
       vars:[['pid', String(pid)],['dwDesiredAccess', hex(mask), true],['h','NULL',true]],
       console:['<err>OpenProcess failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
-      explain:T('ဒီ process က Protected Process Light (PPL) — antivirus / system process တွေလို ကာကွယ်ထားတာ။ Admin ဖြစ်နေရင်တောင် ဒီ rights တွေနဲ့ ဖွင့်လို့ မရဘူး။ ဒါကြောင့် h = NULL ဖြစ်ပြီး နောက်အဆင့်တွေကို ဆက်သွားလို့ မရဘူး။ Code ထဲမှာ if (!h) စစ်ထားတာ ဒါကြောင့်ပဲ။',
-        'This is a Protected Process Light (PPL) target — like an antivirus or system process. Even as admin, these rights are refused, so h = NULL and there is nothing to read with. That is exactly why the if (!h) check exists.') }));
+      explain:T('ဒီ process က Protected Process Light (PPL) — antivirus / system process တွေလို ကာကွယ်ထားတာ။ Admin ဖြစ်နေရင်တောင် ဒီ rights တွေနဲ့ ဖွင့်လို့ မရဘူး။',
+        'This is a Protected Process Light (PPL) target — like an antivirus or system process. Even as admin, these rights are refused, so h = NULL and there is nothing to read with.') }));
     return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','getlasterror'] };
   }
   const hRow = ['0x1A4', 'Process (PID ' + pid + ')', hex(mask), 'open'];
@@ -356,23 +356,23 @@ function buildProcess(v) {
       vars:[['h','0x1A4'],['got','0',true],['ok','FALSE',true]],
       mem:[{ label:'buf[16] — your buffer', addr:'stack', bytes:bytesOf('',0), total:16, text:T('(ဘာမှ မဝင်လာဘူး)', '(nothing arrived)') }],
       console:['h = 0x1A4  (access mask ' + hex(mask) + ')','<err>ReadProcessMemory failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
-      explain:T('Handle ရထားပေမဲ့ ဖတ်ခွင့် (PROCESS_VM_READ) မပါလို့ ReadProcessMemory က FALSE ပြန်ပေးပြီး GetLastError = 5 ဖြစ်သွားတယ်။ သင်ခန်းစာ: handle ရတာ ≠ အကုန်လုပ်လို့ရတာ။ အပေါ်မှာ PROCESS_VM_READ ကို tick တပ်ပြီး ပြန် run ကြည့်ပါ။',
-        'You have a handle, but without PROCESS_VM_READ the read is refused: FALSE, GetLastError = 5. Lesson: having a handle is not permission to do everything. Tick PROCESS_VM_READ above and run it again.') }));
+      explain:T('Handle ရထားပေမဲ့ PROCESS_VM_READ မပါလို့ FALSE, GetLastError = 5။ အပေါ်မှာ tick တပ်ပြီး ပြန် run ကြည့်။',
+        'You have a handle, but without PROCESS_VM_READ the read is refused: FALSE, GetLastError = 5. Tick PROCESS_VM_READ above and run it again.') }));
   } else {
     const data = 'MZ\x90\x00\x03\x00\x00\x00\x04\x00\x00\x00FFFF';
     steps.push(S({ line:7, title:'ReadProcessMemory(...)', ret:'ok = TRUE', err:errOk(), handles:[hRow],
       vars:[['h','0x1A4'],['got','16',true],['ok','TRUE',true]],
       mem:[{ label:'buf[16] — copied from target @ 0x140000000', addr:'stack', bytes:bytesOf(data,16), total:16, text:'"MZ......"  ← PE header magic!' }],
       console:['h = 0x1A4  (access mask ' + hex(mask) + ')','read 16 bytes: 4D 5A 90 00 ...  ("MZ" = PE file start)'],
-      explain:T('အောင်မြင်ပြီ။ Target process ရဲ့ 0x140000000 က byte 16 လုံး ကိုယ့် buf ထဲ ကူးလာတယ်။ ပထမ နှစ်လုံး 4D 5A = "MZ" ဆိုတာ PE (EXE/DLL) file ရဲ့ အစမှတ်ပဲ။ got က တကယ်ဖတ်ရတဲ့ byte အရေအတွက်ကို ပြန်ပြောတယ် — အမြဲ စစ်ပါ။',
-        'It worked: 16 bytes were copied from the target at 0x140000000 into your buf. The first two, 4D 5A = "MZ", are the PE (EXE/DLL) magic. got reports how many bytes actually arrived — always check it.') }));
+      explain:T('အောင်မြင်ပြီ။ Target process ရဲ့ 0x140000000 က byte 16 လုံး ကိုယ့် buf ထဲ ကူးလာတယ်။',
+        'It worked: 16 bytes were copied from the target at 0x140000000 into your buf.') }));
   }
   steps.push(S({ line:9, title:'CloseHandle(h)', ret:'TRUE', err:errOk(),
     handles:[['0x1A4', 'Process (PID ' + pid + ')', hex(mask), 'closed']],
     vars:[['h','0x1A4 (closed)',true]],
     console: steps[steps.length-1].console.concat(['CloseHandle(0x1A4) = TRUE']),
-    explain:T('သုံးပြီးရင် handle ကို ပြန်အပ်ရတယ်။ မအပ်ရင် handle leak ဖြစ်ပြီး ကြာလာရင် ကုန်သွားနိုင်တယ်။ ပိတ်လိုက်တာက လက်မှတ်ပဲ — target process ကို သတ်တာ မဟုတ်ဘူး၊ သူ ဆက် run နေတုန်းပဲ။',
-      'Always hand the ticket back. Skipping this leaks handles until you run out. Closing only releases your ticket — the target process keeps running untouched.') }));
+    explain:T('သုံးပြီးရင် handle ကို ပြန်အပ်ရတယ်။ မအပ်ရင် handle leak ဖြစ်ပြီး ကြာလာရင် ကုန်သွားနိုင်တယ်။',
+      'Always hand the ticket back. Skipping this leaks handles until you run out.') }));
   return { code, steps, intro, tryIt, links:['openprocess','readprocessmemory','closehandle'] };
 }
 
@@ -389,8 +389,8 @@ function buildFile(v) {
     'buf[got] = 0;   // null-terminate yourself!',
     'CloseHandle(h);',
   ];
-  const intro = T('ဖိုင်ဖတ်တာက handle ရဲ့ အရိုးရှင်းဆုံး ဥပမာပဲ။ ဖွင့် → ဖတ် → ပိတ်။ ဒါပေမဲ့ ဖိုင်မရှိရင် ပြန်လာတဲ့ တန်ဖိုးက NULL မဟုတ်ဘူးဆိုတာ သတိထားမိလား?',
-    'Files are the simplest handle story: open, read, close. But watch the failure value — it is not NULL here. Notice it?');
+  const intro = T('ဖွင့် → ဖတ် → ပိတ်။ ကျရှုံးရင် ပြန်လာတာက NULL မဟုတ်ဘူး။',
+    'Open, read, close. On failure the return is not NULL.');
   const tryIt = T('"File exists" ကို ဖြုတ်ပြီး run ကြည့်။ ပြီးရင် filename ကို ပြောင်းကြည့် — console မှာ ဘယ်လို ပေါ်လဲ?',
     'Untick "File exists" and run it. Then change the filename — what shows up in the console?');
   if (!v.exists) {
@@ -398,8 +398,8 @@ function buildFile(v) {
       S({ line:0, title:'CreateFileW(...)', ret:'h = INVALID_HANDLE_VALUE (-1)', err:errBad(2,'ERROR_FILE_NOT_FOUND'),
         vars:[['h','INVALID_HANDLE_VALUE',true]],
         console:['<err>CreateFileW failed, GetLastError = 2 (ERROR_FILE_NOT_FOUND)</err>','<dim>' + name + ' — no such file</dim>'],
-        explain:T('OPEN_EXISTING ဆိုတာ "ရှိပြီးသားဖိုင်ကိုပဲ ဖွင့်၊ မရှိရင် မဖန်တီးနဲ့" လို့ ဆိုလိုတာ။ ဖိုင်မရှိလို့ ကျရှုံးတယ်။ သတိထား: ပြန်လာတာက NULL (0) မဟုတ်ဘဲ INVALID_HANDLE_VALUE (-1)။ ဒီနှစ်ခု ရောစစ်မိတာက beginner အမှား အဖြစ်ဆုံးပဲ။',
-          'OPEN_EXISTING means "open it only if it is already there — do not create it". The file is missing, so the call fails. Notice the return: INVALID_HANDLE_VALUE (-1), not NULL (0). Mixing those two up is the classic beginner bug.') }),
+        explain:T('OPEN_EXISTING = ရှိမှဖွင့်၊ မဖန်တီးနဲ့။ ဖိုင်မရှိလို့ ကျရှုံးတယ် — ပြန်လာတာက INVALID_HANDLE_VALUE (-1)၊ NULL မဟုတ်ဘူး။',
+          'OPEN_EXISTING = open only if it exists. Missing file, so it fails — return is INVALID_HANDLE_VALUE (-1), not NULL.') }),
     ]};
   }
   const content = 'Hello from gwapi!\r\nHandles are tickets.';
@@ -408,20 +408,20 @@ function buildFile(v) {
     S({ line:0, title:'CreateFileW(...)', ret:'h = 0xB8', err:errOk(), handles:[hRow],
       vars:[['h','0xB8',true]],
       console:['h = 0xB8'],
-      explain:T('ဖိုင်ဖွင့်ပြီးပြီ၊ handle 0xB8 ရတယ်။ ဒီ handle မှာ ဖတ်ခွင့် (GENERIC_READ) ပဲ ပါတယ်။ FILE_SHARE_READ က တခြား program တွေလည်း တစ်ပြိုင်နက် ဖတ်ခွင့်ပေးထားတာ။',
-        'The file is open and you hold handle 0xB8 with read access (GENERIC_READ). FILE_SHARE_READ lets other programs read it at the same time.') }),
+      explain:T('ဖိုင်ဖွင့်ပြီးပြီ၊ handle 0xB8 ရတယ်။ ဒီ handle မှာ ဖတ်ခွင့် (GENERIC_READ) ပဲ ပါတယ်။',
+        'The file is open and you hold handle 0xB8 with read access (GENERIC_READ).') }),
     S({ line:6, title:'ReadFile(...)', ret:'TRUE, got = ' + content.length, err:errOk(), handles:[hRow],
       vars:[['h','0xB8'],['got', String(content.length), true]],
       mem:[{ label:'buf[64]', addr:'stack', bytes:bytesOf(content, 24), total:64, text:'"' + content.replace(/\r\n/g,'\\r\\n') + '"' }],
       console:['h = 0xB8','read ' + content.length + ' bytes','Hello from gwapi!','Handles are tickets.'],
-      explain:T('Buffer ပြည့်လာပြီ။ ReadFile က byte တွေကိုပဲ ကူးပေးတာ၊ အဆုံးမှာ 0 (null terminator) မထည့်ပေးဘူး — ဒါကြောင့် နောက်တစ်ကြောင်းမှာ buf[got] = 0 ကိုယ်တိုင် ထည့်ရတယ်။ got က 0 ဖြစ်လာရင် ဖိုင်အဆုံး (EOF) ရောက်ပြီလို့ ဆိုလိုတာ။',
-        'The buffer filled up. ReadFile copies raw bytes and does not add a null terminator — that is why the next line writes buf[got] = 0 yourself. When got comes back 0, you have reached end of file.') }),
+      explain:T('Buffer ပြည့်လာပြီ။ ReadFile က byte တွေကိုပဲ ကူးပေးတာ၊ အဆုံးမှာ 0 (null terminator) မထည့်ပေးဘူး — ဒါကြောင့် နောက်တစ်ကြောင်းမှာ buf[got] = 0 ကိုယ်တိုင် ထည့်ရတယ်။',
+        'The buffer filled up. ReadFile copies raw bytes and does not add a null terminator — that is why the next line writes buf[got] = 0 yourself.') }),
     S({ line:8, title:'CloseHandle(h)', ret:'TRUE', err:errOk(),
       handles:[['0xB8', 'File: ' + name.split('\\').pop(), 'GENERIC_READ', 'closed']],
       vars:[['h','0xB8 (closed)',true]],
       console:['h = 0xB8','read ' + content.length + ' bytes','Hello from gwapi!','Handles are tickets.','CloseHandle(0xB8) = TRUE'],
-      explain:T('ပိတ်ပြီးပြီ။ ဖိုင်ကိုယ်တိုင်က ဘာမှ မဖြစ်ဘူး — ကိုယ့် လက်မှတ်ပဲ ပြန်အပ်လိုက်တာ။ မပိတ်ဘဲ ထားရင် တခြား program က ဖိုင်ကို ဖျက်လို့/ရွှေ့လို့ မရဘဲ ဖြစ်နေတတ်တယ်။',
-        'Closed. The file itself is untouched — you only returned your ticket. Leave it open and other programs may find the file locked against deletion or renaming.') }),
+      explain:T('ပိတ်ပြီးပြီ။ ဖိုင်ကိုယ်တိုင်က ဘာမှ မဖြစ်ဘူး — ကိုယ့် လက်မှတ်ပဲ ပြန်အပ်လိုက်တာ။',
+        'Closed. The file itself is untouched — you only returned your ticket.') }),
   ]};
 }
 
@@ -438,8 +438,8 @@ function buildInject(v) {
     'HANDLE t = CreateRemoteThread(h, NULL, 0,',
     '    (LPTHREAD_START_ROUTINE)remote, NULL, 0, NULL);',
   ];
-  const intro = T('ဒါက process injection chain ကို defender မျက်စိနဲ့ ကြည့်တဲ့ scenario ပဲ — သင်ယူဖို့နဲ့ ကာကွယ်ဖို့အတွက်ပဲ၊ တကယ် run တာ မဟုတ်ဘူး။ အဆင့်တိုင်းမှာ Sysmon က ဘာမြင်ရလဲ ပြထားတယ်။ Chain ကို နားလည်မှ detection ရေးလို့ရတယ်။',
-    'This scenario walks the classic injection chain through a defender\u2019s eyes — educational only, nothing really runs. Each step shows what Sysmon would see. You cannot write a detection for a chain you do not understand.');
+  const intro = T('ဒါက process injection chain ကို defender မျက်စိနဲ့ ကြည့်တဲ့ scenario ပဲ — သင်ယူဖို့နဲ့ ကာကွယ်ဖို့အတွက်ပဲ၊ တကယ် run တာ မဟုတ်ဘူး။',
+    'This scenario walks the classic injection chain through a defender\u2019s eyes — educational only, nothing really runs.');
   const tryIt = T('Alloc size ကို ပြောင်းကြည့်။ ပြီးရင် စဉ်းစားကြည့်: ဒီ chain မှာ defender အတွက် အသံအကျယ်ဆုံး အဆင့်က ဘယ်ဟာလဲ?',
     'Change the alloc size. Then think: which step in this chain is the loudest one for a defender?');
   const hRow = ['0x1A4', 'Process (PID ' + pid + ')', '0x002A', 'open'];
@@ -448,38 +448,38 @@ function buildInject(v) {
       vars:[['h','0x1A4',true],['mask','0x002A',true]],
       console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)'],
       defender:'<b>DEFENDER SEES — Sysmon Event 10 (ProcessAccess)</b><br>SourceImage → TargetImage (PID ' + pid + '), GrantedAccess = <b>0x002A</b>. ' +
-        T('ဒီ mask ကိုယ်တိုင်က သံသယဖြစ်စရာပဲ: ရေးခွင့် + thread ဖန်တီးခွင့် တွဲတောင်းတဲ့ program က နည်းတယ်။ Debugger/AV မဟုတ်ရင် alert ထုတ်သင့်တယ်။',
-          'That mask alone is suspicious: few legitimate programs ask for write + create-thread together. Outside debuggers/AV, this deserves an alert.'),
-      explain:T('Injection အတွက် လိုတဲ့ rights သုံးခု: memory နေရာယူဖို့ VM_OPERATION၊ ရေးဖို့ VM_WRITE၊ thread စဖို့ CREATE_THREAD။ ပေါင်းရင် mask 0x002A။ ဒီအဆင့်မှာတင် defender က မြင်နေပြီ။',
-        'Three rights make injection possible: VM_OPERATION to allocate, VM_WRITE to write, CREATE_THREAD to start execution. Together: mask 0x002A. A defender can already see this step.') }),
+        T('ဒီ mask ကိုယ်တိုင်က သံသယဖြစ်စရာပဲ: ရေးခွင့် + thread ဖန်တီးခွင့် တွဲတောင်းတဲ့ program က နည်းတယ်။',
+          'That mask alone is suspicious: few legitimate programs ask for write + create-thread together.'),
+      explain:T('Injection အတွက် လိုတဲ့ rights သုံးခု: memory နေရာယူဖို့ VM_OPERATION၊ ရေးဖို့ VM_WRITE၊ thread စဖို့ CREATE_THREAD။',
+        'Three rights make injection possible: VM_OPERATION to allocate, VM_WRITE to write, CREATE_THREAD to start execution.') }),
     S({ line:4, title:'VirtualAllocEx(...)', ret:'remote = 0x1F0000', err:errOk(), handles:[hRow],
       vars:[['h','0x1A4'],['remote','0x1F0000',true]],
       mem:[{ label:'remote memory in PID ' + pid + ' (' + size + ' bytes, RWX)', addr:'0x1F0000', bytes:[], total:16, text:T('(အလွတ် — ဒါပေမဲ့ execute လုပ်လို့ရတဲ့ နေရာ)', '(empty — but executable)') }],
       console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)'],
       defender:'<b>DEFENDER SEES — memory telemetry / ETW</b><br>' +
-        T('တခြား process ထဲမှာ RWX (ဖတ်+ရေး+execute) memory အသစ် ပေါ်လာတာ။ ပုံမှန် program တွေက RWX ကို ရှားရှားပါးပါးပဲ သုံးတယ် (JIT တွေက ခြွင်းချက်)။ Private + executable + image မဟုတ်တဲ့ memory က classic indicator ပဲ။',
-          'Fresh RWX (read+write+execute) memory appeared inside another process. Normal programs rarely need RWX (JITs are the exception). Private, executable, non-image memory is a classic indicator.'),
-      explain:T('Target process ရဲ့ address space ထဲမှာ နေရာလွတ် ယူလိုက်ပြီ။ PAGE_EXECUTE_READWRITE က အန္တရာယ်အလံပဲ — ရေးလို့လည်းရ၊ run လို့လည်းရတဲ့ memory။',
+        T('တခြား process ထဲမှာ RWX (ဖတ်+ရေး+execute) memory အသစ် ပေါ်လာတာ။',
+          'Fresh RWX (read+write+execute) memory appeared inside another process.'),
+      explain:T('Target process ရဲ့ address space ထဲမှာ နေရာလွတ် ယူလိုက်ပြီ။',
         'Space is reserved inside the target\u2019s address space. PAGE_EXECUTE_READWRITE is the red flag: memory that is both writable and executable.') }),
     S({ line:6, title:'WriteProcessMemory(...)', ret:'TRUE', err:errOk(), handles:[hRow],
       vars:[['h','0x1A4'],['remote','0x1F0000'],['written', String(size), true]],
       mem:[{ label:'remote memory in PID ' + pid + ' (' + size + ' bytes, RWX)', addr:'0x1F0000', bytes:bytesOf('PAYLOAD-PLACEHOLDER!', 20), total:20, text:T('payload bytes (placeholder — ဒီ simulation မှာ အစစ် မရှိဘူး)', 'payload bytes (placeholder — nothing real in this simulation)') }],
       console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)','wrote ' + size + ' bytes to 0x1F0000'],
       defender:'<b>DEFENDER SEES — memory scan</b><br>' +
-        T('အဲဒီ RWX နေရာထဲ byte တွေ ဝင်လာပြီ။ Memory scanner က ဒီ region ကို စစ်ရင် shellcode pattern / PE header / entropy မြင့်တာ တွေ့နိုင်တယ်။ File မရှိဘဲ memory ထဲမှာပဲ ရှိနေတာကိုက သံသယပဲ။',
-          'Bytes just landed in that RWX region. A memory scanner inspecting it may find shellcode patterns, a PE header, or high entropy. Code that exists only in memory, with no file behind it, is inherently suspicious.'),
-      explain:T('Payload ကို target ရဲ့ memory ထဲ ကူးထည့်လိုက်ပြီ။ ဒီအချိန်ထိ ဘာမှ run သေးဘူး — ဒေတာအဖြစ်ပဲ ရှိနေသေးတယ်။ နောက်အဆင့်ကမှ အသက်သွင်းမှာ။',
-        'The payload is copied into the target\u2019s memory. Nothing has executed yet — it is still just data. The next step brings it to life.') }),
+        T('အဲဒီ RWX နေရာထဲ byte တွေ ဝင်လာပြီ။ Memory scanner က ဒီ region ကို စစ်ရင် shellcode pattern / PE header / entropy မြင့်တာ တွေ့နိုင်တယ်။',
+          'Bytes just landed in that RWX region. A memory scanner inspecting it may find shellcode patterns, a PE header, or high entropy.'),
+      explain:T('Payload ကို target ရဲ့ memory ထဲ ကူးထည့်လိုက်ပြီ။ ဒီအချိန်ထိ ဘာမှ run သေးဘူး — ဒေတာအဖြစ်ပဲ ရှိနေသေးတယ်။',
+        'The payload is copied into the target\u2019s memory. Nothing has executed yet — it is still just data.') }),
     S({ line:7, title:'CreateRemoteThread(...)', ret:'t = 0x1B0', err:errOk(),
       handles:[hRow, ['0x1B0', 'Remote thread in PID ' + pid, 'THREAD_ALL_ACCESS', 'open']],
       vars:[['h','0x1A4'],['remote','0x1F0000'],['t','0x1B0',true]],
       mem:[{ label:'remote memory in PID ' + pid + ' — now executing', addr:'0x1F0000', bytes:bytesOf('PAYLOAD-PLACEHOLDER!', 20), total:20, text:T('thread အသစ်က ဒီနေရာက စပြီး run နေပြီ', 'a new thread is now running from here') }],
       console:['h = 0x1A4  (VM_OPERATION | VM_WRITE | CREATE_THREAD)','remote = 0x1F0000  (' + size + ' bytes, PAGE_EXECUTE_READWRITE)','wrote ' + size + ' bytes to 0x1F0000','remote thread 0x1B0 started at 0x1F0000'],
       defender:'<b>DEFENDER SEES — Sysmon Event 8 (CreateRemoteThread)</b><br>SourceImage → TargetImage (PID ' + pid + '), StartAddress = <b>0x1F0000</b>. ' +
-        T('StartAddress က DLL တစ်ခုခုထဲ မဟုတ်ဘဲ private RWX memory ထဲ ညွှန်နေရင် ဒါက injection ရဲ့ လက်မှတ်ပဲ။ Event 10 (0x002A) + Event 8 တွဲတွေ့ရင် confidence အရမ်းမြင့်တယ်။',
-          'If StartAddress points into private RWX memory instead of a known DLL, that is the signature of injection. Event 10 (0x002A) followed by Event 8 is very high confidence.'),
-      explain:T('Thread အသစ်က target process ထဲမှာ payload နေရာက စပြီး run ပြီ။ ဒါကြောင့် malware က တခြား program ရဲ့ နာမည်နဲ့ ဖုံးကွယ်နိုင်တာ။ Defender အတွက် သင်ခန်းစာ: chain တစ်ခုလုံးကို ကြည့် — အဆင့်တစ်ခုချင်းက ဆူညံတယ်။',
-        'A new thread is now executing the payload inside the target — which is how malware hides behind another program\u2019s name. Defender\u2019s lesson: watch the whole chain; every step is noisy.') }),
+        T('StartAddress က DLL တစ်ခုခုထဲ မဟုတ်ဘဲ private RWX memory ထဲ ညွှန်နေရင် ဒါက injection ရဲ့ လက်မှတ်ပဲ။',
+          'If StartAddress points into private RWX memory instead of a known DLL, that is the signature of injection.'),
+      explain:T('Thread အသစ်က target process ထဲမှာ payload နေရာက စပြီး run ပြီ။',
+        'A new thread is now executing the payload inside the target — which is how malware hides behind another program\u2019s name.') }),
   ]};
 }
 
@@ -496,22 +496,22 @@ function buildSocket(v) {
     'int n = recv(s, buf, sizeof(buf), 0);',
     'closesocket(s);  WSACleanup();',
   ];
-  const intro = T('Network code က အဆင့်များတယ်: Winsock ကို အရင်ဖွင့်၊ socket ဖန်တီး၊ ချိတ်၊ ပို့၊ လက်ခံ၊ ပိတ်။ အဆင့်တစ်ခု ကျော်သွားရင် ကျန်တာ အကုန် ကျရှုံးတယ်။',
-    'Network code is a sequence: start Winsock, create a socket, connect, send, receive, close. Skip one step and everything after it fails.');
-  const tryIt = T('Port ကို 99999 လို မှားတဲ့ တန်ဖိုး ထည့်ကြည့်၊ host ကို အလွတ်ထားကြည့် — error code တွေ ဘယ်လို ပြောင်းလဲ?',
-    'Try an impossible port like 99999, then an empty host — how do the error codes change?');
+  const intro = T('Network code က အဆင့်များတယ်: Winsock ကို အရင်ဖွင့်၊ socket ဖန်တီး၊ ချိတ်၊ ပို့၊ လက်ခံ၊ ပိတ်။',
+    'Network code is a sequence: start Winsock, create a socket, connect, send, receive, close.');
+  const tryIt = T('Port ကို 99999 လို မှားတဲ့ တန်ဖိုး ထည့်ကြည့်၊ host ကို အလွတ်ထားကြည့်။',
+    'Try port 99999, then an empty host.');
   const steps = [];
   const sRow = ['0x2C4', 'Socket (TCP)', 'AF_INET / SOCK_STREAM', 'open'];
   steps.push(S({ line:1, title:'WSAStartup(2.2)', ret:'0 (success)', err:errOk('WSAGetLastError'),
     vars:[['wsa.wVersion','2.2',true]],
     console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>'],
-    explain:T('Windows မှာ socket မသုံးခင် Winsock library ကို အရင် စဖွင့်ရတယ် — Linux နဲ့ မတူတဲ့ အချက်ပဲ။ ဒါမလုပ်ဘဲ socket() ခေါ်ရင် WSANOTINITIALISED (10093) ရမယ်။ MAKEWORD(2,2) က version 2.2 တောင်းတာ။',
-      'On Windows you must initialise Winsock before any socket call — unlike Linux. Skip it and socket() fails with WSANOTINITIALISED (10093). MAKEWORD(2,2) asks for version 2.2.') }));
+    explain:T('Windows မှာ socket မသုံးခင် Winsock library ကို အရင် စဖွင့်ရတယ် — Linux နဲ့ မတူတဲ့ အချက်ပဲ။',
+      'On Windows you must initialise Winsock before any socket call — unlike Linux.') }));
   steps.push(S({ line:2, title:'socket(...)', ret:'s = 0x2C4', err:errOk('WSAGetLastError'), handles:[sRow],
     vars:[['s','0x2C4',true]],
     console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)'],
-    explain:T('Socket ရပြီ။ သတိထား: ဒါက handle နဲ့ ပုံစံဆင်ပေမဲ့ handle မဟုတ်ဘူး — ပိတ်ရင် CloseHandle မဟုတ်ဘဲ closesocket သုံးရတယ်။ SOCK_STREAM = TCP (အစဉ်လိုက်၊ ပျောက်မသွားတဲ့ ဒေတာ)။',
-      'You have a socket. Careful: it looks like a handle but is not one — close it with closesocket, not CloseHandle. SOCK_STREAM means TCP: ordered, reliable data.') }));
+    explain:T('Socket ရပြီ။ သတိထား: ဒါက handle နဲ့ ပုံစံဆင်ပေမဲ့ handle မဟုတ်ဘူး — ပိတ်ရင် CloseHandle မဟုတ်ဘဲ closesocket သုံးရတယ်။',
+      'You have a socket. Careful: it looks like a handle but is not one — close it with closesocket, not CloseHandle.') }));
   const badHost = !host, badPort = !Number.isFinite(port) || port < 1 || port > 65535;
   if (badHost || badPort) {
     const code2 = badHost ? 11001 : 10049, name2 = badHost ? 'WSAHOST_NOT_FOUND' : 'WSAEADDRNOTAVAIL';
@@ -520,8 +520,8 @@ function buildSocket(v) {
       console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
         '<err>connect failed, WSAGetLastError = ' + code2 + ' (' + name2 + ')</err>'],
       explain: badHost
-        ? T('Host အလွတ်ဖြစ်နေလို့ ဘယ်ကို ချိတ်ရမှန်း မသိဘူး — WSAHOST_NOT_FOUND (11001)။ Socket API တွေရဲ့ error က GetLastError မဟုတ်ဘဲ WSAGetLastError နဲ့ စစ်ရတာ သတိထား။ Port ကို 1–65535 အတွင်း ထည့်ပြီး host ဖြည့်ပြီး ပြန် run ကြည့်။',
-            'With an empty host there is nowhere to connect: WSAHOST_NOT_FOUND (11001). Note socket errors come from WSAGetLastError, not GetLastError. Fill in a host and a port between 1–65535 and run again.')
+        ? T('Host အလွတ်ဖြစ်နေလို့ ဘယ်ကို ချိတ်ရမှန်း မသိဘူး — WSAHOST_NOT_FOUND (11001)။ Socket API တွေရဲ့ error က GetLastError မဟုတ်ဘဲ WSAGetLastError နဲ့ စစ်ရတာ သတိထား။',
+            'With an empty host there is nowhere to connect: WSAHOST_NOT_FOUND (11001). Note socket errors come from WSAGetLastError, not GetLastError.')
         : T('Port က 1–65535 အတွင်းမှာပဲ ရှိရတယ်။ ' + String(v.port) + ' က အဲဒီ range အပြင်မှာ — WSAEADDRNOTAVAIL (10049)။ Socket error တွေကို WSAGetLastError နဲ့ စစ်ရတယ်၊ GetLastError နဲ့ မဟုတ်ဘူး။',
             'Ports only exist between 1 and 65535. ' + String(v.port) + ' is outside that range: WSAEADDRNOTAVAIL (10049). Socket errors are read with WSAGetLastError, not GetLastError.') }));
     return { code, steps, intro, tryIt, links:['wsastartup','socket','connect','closesocket'] };
@@ -539,15 +539,15 @@ function buildSocket(v) {
     mem:[{ label:'send buffer', addr:'stack', bytes:bytesOf(msg, 20), total:Math.max(20, msg.length), text:'"' + msg + '\\r\\n\\r\\n"' }],
     console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
       'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>'],
-    explain:T('ပို့လိုက်ပြီ။ send() ပြန်ပေးတဲ့ တန်ဖိုးက တကယ်ပို့သွားတဲ့ byte အရေအတွက် — တောင်းသလောက် အကုန် မပို့နိုင်တဲ့ အခါလည်း ရှိလို့ စစ်ပြီး ကျန်တာ ထပ်ပို့ရတယ်။ HTTP မှာ request အဆုံးကို \\r\\n\\r\\n က ပြတယ်။',
-      'Sent. send() returns how many bytes actually went out — it can accept fewer than you offered, so real code loops. In HTTP, \\r\\n\\r\\n marks the end of the request.') }));
+    explain:T('ပို့လိုက်ပြီ။ send() ပြန်ပေးတဲ့ တန်ဖိုးက တကယ်ပို့သွားတဲ့ byte အရေအတွက် — တောင်းသလောက် အကုန် မပို့နိုင်တဲ့ အခါလည်း ရှိလို့ စစ်ပြီး ကျန်တာ ထပ်ပို့ရတယ်။',
+      'Sent. send() returns how many bytes actually went out — it can accept fewer than you offered, so real code loops.') }));
   steps.push(S({ line:7, title:'recv(...)', ret:'n = ' + reply.length, err:errOk('WSAGetLastError'), handles:[sRow],
     vars:[['s','0x2C4'],['n', String(reply.length), true]],
     mem:[{ label:'recv buffer', addr:'stack', bytes:bytesOf(reply, 24), total:64, text:'"HTTP/1.0 200 OK ... hello"' }],
     console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
       'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>',
       'HTTP/1.0 200 OK','Content-Length: 5','','hello'],
-    explain:T('အဖြေ ပြန်လာပြီ။ recv() က တစ်ခါခေါ်ရင် တစ်ခါစာပဲ ရတာ — ဒေတာ အကုန် ရဖို့ loop ပတ်ပြီး n = 0 (တစ်ဖက်က ပိတ်လိုက်ပြီ) အထိ ဖတ်ရတယ်။ Buffer ကို null-terminate လုပ်ဖို့လည်း ကိုယ့်တာဝန်ပဲ။',
+    explain:T('အဖြေ ပြန်လာပြီ။ recv() က တစ်ခါခေါ်ရင် တစ်ခါစာပဲ ရတာ — ဒေတာ အကုန် ရဖို့ loop ပတ်ပြီး n = 0 (တစ်ဖက်က ပိတ်လိုက်ပြီ) အထိ ဖတ်ရတယ်။',
       'The reply arrived. One recv() gets one chunk — real code loops until n = 0, meaning the other side closed. Null-terminating the buffer is also your job.') }));
   steps.push(S({ line:8, title:'closesocket(s)', ret:'0 (closed)', err:errOk('WSAGetLastError'),
     handles:[['0x2C4', 'Socket (TCP)', 'AF_INET / SOCK_STREAM', 'closed']],
@@ -555,7 +555,7 @@ function buildSocket(v) {
     console:['<dim>WSAStartup ok — Winsock 2.2 ready</dim>','s = 0x2C4  (TCP socket created, not connected yet)',
       'connected to ' + host + ':' + port, '<in>> ' + msg + '</in>',
       'HTTP/1.0 200 OK','Content-Length: 5','','hello','<dim>closesocket + WSACleanup done</dim>'],
-    explain:T('ပိတ်ပြီးပြီ။ closesocket က socket ကို၊ WSACleanup က Winsock library ကို ပြန်ပိတ်တာ — WSAStartup နဲ့ အတွဲလိုက်။ ဖွင့်တိုင်း ပိတ်ဖို့ မမေ့နဲ့။',
+    explain:T('ပိတ်ပြီးပြီ။ closesocket က socket ကို၊ WSACleanup က Winsock library ကို ပြန်ပိတ်တာ — WSAStartup နဲ့ အတွဲလိုက်။',
       'Closed. closesocket releases the socket, WSACleanup shuts Winsock down — the pair to WSAStartup. Whatever you open, close.') }));
   return { code, steps, intro, tryIt, links:['wsastartup','socket','connect','send','recv','closesocket'] };
 }
@@ -575,8 +575,8 @@ function buildMsgBox(v) {
     'if (r == IDOK) { /* user said OK */ }',
     'else if (r == IDCANCEL) { /* user backed out */ }',
   ];
-  const intro = T('MessageBoxW က အရိုးရှင်းဆုံး UI API ပဲ — ဒါပေမဲ့ blocking ဖြစ်တယ်: user က ခလုတ်မနှိပ်မချင်း code က ဒီနေရာမှာပဲ ရပ်စောင့်နေတယ်။ ပြန်လာတဲ့ တန်ဖိုးက ဘယ်ခလုတ် နှိပ်လိုက်လဲ ပြောပြတယ်။',
-    'MessageBoxW is the simplest UI API — but it blocks: your code waits on this line until the user clicks. The return value tells you which button they chose.');
+  const intro = T('MessageBoxW က အရိုးရှင်းဆုံး UI API ပဲ — ဒါပေမဲ့ blocking ဖြစ်တယ်: user က ခလုတ်မနှိပ်မချင်း code က ဒီနေရာမှာပဲ ရပ်စောင့်နေတယ်။',
+    'MessageBoxW is the simplest UI API — but it blocks: your code waits on this line until the user clicks.');
   const tryIt = T('ပေါ်လာတဲ့ box ထဲက ခလုတ်ကို ကိုယ်တိုင် နှိပ်ကြည့်။ Buttons ကို MB_YESNOCANCEL ပြောင်းပြီး return value တွေ ဘယ်လို ကွဲလဲ ကြည့်။',
     'Click the buttons in the fake box yourself. Then switch Buttons to MB_YESNOCANCEL and compare the return values.');
   const visual = (picked) => ({ type:'msgbox', title:String(v.title), text:String(v.text), icon:MB_ICON[v.icon] || 'i', buttons:btns, picked });
@@ -584,8 +584,8 @@ function buildMsgBox(v) {
     S({ line:0, title:'MessageBoxW(...)', ret:T('စောင့်နေတယ်… (blocking)', 'waiting… (blocking)'), err:errOk(),
       vars:[['r','(not returned yet)',true]], visual:visual(null),
       console:['<dim>MessageBoxW shown — program is blocked here</dim>'],
-      explain:T('Box ပေါ်လာပြီ၊ ဒါပေမဲ့ MessageBoxW က ပြန်မလာသေးဘူး။ User က ခလုတ်တစ်ခုခု မနှိပ်မချင်း နောက်တစ်ကြောင်းကို မရောက်ဘူး။ Box ထဲက ခလုတ်ကို နှိပ်ကြည့်ပါ — ဒါမှမဟုတ် Next ကို နှိပ်ပါ။',
-        'The box is up, but MessageBoxW has not returned. The next line cannot run until the user clicks something. Click a button in the box — or press Next.') }),
+      explain:T('Box ပေါ်လာပြီ၊ ဒါပေမဲ့ MessageBoxW က ပြန်မလာသေးဘူး။ User က ခလုတ်တစ်ခုခု မနှိပ်မချင်း နောက်တစ်ကြောင်းကို မရောက်ဘူး။',
+        'The box is up, but MessageBoxW has not returned. The next line cannot run until the user clicks something.') }),
     S({ line:0, title:'user clicked "' + click + '"', ret:'r = ' + retName + ' (' + retVal + ')', err:errOk(),
       vars:[['r', retName + ' (' + retVal + ')', true]], visual:visual(click),
       console:['<dim>MessageBoxW shown — program is blocked here</dim>','r = ' + retName + ' (' + retVal + ')'],
@@ -595,7 +595,7 @@ function buildMsgBox(v) {
       vars:[['r', retName + ' (' + retVal + ')']], visual:visual(click),
       console:['<dim>MessageBoxW shown — program is blocked here</dim>','r = ' + retName + ' (' + retVal + ')',
         retName === 'IDOK' || retName === 'IDYES' ? 'branch: proceed' : 'branch: back out safely'],
-      explain:T('Code က return value ပေါ် မူတည်ပြီး လမ်းခွဲသွားတယ်။ uType ထဲက buttons + icon ကို | နဲ့ ပေါင်းတာက bitmask ပုံစံပဲ — OpenProcess ရဲ့ access rights နဲ့ အတွေးအခေါ် အတူတူပဲ။',
+      explain:T('Code က return value ပေါ် မူတည်ပြီး လမ်းခွဲသွားတယ်။',
         'Your code branches on the return value. Notice buttons and icon are combined with | into one bitmask — the same idea as OpenProcess access rights.') }),
   ]};
 }
@@ -616,8 +616,8 @@ function buildRegistry(v) {
     '// if r == ERROR_MORE_DATA: cb = needed, resize, retry',
     'RegCloseKey(hKey);',
   ];
-  const intro = T('Registry ဖတ်တာမှာ Windows API ရဲ့ နာမည်ကျော် [in,out] size အကွက်ရှိတယ်: buffer ဘယ်လောက် ကြီးရမလဲ မသိရင် အရင် မေး၊ ပြီးမှ အရွယ်မှန်နဲ့ ပြန်ခေါ်။ ဒီ pattern ကို မြင်ဖူးရင် API အများကြီးမှာ ပြန်တွေ့မယ်။',
-    'Registry reads show off the famous Windows [in,out] size dance: ask how big the buffer must be, then call again with the right size. Learn this pattern once and you will see it everywhere.');
+  const intro = T('[in,out] size pattern: အရင် size မေး၊ ပြီးမှ အရွယ်မှန်နဲ့ ပြန်ခေါ်။',
+    'The [in,out] size pattern: ask the size, then call again with it.');
   const tryIt = T('First buffer size ကို ' + needed + ' ထက် ကြီးအောင် ထားကြည့် — အကွက် ကျော်သွားမယ်။ ပြီးရင် 0 ထားကြည့်။',
     'Set the first buffer size above ' + needed + ' and the dance disappears. Then try 0.');
   const hRow = ['0x9C', 'Registry key (HKLM\\...\\CurrentVersion)', 'KEY_READ', 'open'];
@@ -625,23 +625,23 @@ function buildRegistry(v) {
     S({ line:1, title:'RegOpenKeyExW(...)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
       vars:[['hKey','0x9C',true]],
       console:['hKey = 0x9C'],
-      explain:T('Key ဖွင့်ပြီးပြီ။ သတိထား: Registry API တွေက GetLastError မသုံးဘူး — error code ကို return value အဖြစ် တိုက်ရိုက် ပြန်ပေးတယ်။ ဒါက Win32 ထဲက ခြွင်းချက်တစ်ခုပဲ။',
-        'The key is open. Note: registry APIs do not use GetLastError — they return the error code directly. One of Win32\u2019s famous exceptions.') }),
+      explain:T('Key ဖွင့်ပြီးပြီ။ သတိထား: Registry API တွေက GetLastError မသုံးဘူး — error code ကို return value အဖြစ် တိုက်ရိုက် ပြန်ပေးတယ်။',
+        'The key is open. Note: registry APIs do not use GetLastError — they return the error code directly.') }),
   ];
   if (first < needed) {
     steps.push(S({ line:6, title:'RegQueryValueExW(...) — 1st call', ret:'ERROR_MORE_DATA (234)', err:errBad(234,'ERROR_MORE_DATA','return value'), handles:[hRow],
       vars:[['cb (in)', String(first)],['cb (out)', String(needed), true],['r','234',true]],
       mem:[{ label:'buf — too small', addr:'stack', bytes:[], total:16, text:T('လိုတာ ' + needed + ' bytes၊ ရှိတာ ' + first + ' bytes', 'needs ' + needed + ' bytes, has ' + first) }],
       console:['hKey = 0x9C','<err>r = 234 (ERROR_MORE_DATA), cb now = ' + needed + '</err>'],
-      explain:T('Buffer က သေးလွန်းလို့ ကျရှုံးတယ် — ဒါပေမဲ့ cb ကို Windows က လိုတဲ့ အရွယ် ' + needed + ' bytes လို့ ပြင်ရေးပေးလိုက်တယ်။ ဒါက [in,out] ရဲ့ အနှစ်သာရပဲ: ဝင်သွားတုန်းက "ငါ့မှာ ဒီလောက်ရှိတယ်"၊ ထွက်လာတော့ "ဒီလောက် လိုတယ်"။ Value က UTF-16 မို့ စာလုံးတစ်လုံး 2 bytes + အဆုံး null အတွက် 2 bytes။',
-        'The buffer is too small, so the call fails — but Windows rewrote cb to the required size, ' + needed + ' bytes. That is the [in,out] essence: going in it means "this is what I have", coming out "this is what you need". UTF-16 means 2 bytes per character plus 2 for the null.') }));
+      explain:T('Buffer သေးလွန်းတယ် — cb ကို Windows က လိုတဲ့ ' + needed + ' bytes လို့ ပြင်ရေးပေးတယ်။ ဒါ [in,out] ပဲ။',
+        'Buffer too small — Windows rewrote cb to the needed ' + needed + ' bytes. That is [in,out].') }));
     steps.push(S({ line:8, title:T('resize + retry', 'resize + retry'), ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
       vars:[['cb', String(needed), true],['type','REG_SZ',true],['buf','"' + value + '"',true]],
       mem:[{ label:'buf — resized to ' + needed + ' bytes', addr:'heap', bytes:bytesOf(value, 20), total:Math.max(20, value.length), text:'"' + value + '"  (REG_SZ)' }],
       console:['hKey = 0x9C','<err>r = 234 (ERROR_MORE_DATA), cb now = ' + needed + '</err>',
         'resized buffer to ' + needed + ' bytes, retrying…', name + ' = "' + value + '"'],
-      explain:T('အရွယ်မှန်နဲ့ ပြန်ခေါ်တော့ အောင်မြင်တယ်။ ဒီ "အရင်မေး → အရွယ်ပြင် → ပြန်ခေါ်" pattern ကို EnumProcesses၊ GetTokenInformation စတဲ့ API အများကြီးမှာ တွေ့ရမယ်။ ပထမအကြိမ် ကျရှုံးတာက bug မဟုတ်ဘူး — ဒီဇိုင်းကိုက ဒီလိုပဲ။',
-        'With the right size, the retry succeeds. This ask → resize → retry pattern appears all over Win32 (EnumProcesses, GetTokenInformation…). The first failure is not a bug — it is the design.') }));
+      explain:T('အရွယ်မှန်နဲ့ ပြန်ခေါ်တော့ အောင်မြင်တယ်။ ဒီ "အရင်မေး → အရွယ်ပြင် → ပြန်ခေါ်" pattern ကို EnumProcesses၊ GetTokenInformation စတဲ့ API အများကြီးမှာ တွေ့ရမယ်။',
+        'With the right size, the retry succeeds. This ask → resize → retry pattern appears all over Win32 (EnumProcesses, GetTokenInformation…).') }));
   } else {
     steps.push(S({ line:6, title:'RegQueryValueExW(...)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
       vars:[['cb (in)', String(first)],['cb (out)', String(needed), true],['buf','"' + value + '"',true]],
@@ -654,8 +654,8 @@ function buildRegistry(v) {
     handles:[['0x9C', 'Registry key (HKLM\\...\\CurrentVersion)', 'KEY_READ', 'closed']],
     vars:[['hKey','0x9C (closed)',true]],
     console: steps[steps.length-1].console.concat(['RegCloseKey(0x9C) = 0']),
-    explain:T('Registry key ကို RegCloseKey နဲ့ ပိတ်ရတယ် — CloseHandle မဟုတ်ဘူး။ Handle အမျိုးအစားတိုင်းမှာ သူ့အပိတ် API ရှိတယ်: file/process က CloseHandle၊ socket က closesocket၊ registry က RegCloseKey။',
-      'Registry keys close with RegCloseKey, not CloseHandle. Every handle type has its own closer: CloseHandle for files/processes, closesocket for sockets, RegCloseKey for registry.') }));
+    explain:T('Registry key ကို RegCloseKey နဲ့ ပိတ်ရတယ် — CloseHandle မဟုတ်ဘူး။',
+      'Registry keys close with RegCloseKey, not CloseHandle.') }));
   return { code, steps, intro, tryIt, links:['regopenkeyexw','regqueryvalueexw','regclosekey'] };
 }
 
@@ -675,8 +675,8 @@ function buildCreateProc(v) {
     'CloseHandle(pi.hThread);',
     'CloseHandle(pi.hProcess);  // child keeps running!',
   ];
-  const intro = T('Program အသစ်တစ်ခု စတာက handle နှစ်ခု ပြန်ရတဲ့ ကိစ္စပဲ: process handle နဲ့ သူ့ရဲ့ ပထမ thread handle။ CREATE_SUSPENDED ဖွင့်ထားရင် process က ပေါ်လာပေမဲ့ thread က မရွေ့သေးဘူး — ResumeThread ခေါ်မှ စတယ်။ Debugger တွေက ဒီလိုပဲ စတယ်။',
-    'Starting a program hands you two handles: the process and its first thread. With CREATE_SUSPENDED the process exists but its thread is frozen — nothing runs until ResumeThread. That is exactly how debuggers start a target.');
+  const intro = T('Program အသစ်တစ်ခု စတာက handle နှစ်ခု ပြန်ရတဲ့ ကိစ္စပဲ: process handle နဲ့ သူ့ရဲ့ ပထမ thread handle။',
+    'Starting a program hands you two handles: the process and its first thread.');
   const tryIt = T('CREATE_SUSPENDED ကို ဖြုတ်ပြီး run ကြည့် — အဆင့်တစ်ဆင့် ပျောက်သွားမယ်။ Program path ကို အလွတ်ထားရင် ဘာဖြစ်လဲ?',
     'Untick CREATE_SUSPENDED and run — one step disappears. Then empty the program path: what happens?');
   const links = ['createprocessw', 'resumethread', 'closehandle'];
@@ -684,8 +684,8 @@ function buildCreateProc(v) {
     S({ line:2, title:'CreateProcessW(...)', ret:'ok = FALSE', err:errBad(2,'ERROR_FILE_NOT_FOUND'),
       vars:[['ok','FALSE',true],['pi.hProcess','NULL',true]],
       console:['<err>CreateProcessW failed, GetLastError = 2 (ERROR_FILE_NOT_FOUND)</err>'],
-      explain:T('Program path အလွတ်ဖြစ်နေလို့ ဘာကို run ရမှန်း မသိဘူး။ Path မှားရင်လည်း error 2 ပဲ ရတယ်။ Command line ထဲက ပထမစကားလုံးက program နာမည်ဖြစ်ပြီး space ပါရင် quote လုပ်ရတယ် — မဟုတ်ရင် Windows က မှားတဲ့ exe ကို ရှာမိတတ်တယ်။',
-        'An empty program path gives Windows nothing to run; a wrong path fails the same way, error 2. The first word of the command line is the program name, and paths with spaces must be quoted or Windows may find the wrong exe.') }),
+      explain:T('Program path အလွတ်ဖြစ်နေလို့ ဘာကို run ရမှန်း မသိဘူး။ Path မှားရင်လည်း error 2 ပဲ ရတယ်။',
+        'An empty program path gives Windows nothing to run; a wrong path fails the same way, error 2.') }),
   ]};
   const child = exe.split('\\').pop() || exe;
   const pRow = ['0x1C0', 'Process: ' + child + ' (PID 5212)', 'PROCESS_ALL_ACCESS', 'open'];
@@ -694,8 +694,8 @@ function buildCreateProc(v) {
     S({ line:0, title:'STARTUPINFOW / PROCESS_INFORMATION', ret:'—', err:errOk(),
       vars:[['si.cb', String(104), true],['pi','{ 0 }',true]],
       console:['<dim>si.cb = sizeof(si), pi zeroed</dim>'],
-      explain:T('အရင် struct နှစ်ခု ပြင်ရတယ်။ si.cb မှာ struct အရွယ်ကို ထည့်ပေးရတာ Windows ရဲ့ version စစ်တဲ့ နည်းပဲ — မေ့ရင် CreateProcessW ကျရှုံးတတ်တယ်။ pi ကို သုညထားတာက အထွက်တန်ဖိုးတွေ အမှိုက်မဖြစ်အောင်ပဲ။',
-        'First prepare two structs. si.cb carries the struct size — Windows\u2019 way of version-checking; forget it and CreateProcessW may fail. Zeroing pi keeps the output values clean.') }),
+      explain:T('အရင် struct နှစ်ခု ပြင်ရတယ်။ si.cb မှာ struct အရွယ်ကို ထည့်ပေးရတာ Windows ရဲ့ version စစ်တဲ့ နည်းပဲ — မေ့ရင် CreateProcessW ကျရှုံးတတ်တယ်။',
+        'First prepare two structs. si.cb carries the struct size — Windows\u2019 way of version-checking; forget it and CreateProcessW may fail.') }),
     S({ line:2, title:'CreateProcessW(' + flags + ')', ret:'ok = TRUE', err:errOk(), handles:[pRow, tRow],
       vars:[['ok','TRUE',true],['pi.dwProcessId','5212',true],['pi.dwThreadId','5216',true],
         ['thread state', v.suspended ? 'SUSPENDED (count 1)' : 'RUNNING', true]],
@@ -703,27 +703,27 @@ function buildCreateProc(v) {
         'created ' + child + '  PID=5212  TID=5216' + (v.suspended ? '  [suspended]' : '  [running]')],
       defender:'<b>DEFENDER SEES — Sysmon Event 1 (ProcessCreate)</b><br>ParentImage → Image = ' + esc(exe) + ', CommandLine, ParentProcessId. ' +
         (v.suspended
-          ? T('CREATE_SUSPENDED နဲ့ စပြီး ချက်ချင်း memory ရေးတာက process hollowing ရဲ့ ပုံစံပဲ။ Debugger မဟုတ်တဲ့ program က suspended စရင် သတိထားရတယ်။',
-              'Starting suspended and then writing memory is the process-hollowing shape. A non-debugger creating suspended children deserves a look.')
-          : T('Parent-child ဆက်နွယ်မှုက defender အတွက် အဖိုးတန်ဆုံးပဲ: ဘယ် program က ဘယ်သူ့ကို မွေးလိုက်လဲ။ Word က cmd မွေးရင် သံသယပဲ။',
-              'The parent-child link is gold for defenders: who spawned whom. Word spawning cmd is suspicious; Explorer spawning notepad is not.')),
+          ? T('CREATE_SUSPENDED နဲ့ စပြီး ချက်ချင်း memory ရေးတာက process hollowing ရဲ့ ပုံစံပဲ။',
+              'Starting suspended and then writing memory is the process-hollowing shape.')
+          : T('Parent-child ဆက်နွယ်မှုက defender အတွက် အဖိုးတန်ဆုံးပဲ: ဘယ် program က ဘယ်သူ့ကို မွေးလိုက်လဲ။',
+              'The parent-child link is gold for defenders: who spawned whom.')),
       explain: v.suspended
-        ? T('Process ပေါ်လာပြီ၊ ဒါပေမဲ့ main thread က ရပ်ထားဆဲ — entry point ကို မရောက်သေးဘူး။ ဒီကြားထဲမှာ parent က child ရဲ့ memory ကို စစ်/ပြင်လို့ ရတယ်။ Handle နှစ်ခုလုံး ကိုယ့်ဆီမှာ ရှိတယ်။',
-            'The process exists, but its main thread is frozen before the entry point. In this window the parent can inspect or modify the child\u2019s memory. You hold both handles.')
+        ? T('Process ပေါ်လာပြီ၊ ဒါပေမဲ့ main thread က ရပ်ထားဆဲ — entry point ကို မရောက်သေးဘူး။',
+            'The process exists, but its main thread is frozen before the entry point.')
         : T('Process ပေါ်လာပြီး thread က တန်းပြီး run နေပြီ။ Suspended မဟုတ်ရင် child က ကိုယ့်ထက် အရင် အလုပ်စသွားနိုင်တယ် — ထိန်းချုပ်ချင်ရင် CREATE_SUSPENDED သုံး။',
             'The process is up and its thread is already running. Without suspended, the child may act before you do — use CREATE_SUSPENDED when you need control first.') }),
   ];
   if (v.suspended) steps.push(S({ line:8, title:'ResumeThread(pi.hThread)', ret:'previous suspend count = 1', err:errOk(), handles:[pRow, tRow],
     vars:[['thread state','RUNNING',true],['suspend count','1 → 0',true]],
     console:steps[1].console.concat(['ResumeThread → was 1, now running']),
-    explain:T('ResumeThread က suspend count ကို လျှော့ချပြီး အရင်တန်ဖိုး (1) ကို ပြန်ပေးတယ်။ Count က 0 ရောက်မှ thread တကယ် ရွေ့တယ် — နှစ်ခါ suspend လုပ်ထားရင် နှစ်ခါ resume လုပ်ရတယ်။ အခု ' + child + ' စပြီး run ပြီ။',
-      'ResumeThread decrements the suspend count and returns the previous value (1). The thread only moves when the count hits 0 — suspend twice, resume twice. Now ' + child + ' is running.') }));
+    explain:T('ResumeThread က suspend count 1 → 0 လုပ်တယ်။ အခု ' + child + ' run ပြီ။',
+      'ResumeThread takes the suspend count 1 → 0. Now ' + child + ' runs.') }));
   steps.push(S({ line:code.length - 2, title:'CloseHandle × 2', ret:'TRUE, TRUE', err:errOk(),
     handles:[['0x1C0', pRow[1], pRow[2], 'closed'], ['0x1C4', tRow[1], tRow[2], 'closed']],
     vars:[['pi.hProcess','closed',true],['child PID 5212','still running',true]],
     console:steps[steps.length-1].console.concat(['CloseHandle(hThread), CloseHandle(hProcess) — child unaffected']),
-    explain:T('Handle နှစ်ခုလုံး ပိတ်လိုက်ပေမဲ့ child က ဆက် run နေတုန်းပဲ — လက်မှတ် ပြန်အပ်တာပဲ၊ သတ်တာ မဟုတ်ဘူး။ မပိတ်ဘဲ ထားရင် child သေသွားရင်တောင် process object က ကိုယ့် handle ကြောင့် ကျန်နေမယ်။ စောင့်ချင်ရင် WaitForSingleObject(pi.hProcess) ကို ပိတ်ခင် ခေါ်ရတယ်။',
-      'Both handles closed, yet the child keeps running — you returned your tickets, you did not kill it. Leave them open and the process object lingers after the child exits. To wait for it, call WaitForSingleObject(pi.hProcess) before closing.') }));
+    explain:T('Handle နှစ်ခုလုံး ပိတ်လိုက်ပေမဲ့ child က ဆက် run နေတုန်းပဲ — လက်မှတ် ပြန်အပ်တာပဲ၊ သတ်တာ မဟုတ်ဘူး။',
+      'Both handles closed, yet the child keeps running — you returned your tickets, you did not kill it.') }));
   return { code, steps, intro, tryIt, links };
 }
 
@@ -741,8 +741,8 @@ function buildPersist(v) {
     'RegCloseKey(hKey);',
     '// next logon: Explorer reads Run and launches it',
   ];
-  const intro = T('Registry Run key က persistence ရဲ့ အရိုးရှင်းဆုံး ပုံစံပဲ: logon တိုင်း Explorer က ဒီ key ထဲက program တွေကို run ပေးတယ်။ HKCU ဆိုရင် admin မလိုဘူး၊ HKLM ဆိုရင် user အားလုံးအတွက် ဖြစ်ပေမဲ့ admin လိုတယ်။ Defender မျက်စိနဲ့ ကြည့်ကြမယ်။',
-    'The registry Run key is the simplest persistence there is: at every logon, Explorer launches whatever is listed there. HKCU needs no admin; HKLM covers all users but demands admin. Watch it through a defender\u2019s eyes.');
+  const intro = T('Registry Run key က persistence ရဲ့ အရိုးရှင်းဆုံး ပုံစံပဲ: logon တိုင်း Explorer က ဒီ key ထဲက program တွေကို run ပေးတယ်။',
+    'The registry Run key is the simplest persistence there is: at every logon, Explorer launches whatever is listed there.');
   const tryIt = T('HKLM ကို ရွေးပြီး admin ကို ဖြုတ်ထားကြည့် — ဘယ်အဆင့်မှာ ကျရှုံးလဲ? ပြီးရင် admin တပ်ပြီး ပြန် run ကြည့်။',
     'Pick HKLM with admin unticked — which step fails? Then tick admin and run again.');
   const links = ['regcreatekeyexw', 'regsetvalueexw', 'regclosekey'];
@@ -753,8 +753,8 @@ function buildPersist(v) {
       defender:'<b>DEFENDER SEES — Sysmon Event 12/13: nothing (blocked)</b><br>' +
         T('ကျရှုံးသွားတဲ့ ကြိုးစားမှုက event မထွက်ဘူး။ ဒါကြောင့် HKCU Run key ကို စောင့်ကြည့်ဖို့ ပိုအရေးကြီးတယ် — admin မလိုဘဲ ရေးလို့ရတယ်။',
           'A blocked attempt leaves no registry event. That is why watching the HKCU Run key matters more — anyone can write it, no admin needed.'),
-      explain:T('HKLM က စက်တစ်ခုလုံးအတွက် ဖြစ်လို့ admin အခွင့်လိုတယ်။ Admin မဟုတ်ရင် error 5 နဲ့ ကျရှုံးတယ်။ Registry API တွေက error ကို return value အဖြစ် တိုက်ရိုက် ပြန်ပေးတာ မှတ်မိလား? HKCU ပြောင်းကြည့်ပါ — ကိုယ့် user အတွက်ပဲ ဖြစ်ပေမဲ့ အခွင့်မလိုဘူး။',
-        'HKLM is machine-wide, so it needs admin; without it you get error 5. Remember registry APIs return the error directly. Switch to HKCU — it only affects your user, but needs no privilege.') }),
+      explain:T('HKLM က စက်တစ်ခုလုံးအတွက် ဖြစ်လို့ admin အခွင့်လိုတယ်။ Admin မဟုတ်ရင် error 5 နဲ့ ကျရှုံးတယ်။',
+        'HKLM is machine-wide, so it needs admin; without it you get error 5. Remember registry APIs return the error directly.') }),
   ]};
   const hRow = ['0x9C', 'Registry key (' + v.hive + '\\...\\Run)', 'KEY_SET_VALUE', 'open'];
   return { code, intro, tryIt, links, steps:[
@@ -764,8 +764,8 @@ function buildPersist(v) {
       defender:'<b>DEFENDER SEES — Sysmon Event 12 (RegistryEvent: create/open key)</b><br>TargetObject = ' + v.hive + '\\Software\\Microsoft\\Windows\\CurrentVersion\\Run<br>' +
         T('Key က ရှိနှင့်ပြီးသားမို့ Event 12 က အမြဲ မထွက်ဘူး။ အရေးကြီးတာက နောက်အဆင့် value ရေးတာပဲ။',
           'The key usually already exists, so Event 12 may not fire. The value write in the next step is the one that matters.'),
-      explain:T('Run key ကို ဖွင့်ပြီးပြီ (မရှိရင် ဖန်တီးပေးတယ် — RegCreateKeyExW ရဲ့ အလုပ်)။ KEY_SET_VALUE ဆိုတာ ရေးခွင့်ပဲ တောင်းတာ — လိုသလောက်ပဲ တောင်းတဲ့ အကျင့်ကောင်းပဲ။',
-        'The Run key is open (created if missing — that is RegCreateKeyExW\u2019s job). KEY_SET_VALUE asks only for write access: ask for what you need, no more.') }),
+      explain:T('Run key ကို ဖွင့်ပြီးပြီ (မရှိရင် ဖန်တီးပေးတယ် — RegCreateKeyExW ရဲ့ အလုပ်)။',
+        'The Run key is open (created if missing — that is RegCreateKeyExW\u2019s job).') }),
     S({ line:4, title:'RegSetValueExW(REG_SZ)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
       vars:[['value name', name, true],['data', '"' + path + '"', true],['type','REG_SZ',true]],
       mem:[{ label:'value data (UTF-16)', addr:'registry', bytes:bytesOf(path, 20), total:Math.max(20, path.length), text:name + ' = "' + path + '"' }],
@@ -773,23 +773,23 @@ function buildPersist(v) {
       defender:'<b>DEFENDER SEES — Sysmon Event 13 (RegistryEvent: value set)</b><br>TargetObject = ' + v.hive + '\\...\\Run\\' + esc(name) + '<br>Details = ' + esc(path) + '<br>' +
         T('ဒါက classic persistence alert ပဲ။ Run key ထဲ အသစ်ဝင်လာတဲ့ value တိုင်းကို စစ်သင့်တယ် — အထူးသဖြင့် Temp/AppData ထဲက path တွေ၊ random နာမည်တွေဆိုရင်။',
           'This is the classic persistence alert. Every new Run-key value deserves a check — especially paths in Temp/AppData or random-looking names.'),
-      explain:T('Value ရေးပြီးပြီ။ Size မှာ null terminator အတွက် +1 ပါတာ သတိထား — (length + 1) * 2 bytes။ ဒါမေ့ရင် ဖတ်တဲ့ဘက်မှာ စာသား ပြတ်သွားတတ်တယ်။ အခု logon တိုင်း ဒီ program run မယ်။',
-        'Value written. Note the size includes the null terminator: (length + 1) * 2 bytes. Forget it and readers get a truncated string. From now on this program runs at every logon.') }),
+      explain:T('Value ရေးပြီးပြီ။ Size မှာ null terminator အတွက် +1 ပါတာ သတိထား — (length + 1) * 2 bytes။',
+        'Value written. Note the size includes the null terminator: (length + 1) * 2 bytes.') }),
     S({ line:7, title:'RegCloseKey(hKey)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'),
       handles:[['0x9C', hRow[1], hRow[2], 'closed']],
       vars:[['hKey','0x9C (closed)',true]],
       console:['hKey = 0x9C  (' + v.hive + ' Run key)', 'set ' + name + ' = "' + path + '"', 'RegCloseKey(0x9C) = 0'],
-      explain:T('Key ပိတ်ပြီးပြီ။ ရေးထားတဲ့ value က registry ထဲမှာ ကျန်နေတယ် — handle ပိတ်တာက ရေးထားတာကို မဖျက်ဘူး။ ဖယ်ချင်ရင် RegDeleteValueW နဲ့ value ကို ဖျက်ရတယ်။',
-        'Key closed. The value stays in the registry — closing the handle does not undo the write. Removing it takes RegDeleteValueW.') }),
+      explain:T('Key ပိတ်ပြီးပြီ။ ရေးထားတဲ့ value က registry ထဲမှာ ကျန်နေတယ် — handle ပိတ်တာက ရေးထားတာကို မဖျက်ဘူး။',
+        'Key closed. The value stays in the registry — closing the handle does not undo the write.') }),
     S({ line:8, title:T('နောက် logon', 'next logon'), ret:T('Explorer က run ပေးတယ်', 'Explorer launches it'), err:errOk(),
       vars:[['parent','explorer.exe',true],['launched', path.split('\\').pop() || path, true]],
       console:['hKey = 0x9C  (' + v.hive + ' Run key)', 'set ' + name + ' = "' + path + '"', 'RegCloseKey(0x9C) = 0',
         '<dim>— user logs on again —</dim>', 'explorer.exe → ' + path],
       defender:'<b>DEFENDER SEES — Sysmon Event 1 (ProcessCreate)</b><br>ParentImage = explorer.exe, Image = ' + esc(path) + '<br>' +
-        T('Logon မှာ explorer က မွေးတဲ့ program တွေကို Run key စာရင်းနဲ့ တိုက်စစ်ရင် persistence ကို ဖမ်းမိတယ်။ Autoruns tool က ဒီအလုပ်ကို လုပ်ပေးတယ်။',
-          'Cross-checking explorer-spawned programs at logon against the Run key catches this persistence. The Autoruns tool does exactly that inventory.'),
-      explain:T('ဒါက persistence ရဲ့ အနှစ်သာရပဲ: code က တစ်ခါပဲ run ပြီး registry ထဲမှာ မှတ်ချက်ထားခဲ့တယ်၊ နောက်ပိုင်း Windows ကိုယ်တိုင်က logon တိုင်း ပြန် run ပေးတယ်။ Legit program တွေလည်း ဒီလိုပဲ လုပ်တယ် (chat app တွေ) — ဒါကြောင့် defender က "ဘယ်သူ၊ ဘယ် path" ကို ကြည့်ရတယ်။',
-        'That is persistence in one picture: code runs once, leaves a note in the registry, and Windows itself re-runs it at every logon. Legit apps do this too (chat clients), so defenders judge who and which path.') }),
+        T('Logon မှာ explorer က မွေးတဲ့ program တွေကို Run key စာရင်းနဲ့ တိုက်စစ်ရင် persistence ကို ဖမ်းမိတယ်။',
+          'Cross-checking explorer-spawned programs at logon against the Run key catches this persistence.'),
+      explain:T('ဒါက persistence ရဲ့ အနှစ်သာရပဲ: code က တစ်ခါပဲ run ပြီး registry ထဲမှာ မှတ်ချက်ထားခဲ့တယ်၊ နောက်ပိုင်း Windows ကိုယ်တိုင်က logon တိုင်း ပြန် run ပေးတယ်။',
+        'That is persistence in one picture: code runs once, leaves a note in the registry, and Windows itself re-runs it at every logon.') }),
   ]};
 }
 
@@ -809,10 +809,10 @@ function buildToken(v) {
     '// ... whoami would show the other identity ...',
     'RevertToSelf();                  // back to yourself',
   ];
-  const intro = T('Token ဆိုတာ process/thread ရဲ့ မှတ်ပုံတင်ကတ်ပဲ — ဘယ်သူလဲ၊ ဘာ privilege ရှိလဲ ဆိုတာ အဲဒီထဲမှာ ပါတယ်။ တခြားသူရဲ့ token ကို duplicate လုပ်ပြီး impersonate လုပ်ရင် thread က အဲဒီလူအဖြစ် အလုပ်လုပ်တယ်။ ဒါကို defender မျက်စိနဲ့၊ သင်ယူဖို့အတွက်ပဲ ကြည့်ကြမယ်။',
-    'A token is a process/thread\u2019s ID card: who you are and which privileges you hold. Duplicate someone else\u2019s token and impersonate it, and your thread acts as them. Educational, defender\u2019s-eye view only.');
-  const tryIt = T('SYSTEM ကို ရွေးပြီး SeDebugPrivilege ဖြုတ်ထားကြည့်။ ပြီးရင် TOKEN_DUPLICATE ကို ဖြုတ်ကြည့် — ကျရှုံးတဲ့ နေရာ ရွေ့သွားမယ်။',
-    'Pick SYSTEM with SeDebugPrivilege off. Then untick TOKEN_DUPLICATE — watch the failure move to a different line.');
+  const intro = T('Token ဆိုတာ process/thread ရဲ့ မှတ်ပုံတင်ကတ်ပဲ — ဘယ်သူလဲ၊ ဘာ privilege ရှိလဲ ဆိုတာ အဲဒီထဲမှာ ပါတယ်။',
+    'A token is a process/thread\u2019s ID card: who you are and which privileges you hold.');
+  const tryIt = T('SYSTEM + SeDebugPrivilege ဖြုတ်၊ ပြီးရင် TOKEN_DUPLICATE ဖြုတ်ကြည့်။',
+    'Try SYSTEM with SeDebugPrivilege off, then untick TOKEN_DUPLICATE.');
   const links = ['openprocesstoken', 'duplicatetokenex', 'impersonateloggedonuser'];
   const who = own ? T('ကိုယ့်ကိုယ်ကို', 'yourself') : system ? 'NT AUTHORITY\\SYSTEM' : 'OTHER-PC\\alice';
   if (system && !v.seDebug) return { code, intro, tryIt, links, steps:[
@@ -820,10 +820,10 @@ function buildToken(v) {
       vars:[['hProc','NULL',true],['SeDebugPrivilege','disabled',true]],
       console:['<err>OpenProcess failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
       defender:'<b>DEFENDER SEES — Sysmon Event 10 (ProcessAccess)</b><br>TargetImage = services.exe, GrantedAccess = 0 (denied). ' +
-        T('SYSTEM process တွေကို ဖွင့်ဖို့ ကြိုးစားတာကိုက စောင့်ကြည့်သင့်တယ် — အောင်မြင်သည်ဖြစ်စေ၊ မအောင်မြင်သည်ဖြစ်စေ။',
+        T('SYSTEM process တွေကို ဖွင့်ဖို့ ကြိုးစားတာကိုက စောင့်ကြည့်သင့်တယ်။',
           'Attempts to open SYSTEM processes are worth watching whether they succeed or not.'),
-      explain:T('SYSTEM အဖြစ် run နေတဲ့ process ကို ပုံမှန် user က ဖွင့်လို့ မရဘူး။ Admin ဖြစ်ပြီး SeDebugPrivilege ကို enable လုပ်ထားမှ ရတယ် — privilege ရှိရုံနဲ့ မလုံလောက်ဘူး၊ AdjustTokenPrivileges နဲ့ ဖွင့်ပေးရသေးတယ်။ SeDebugPrivilege ကို tick တပ်ပြီး ပြန် run ကြည့်။',
-        'A normal user cannot open a SYSTEM process. You need admin plus SeDebugPrivilege actually enabled — holding a privilege is not enough, AdjustTokenPrivileges must switch it on. Tick it and run again.') }),
+      explain:T('SYSTEM အဖြစ် run နေတဲ့ process ကို ပုံမှန် user က ဖွင့်လို့ မရဘူး။ SeDebugPrivilege ကို tick တပ်ပြီး ပြန် run ကြည့်။',
+        'A normal user cannot open a SYSTEM process. Tick SeDebugPrivilege and retry.') }),
   ]};
   const pRow = ['0x1A4', 'Process (' + v.target + ')', 'PROCESS_QUERY_INFORMATION', 'open'];
   const tRow = ['0x1D0', 'Token: ' + who, access, 'open'];
@@ -838,8 +838,8 @@ function buildToken(v) {
     steps.push(S({ line:6, title:'DuplicateTokenEx(...)', ret:'FALSE', err:errBad(5,'ERROR_ACCESS_DENIED'), handles:[pRow, tRow],
       vars:[['hDup','(none)',true]],
       console:['hTok = 0x1D0  (token of ' + who + ')', '<err>DuplicateTokenEx failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
-      explain:T('Handle ရထားပေမဲ့ TOKEN_DUPLICATE အခွင့် မပါလို့ duplicate လုပ်လို့ မရဘူး — OpenProcess scenario က သင်ခန်းစာနဲ့ အတူတူပဲ: handle ≠ အကုန်လုပ်ခွင့်။ TOKEN_DUPLICATE ကို tick တပ်ပြီး ပြန် run ကြည့်။',
-        'You have the handle but not TOKEN_DUPLICATE, so duplication is refused — the same lesson as OpenProcess: a handle is not blanket permission. Tick TOKEN_DUPLICATE and run again.') }));
+      explain:T('Handle ရထားပေမဲ့ TOKEN_DUPLICATE အခွင့် မပါလို့ duplicate လုပ်လို့ မရဘူး — OpenProcess scenario က သင်ခန်းစာနဲ့ အတူတူပဲ: handle ≠ အကုန်လုပ်ခွင့်။',
+        'You have the handle but not TOKEN_DUPLICATE, so duplication is refused — the same lesson as OpenProcess: a handle is not blanket permission.') }));
     return { code, steps, intro, tryIt, links };
   }
   const dRow = ['0x1D4', 'Duplicated token: ' + who, 'TokenImpersonation', 'open'];
@@ -847,10 +847,10 @@ function buildToken(v) {
     vars:[['hDup','0x1D4',true],['type','TokenImpersonation',true]],
     console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)'],
     defender:'<b>DEFENDER SEES — token telemetry / ETW</b><br>' +
-      T('တခြား user/SYSTEM ရဲ့ token ကို duplicate လုပ်တာက token theft ရဲ့ အလယ်အဆင့်ပဲ။ ပုံမှန် program တွေက ကိုယ့် token ကိုပဲ duplicate လုပ်တတ်တယ်။',
-        'Duplicating another user\u2019s or SYSTEM\u2019s token is the middle of token theft. Normal programs only duplicate their own token.'),
-    explain:T('Primary token ကို impersonation token အဖြစ် ကူးလိုက်ပြီ။ Primary token က process တစ်ခု စဖို့၊ impersonation token က thread တစ်ခုက တခြားလူအဖြစ် ခဏ အလုပ်လုပ်ဖို့။ SecurityImpersonation level က ဘယ်လောက် အတုယူခွင့်ရှိလဲ သတ်မှတ်တယ်။',
-      'The primary token is copied into an impersonation token. Primary tokens start processes; impersonation tokens let a thread act as someone else for a while. The impersonation level caps how far that goes.') }));
+      T('တခြား user/SYSTEM ရဲ့ token ကို duplicate လုပ်တာက token theft ရဲ့ အလယ်အဆင့်ပဲ။',
+        'Duplicating another user\u2019s or SYSTEM\u2019s token is the middle of token theft.'),
+    explain:T('Primary token ကို impersonation token အဖြစ် ကူးလိုက်ပြီ။',
+      'The primary token is copied into an impersonation token. Primary tokens start processes; impersonation tokens let a thread act as someone else for a while.') }));
   steps.push(S({ line:8, title:'ImpersonateLoggedOnUser(hDup)', ret:'TRUE', err:errOk(), handles:[pRow, tRow, dRow],
     vars:[['thread identity', who, true],['process identity', T('ကိုယ့်ကိုယ်ကို (မပြောင်း)', 'yourself (unchanged)'), true]],
     console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)',
@@ -864,8 +864,8 @@ function buildToken(v) {
     vars:[['thread identity', T('ကိုယ့်ကိုယ်ကို ပြန်ဖြစ်', 'back to yourself'), true]],
     console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)',
       'whoami → ' + who + '   (this thread only)', 'RevertToSelf → whoami is you again'],
-    explain:T('RevertToSelf က impersonation ကို ဖြုတ်ပြီး ကိုယ့် identity ပြန်ပေးတယ်။ ဒါမေ့ရင် thread က တခြားလူအဖြစ် ဆက်ရှိနေပြီး နောက်အလုပ်တွေပါ အဲဒီ အခွင့်နဲ့ သွားမယ် — bug လည်း ဖြစ်နိုင်တယ်၊ လုံခြုံရေး ပြဿနာလည်း ဖြစ်နိုင်တယ်။ Handle တွေကိုလည်း CloseHandle နဲ့ ပိတ်ဖို့ လိုသေးတယ်။',
-      'RevertToSelf drops the impersonation and restores your identity. Forget it and the thread keeps acting as them — a bug and a security problem in one. The handles still need CloseHandle too.') }));
+    explain:T('RevertToSelf က impersonation ကို ဖြုတ်ပြီး ကိုယ့် identity ပြန်ပေးတယ်။ Handle တွေကိုလည်း CloseHandle နဲ့ ပိတ်ဖို့ လိုသေးတယ်။',
+      'RevertToSelf drops the impersonation and restores your identity. The handles still need CloseHandle too.') }));
   return { code, steps, intro, tryIt, links };
 }
 
@@ -884,10 +884,10 @@ function buildPipe(v) {
     'DisconnectNamedPipe(hPipe); CloseHandle(hPipe);',
     '// CLIENT: CreateFileW(L"' + full.replace(/\\/g, '\\\\') + '", ...)',
   ];
-  const intro = T('Named pipe က process နှစ်ခု စကားပြောတဲ့ လမ်းကြောင်းပဲ — ဖိုင်လိုပဲ handle နဲ့ ဖတ်ရေး လုပ်ရတယ်။ Server က pipe ဖန်တီးပြီး client လာချိတ်တာကို စောင့်တယ်။ PsExec လို tool တွေက ဒီနည်းနဲ့ အလုပ်လုပ်လို့ defender တွေ စောင့်ကြည့်တယ်။',
-    'A named pipe is a channel between two processes, read and written through a handle like a file. The server creates the pipe and waits for a client. Tools like PsExec work this way, so defenders watch pipes closely.');
-  const tryIt = T('"Client connects" ကို ဖြုတ်ပြီး run ကြည့် — server က ဘယ်နေရာမှာ ရပ်နေလဲ? Pipe နာမည်ကို PSEXESVC လို့ ပြောင်းကြည့်ရင် defender note ဘာပြောလဲ?',
-    'Untick "Client connects" — where does the server stop? Rename the pipe to PSEXESVC and read the defender note.');
+  const intro = T('Named pipe က process နှစ်ခု စကားပြောတဲ့ လမ်းကြောင်းပဲ — ဖိုင်လိုပဲ handle နဲ့ ဖတ်ရေး လုပ်ရတယ်။',
+    'A named pipe is a channel between two processes, read and written through a handle like a file.');
+  const tryIt = T('"Client connects" ဖြုတ်ကြည့်။ Pipe နာမည် PSEXESVC ပြောင်းကြည့်။',
+    'Untick "Client connects". Rename the pipe to PSEXESVC.');
   const links = ['createnamedpipew', 'connectnamedpipe', 'disconnectnamedpipe'];
   const sRow = ['0x2A0', 'Named pipe: ' + full, 'PIPE_ACCESS_DUPLEX', 'open'];
   const psexec = /psexec/i.test(raw);
@@ -898,18 +898,18 @@ function buildPipe(v) {
       defender:'<b>DEFENDER SEES — Sysmon Event 17 (PipeCreated)</b><br>PipeName = \\' + esc(raw) + '<br>' +
         (psexec
           ? T('PSEXESVC က PsExec ရဲ့ နာမည်ကျော် pipe ပဲ — remote service အဖြစ် command run တဲ့ လက္ခဏာ။ ဒီနာမည်ကို မြင်ရင် lateral movement ကို စစ်ရတယ်။',
-              'PSEXESVC is PsExec\u2019s famous pipe — remote command execution as a service. Seeing this name means checking for lateral movement.')
+              'PSEXESVC is PsExec\u2019s famous pipe — remote command execution as a service.')
           : T('Pipe နာမည်တွေက IoC ဖြစ်တတ်တယ်: malware/tool တွေက ပုံသေ နာမည်တွေ သုံးတတ်လို့ နာမည်ကိုယ်တိုင်က သဲလွန်စ ဖြစ်တယ်။',
               'Pipe names are classic IoCs: malware and tools reuse fixed names, so the name itself is a clue.')),
-      explain:T('Pipe ဖန်တီးပြီးပြီ။ PIPE_ACCESS_DUPLEX က နှစ်ဖက်လုံး ဖတ်ရေးရတယ်၊ PIPE_TYPE_MESSAGE က message တစ်ခုချင်းစီ ခွဲပို့တယ်။ နာမည်က \\\\.\\pipe\\ နဲ့ စရတယ် — ဒါက pipe namespace ပဲ၊ တကယ့် folder မဟုတ်ဘူး။',
-        'The pipe exists. PIPE_ACCESS_DUPLEX means both sides can read and write; PIPE_TYPE_MESSAGE preserves message boundaries. Names live under \\\\.\\pipe\\ — a namespace, not a real folder.') }),
+      explain:T('Pipe ဖန်တီးပြီးပြီ။ PIPE_ACCESS_DUPLEX က နှစ်ဖက်လုံး ဖတ်ရေးရတယ်၊ PIPE_TYPE_MESSAGE က message တစ်ခုချင်းစီ ခွဲပို့တယ်။',
+        'The pipe exists. PIPE_ACCESS_DUPLEX means both sides can read and write; PIPE_TYPE_MESSAGE preserves message boundaries.') }),
   ];
   if (!v.client) {
     steps.push(S({ line:4, title:'ConnectNamedPipe(...)', ret:T('စောင့်နေတယ်… (blocking)', 'waiting… (blocking)'), err:errOk(), handles:[sRow],
       vars:[['server state','WAITING for client',true]],
       console:['hPipe = 0x2A0  (' + full + ')', '<dim>ConnectNamedPipe blocking — no client yet…</dim>'],
-      explain:T('Client မလာသေးလို့ server က ဒီနေရာမှာ ရပ်စောင့်နေတယ် — MessageBoxW လိုပဲ blocking ဖြစ်တယ်။ တကယ့် code မှာ overlapped I/O ဒါမှမဟုတ် သီးခြား thread သုံးပြီး မရပ်အောင် လုပ်တတ်တယ်။ "Client connects" ကို tick တပ်ပြီး ပြန် run ကြည့်။',
-        'No client yet, so the server blocks here — just like MessageBoxW. Real code uses overlapped I/O or a separate thread to avoid freezing. Tick "Client connects" and run again.') }));
+      explain:T('Client မလာသေးလို့ server က ဒီနေရာမှာ ရပ်စောင့်နေတယ် — MessageBoxW လိုပဲ blocking ဖြစ်တယ်။ "Client connects" ကို tick တပ်ပြီး ပြန် run ကြည့်။',
+        'No client yet, so the server blocks here — just like MessageBoxW. Tick "Client connects" and run again.') }));
     return { code, steps, intro, tryIt, links };
   }
   const cRow = ['0x2A8', 'Pipe client end (other process)', 'GENERIC_READ | WRITE', 'open'];
@@ -917,17 +917,17 @@ function buildPipe(v) {
     vars:[['client','connected',true]],
     console:['hPipe = 0x2A0  (' + full + ')', 'client connected via CreateFileW'],
     defender:'<b>DEFENDER SEES — Sysmon Event 18 (PipeConnected)</b><br>PipeName = \\' + esc(raw) + ', client Image → server Image.<br>' +
-      T('ဘယ် process က ဘယ် pipe ကို ချိတ်လဲ ဆိုတာက process နှစ်ခုကြား ဆက်နွယ်မှုကို ပြတယ်။ PsExec ပုံစံမှာ service က pipe ဖန်တီးပြီး remote က ချိတ်တယ်။',
-        'Which process connected to which pipe reveals the relationship between two processes. In the PsExec pattern a service creates the pipe and the remote side connects.'),
-    explain:T('Client က CreateFileW နဲ့ pipe ကို ဖိုင်ဖွင့်သလို ဖွင့်ပြီး ချိတ်လိုက်ပြီ။ သတိထား: client ဘက်က CreateNamedPipeW မသုံးဘူး — ရှိပြီးသား pipe ကို CreateFileW နဲ့ပဲ ဖွင့်တယ်။ အခု နှစ်ဖက်လုံး စကားပြောလို့ ရပြီ။',
-      'The client opened the pipe with CreateFileW, like a file. Note the client never calls CreateNamedPipeW — it opens the existing pipe. Now both ends can talk.') }));
+      T('ဘယ် process က ဘယ် pipe ကို ချိတ်လဲ ဆိုတာက process နှစ်ခုကြား ဆက်နွယ်မှုကို ပြတယ်။',
+        'Which process connected to which pipe reveals the relationship between two processes.'),
+    explain:T('Client က CreateFileW နဲ့ pipe ကို ဖိုင်ဖွင့်သလို ဖွင့်ပြီး ချိတ်လိုက်ပြီ။',
+      'The client opened the pipe with CreateFileW, like a file. Note the client never calls CreateNamedPipeW — it opens the existing pipe.') }));
   steps.push(S({ line:6, title:'ReadFile / WriteFile', ret:'got = ' + msg.length, err:errOk(), handles:[sRow, cRow],
     vars:[['buf','"' + msg + '"',true],['reply','"ack"',true]],
     mem:[{ label:'buf[256] — from client', addr:'stack', bytes:bytesOf(msg, 24), total:24, text:'"' + msg + '"' }],
     console:['hPipe = 0x2A0  (' + full + ')', 'client connected via CreateFileW',
       '<in>< ' + msg + '</in>', '> ack'],
-    explain:T('ဒေတာ အသွားအပြန် လုပ်ပြီးပြီ — ReadFile/WriteFile ကိုပဲ သုံးတာ၊ ဖိုင်နဲ့ အတူတူပဲ။ ဒါက Windows ရဲ့ လှတဲ့ အချက်ပဲ: handle ရရင် ဖတ်ရေးပုံစံက နေရာတိုင်းမှာ ဆင်တယ်။',
-      'Data flowed both ways using plain ReadFile/WriteFile — same as files. That uniformity is Windows at its best: once you have a handle, I/O looks the same everywhere.') }));
+    explain:T('ဒေတာ အသွားအပြန် လုပ်ပြီးပြီ — ReadFile/WriteFile ကိုပဲ သုံးတာ၊ ဖိုင်နဲ့ အတူတူပဲ။',
+      'Data flowed both ways using plain ReadFile/WriteFile — same as files.') }));
   steps.push(S({ line:8, title:'DisconnectNamedPipe + CloseHandle', ret:'TRUE', err:errOk(),
     handles:[['0x2A0', sRow[1], sRow[2], 'closed'], ['0x2A8', cRow[1], cRow[2], 'closed']],
     vars:[['hPipe','closed',true]],
@@ -954,10 +954,10 @@ function buildMutex(v) {
     '// ... app runs ...',
     'CloseHandle(hMutex);',
   ];
-  const intro = T('Program တစ်ခု တစ်ခါပဲ run စေချင်ရင် named mutex သုံးတယ်။ လှည့်ကွက်က: mutex ရှိနှင့်ပြီးသားဆိုရင်တောင် CreateMutexW က အောင်မြင်ပြီး handle ပြန်ပေးတယ် — GetLastError() == 183 (ERROR_ALREADY_EXISTS) ကိုပဲ စစ်ရတယ်။ ဒါကို မစစ်မိတာက bug အဖြစ်ဆုံးပဲ။',
-    'A named mutex enforces "only one copy running". The twist: even if the mutex already exists, CreateMutexW succeeds and returns a handle — you must check GetLastError() == 183 (ERROR_ALREADY_EXISTS). Forgetting that check is the classic bug.');
-  const tryIt = T('"Another copy already running" ကို tick တပ်ပြီး run ကြည့်။ Scope ကို Global ပြောင်းရင် ဘာကွဲလဲ စဉ်းစားကြည့် — terminal session တွေ ကျော်ပြီး မြင်ရမယ်။',
-    'Tick "Another copy already running" and run. Then think about Global scope — it is visible across terminal sessions.');
+  const intro = T('Named mutex = တစ်ခါပဲ run စေတာ။ ရှိနှင့်ပြီးသားလည်း handle ပြန်ရတယ် — GetLastError() == 183 စစ်ရတယ်။',
+    'Named mutex = one copy only. Even if it exists you get a handle — check GetLastError() == 183.');
+  const tryIt = T('"Another copy already running" tick တပ်ပြီး run ကြည့်။',
+    'Tick "Another copy already running" and run.');
   const links = ['createmutexw', 'getlasterror', 'closehandle'];
   const mRow = ['0x2B0', 'Mutex: ' + full, 'MUTEX_ALL_ACCESS', 'open'];
   const scopeNote = v.scope === 'Global'
@@ -970,10 +970,10 @@ function buildMutex(v) {
       vars:[['hMutex','0x2B0',true],['GetLastError','183',true]],
       console:['hMutex = 0x2B0', '<err>GetLastError = 183 (ERROR_ALREADY_EXISTS)</err>'],
       defender:'<b>DEFENDER NOTE — mutex names as IoCs</b><br>' +
-        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။ Handle enumeration နဲ့ process တစ်ခုရဲ့ mutex တွေကို ကြည့်လို့ရတယ်။',
-          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists. Handle enumeration can list a process\u2019s mutexes.'),
-      explain:T('သတိထား: handle က အကောင်းပဲ၊ NULL မဟုတ်ဘူး။ CreateMutexW က ရှိနှင့်ပြီးသား mutex ကို ဖွင့်ပေးလိုက်တာ။ "ငါ ပထမဆုံးလား" ဆိုတာကို GetLastError() 183 ဟုတ်မဟုတ်ကပဲ ပြောပြတယ် — ချက်ချင်း စစ်ရတယ်၊ နောက် API ခေါ်ရင် တန်ဖိုး ပျက်မယ်။ ' + scopeNote,
-        'Notice: the handle is valid, not NULL. CreateMutexW opened the existing mutex. Only GetLastError() == 183 tells you "you are not first" — check it immediately, before another call overwrites it. ' + scopeNote) }),
+        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။',
+          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists.'),
+      explain:T('Handle က အကောင်း၊ NULL မဟုတ်ဘူး။ GetLastError() == 183 ဆိုရင် ပထမဆုံး မဟုတ်ဘူး — ချက်ချင်း စစ်။ ' + scopeNote,
+        'Valid handle, not NULL. GetLastError() == 183 means not first — check immediately. ' + scopeNote) }),
     S({ line:4, title:'MessageBoxW + exit', ret:'return 0', err:errBad(183,'ERROR_ALREADY_EXISTS'),
       handles:[['0x2B0', mRow[1], mRow[2], 'closed']],
       vars:[['this copy','exiting',true],['first copy','still running',true]],
@@ -981,29 +981,29 @@ function buildMutex(v) {
       console:['hMutex = 0x2B0', '<err>GetLastError = 183 (ERROR_ALREADY_EXISTS)</err>',
         '"Already running!" — second copy exits'],
       explain:T('ဒုတိယ copy က user ကို အသိပေးပြီး ထွက်သွားတယ်။ Handle ပိတ်လိုက်ပေမဲ့ mutex က ပထမ copy ဆီမှာ ဆက်ရှိနေတယ် — နောက်ဆုံး handle ပိတ်မှ mutex ပျောက်တယ်။',
-        'The second copy tells the user and exits. Closing its handle does not destroy the mutex — the first copy still holds it. The object dies only when the last handle closes.') }),
+        'The second copy tells the user and exits. Closing its handle does not destroy the mutex — the first copy still holds it.') }),
   ]};
   return { code, intro, tryIt, links, steps:[
     S({ line:0, title:'CreateMutexW(...)', ret:'hMutex = 0x2B0', err:errOk(), handles:[mRow],
       vars:[['hMutex','0x2B0',true],['GetLastError','0 — we are first!',true]],
       console:['hMutex = 0x2B0  (created new — first instance)'],
       defender:'<b>DEFENDER NOTE — mutex names as IoCs</b><br>' +
-        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။ Handle enumeration နဲ့ process တစ်ခုရဲ့ mutex တွေကို ကြည့်လို့ရတယ်။',
-          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists. Handle enumeration can list a process\u2019s mutexes.'),
+        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။',
+          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists.'),
       explain:T('Mutex အသစ် ဖန်တီးလိုက်ရပြီး GetLastError က 0 — ငါတို့ ပထမဆုံးပဲ။ ' + scopeNote + ' အခု ဒီ handle ကို app run နေသရွေ့ ဖွင့်ထားရမယ်။',
         'A brand-new mutex and GetLastError is 0 — we are first. ' + scopeNote + ' Now keep this handle open for as long as the app runs.') }),
     S({ line:8, title:T('app run နေတယ်', 'app running'), ret:'—', err:errOk(), handles:[mRow],
       vars:[['hMutex','0x2B0 (held open)',true]],
       console:['hMutex = 0x2B0  (created new — first instance)', '<dim>app running… second launch would see 183</dim>'],
-      explain:T('App run နေတုန်း mutex handle ကို ကိုင်ထားတယ်။ ဒီကြားထဲ နောက် copy တစ်ခု စရင် သူက ERROR_ALREADY_EXISTS ရပြီး ထွက်သွားမယ် — "Another copy already running" ကို tick တပ်ပြီး အဲဒီဘက်ကို ကြည့်ပါ။',
-        'While the app runs it holds the mutex handle. A second launch in the meantime gets ERROR_ALREADY_EXISTS and exits — tick "Another copy already running" to see that side.') }),
+      explain:T('App run နေသရွေ့ mutex handle ကိုင်ထားတယ်။ နောက် copy က ERROR_ALREADY_EXISTS ရပြီး ထွက်မယ်။',
+        'The app holds the mutex while running. A second copy gets ERROR_ALREADY_EXISTS and exits.') }),
     S({ line:10, title:'CloseHandle(hMutex)', ret:'TRUE', err:errOk(),
       handles:[['0x2B0', mRow[1], mRow[2], 'closed']],
       vars:[['hMutex','closed',true]],
       console:['hMutex = 0x2B0  (created new — first instance)', '<dim>app running… second launch would see 183</dim>',
         'app exits, mutex released'],
-      explain:T('App ပိတ်တော့ handle ပိတ်ပြီး mutex ပျောက်သွားတယ် — နောက်တစ်ခါ စရင် ပထမဆုံး ပြန်ဖြစ်မယ်။ Crash ဖြစ်ရင်တောင် Windows က handle တွေ အကုန် ပိတ်ပေးလို့ mutex က ကျန်မနေဘူး။',
-        'On exit the handle closes and the mutex vanishes — the next launch is first again. Even on a crash Windows closes all handles, so the mutex never gets stuck.') }),
+      explain:T('App ပိတ်တော့ handle ပိတ်ပြီး mutex ပျောက်သွားတယ် — နောက်တစ်ခါ စရင် ပထမဆုံး ပြန်ဖြစ်မယ်။',
+        'On exit the handle closes and the mutex vanishes — the next launch is first again.') }),
   ]};
 }
 
@@ -1190,7 +1190,7 @@ const CHALLENGES = [
     answer:0,
     hint:['Handle က လက်မှတ်ပဲ။ လက်မှတ်ပေါ်မှာ ဘာလုပ်ခွင့်ပါလဲ ဆိုတာ mask က ဆုံးဖြတ်တယ်။',
       'A handle is a ticket. The access mask decides what the ticket allows.'],
-    explain:['မှန်တယ်။ Handle ရတာ ≠ ဖတ်ခွင့်ရတာ။ ReadProcessMemory အတွက် PROCESS_VM_READ (0x0010) လိုတယ်။ Admin ဖြစ်ရုံနဲ့ mask မှာ မပါတဲ့ အခွင့်ကို မရဘူး။',
+    explain:['မှန်တယ်။ Handle ရတာ ≠ ဖတ်ခွင့်ရတာ။ Admin ဖြစ်ရုံနဲ့ mask မှာ မပါတဲ့ အခွင့်ကို မရဘူး။',
       'Correct. A handle is not permission: ReadProcessMemory needs PROCESS_VM_READ (0x0010) in the mask. Admin alone does not add rights you never asked for.'] },
   { title:['Mutex ရှိနှင့်ပြီးသား — ဘာပြန်ရလဲ?', 'The mutex already exists — what comes back?'],
     prompt:['Program ကို ဒုတိယအကြိမ် စလိုက်တယ်။ CreateMutexW က ဘာပြန်ပေးမလဲ?',
@@ -1218,8 +1218,8 @@ const CHALLENGES = [
     answer:1,
     hint:['cb က [in,out] ပဲ။ ထွက်လာတဲ့ တန်ဖိုးက ဘာကို ပြောတာလဲ?',
       'cb is [in,out]. What is the outgoing value telling you?'],
-    explain:['မှန်တယ်။ ERROR_MORE_DATA က ကျရှုံးတာ မဟုတ်ဘူး — "22 bytes လိုတယ်" လို့ ပြောတာ။ အရွယ်မှန်နဲ့ ပြန်ခေါ်ရုံပဲ။ Registry API က error ကို return value နဲ့ ပေးတယ်၊ GetLastError မဟုတ်ဘူး။',
-      'Correct. ERROR_MORE_DATA is not really a failure — it says "I need 22 bytes". Resize and retry. Registry APIs return errors directly, not via GetLastError.'] },
+    explain:['မှန်တယ်။ ERROR_MORE_DATA က ကျရှုံးတာ မဟုတ်ဘူး — "22 bytes လိုတယ်" လို့ ပြောတာ။ Registry API က error ကို return value နဲ့ ပေးတယ်၊ GetLastError မဟုတ်ဘူး။',
+      'Correct. ERROR_MORE_DATA is not really a failure — it says "I need 22 bytes". Registry APIs return errors directly, not via GetLastError.'] },
   { title:['Suspended process က ဘာလို့ မရွေ့တာလဲ?', 'Why is the suspended process not moving?'],
     prompt:['CreateProcessW အောင်မြင်တယ်၊ PID လည်း ရတယ်၊ ဒါပေမဲ့ program က ဘာမှ မလုပ်ဘူး။ ဘာကျန်နေလဲ?',
       'CreateProcessW succeeded and you have a PID, but the program does nothing. What is missing?'],
@@ -1232,7 +1232,7 @@ const CHALLENGES = [
     answer:1,
     hint:['CREATE_SUSPENDED က thread ကို ရပ်ထားတယ်။ ဘယ်သူက ပြန်လွှတ်ပေးလဲ?',
       'CREATE_SUSPENDED freezes the thread. Who unfreezes it?'],
-    explain:['မှန်တယ်။ Main thread က suspend count 1 နဲ့ ရပ်နေတယ်။ ResumeThread(pi.hThread) ခေါ်မှ entry point ကို ရောက်မယ်။ Debugger တွေက ဒီကြားထဲမှာ breakpoint ထည့်တယ်။',
+    explain:['မှန်တယ်။ Main thread က suspend count 1 နဲ့ ရပ်နေတယ်။ ResumeThread(pi.hThread) ခေါ်မှ entry point ကို ရောက်မယ်။',
       'Correct. The main thread sits at suspend count 1. ResumeThread(pi.hThread) lets it reach the entry point — debuggers plant breakpoints in this window.'] },
   { title:['Defender: PsExec ပုံစံကို ဖမ်းပါ', 'Defender: spot the PsExec pattern'],
     prompt:['Sysmon log မှာ ဒါတွေ တွေ့တယ်။ ဘာဖြစ်နေတာလဲ? (အဖြစ်နိုင်ဆုံး)',
@@ -1260,8 +1260,8 @@ const CHALLENGES = [
     answer:0,
     hint:['ပထမ challenge ရဲ့ သင်ခန်းစာပဲ: handle ရတိုင်း အကုန်လုပ်ခွင့် မပါဘူး။',
       'Same lesson as challenge one: a handle does not carry every right.'],
-    explain:['မှန်တယ်။ TOKEN_QUERY ပဲ တောင်းထားလို့ duplicate လုပ်ခွင့် မရှိဘူး။ OpenProcessToken မှာ TOKEN_DUPLICATE | TOKEN_QUERY တောင်းရမယ်။',
-      'Correct. You only asked for TOKEN_QUERY, so duplication is refused. OpenProcessToken needs TOKEN_DUPLICATE | TOKEN_QUERY.'] },
+    explain:['မှန်တယ်။ TOKEN_QUERY ပဲ တောင်းထားလို့ duplicate လုပ်ခွင့် မရှိဘူး။',
+      'Correct. You only asked for TOKEN_QUERY, so duplication is refused.'] },
   { title:['Run key ရေးလို့ မရဘူး', 'The Run key write is refused'],
     prompt:['Admin မဟုတ်တဲ့ user က HKLM Run key ကို ရေးဖို့ ကြိုးစားတယ်။ ဘာဖြစ်မလဲ၊ ဘယ်လို ပြင်မလဲ?',
       'A non-admin user tries to write the HKLM Run key. What happens, and what is the fix?'],
@@ -1274,8 +1274,8 @@ const CHALLENGES = [
     answer:1,
     hint:['HKLM က စက်တစ်ခုလုံးအတွက်။ HKCU က ကိုယ့်အတွက်ပဲ။ ဘယ်ဟာက အခွင့်လိုလဲ?',
       'HKLM is machine-wide, HKCU is just you. Which one needs privilege?'],
-    explain:['မှန်တယ်။ HKLM က admin လိုလို့ error 5 ကျတယ်။ ကိုယ့် logon အတွက်ပဲ ဆိုရင် HKCU Run key က အခွင့်မလိုဘဲ ရတယ် — defender တွေက ဒါကြောင့် HKCU ကို စောင့်ကြည့်ရတာ (Sysmon 13)။',
-      'Correct. HKLM needs admin, so error 5. For your own logon, the HKCU Run key works without privilege — which is why defenders watch HKCU (Sysmon 13).'] },
+    explain:['မှန်တယ်။ HKLM က admin လိုလို့ error 5 ကျတယ်။',
+      'Correct. HKLM needs admin, so error 5.'] },
   { title:['Socket ကို ဘယ်လို ပိတ်မလဲ?', 'How do you close a socket?'],
     prompt:['TCP connection ပြီးသွားပြီ။ s ကို မှန်မှန်ကန်ကန် ပိတ်တဲ့ နည်းက?',
       'The TCP connection is done. What is the correct way to close s?'],
@@ -1348,8 +1348,8 @@ function renderChallenge() {
       chalFb = { good:true, text:'+' + pts + ' ' + T('မှတ်။ ', 'pts. ') + T(c.explain[0], c.explain[1]) };
     } else {
       chalWrong.add(i);
-      chalFb = { good:false, text:T('မဟုတ်သေးဘူး (−10 မှတ်)။ ထပ်စဉ်းစားကြည့်ပါ — ဒါမှမဟုတ် အရိပ်အမြွက် ယူပါ။',
-        'Not quite (−10 pts). Think again — or take the hint.') };
+      chalFb = { good:false, text:T('မဟုတ်သေးဘူး (−10)။ Hint ယူကြည့်။',
+        'Not quite (−10). Try the hint.') };
     }
     renderChallenge();
   }));

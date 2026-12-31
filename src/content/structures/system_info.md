@@ -45,5 +45,5 @@ typedef struct _SYSTEM_INFO {
 
 ## Pitfalls (သတိထားစရာ)
 
-- WOW64 (32-bit app on 64-bit Windows) မှာ GetSystemInfo က 32-bit လို ပြတယ် — တကယ့် architecture လိုရင် GetNativeSystemInfo သုံး။
+- WOW64: GetSystemInfo က 32-bit view — တကယ့် architecture ဆို GetNativeSystemInfo။
 - dwNumberOfProcessors က logical CPU — thread pool အရွယ်အတွက် သုံးတယ်။

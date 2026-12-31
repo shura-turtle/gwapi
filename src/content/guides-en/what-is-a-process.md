@@ -1,28 +1,20 @@
 ---
 title: "What is a Process"
-description: "A process is a program that is running. Open Notepad and a process comes into being; open it twice and you get two processes."
+description: "A process is a running program. Open Notepad twice, get two processes."
 ---
 
-**A process is a program that is running.** Open Notepad and a process comes into being. Open it twice and you get two processes — living copies that came from the same file.
-
-## Think of it this way
-
-Like a book and the person reading it — the program file is the book, and the process is the person who has opened that book and is reading it. Two people can read the same book, and each person's notes are their own.
-
-## The key points
+**A process is a running program.** Open Notepad twice = two processes, separate copies from the same file.
 
 | Item | Meaning |
 |---|---|
-| Program (.exe) | A file on disk, not moving yet |
-| Process | Running, with its own memory |
-| PID | The process's number (for example, 4820) |
-| Handle | The ticket for holding another process |
+| Program (.exe) | File on disk, not running |
+| Process | Running, own memory |
+| PID | Process number, e.g. 4820 |
+| Handle | Ticket for holding another process |
 
-## Things to know
-
-- Each process has its own memory — it can't directly touch another process's memory. To touch it, you first take a ticket with OpenProcess.
-- When a process closes, Windows cleans up all of its memory and handles.
-- What you see in Task Manager is just the list of processes.
+- Each process has its own memory; touching another's needs OpenProcess first.
+- On exit, Windows frees its memory and handles.
+- Task Manager lists processes.
 
 ## Related APIs
 

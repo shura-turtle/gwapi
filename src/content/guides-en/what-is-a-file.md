@@ -1,28 +1,20 @@
 ---
 title: "What is a File / Path"
-description: "A file is a bundle of data stored on disk. A path is the text route you take to reach that file, like C:\\Users\\bro\\note.txt."
+description: "A file is data on disk. A path is the text route to it, like C:\\Users\\bro\\note.txt."
 ---
 
-**A file is a bundle of data stored on disk.** A path is the text route you take to reach that file — for example, `C:\Users\bro\note.txt`.
-
-## Think of it this way
-
-Like a home address — the drive (C:) is the city, the folders are the streets, and the file name is the house number.
-
-## The key points
+**A file is data stored on disk.** A path is the text route to it — e.g. `C:\Users\bro\note.txt`.
 
 | Item | Meaning |
 |---|---|
-| Absolute path | Written out in full from C:\ |
-| Relative path | Written starting from the current folder |
-| Extension | A type marker like .txt or .exe |
-| File handle | The ticket for an open file |
+| Absolute path | Full, from `C:\` |
+| Relative path | From the current folder |
+| Extension | Type marker, e.g. .txt, .exe |
+| File handle | Ticket for an open file |
 
-## Things to know
-
-- CreateFileW both creates a new file and opens an existing one — the name is confusing.
-- Read with ReadFile, write with WriteFile, then CloseHandle when you're done.
-- A path normally has a 260-character limit — prefix it with `\\?\` to go past it.
+- CreateFileW creates a new file *and* opens an existing one.
+- ReadFile / WriteFile, then CloseHandle.
+- Paths normally cap at 260 chars — prefix `\\?\` to exceed it.
 
 ## Related APIs
 

@@ -31,6 +31,6 @@ typedef struct sockaddr_in {
 
 ## Pitfalls (သတိထားစရာ)
 
-- htons မေ့ရင် port လွဲတယ် (ဥပမာ 80 က 20480 ဖြစ်သွား) — အဖြစ်အများဆုံး socket အမှား။
+- htons မေ့ရင် port လွဲ (80 → 20480) — အဖြစ်အများဆုံး socket အမှား။
 - Struct ကို အရင် 0 ဖြည့် (sin_zero အတွက်)။
 - IPv6 ဆိုရင် SOCKADDR_IN6 သုံးရတယ်။

@@ -1,46 +1,34 @@
 ---
 title: "What is Stack"
-description: "The stack is the pile of notes recording where each function call came from and what it is using. Each thread has its own stack."
+description: "Per-thread pile of function-call frames: return address, locals. LIFO."
 ---
 
-**The stack is the pile of notes that records, for every function call, "where it came from and what it is using".** Each thread has its own stack. Calling a function puts a new layer on top; when the function finishes, that layer is removed.
+**The stack records each function call: where it came from, what it uses.** Each thread has its own. Call = push a layer; return = pop it (LIFO — last in, first out).
 
-## The stack-of-plates analogy
-
-Like plates stacked on top of each other — the last plate put on is the first one you take (LIFO — Last In, First Out). You cannot take a plate from the middle directly. Functions work the same way: the last function called must finish before the one before it continues.
-
-## What a stack frame is
-
-The layer put on the stack for each function call is called a **stack frame**. Inside it are:
+A **stack frame** is one call's layer:
 
 | Item | Meaning |
 |---|---|
-| Return address | The address to go back to when the function finishes |
-| Local variables | Variables declared inside the function (`int x; char buf[64];`) |
-| Saved registers | The previous function's values, stored for a while |
-| Parameters | Some of the arguments passed to the function |
-
-## How it works
+| Return address | Where to go back when done |
+| Local variables | Declared in the function (`int x; char buf[64];`) |
+| Saved registers | Previous function's values |
+| Parameters | Some arguments |
 
 ```
 call main() -> push frame
   └─ call foo() -> push another frame
        └─ call bar() -> push another frame
-            bar finishes -> pop frame, look at return address, go back to foo
-       foo finishes -> pop frame, go back to main
+            bar finishes -> pop frame, return to foo
+       foo finishes -> pop frame, return to main
 ```
 
-**RSP** (the stack pointer) points at the current top of the pile. On Windows the stack grows from high addresses down to low ones — every new frame makes RSP decrease.
+**RSP** points at the top. Windows stack grows downward: new frame → RSP decreases.
 
-## What stack overflow is
+**Stack overflow:** out of stack space — infinite recursion or a huge local array. Default ~1 MB; overflow crashes (0xC00000FD).
 
-Running out of stack space. Common causes: a function that keeps calling itself without stopping (infinite recursion), or a local array that is far too big. The default stack size is only around 1 MB. On overflow, the program crashes (0xC00000FD).
-
-## Good to know
-
-- Local variables disappear as soon as the function finishes — returning their address to the outside is dangerous (a dangling pointer).
-- Most buffer-overflow bugs start with writing past a local array on the stack — the return address can get overwritten too.
-- For large data, requesting it on the heap instead of putting it on the stack is the right call.
+- Locals die at return; returning their address = dangling pointer.
+- Most buffer overflows overwrite a stack array — return address included.
+- Large data belongs on the heap, not the stack.
 
 ## Related APIs
 

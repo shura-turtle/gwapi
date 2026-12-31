@@ -147,13 +147,10 @@ int main(void) {
   description="BCrypt နဲ့ AES-CBC နဲ့ AES-GCM encrypt/decrypt လုပ်နည်း — key, IV, nonce, tag, padding ကို မြန်မာလို ရှင်းပြပြီး အလုပ်လုပ်တဲ့ C code အပြည့်အစုံ။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / aes-encryption</div>
   <h1 class="plain">AES Encryption (CBC / GCM)</h1>
-  <p>
-    AES ဆိုတာ data ကို <b>key တစ်ခုတည်း</b>နဲ့ ဝှက်ပြီး အဲဒီ key နဲ့ပဲ ပြန်ဖော်တဲ့
+  <p>AES ဆိုတာ data ကို <b>key တစ်ခုတည်း</b>နဲ့ ဝှက်ပြီး အဲဒီ key နဲ့ပဲ ပြန်ဖော်တဲ့
     နည်းလမ်း (symmetric encryption)။ Windows မှာ
     <a href={url('/api/bcryptencrypt/')}>BCryptEncrypt</a> /
-    <a href={url('/api/bcryptdecrypt/')}>BCryptDecrypt</a> နဲ့ လုပ်တယ်။
-    ဒီ guide မှာ CBC နဲ့ GCM နှစ်မျိုးလုံးရဲ့ အလုပ်လုပ်တဲ့ code အပြည့်အစုံ ပါတယ်။
-  </p>
+    <a href={url('/api/bcryptdecrypt/')}>BCryptDecrypt</a> နဲ့ လုပ်တယ်။</p>
 
   <h2>အရင်ဆုံး စကားလုံးတွေ နားလည်ထား</h2>
   <table>
@@ -161,20 +158,16 @@ int main(void) {
     <tbody>
       <tr><td>Plaintext</td><td class="plain">မူရင်းစာ — encrypt မလုပ်ခင် ဖတ်လို့ရတဲ့ data</td></tr>
       <tr><td>Ciphertext</td><td class="plain">ဝှက်ပြီးသား စာ — key မရှိရင် ဖတ်မရဘူး</td></tr>
-      <tr><td>Key</td><td class="plain">သော့။ AES မှာ 16 bytes (AES-128)၊ 24 bytes (AES-192)၊ 32 bytes (AES-256) တစ်ခုခု။ <b>လျှို့ဝှက်ထားရမယ့် တစ်ခုတည်းသော အရာ</b> — ဒါရသူက အကုန်ဖော်လို့ရတယ်</td></tr>
-      <tr><td>IV (Initialization Vector)</td><td class="plain">CBC မှာ သုံးတဲ့ ကျပန်း 16 bytes။ Key တူ၊ စာတူရင်တောင် IV မတူရင် ciphertext မတူအောင် လုပ်ပေးတာ။ လျှို့ဝှက်စရာ မလိုဘူး၊ ဒါပေမဲ့ encrypt လုပ်တိုင်း <b>အသစ်ထုတ်ရမယ်</b>၊ ciphertext နဲ့ တွဲသိမ်းရမယ်</td></tr>
-      <tr><td>Nonce</td><td class="plain">GCM မှာ IV နေရာ သုံးတဲ့ ကျပန်း တန်ဖိုး (12 bytes အကြံပြု)။ “တစ်ခါသုံး နံပါတ်” လို့ အဓိပ္ပာယ်ရတယ် — <b>key တစ်ခုတည်းနဲ့ nonce တူတာ နှစ်ခါ လုံးဝ မသုံးရ</b></td></tr>
-      <tr><td>Tag (Auth Tag)</td><td class="plain">GCM က ထုတ်ပေးတဲ့ 16 bytes လက်မှတ်လို တန်ဖိုး။ Decrypt လုပ်တဲ့အခါ ဒါကိုက်မှ data ကို ပြန်ပေးတယ် — ကြားမှာ တစ်လုံးပြင်ထားရင်တောင် သိတယ်</td></tr>
-      <tr><td>AAD</td><td class="plain">Additional Authenticated Data — encrypt မလုပ်ဘူး၊ ဒါပေမဲ့ ပြင်ရင် tag မကိုက်အောင် ကာကွယ်ထားတဲ့ data (ဥပမာ header၊ user ID)</td></tr>
-      <tr><td>Padding</td><td class="plain">AES က 16 bytes block လိုက်ပဲ လုပ်နိုင်လို့ နောက်ဆုံး block မပြည့်ရင် ဖြည့်ထည့်တဲ့ byte တွေ (PKCS#7)။ CBC မှာ လိုတယ်၊ GCM မှာ မလိုဘူး</td></tr>
-      <tr><td>Mode</td><td class="plain">Block တွေကို ဘယ်လို ဆက်စပ်မလဲ ဆိုတဲ့ နည်းလမ်း — CBC၊ GCM၊ ECB စသဖြင့်။ <a href={url('/api/bcryptsetproperty/')}>BCryptSetProperty</a> နဲ့ ရွေးရတယ်</td></tr>
+      <tr><td>Key</td><td class="plain">သော့။ AES မှာ 16 bytes (AES-128)၊ 24 bytes (AES-192)၊ 32 bytes (AES-256) တစ်ခုခု။ <b>လျှို့ဝှက်ရမယ့် တစ်ခုတည်းသော အရာ</b></td></tr>
+      <tr><td>IV (Initialization Vector)</td><td class="plain">CBC မှာ သုံးတဲ့ ကျပန်း 16 bytes။ IV မတူရင် ciphertext မတူအောင် လုပ်တာ။ လျှို့ဝှက်စရာမလို၊ encrypt တိုင်း <b>အသစ်ထုတ်</b>၊ ciphertext နဲ့ တွဲသိမ်း</td></tr>
+      <tr><td>Nonce</td><td class="plain">GCM မှာ IV နေရာ သုံးတဲ့ ကျပန်း တန်ဖိုး (12 bytes အကြံပြု)။ <b>key တစ်ခုတည်းနဲ့ nonce တူတာ နှစ်ခါ လုံးဝ မသုံးရ</b></td></tr>
+      <tr><td>Tag (Auth Tag)</td><td class="plain">GCM က ထုတ်ပေးတဲ့ 16 bytes လက်မှတ်လို တန်ဖိုး။ ဒါကိုက်မှ decrypt ရတယ် — ပြင်ထားရင် သိတယ်</td></tr>
+      <tr><td>AAD</td><td class="plain">Encrypt မလုပ်ဘဲ tag နဲ့ ကာကွယ်ထားတဲ့ data (header၊ user ID)</td></tr>
+      <tr><td>Padding</td><td class="plain">နောက်ဆုံး block ပြည့်အောင် ဖြည့်တဲ့ byte တွေ (PKCS#7)။ CBC လိုတယ်၊ GCM မလို</td></tr>
+      <tr><td>Mode</td><td class="plain">Block ဆက်စပ်နည်း — CBC၊ GCM၊ ECB။ <a href={url('/api/bcryptsetproperty/')}>BCryptSetProperty</a> နဲ့ ရွေးရတယ်</td></tr>
     </tbody>
   </table>
-  <div class="note">
-    <b>ECB mode ကို လုံးဝ မသုံးနဲ့။</b> Default က ECB ဖြစ်နေတတ်တယ်။ ECB မှာ စာတူရင်
-    ciphertext လည်း တူနေလို့ ပုံစံတွေ ပေါ်လွင်တယ် (ပုံကို ECB နဲ့ encrypt လုပ်ရင်
-    ပုံအကြမ်းဖျင်း မြင်ရတယ်)။ CBC ဒါမှမဟုတ် GCM ကို အမြဲ ကိုယ်တိုင် သတ်မှတ်။
-  </div>
+  <div class="note"><b>ECB mode ကို လုံးဝ မသုံးနဲ့။</b> Default က ECB ဖြစ်နေတတ်တယ်။ CBC ဒါမှမဟုတ် GCM ကို အမြဲ ကိုယ်တိုင် သတ်မှတ်။</div>
 
   <h2>AES-CBC — အလုပ်လုပ်တဲ့ code</h2>
   <p>
@@ -191,11 +184,8 @@ int main(void) {
   </ul>
 
   <h2>AES-GCM — အလုပ်လုပ်တဲ့ code</h2>
-  <p>
-    GCM က လျှို့ဝှက်တာရော၊ <b>မပြင်ထားကြောင်း အာမခံတာ</b>ပါ တစ်ခါတည်း ပေးတယ်
-    (authenticated encryption)။ IV အစား nonce၊ ပြီးတော့ tag တစ်ခု ပိုပါတယ်။
-    Padding info နေရာမှာ <code>BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO</code> struct ပေးရတယ်။
-  </p>
+  <p>GCM က လျှို့ဝှက်တာရော၊ <b>မပြင်ထားကြောင်း အာမခံတာ</b>ပါ တစ်ခါတည်း ပေးတယ်
+    (authenticated encryption)။ IV အစား nonce၊ ပြီးတော့ tag တစ်ခု ပိုပါတယ်။</p>
   <pre><code>{gcmCode}</code></pre>
   <ul>
     <li><code>BCRYPT_INIT_AUTH_MODE_INFO(info)</code> ကို အရင်ခေါ်ရတယ် — struct ရဲ့ size/version field တွေ ဖြည့်ပေးတာ။ မေ့ရင် error ကျတယ်။</li>

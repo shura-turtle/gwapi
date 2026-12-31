@@ -100,7 +100,7 @@ function relatedLabel(name: string): string {
     <a href={lurl('en','/')}>gwapi</a> / {cat && <a href={lurl('en',`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
   </div>
   <h1>
-    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Difficulty (heuristic)">● {levelLabel}</span>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Level (heuristic)">● {levelLabel}</span>
   </h1>
   <div class="meta">Header: {d.header} · {d.min_windows} · Updated: {d.last_updated}</div>
   <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
@@ -114,7 +114,7 @@ function relatedLabel(name: string): string {
   <p><span set:html={codeify(d.summary)} /></p>
   <div class="begin"><b class="t">Why:</b> <span set:html={codeify(d.why_use)} /></div>
 
-  <div class="sal-legend"><span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span> <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> <a href="/gwapi/en/guides/sal-annotations/">What Direction means — [in] you give, [out] you get back →</a></div>
+  <div class="sal-legend"><span class="sal sal-in">[in]</span> <span class="sal sal-out">[out]</span> <span class="sal sal-inout">[in, out]</span> <span class="sal sal-optional">[optional]</span> <a href="/gwapi/en/guides/sal-annotations/">[in] give · [out] get →</a></div>
   <Content />
 
   {d.pitfalls.length > 0 && (
@@ -126,7 +126,7 @@ function relatedLabel(name: string): string {
 
   {d.related.length > 0 && (
     <section id="related" class="ux-related">
-      <h2>Related APIs — often used together</h2>
+      <h2>Related APIs</h2>
       <div class="ux-chain">
         <span class="ux-chip ux-chip-here" title="you are here">{d.name}</span>
         {d.related.map((r) => (

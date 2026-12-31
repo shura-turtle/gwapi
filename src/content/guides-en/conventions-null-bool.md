@@ -1,44 +1,38 @@
 ---
 title: "Conventions: NULL, BOOL and Success Values"
-description: "NULL vs 0 vs nullptr, INVALID_HANDLE_VALUE, TRUE/FALSE/BOOL, S_OK/HRESULT, NTSTATUS — how to check each one."
+description: "NULL vs INVALID_HANDLE_VALUE, BOOL, HRESULT, NTSTATUS — how to check each."
 ---
 
-**"There is nothing" and "it succeeded" are said in more than one way in WinAPI.** `NULL`, `INVALID_HANDLE_VALUE`, `TRUE/FALSE`, `S_OK`, `NTSTATUS` — each API family has its own way. Check the wrong way and you treat a failure as success, carry on, and crash.
-
-## Think of it this way
-
-It's like nodding "yes" meaning different things in different countries — in some places a nod means "no". Every time you call an API, first look at "how does this API say success/failure?" Every gwapi page states it in the return-value section.
+**Each API family says "nothing" / "success" differently**: `NULL`, `INVALID_HANDLE_VALUE`, `TRUE/FALSE`, `S_OK`, `NTSTATUS`. Wrong check = failure treated as success = crash later. Every gwapi page states its check.
 
 ## NULL vs 0 vs nullptr
 
-| Value | What it is | How it's used |
+| Value | What | Use |
 |---|---|---|
-| NULL | A macro — `((void*)0)` in C, often `0` in C++ | Says a pointer/handle "is nothing". The most common in WinAPI code |
-| 0 | The number zero | For number parameters. Writing 0 where a pointer goes works, but it's unclear |
-| nullptr | C++'s pointer-only "nothing" | Use this in your own C++ code — type checking is better. Passing it to WinAPI is fine |
-| INVALID_HANDLE_VALUE | `(HANDLE)-1` | File APIs like [CreateFileW](/gwapi/en/api/createfilew/) and [FindFirstFileW](/gwapi/en/api/findfirstfilew/) return this on failure — not NULL! |
-| INVALID_SOCKET | The all-ones value (~0) | When a Winsock [socket](/gwapi/en/api/socket/) fails |
+| NULL | Macro: `((void*)0)` in C, often `0` in C++ | Pointer/handle "is nothing"; most common in WinAPI |
+| 0 | Number zero | Number parameters |
+| nullptr | C++ pointer-only "nothing" | Your C++ code; fine to pass to WinAPI |
+| INVALID_HANDLE_VALUE | `(HANDLE)-1` | Failure return of [CreateFileW](/gwapi/en/api/createfilew/), [FindFirstFileW](/gwapi/en/api/findfirstfilew/) — not NULL |
+| INVALID_SOCKET | All-ones (~0) | Failed Winsock [socket](/gwapi/en/api/socket/) |
 
-> **The most common mistake:** checking a `CreateFileW` result with `== NULL`. On failure it returns `INVALID_HANDLE_VALUE` (-1), so the check slips past, you keep using the -1 handle, and it breaks later. This is also in the [handle guide](/gwapi/en/guides/what-is-a-handle/).
+> **Most common mistake:** checking `CreateFileW` with `== NULL`. Failure is `INVALID_HANDLE_VALUE` (-1); check slips past, -1 handle breaks later. ([Handle guide](/gwapi/en/guides/what-is-a-handle/).)
 
-## BOOL vs bool — don't compare with TRUE
+## BOOL vs bool — never compare with TRUE
 
-`BOOL` is not C++ `bool` — it's an `int`. `FALSE` = 0 and `TRUE` = 1 are defined, but **any non-zero value must be taken as "yes"**. Some APIs return a value other than 1 on success (for example 2, or -1), so checking `if (result == TRUE)` makes you treat a success as a failure. Check with `if (result)` / `if (!result)` only.
+`BOOL` is an `int`, not C++ `bool`. `FALSE`=0, `TRUE`=1, but **any non-zero = yes**; some APIs return 2 or -1 on success. `if (result == TRUE)` misreads success as failure. Use `if (result)` / `if (!result)`.
 
-An example to watch — [GetMessageW](/gwapi/en/api/getmessagew/) returns greater than 0 when it gets a message, 0 for `WM_QUIT`, and -1 on failure. Since -1 is "not zero", writing `while (GetMessageW(...))` means the loop never stops when it fails. You have to check all three cases separately.
+Watch [GetMessageW](/gwapi/en/api/getmessagew/): >0 message, 0 `WM_QUIT`, -1 failure. `while (GetMessageW(...))` never stops on failure (-1 is non-zero). Check all three.
 
-## HRESULT and NTSTATUS — decided by sign
+## HRESULT / NTSTATUS — sign decides
 
-| System | Where | Success is | How to check |
+| System | Where | Success | Check |
 |---|---|---|---|
-| HRESULT | COM APIs | `S_OK` (0); `S_FALSE` (1) is also success — "succeeded, but with a special note" | `SUCCEEDED(hr)` / `FAILED(hr)` |
-| NTSTATUS | NT / kernel-side APIs (Nt*, Zw*, BCrypt) | 0 and positive values (0x4... is a warning) | `NT_SUCCESS(st)` |
-| LSTATUS | Registry APIs | `ERROR_SUCCESS` (0) itself is returned | `if (status != ERROR_SUCCESS)` |
-| BOOL + GetLastError | Most of WinAPI | Non-zero / not NULL | Check the return first; only on failure, [GetLastError](/gwapi/en/api/getlasterror/) |
+| HRESULT | COM | `S_OK` (0); `S_FALSE` (1) also success, with a note | `SUCCEEDED(hr)` / `FAILED(hr)` |
+| NTSTATUS | NT/kernel (Nt*, Zw*, BCrypt) | 0 and positive (0x4... = warning) | `NT_SUCCESS(st)` |
+| LSTATUS | Registry | Returns `ERROR_SUCCESS` (0) | `status != ERROR_SUCCESS` |
+| BOOL + GetLastError | Most WinAPI | Non-zero / not NULL | Return first; [GetLastError](/gwapi/en/api/getlasterror/) only on failure |
 
-It's easy to take `S_FALSE` as a failure, or an NTSTATUS warning (positive) as an error. The macros get this distinction right, so don't check `== 0` yourself — use the macros.
-
-## In code
+Don't check `== 0` yourself — macros handle S_FALSE and NTSTATUS warnings.
 
 ```c
 // File API — INVALID_HANDLE_VALUE on failure
@@ -62,11 +56,9 @@ NTSTATUS st = NtSomeCall();
 if (!NT_SUCCESS(st)) { /* failed */ }
 ```
 
-## Things to know
-
-- Read each API's "what comes back on failure" on its page first — don't guess the check.
-- Avoid exact comparisons like `== TRUE`, `== S_OK`, `== 0` (for NTSTATUS) — use the macros / the non-zero check.
-- If you want to check a handle against both NULL and INVALID_HANDLE_VALUE, you can write both — but knowing which API returns what is better.
+- Read each API's failure return first; don't guess.
+- Avoid `== TRUE`, `== S_OK`, `== 0` (NTSTATUS).
+- Checking both NULL and INVALID_HANDLE_VALUE works, but knowing which API returns what is better.
 
 ## Related
 

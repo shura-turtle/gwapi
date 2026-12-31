@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Module32FirstW, Module32NextW]
 last_updated: "2026-12-31"
 ---
 
-CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid) နဲ့ module စာရင်း ကြည့်တဲ့အခါ သုံးတယ်။ 64-bit process ကနေ 32-bit module တွေပါ လိုရင် TH32CS_SNAPMODULE32 ထည့်ရတယ်။
+CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, pid)။ 64-bit ကနေ 32-bit module လိုရင် TH32CS_SNAPMODULE32 ထည့်။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

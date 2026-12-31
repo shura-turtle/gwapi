@@ -40,4 +40,4 @@ typedef struct _OSVERSIONINFOEXW {
 ## Pitfalls (သတိထားစရာ)
 
 - Windows 11 ကို major version နဲ့ ခွဲလို့ မရဘူး — build number 22000+ ကို ကြည့်ရတယ်။
-- Version စစ်တာထက် feature ရှိမရှိ စစ်တာ (API ရှိလား) က ပိုစိတ်ချရတယ်။
+- Version စစ်တာထက် feature စစ် (API ရှိလား) က စိတ်ချ။

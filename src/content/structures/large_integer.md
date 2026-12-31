@@ -7,7 +7,7 @@ related: [NtQueryPerformanceCounter, QueryPerformanceCounter, SetFilePointerEx]
 last_updated: "2026-12-31"
 ---
 
-အခုခေတ် C မှာ `LONGLONG`/`int64_t` နဲ့ တိုက်ရိုက်သုံးလို့ ရပေမယ့် NT prototype တွေက LARGE_INTEGER ပဲ တောင်းတယ် — ဥပမာ NtQueryPerformanceCounter၊ file offset တွေ။
+Modern C: `LONGLONG`/`int64_t` ရပေမယ့် NT prototype က LARGE_INTEGER တောင်း — NtQueryPerformanceCounter, file offset။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 
@@ -35,5 +35,5 @@ typedef union _LARGE_INTEGER {
 
 ## Pitfalls (သတိထားစရာ)
 
-- ULARGE_INTEGER က unsigned version — file size လို အနှုတ်မရှိတဲ့ တန်ဖိုးတွေအတွက်။
+- ULARGE_INTEGER = unsigned version — file size လို အနှုတ်မရှိတဲ့ တန်ဖိုး။
 - LowPart/HighPart ခွဲပြင်ရင် sign extension သတိထား — QuadPart နဲ့ ပြင်တာ စိတ်ချရတယ်။

@@ -7,7 +7,7 @@ related: [GetTokenInformation, SetTokenInformation, NtQueryInformationToken]
 last_updated: "2026-12-31"
 ---
 
-Ask a token for one thing at a time — user SID, privileges, elevation, and so on. Each class returns a different struct shape; ask the buffer size first with the two-call pattern.
+One token fact at a time: user SID, privileges, elevation. Struct shape varies by class; two-call pattern for size.
 
 ## Values
 

@@ -7,7 +7,7 @@ related: [CreateFileW, NtCreateFile]
 last_updated: "2026-12-31"
 ---
 
-CreateFileW ရဲ့ dwCreationDisposition နဲ့ NtCreateFile ရဲ့ CreateDisposition က အဓိပ္ပာယ် တူပေမယ့် နံပါတ် မတူဘူး — ရောသုံးရင် bug ဖြစ်တယ်။
+CreateFileW dwCreationDisposition vs NtCreateFile CreateDisposition: အဓိပ္ပာယ်တူ, နံပါတ်မတူ — ရောရင် bug။
 
 ## Win32 — CreateFileW
 

@@ -7,7 +7,7 @@ related: [NtQueryInformationProcess, NtSetInformationProcess]
 last_updated: "2026-12-31"
 ---
 
-Used to ask for the PEB address, command line, debug port, mitigation policy, and more. Many classes are undocumented and new ones appear per Windows version.
+PEB address, command line, debug port, mitigation policy. Many undocumented; new classes per Windows version.
 
 ## Values
 

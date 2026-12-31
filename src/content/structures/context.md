@@ -7,7 +7,7 @@ related: [GetThreadContext, SetThreadContext, NtGetContextThread, SuspendThread]
 last_updated: "2026-12-31"
 ---
 
-GetThreadContext/SetThreadContext နဲ့ thread ရပ်ထားတုန်း register ဖတ်/ပြောင်းဖို့ — debugger နဲ့ injection (thread hijack) မှာ အဓိက။
+GetThreadContext/SetThreadContext: ရပ်ထားတဲ့ thread register ဖတ်/ပြောင်း — debugger, thread hijack။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 
@@ -44,4 +44,4 @@ typedef struct _CONTEXT {
 - ContextFlags အရင် သတ်မှတ်ရတယ် — မဟုတ်ရင် register တွေ အမှိုက် တန်ဖိုး ဖြစ်နေမယ်။
 - Struct က alignment လိုတယ် — stack ပေါ်မှာ _aligned_malloc ဒါမှမဟုတ် CONTEXT_EX သုံး။
 - Thread ကို အရင် suspend လုပ်မှ register တွေ တည်ငြိမ်တယ်။
-- Rip ကို shellcode ဆီ ညွှန်ပြီး resume လုပ်တာ thread hijack — defender က SetThreadContext ကို စောင့်ကြည့်တယ်။
+- Rip → shellcode + resume = thread hijack; defender က SetThreadContext စောင့်ကြည့်။

@@ -7,7 +7,7 @@ related: [GetTokenInformation, SetTokenInformation, NtQueryInformationToken]
 last_updated: "2026-12-31"
 ---
 
-Token တစ်ခုဆီက user SID၊ privileges၊ elevation စတာ တစ်ခုချင်း မေးဖို့ သုံးတယ်။ Class အလိုက် ပြန်ရတဲ့ struct ပုံစံ ပြောင်းတယ် — buffer အရွယ်ကို two-call pattern နဲ့ အရင်မေးရတယ်။
+Token ကနေ တစ်ခုချင်း: user SID, privileges, elevation။ Struct ပုံစံ class အလိုက် ပြောင်း; two-call pattern နဲ့ အရွယ်မေး။
 
 ## Values (တန်ဖိုးများ)
 

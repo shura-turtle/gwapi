@@ -7,7 +7,7 @@ related: [GlobalMemoryStatusEx, GetSystemInfo]
 last_updated: "2026-12-31"
 ---
 
-Use this to check RAM state. Set `dwLength` to `sizeof(MEMORYSTATUSEX)` before the call or the API fails.
+RAM state. Set `dwLength = sizeof(MEMORYSTATUSEX)` before calling or it fails.
 
 ## Definition
 

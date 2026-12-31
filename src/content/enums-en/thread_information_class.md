@@ -7,7 +7,7 @@ related: [NtQueryInformationThread, NtSetInformationThread]
 last_updated: "2026-12-31"
 ---
 
-Used to ask for or set a thread's start address, TEB address, hide-from-debugger, and more.
+Thread start address, TEB address, hide-from-debugger: query/set.
 
 ## Values
 

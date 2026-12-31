@@ -33,6 +33,6 @@ typedef struct _LUID_AND_ATTRIBUTES {
 
 ## Pitfalls
 
-- AdjustTokenPrivileges can return TRUE while some privileges fail — check GetLastError() for ERROR_NOT_ALL_ASSIGNED (1300).
+- AdjustTokenPrivileges may return TRUE with some privileges failed — check ERROR_NOT_ALL_ASSIGNED (1300).
 - You cannot enable a privilege the token does not hold — check with GetTokenInformation first.
 - Enabling SeDebugPrivilege is the start of injection/credential dumping — defenders watch it.

@@ -7,8 +7,7 @@ import { url } from '../../lib/url';
   <div class="crumb"><a href={url('/')}>gwapi</a> / guides / process-access</div>
   <h1 class="plain">Process Access</h1>
   <p>
-    ဒီ guide က <a href={url('/api/openprocess/')}>OpenProcess</a> မှာ တောင်းတဲ့ access rights တွေကို
-    တစ်ခုချင်း ရှင်းပြထားတယ်။ Beginner ဆိုရင် API page တွေမဖတ်ခင် ဒါကိုအရင်ဖတ်။
+    <a href={url('/api/openprocess/')}>OpenProcess</a> access rights တစ်ခုချင်း ရှင်းပြချက်။ API page မဖတ်ခင် ဒါအရင်ဖတ်။
   </p>
 
   <h2>အရင်ဆုံး အခြေခံသုံးခု</h2>
@@ -40,10 +39,8 @@ import { url } from '../../lib/url';
     <li>Target က <b>protected process</b> (ဥပမာ antivirus, lsass) — admin ဖြစ်နေရင်တောင် အပြည့်မရဘူး</li>
     <li>လိုတာထက် access အများကြီး တောင်းလိုက်တယ်</li>
   </ul>
-  <div class="note">
-    <b>စည်းကမ်း:</b> လိုတဲ့ access ပဲတောင်း။ ဖတ်ဖို့ပဲလိုရင်
-    <code>PROCESS_VM_READ | PROCESS_QUERY_INFORMATION</code> လောက်ပဲ။ ဒါဆို အောင်မြင်ဖို့ ပိုများတယ်။
-  </div>
+  <div class="note"><b>စည်းကမ်း:</b> လိုတဲ့ access ပဲတောင်း။ ဖတ်ဖို့ပဲလိုရင်
+    <code>PROCESS_VM_READ | PROCESS_QUERY_INFORMATION</code> လောက်ပဲ။</div>
 
   <h2>Chain အစဉ်လိုက် ဖတ်ရန်</h2>
   <p>

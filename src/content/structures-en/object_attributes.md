@@ -7,7 +7,7 @@ related: [NtCreateFile, NtOpenFile, NtOpenProcess, NtCreateSection]
 last_updated: "2026-12-31"
 ---
 
-The basic parameter of Nt* APIs like NtCreateFile/NtOpenProcess. Usually filled with the InitializeObjectAttributes macro.
+Basic Nt* parameter (NtCreateFile/NtOpenProcess). Fill with InitializeObjectAttributes.
 
 ## Definition
 

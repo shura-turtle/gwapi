@@ -7,7 +7,7 @@ related: [CreateProcessW, CreateProcessAsUserW, OpenProcess]
 last_updated: "2026-12-31"
 ---
 
-CreateProcessW writes the process handle, thread handle, PID and TID into it. Both handles must be closed with CloseHandle.
+CreateProcessW writes process/thread handles, PID, TID. Close both handles.
 
 ## Definition
 

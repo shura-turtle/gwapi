@@ -7,7 +7,7 @@ related: [InitializeListHead, InsertTailList, RemoveEntryList]
 last_updated: "2026-12-31"
 ---
 
-PEB loader list လို စာရင်းတွေက LIST_ENTRY တွေကို ဆက်ထားတာ။ CONTAINING_RECORD နဲ့ node ကနေ ပိုင်ရှင် struct ကို ပြန်ရတယ်။
+စာရင်း (PEB loader list စသည်) က LIST_ENTRY ဆက်ထား။ CONTAINING_RECORD နဲ့ ပိုင်ရှင် struct ပြန်ရ။
 
 ## Definition (C struct အဓိပ္ပာယ်)
 

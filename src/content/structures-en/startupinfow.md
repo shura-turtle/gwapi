@@ -50,4 +50,4 @@ typedef struct _STARTUPINFOW {
 
 - Forgetting cb makes CreateProcessW fail — the most common mistake.
 - Using hStd* needs STARTF_USESTDHANDLES and inheritable handles.
-- SW_HIDE + pipe redirection is a reverse-shell pattern — defenders watch this combination.
+- SW_HIDE + pipe redirection = reverse-shell pattern; defenders watch it.

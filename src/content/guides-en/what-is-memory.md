@@ -1,29 +1,21 @@
 ---
 title: "What is Memory / Virtual Memory"
-description: "Memory (RAM) is where data lives while a program runs. Virtual memory makes each process think it owns a huge space of its own."
+description: "RAM holds data while a program runs. Virtual memory gives each process its own huge space."
 ---
 
-**Memory (RAM) is where data lives while a program runs.** Virtual memory is the system where Windows makes each process think "you own a huge space of your own" — while managing the real RAM behind the scenes.
-
-## Think of it this way
-
-Like hotel room numbers — the address a process sees is the room number (the virtual address), and the hotel knows where the real room actually is. The same room number in a different hotel (process) is a different real room.
-
-## Key points
+**Memory (RAM) holds data while a program runs.** Virtual memory makes each process think it owns a huge space; Windows manages real RAM behind it.
 
 | Item | Meaning |
 |---|---|
-| Virtual address | The address as the process sees it |
-| Physical RAM | The actual memory chips |
+| Virtual address | Address as the process sees it |
+| Physical RAM | Actual memory chips |
 | Page | Memory managed in 4 KB chunks |
-| PAGE_READWRITE | Memory with read + write permission |
-| PAGE_EXECUTE | Memory with permission to run code |
+| PAGE_READWRITE | Read + write permission |
+| PAGE_EXECUTE | Permission to run code |
 
-## Good to know
-
-- An address only has meaning in one process — you cannot hand an address to another process.
-- Use VirtualAlloc to request memory, and VirtualProtect to change its permissions.
-- Windows can move unused pages to disk (the pagefile) — that is why you can use more than the RAM you have.
+- An address means something only in its own process.
+- VirtualAlloc requests memory; VirtualProtect changes permissions.
+- Unused pages can go to disk (pagefile) — usable memory can exceed RAM.
 
 ## Related APIs
 

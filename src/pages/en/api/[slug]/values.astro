@@ -13,7 +13,7 @@ const { Content } = await render(entry);
 <Base title={entry.data.title} current={entry.id} lang="en">
   <p class="crumb"><a href={lurl('en',`/api/${entry.id}/`)}>← {entry.data.api}</a></p>
   <h1 class="plain">{entry.data.api} — Values</h1>
-  <p>All constant values used by this API: name, hex value, and meaning.</p>
+  <p>All constant values.</p>
   <Content />
   <p><a href={lurl('en',`/api/${entry.id}/`)}>← {entry.data.api} page</a></p>
 </Base>

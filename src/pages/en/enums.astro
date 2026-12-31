@@ -7,10 +7,10 @@ const enums = (await getCollection('enumsEn')).sort((a, b) => a.data.name.locale
 const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
 
-<Base title="Enums" current="enums" lang="en" description="Windows API enums and constant values — every value explained.">
+<Base title="Enums" current="enums" lang="en" description="Windows API enum / constant values.">
   <div class="crumb"><a href={url('/en/')}>gwapi</a> / enums</div>
   <h1 class="plain">Enums ({enums.length})</h1>
-  <p>Enum and constant values you pass to APIs — what each value means and which APIs use it.</p>
+  <p>Enum / constant values.</p>
   <div style="display:grid;gap:.6rem;margin-top:1rem">
     {enums.map((s) => (
       <a href={url(`/en/enums/${s.id}/`)} style="display:block;padding:.7rem .9rem;border:1px solid rgba(128,128,160,.35);border-radius:10px;text-decoration:none">

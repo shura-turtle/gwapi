@@ -7,7 +7,7 @@ related: [CreateToolhelp32Snapshot, Thread32First, Thread32Next, OpenThread]
 last_updated: "2026-12-31"
 ---
 
-A TH32CS_SNAPTHREAD snapshot returns every thread on the machine — filter by the PID you care about.
+TH32CS_SNAPTHREAD returns every thread — filter by PID.
 
 ## Definition
 

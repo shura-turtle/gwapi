@@ -1,25 +1,17 @@
 ---
 title: "Conventions: Two-Call Buffer Pattern"
-description: "Call with NULL/0 to ask the size -> allocate -> call again, ERROR_MORE_DATA, and the size-grows race."
+description: "Ask size with NULL/0, allocate, call again. ERROR_MORE_DATA and the size-grows race."
 ---
 
-**When an API returns text or a list, you don't know the size in advance. So you call it twice — first ask "how big a buffer do I need", allocate that size, then call again to actually get it.** One of the most common patterns in WinAPI.
+**Size unknown in advance → call twice: ask needed size, allocate, call again to get data.** ([Buffer basics](/gwapi/en/guides/what-is-a-pointer/).) Windows never writes past your buffer; it reports what's needed.
 
-## Think of it this way
-
-It's like buying a box to ship something — you measure the item first, then choose the box. Guess and buy too small and it won't fit. Windows won't write past your buffer (that would break the program) — instead it tells you "this much is needed". (Buffer basics are in the [pointer/buffer guide](/gwapi/en/guides/what-is-a-pointer/).)
-
-## The three shapes
-
-| Shape | How you find out | Example API |
+| Shape | Size comes from | Example |
 |---|---|---|
-| Call with NULL/0 and the needed size comes back | The return value is the size | [ExpandEnvironmentStringsW](/gwapi/en/api/expandenvironmentstringsw/), [GetEnvironmentVariableW](/gwapi/en/api/getenvironmentvariablew/) |
-| Buffer too small gives ERROR_MORE_DATA + the needed size | The error code and an out parameter | [RegQueryValueExW](/gwapi/en/api/regqueryvalueexw/) |
-| It reports "how much I wrote" | cbNeeded == buffer size means it may have filled up | [EnumProcesses](/gwapi/en/api/enumprocesses/) |
+| Call with NULL/0 | Return value | [ExpandEnvironmentStringsW](/gwapi/en/api/expandenvironmentstringsw/), [GetEnvironmentVariableW](/gwapi/en/api/getenvironmentvariablew/) |
+| Too small → ERROR_MORE_DATA | Error + out parameter | [RegQueryValueExW](/gwapi/en/api/regqueryvalueexw/) |
+| Reports bytes written | cbNeeded == buffer size = may be full | [EnumProcesses](/gwapi/en/api/enumprocesses/) |
 
-APIs like [GetWindowTextW](/gwapi/en/api/getwindowtextw/) instead put in only what fits and cut the rest off — there's often a separate size-asking API. Which shape it is is stated on the API page.
-
-## In code
+Some APIs ([GetWindowTextW](/gwapi/en/api/getwindowtextw/)) truncate to fit; a separate size API may exist. The API page states the shape.
 
 ```c
 // Pattern: ask the size -> allocate -> call again (loop if it grew)
@@ -47,17 +39,15 @@ do {
 } while (cbNeeded >= cbPids);   // still full? call again, bigger
 ```
 
-## The race — the size can grow in between
+## Race: size can grow
 
-The most important thing to watch — between asking the size and actually getting the data, the situation can change. A registry value grows, new processes start. So the second call can also come back with `ERROR_MORE_DATA` / `ERROR_INSUFFICIENT_BUFFER` — **looping and calling again with the new size is the correct pattern**; don't assume two calls guarantee success. Allocating a bit more than needed (for example double) means fewer trips around the loop.
+Between asking and getting, data can grow (registry value, new processes). Second call can still return `ERROR_MORE_DATA` / `ERROR_INSUFFICIENT_BUFFER` — **loop with the new size**; two calls don't guarantee success. Allocating extra (e.g. double) cuts loop trips.
 
-## Things to know
-
-- Check carefully whether it's `cch` (count of characters) or `cb` (count of bytes) — in Unicode text, 1 character = 2 bytes. See the [Hungarian guide](/gwapi/en/guides/conventions-hungarian/).
-- For text you usually have to add +1 for the ending 0 — the API page states whether it's included.
-- The size-asking call often looks like it "failed" (ERROR_MORE_DATA) — that's normal; see the [error guide](/gwapi/en/guides/conventions-errors/).
-- Don't forget to free the buffer you allocated — [ownership guide](/gwapi/en/guides/conventions-ownership/).
-- [FormatMessageW](/gwapi/en/api/formatmessagew/)'s `FORMAT_MESSAGE_ALLOCATE_BUFFER` is the reverse pattern — Windows allocates it itself, and you LocalFree it.
+- `cch` = characters, `cb` = bytes. Unicode: 1 char = 2 bytes. ([Hungarian](/gwapi/en/guides/conventions-hungarian/))
+- Text usually needs +1 for the ending 0; API page says if included.
+- Size-asking call "failing" with ERROR_MORE_DATA is normal ([errors](/gwapi/en/guides/conventions-errors/)).
+- Free your buffer ([ownership](/gwapi/en/guides/conventions-ownership/)).
+- Reverse pattern: [FormatMessageW](/gwapi/en/api/formatmessagew/) `FORMAT_MESSAGE_ALLOCATE_BUFFER` — Windows allocates, you LocalFree.
 
 ## Related
 

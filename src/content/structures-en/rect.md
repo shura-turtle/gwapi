@@ -7,7 +7,7 @@ related: [GetWindowRect, GetClientRect, SetWindowPos]
 last_updated: "2026-12-31"
 ---
 
-Used everywhere for window position, client area, clip regions. right/bottom are exclusive — width = right - left.
+Window position, client area, clip regions. right/bottom exclusive — width = right - left.
 
 ## Definition
 
