@@ -80,8 +80,8 @@ if (WSAConnect(s, (struct sockaddr*)&addr, sizeof(addr),
 
 ## Malicious usage
 
-**Technique — C2 beaconing (MITRE ATT&CK T1071.001/.004).** `WSAConnect` is a Winsock function that connects to a server with overlapped I/O, used in place of `connect` in a malware C2 cycle. The beaconing pattern is the same — reconnecting to the server at intervals, with jitter added to hide the regularity of the timing. Being able to include data like machine details in the first packet as connect data is also convenient for malware.
+**Attacker view** — **Technique — C2 beaconing (MITRE ATT&CK T1071.001/.004).** `WSAConnect` is a Winsock function that connects to a server with overlapped I/O, used in place of `connect` in a malware C2 cycle. The beaconing pattern is the same — reconnecting to the server at intervals, with jitter added to hide the regularity of the timing. Being able to include data like machine details in the first packet as connect data is also convenient for malware.
 
-**Defender detection:** A pattern of repeatedly connecting to the same destination in Sysmon Event ID 3 (NetworkConnect), and unknown domains in the proxy/DNS log. If the average interval is regular with only a little jitter, it is probably a beacon.
+**Defender view** — A pattern of repeatedly connecting to the same destination in Sysmon Event ID 3 (NetworkConnect), and unknown domains in the proxy/DNS log. If the average interval is regular with only a little jitter, it is probably a beacon.
 
 Defense — force egress through the proxy and alert in monitoring on connections that reconnect at regular intervals.

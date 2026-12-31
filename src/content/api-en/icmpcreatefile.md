@@ -77,8 +77,8 @@ IcmpCloseHandle(icmp);
 
 ## Malicious usage
 
-The starting step of a ping sweep (finding machines on a network) — see it together with IcmpSendEcho. Since ping needs no admin, many normal tools use it too.
+**Attacker view** — The starting step of a ping sweep (finding machines on a network) — see it together with IcmpSendEcho. Since ping needs no admin, many normal tools use it too.
 
-**Defender detection:** Watch the pattern of outgoing ICMP traffic rather than the API itself.
+**Defender view** — Watch the pattern of outgoing ICMP traffic rather than the API itself.
 
 Defense — Restrict unneeded ICMP in the firewall.

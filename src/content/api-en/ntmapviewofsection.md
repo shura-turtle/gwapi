@@ -87,8 +87,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-The NT API that maps a section into a process's memory, and a key step in section-based injection and process hollowing (Process Injection, T1055 / Process Hollowing, T1055.012). Mapping your section into the target process puts the payload into that process's memory.
+**Attacker view** — The NT API that maps a section into a process's memory, and a key step in section-based injection and process hollowing (Process Injection, T1055 / Process Hollowing, T1055.012). Mapping your section into the target process puts the payload into that process's memory.
 
-What a defender should look at — VM operation access in Sysmon Event 10 (ProcessAccess), and Sysmon 25 (ProcessTampering, a hollowing/herpaderping sign).
+**Defender view** — What a defender should look at — VM operation access in Sysmon Event 10 (ProcessAccess), and Sysmon 25 (ProcessTampering, a hollowing/herpaderping sign).
 
 Defense — enable the EDR's process tampering detection and alert on Sysmon 25.

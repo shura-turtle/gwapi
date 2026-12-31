@@ -57,8 +57,8 @@ if (hLog) {
 
 ## Malicious usage
 
-Clearing logs is a key attacker anti-forensics step (Clear Windows Event Logs, MITRE ATT&CK T1070.001) — wiping Security/System/Application logs so nobody can see what they did. But the act of clearing itself is recorded as event 1102 (Security log cleared) and 104 (System log cleared).
+**Attacker view** — Clearing logs is a key attacker anti-forensics step (Clear Windows Event Logs, MITRE ATT&CK T1070.001) — wiping Security/System/Application logs so nobody can see what they did. But the act of clearing itself is recorded as event 1102 (Security log cleared) and 104 (System log cleared).
 
-What defenders should watch — Event IDs 1102 and 104, especially at unusual times or by unusual users. The wevtutil cl / Clear-EventLog commands use this same API underneath.
+**Defender view** — Event IDs 1102 and 104, especially at unusual times or by unusual users. The wevtutil cl / Clear-EventLog commands use this same API underneath.
 
 Defense — forward logs in real time to another server/SIEM (a copy survives clearing), alert on 1102/104, and give log-clearing rights to as few admins as possible.

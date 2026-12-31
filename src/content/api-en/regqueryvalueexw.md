@@ -71,8 +71,8 @@ RegQueryValueExW(h, L"InstallPath", NULL, &type, (LPBYTE)buf, &size);
 
 ## Malicious usage
 
-Used for finding information in the registry (Discovery) and looking for credentials. In concept, an attacker reads passwords stored in the registry (T1552.002 Credentials in Registry — for example an autologon password or a VNC password) with this API, and also looks up machine information (installed software, whether security tools are present — T1518). Malware also often hides its configuration in the registry and reads it back.
+**Attacker view** — Used for finding information in the registry (Discovery) and looking for credentials. In concept, an attacker reads passwords stored in the registry (T1552.002 Credentials in Registry — for example an autologon password or a VNC password) with this API, and also looks up machine information (installed software, whether security tools are present — T1518). Malware also often hides its configuration in the registry and reads it back.
 
-To investigate — there is almost no direct logging. Sysmon does not record registry reads; they are only visible with EDR API telemetry. Important keys such as Autologon/SAM can be monitored with the Security 4663 audit.
+**Defender view** — There is almost no direct logging. Sysmon does not record registry reads; they are only visible with EDR API telemetry. Important keys such as Autologon/SAM can be monitored with the Security 4663 audit.
 
 Defense — never store passwords in plaintext in the registry, keep autologon off, and store credentials in Windows Credential Manager / a vault.

@@ -68,8 +68,8 @@ if (SearchPathW(NULL, L"notepad.exe", NULL, MAX_PATH, found, NULL))
 
 ## Malicious usage
 
-လက်ရှိ folder ကို စောစောရှာတဲ့ အစဉ်ကြောင့် DLL/binary planting တိုက်ခိုက်မှု ဖြစ်တယ် (T1574.001 / T1574.002) — user ဖွင့်တဲ့ folder ထဲ အတုဖိုင် ထည့်ထားရင် program က အဲဒါကို အရင် တွေ့သွားတယ်။
+**Attacker view** — လက်ရှိ folder ကို စောစောရှာတဲ့ အစဉ်ကြောင့် DLL/binary planting တိုက်ခိုက်မှု ဖြစ်တယ် (T1574.001 / T1574.002) — user ဖွင့်တဲ့ folder ထဲ အတုဖိုင် ထည့်ထားရင် program က အဲဒါကို အရင် တွေ့သွားတယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Downloads လို user folder ထဲက DLL/exe ကို load လုပ်နေတဲ့ process ပါ။
+**Defender view** — Downloads လို user folder ထဲက DLL/exe ကို load လုပ်နေတဲ့ process ပါ။
 
 Defense — အပြည့်အစုံ လမ်းကြောင်း သုံးပါ၊ လက်ရှိ folder ကို ရှာတဲ့နေရာထဲက ဖယ်ပါ။

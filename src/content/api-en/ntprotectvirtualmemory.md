@@ -72,8 +72,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of VirtualProtectEx — making a written payload executable inside the target, called directly to evade hooks (T1106) (T1055.001). The RW→RX flip is a standard loader step.
+**Attacker view** — The NT version of VirtualProtectEx — making a written payload executable inside the target, called directly to evade hooks (T1106) (T1055.001). The RW→RX flip is a standard loader step.
 
-ETW Threat Intelligence can see remote protection changes from the kernel, and Sysmon 10 shows VM_OPERATION access. Combined with private memory becoming executable and code then running from it, this confirms the activity.
+**Defender view** — ETW Threat Intelligence can see remote protection changes from the kernel, and Sysmon 10 shows VM_OPERATION access. Combined with private memory becoming executable and code then running from it, this confirms the activity.
 
 Defense — monitor ETW-TI protection-change events and alert on cross-process RW→RX flips.

@@ -2377,7 +2377,23 @@ export const catalog: CatalogEntry[] = [
   {"name": "WaitForSingleObjectEx", "slug": "waitforsingleobjectex", "dll": "kernel32.dll", "category": "process-thread", "status": "documented"},
   {"name": "WTSEnumerateSessionsW", "slug": "wtsenumeratesessionsw", "dll": "wtsapi32.dll", "category": "system-info", "status": "documented"},
   {"name": "WTSQuerySessionInformationW", "slug": "wtsquerysessioninformationw", "dll": "wtsapi32.dll", "category": "system-info", "status": "documented"},
-  {"name": "WTSSendMessageW", "slug": "wtssendmessagew", "dll": "wtsapi32.dll", "category": "system-info", "status": "documented"}
+  {"name": "WTSSendMessageW", "slug": "wtssendmessagew", "dll": "wtsapi32.dll", "category": "system-info", "status": "documented"},
+  {"name": "EnumDesktopsW", "slug": "enumdesktopsw", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumDesktopWindows", "slug": "enumdesktopwindows", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumThreadWindows", "slug": "enumthreadwindows", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumChildWindows", "slug": "enumchildwindows", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumWindowStationsW", "slug": "enumwindowstationsw", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumFontsW", "slug": "enumfontsw", "dll": "gdi32.dll", "category": "gdi", "status": "documented"},
+  {"name": "EnumFontFamiliesExW", "slug": "enumfontfamiliesexw", "dll": "gdi32.dll", "category": "gdi", "status": "documented"},
+  {"name": "EnumDisplayMonitors", "slug": "enumdisplaymonitors", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumObjects", "slug": "enumobjects", "dll": "gdi32.dll", "category": "gdi", "status": "documented"},
+  {"name": "EnumPropsExW", "slug": "enumpropsexw", "dll": "user32.dll", "category": "ui-user32", "status": "documented"},
+  {"name": "EnumResourceTypesExW", "slug": "enumresourcetypesexw", "dll": "kernel32.dll", "category": "dll-loader", "status": "documented"},
+  {"name": "EnumResourceNamesExW", "slug": "enumresourcenamesexw", "dll": "kernel32.dll", "category": "dll-loader", "status": "documented"},
+  {"name": "EnumSystemCodePagesW", "slug": "enumsystemcodepagesw", "dll": "kernel32.dll", "category": "system-info", "status": "documented"},
+  {"name": "EnumUILanguagesW", "slug": "enumuilanguagesw", "dll": "kernel32.dll", "category": "system-info", "status": "documented"},
+  {"name": "EnumSystemLocalesEx", "slug": "enumsystemlocalesex", "dll": "kernel32.dll", "category": "system-info", "status": "documented"},
+  {"name": "EnumCalendarInfoExW", "slug": "enumcalendarinfoexw", "dll": "kernel32.dll", "category": "system-info", "status": "documented"}
 ];
 
 export const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));

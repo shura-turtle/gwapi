@@ -93,8 +93,8 @@ free(table);
 
 ## Malicious usage
 
-**Technique — Network Connections Discovery (T1049)။** PID ပါလို့ malware က ဘယ် process က ဘယ် port ဖွင့်ထားလဲ၊ security tool က ဘယ် server နဲ့ ချိတ်နေလဲ အတိအကျ သိနိုင်တယ်။ Defender ကလည်း backdoor listening port ကို ဒီနည်းနဲ့ ရှာတယ်။
+**Attacker view** — **Technique — Network Connections Discovery (T1049)။** PID ပါလို့ malware က ဘယ် process က ဘယ် port ဖွင့်ထားလဲ၊ security tool က ဘယ် server နဲ့ ချိတ်နေလဲ အတိအကျ သိနိုင်တယ်။ Defender ကလည်း backdoor listening port ကို ဒီနည်းနဲ့ ရှာတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ Sysmon Event ID 3 (NetworkConnect) နဲ့ တွဲကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ Sysmon Event ID 3 (NetworkConnect) နဲ့ တွဲကြည့်ပါ။
 
 Defense — Listening port တွေကို ပုံမှန် စစ်ပြီး မသိတဲ့ PID/port ကို စုံစမ်းပါ။

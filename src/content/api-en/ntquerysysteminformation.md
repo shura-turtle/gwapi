@@ -63,8 +63,8 @@ NTSTATUS NtQuerySystemInformation(
 
 ## Malicious usage
 
-This NT API for querying system-wide information (process list, handle list, etc.) is used at the discovery stage (System Information Discovery, T1082 / Process Discovery, T1057). Inspecting the handle list to find who holds a handle to LSASS and duplicating it is also a key step in a credential-theft technique (T1003.001).
+**Attacker view** — This NT API for querying system-wide information (process list, handle list, etc.) is used at the discovery stage (System Information Discovery, T1082 / Process Discovery, T1057). Inspecting the handle list to find who holds a handle to LSASS and duplicating it is also a key step in a credential-theft technique (T1003.001).
 
-What defenders should watch for — unsigned processes doing extensive process/handle enumeration, followed by Sysmon Event 10 (ProcessAccess) targeting lsass.
+**Defender view** — Unsigned processes doing extensive process/handle enumeration, followed by Sysmon Event 10 (ProcessAccess) targeting lsass.
 
 Defense — enable Credential Guard and restrict handle-enumeration tools with application control.

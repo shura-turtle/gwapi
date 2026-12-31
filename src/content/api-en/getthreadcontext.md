@@ -74,8 +74,8 @@ ResumeThread(t);
 
 ## Malicious usage
 
-In thread execution hijacking (T1055.003), this is used to first read the target thread's registers (especially the instruction pointer) — only once you know where it's stopped can you redirect it to injected code with SetThreadContext. Debuggers also use this API normally.
+**Attacker view** — In thread execution hijacking (T1055.003), this is used to first read the target thread's registers (especially the instruction pointer) — only once you know where it's stopped can you redirect it to injected code with SetThreadContext. Debuggers also use this API normally.
 
-The suspicion isn't in reading the context itself but in the accompanying steps — access in Sysmon 10 requesting THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + VM_WRITE together, and the suspend→context change→resume chain. ETW Threat Intelligence can see thread context access.
+**Defender view** — The suspicion isn't in reading the context itself but in the accompanying steps — access in Sysmon 10 requesting THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + VM_WRITE together, and the suspend→context change→resume chain. ETW Threat Intelligence can see thread context access.
 
 Defense — put an alert on cross-process access including THREAD_SET_CONTEXT (Sysmon 10), and look at the suspend/context/resume chain together.

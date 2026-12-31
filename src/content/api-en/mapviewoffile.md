@@ -81,8 +81,8 @@ if (p) {
 
 ## Malicious usage
 
-Because this API maps a section into memory, it is used in the second step of section-based injection — making a created section appear in your own or another process's address space so the payload inside runs (Process Injection, T1055). Mapping a file directly to read data also happens, but in injection, mapping with executable permission is the sign to watch for.
+**Attacker view** — Because this API maps a section into memory, it is used in the second step of section-based injection — making a created section appear in your own or another process's address space so the payload inside runs (Process Injection, T1055). Mapping a file directly to read data also happens, but in injection, mapping with executable permission is the sign to watch for.
 
-What a defender should look at — Sysmon Event 10 (ProcessAccess), 8 (CreateRemoteThread), and executable memory regions not backed by a file on disk.
+**Defender view** — What a defender should look at — Sysmon Event 10 (ProcessAccess), 8 (CreateRemoteThread), and executable memory regions not backed by a file on disk.
 
 Defense — enable EDR memory protection and alert on cross-process access by unsigned processes.

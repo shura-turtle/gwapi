@@ -76,8 +76,8 @@ RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\MyApp", 0, NULL,
 
 ## Malicious usage
 
-Registry Persistence (T1547.001) chain မှာ key အသစ် ဖန်တီးဖို့ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက Run key မရှိသေးရင် ဒီ API နဲ့ အရင်ဖန်တီးပြီးမှ တန်ဖိုး ရေးထည့်တယ်၊ service key အသစ် ဖန်တီးပြီး service persistence (T1543.003) ယူတာလည်း ရှိတယ်။ COM hijacking (T1546.015) အတွက် CLSID key အသစ် ဖန်တီးတာမှာလည်း သုံးတယ်။
+**Attacker view** — Registry Persistence (T1547.001) chain မှာ key အသစ် ဖန်တီးဖို့ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက Run key မရှိသေးရင် ဒီ API နဲ့ အရင်ဖန်တီးပြီးမှ တန်ဖိုး ရေးထည့်တယ်၊ service key အသစ် ဖန်တီးပြီး service persistence (T1543.003) ယူတာလည်း ရှိတယ်။ COM hijacking (T1546.015) အတွက် CLSID key အသစ် ဖန်တီးတာမှာလည်း သုံးတယ်။
 
-စစ်ဆေးရန် — Sysmon Event ID 12 (Registry Create/Delete) မှာ Run, Services, CLSID လမ်းကြောင်းအောက်မှာ key အသစ် ပေါ်လာတာကို ကြည့်ပါ။ Security 4657/4663 audit နဲ့လည်း ဖမ်းနိုင်တယ်။
+**Defender view** — Sysmon Event ID 12 (Registry Create/Delete) မှာ Run, Services, CLSID လမ်းကြောင်းအောက်မှာ key အသစ် ပေါ်လာတာကို ကြည့်ပါ။ Security 4657/4663 audit နဲ့လည်း ဖမ်းနိုင်တယ်။
 
 Defense — အရေးကြီး registry လမ်းကြောင်းတွေရဲ့ permission ကို တင်းကျပ်ပါ၊ Sysmon 12/13 ကို SIEM မှာ စောင့်ကြည့်ပြီး baseline နဲ့ နှိုင်းယှဉ်ပါ။

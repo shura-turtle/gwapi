@@ -56,8 +56,8 @@ RegDeleteValueW(h, L"MyApp");
 
 ## Malicious usage
 
-Related to Defense Evasion / Indicator Removal (T1070). In concept, an attacker deletes their Run key persistence value with this API after the job is done to erase evidence, or deletes security settings (for example firewall/antivirus values) to weaken defenses (T1562.001 Impair Defenses).
+**Attacker view** — Related to Defense Evasion / Indicator Removal (T1070). In concept, an attacker deletes their Run key persistence value with this API after the job is done to erase evidence, or deletes security settings (for example firewall/antivirus values) to weaken defenses (T1562.001 Impair Defenses).
 
-To investigate — look in Sysmon Event ID 12 (Registry Delete) for values deleted under the Run key / security-related keys. Deletions can also appear in the Security 4657 audit.
+**Defender view** — Look in Sysmon Event ID 12 (Registry Delete) for values deleted under the Run key / security-related keys. Deletions can also appear in the Security 4657 audit.
 
 Defense — protect important registry paths with tamper protection, alert on deletions, and restrict admin accounts.

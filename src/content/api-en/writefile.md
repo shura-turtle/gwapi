@@ -94,8 +94,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-Because this API does the work of writing data into a file, ransomware uses it to overwrite the original file with encrypted data and destroy the original (T1486). Droppers also use it when writing the next payload file to disk, and there is also overwriting log and evidence files to cover tracks (Indicator Removal, T1070).
+**Attacker view** — Because this API does the work of writing data into a file, ransomware uses it to overwrite the original file with encrypted data and destroy the original (T1486). Droppers also use it when writing the next payload file to disk, and there is also overwriting log and evidence files to cover tracks (Indicator Removal, T1070).
 
-What a defender should watch — Sysmon Event 11 (FileCreate), many files changing within a short time, files overwritten with high-entropy data, and Security Event 4663 (if file access auditing is on).
+**Defender view** — What a defender should watch — Sysmon Event 11 (FileCreate), many files changing within a short time, files overwritten with high-entropy data, and Security Event 4663 (if file access auditing is on).
 
 Defense — keep the EDR's ransomware behavior detection on and keep versioned backups of important files.

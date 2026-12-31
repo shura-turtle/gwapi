@@ -87,8 +87,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-CreateRemoteThread ရဲ့ NT-layer version ဖြစ်လို့ တိုက်ခိုက်သူတွေက user-mode hook တွေ ရှောင်ဖို့ (T1106 Native API) ဒီကောင်ကို တိုက်ရိုက် ခေါ်ကြတယ်။ လုပ်တာကတော့ အတူတူပဲ — တခြား process ထဲ thread အသစ်ဖွင့်ပြီး injected code run စေတာ (T1055.001)။
+**Attacker view** — CreateRemoteThread ရဲ့ NT-layer version ဖြစ်လို့ တိုက်ခိုက်သူတွေက user-mode hook တွေ ရှောင်ဖို့ (T1106 Native API) ဒီကောင်ကို တိုက်ရိုက် ခေါ်ကြတယ်။ လုပ်တာကတော့ အတူတူပဲ — တခြား process ထဲ thread အသစ်ဖွင့်ပြီး injected code run စေတာ (T1055.001)။
 
-API နာမည် ပြောင်းသွားပေမယ့် kernel အဆင့်မှာ အတူတူပဲမို့ Sysmon Event 8 (CreateRemoteThread) မှာ ပေါ်တုန်းပဲ၊ ETW Threat Intelligence ကလည်း မြင်တယ်။ ဒါကြောင့် ကာကွယ်သူတွေက Win32 API name ကိုပဲ မကြည့်ဘဲ kernel telemetry ကို ကြည့်ကြတယ်။
+**Defender view** — API နာမည် ပြောင်းသွားပေမယ့် kernel အဆင့်မှာ အတူတူပဲမို့ Sysmon Event 8 (CreateRemoteThread) မှာ ပေါ်တုန်းပဲ၊ ETW Threat Intelligence ကလည်း မြင်တယ်။ ဒါကြောင့် ကာကွယ်သူတွေက Win32 API name ကိုပဲ မကြည့်ဘဲ kernel telemetry ကို ကြည့်ကြတယ်။
 
 Defense — Sysmon 8 နဲ့ ETW Threat Intelligence လို kernel-level telemetry ကို အားကိုးပြီး user-mode hook တစ်ခုတည်းနဲ့ မဆုံးဖြတ်ပါနဲ့။

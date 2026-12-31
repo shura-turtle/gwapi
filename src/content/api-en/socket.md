@@ -65,8 +65,8 @@ if (s == INVALID_SOCKET) {
 
 ## Malicious usage
 
-**Technique — Command and Control (MITRE ATT&CK T1071.001 Web Protocols / T1071.004 DNS, T1095 Non-Application Layer Protocol).** Because `socket` is the most basic step of network communication, almost every malware must first create a socket to connect to a C2 server, exfiltrate data (T1041), or open a reverse shell. With a raw socket it can also speak its own non-HTTP protocol, potentially bypassing proxy inspection. But creating a socket alone is not wrongdoing, since every normal app does it too — where it connects and what it sends are what matter.
+**Attacker view** — **Technique — Command and Control (MITRE ATT&CK T1071.001 Web Protocols / T1071.004 DNS, T1095 Non-Application Layer Protocol).** Because `socket` is the most basic step of network communication, almost every malware must first create a socket to connect to a C2 server, exfiltrate data (T1041), or open a reverse shell. With a raw socket it can also speak its own non-HTTP protocol, potentially bypassing proxy inspection. But creating a socket alone is not wrongdoing, since every normal app does it too — where it connects and what it sends are what matter.
 
-**Defender detection:** Sysmon Event ID 3 (NetworkConnect) records the process name and destination IP/port, and Windows Filtering Platform Event ID 5156 also shows connection permits. A process that should not normally use the network (e.g. a document reader, script host) opening a socket is a suspicious signal.
+**Defender view** — Sysmon Event ID 3 (NetworkConnect) records the process name and destination IP/port, and Windows Filtering Platform Event ID 5156 also shows connection permits. A process that should not normally use the network (e.g. a document reader, script host) opening a socket is a suspicious signal.
 
 Defense — set the outbound firewall to default-deny and open it only for permitted processes and destinations.

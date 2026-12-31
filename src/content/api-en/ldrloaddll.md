@@ -95,8 +95,8 @@ if (!NT_SUCCESS(st))
 
 ## Malicious usage
 
-Part of the Direct Syscall / Native API abuse technique that uses the native API (ntdll) directly (T1106 Native API). In concept, if an attacker skips the Win32 API (LoadLibrary) and calls this function in ntdll directly, they can evade the antivirus/EDR hooks watching the Win32 layer. This kind of low-level loader is also used in DLL sideloading (T1574.002) and reflective loading loaders.
+**Attacker view** — Part of the Direct Syscall / Native API abuse technique that uses the native API (ntdll) directly (T1106 Native API). In concept, if an attacker skips the Win32 API (LoadLibrary) and calls this function in ntdll directly, they can evade the antivirus/EDR hooks watching the Win32 layer. This kind of low-level loader is also used in DLL sideloading (T1574.002) and reflective loading loaders.
 
-Detection — Sysmon Event ID 7 (ImageLoad) records a DLL load even when Win32 is bypassed. Image load events also appear in the ETW Microsoft-Windows-Threat-Intelligence and Kernel-Process providers. Most normal programs do not call this API directly, so a process that does can be treated with suspicion.
+**Defender view** — Sysmon Event ID 7 (ImageLoad) records a DLL load even when Win32 is bypassed. Image load events also appear in the ETW Microsoft-Windows-Threat-Intelligence and Kernel-Process providers. Most normal programs do not call this API directly, so a process that does can be treated with suspicion.
 
 Defense — in your own programs do not use ntdll functions directly; use only the Win32 API. As a defender, enable the EDR's ETW-TI monitoring and alert on unsigned DLL loads.

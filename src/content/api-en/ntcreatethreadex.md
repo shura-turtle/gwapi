@@ -87,8 +87,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-As the NT-layer version of CreateRemoteThread, attackers call this directly to evade user-mode hooks (T1106 Native API). What it does is the same — open a new thread in another process and run injected code (T1055.001).
+**Attacker view** — As the NT-layer version of CreateRemoteThread, attackers call this directly to evade user-mode hooks (T1106 Native API). What it does is the same — open a new thread in another process and run injected code (T1055.001).
 
-Even though the API name changed, at kernel level it is the same, so it still appears in Sysmon Event 8 (CreateRemoteThread), and ETW Threat Intelligence sees it too. That is why defenders look at kernel telemetry rather than only the Win32 API name.
+**Defender view** — Even though the API name changed, at kernel level it is the same, so it still appears in Sysmon Event 8 (CreateRemoteThread), and ETW Threat Intelligence sees it too. That is why defenders look at kernel telemetry rather than only the Win32 API name.
 
 Defense — rely on kernel-level telemetry such as Sysmon 8 and ETW Threat Intelligence; do not decide based on a user-mode hook alone.

@@ -61,8 +61,8 @@ printf("LoadLibraryW = %p\n", fn);
 
 ## Malicious usage
 
-Load လုပ်ပြီးသား DLL ရဲ့ လိပ်စာ ယူတဲ့ API ကို dynamic API resolution မှာ သုံးတယ် — import table မှာ နာမည်တွေ မပေါ်အောင် run နေတုန်းမှ လိုတဲ့ function တွေကို ရှာယူတဲ့ သဘောပါ (Native API, T1106)။ ntdll ရဲ့ လိပ်စာ ယူပြီး EDR hook တွေ ဖြုတ်ချတဲ့ unhooking နည်းလမ်းရဲ့ အစလည်း ဖြစ်နိုင်တယ် (Impair Defenses, T1562.001)။
+**Attacker view** — Load လုပ်ပြီးသား DLL ရဲ့ လိပ်စာ ယူတဲ့ API ကို dynamic API resolution မှာ သုံးတယ် — import table မှာ နာမည်တွေ မပေါ်အောင် run နေတုန်းမှ လိုတဲ့ function တွေကို ရှာယူတဲ့ သဘောပါ (Native API, T1106)။ ntdll ရဲ့ လိပ်စာ ယူပြီး EDR hook တွေ ဖြုတ်ချတဲ့ unhooking နည်းလမ်းရဲ့ အစလည်း ဖြစ်နိုင်တယ် (Impair Defenses, T1562.001)။
 
-ကာကွယ်သူကြည့်ရမှာ — import နည်းနည်းပဲ ရှိပြီး run မှ API တွေ အများကြီး ရှာယူနေတဲ့ process၊ Sysmon Event 7 (ImageLoaded) မှာ ထူးဆန်းတဲ့ DLL load တွေပါ။
+**Defender view** — import နည်းနည်းပဲ ရှိပြီး run မှ API တွေ အများကြီး ရှာယူနေတဲ့ process၊ Sysmon Event 7 (ImageLoaded) မှာ ထူးဆန်းတဲ့ DLL load တွေပါ။
 
 Defense — EDR ရဲ့ behavior detection ကို ဖွင့်ထားပြီး static import စစ်ဆေးမှုတစ်ခုတည်းနဲ့ မဆုံးဖြတ်ပါနဲ့။

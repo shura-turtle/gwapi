@@ -72,8 +72,8 @@ if (h) {
 
 ## Malicious usage
 
-**Technique — Anti-debugging (MITRE ATT&CK T1622).** Because `CheckRemoteDebuggerPresent` can check whether a specified process has a debugger attached, malware can check not only itself but other processes too. Going one step beyond `IsDebuggerPresent`, it can catch some evasions that directly patch the PEB flag, so it is often combined as one anti-debug layer. If a debugger is found, the malware stops, sleeps, or changes path to deceive the analyst.
+**Attacker view** — **Technique — Anti-debugging (MITRE ATT&CK T1622).** Because `CheckRemoteDebuggerPresent` can check whether a specified process has a debugger attached, malware can check not only itself but other processes too. Going one step beyond `IsDebuggerPresent`, it can catch some evasions that directly patch the PEB flag, so it is often combined as one anti-debug layer. If a debugger is found, the malware stops, sleeps, or changes path to deceive the analyst.
 
-**Defender detection:** With no event log, it only shows as a signal in binary analysis — a binary importing many anti-debug functions is more suspicious. Compare sandbox behavior with and without a debugger.
+**Defender view** — With no event log, it only shows as a signal in binary analysis — a binary importing many anti-debug functions is more suspicious. Compare sandbox behavior with and without a debugger.
 
 Defense — make the analysis environment resemble a normal user machine, and give samples with anti-analysis more time.

@@ -101,8 +101,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-Related to Credential Access / Valid Accounts (T1078). In principle, an attacker tests a stolen username/password with this API, obtains a token, and then acts impersonating that user. Password spraying / brute force tools (T1110) also use this API to check whether credentials are correct.
+**Attacker view** — Related to Credential Access / Valid Accounts (T1078). In principle, an attacker tests a stolen username/password with this API, obtains a token, and then acts impersonating that user. Password spraying / brute force tools (T1110) also use this API to check whether credentials are correct.
 
-To investigate — look at Security Event ID 4624 (successful logon) and 4625 (failed logon) — many 4625 events in a short time may indicate brute force. Logon Types 2/8/9 and logons at unusual times are also suspicious. If 4672 (Special Logon) appears alongside, it is an admin account.
+**Defender view** — Look at Security Event ID 4624 (successful logon) and 4625 (failed logon) — many 4625 events in a short time may indicate brute force. Logon Types 2/8/9 and logons at unusual times are also suspicious. If 4672 (Special Logon) appears alongside, it is an admin account.
 
 Defense — use strong passwords and enable MFA, set an account lockout policy, and alert when many 4625 events appear.

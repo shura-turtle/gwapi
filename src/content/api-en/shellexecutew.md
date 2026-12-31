@@ -81,8 +81,8 @@ ShellExecuteW(NULL, L"open", L"notepad.exe",
 
 ## Malicious usage
 
-As an API that opens a file/URL with its associated program, malware uses it to run a further payload. There is also running your own code through Windows' own programs (LOLBins) as intermediaries (System Binary Proxy Execution, T1218), and it relates to tricking the user into opening something (User Execution, T1204).
+**Attacker view** — As an API that opens a file/URL with its associated program, malware uses it to run a further payload. There is also running your own code through Windows' own programs (LOLBins) as intermediaries (System Binary Proxy Execution, T1218), and it relates to tricking the user into opening something (User Execution, T1204).
 
-What defenders should watch — a strange parent process in Sysmon Event 1 (ProcessCreate), and shells or script hosts being spawned from Office/browser.
+**Defender view** — A strange parent process in Sysmon Event 1 (ProcessCreate), and shells or script hosts being spawned from Office/browser.
 
 Defense — restrict which programs may run with AppLocker/WDAC and monitor LOLBin use.

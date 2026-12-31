@@ -94,8 +94,8 @@ CloseHandle(ov.hEvent);
 
 ## Malicious usage
 
-Malware က network ပြောင်းတဲ့ အချိန် (VPN ချိတ်တာ၊ ကုမ္ပဏီ network ထဲ ဝင်တာ) ကို စောင့်ပြီး အဲဒီအချိန်မှ C2 ချိတ်တာ/လှုပ်ရှားတာမျိုး trigger အဖြစ် သုံးနိုင်တယ်။ ကိုယ်တိုင်က ပုံမှန် program တွေလည်း အများကြီး သုံးတဲ့ API ပဲ။
+**Attacker view** — Malware က network ပြောင်းတဲ့ အချိန် (VPN ချိတ်တာ၊ ကုမ္ပဏီ network ထဲ ဝင်တာ) ကို စောင့်ပြီး အဲဒီအချိန်မှ C2 ချိတ်တာ/လှုပ်ရှားတာမျိုး trigger အဖြစ် သုံးနိုင်တယ်။ ကိုယ်တိုင်က ပုံမှန် program တွေလည်း အများကြီး သုံးတဲ့ API ပဲ။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။
+**Defender view** — သီးသန့် event log မရှိဘူး။
 
 Defense — Network ပြောင်းပြီးနောက် ထူးဆန်းတဲ့ connection တွေ ထွက်လာလား စောင့်ကြည့်ပါ။

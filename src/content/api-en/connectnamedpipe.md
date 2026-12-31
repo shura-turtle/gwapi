@@ -66,8 +66,8 @@ if (!ok && GetLastError() != ERROR_PIPE_CONNECTED) {
 
 ## Malicious usage
 
-As the API a pipe server uses to wait for a client, it appears in implants waiting as a C2 server — receiving and running commands only when another machine or process connects over the pipe (T1071). In PsExec-style lateral movement, the service side also waits this way (T1021.002).
+**Attacker view** — As the API a pipe server uses to wait for a client, it appears in implants waiting as a C2 server — receiving and running commands only when another machine or process connects over the pipe (T1071). In PsExec-style lateral movement, the service side also waits this way (T1021.002).
 
-What defenders should watch — unexpected processes connecting in Sysmon Event 18 (PipeConnected); combined with Sysmon 17, it is clear who created the pipe and who connected.
+**Defender view** — Unexpected processes connecting in Sysmon Event 18 (PipeConnected); combined with Sysmon 17, it is clear who created the pipe and who connected.
 
 Defense — send Sysmon 17/18 logs to a SIEM and alert on unusual pipe communication.

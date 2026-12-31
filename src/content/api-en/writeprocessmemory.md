@@ -71,8 +71,8 @@ TRUE / FALSE + GetLastError().
 
 ## Malicious usage
 
-The key step of DLL injection (T1055.001) and process hollowing (T1055.012) — used to write a DLL path or shellcode into the target process's memory. In hollowing, malicious code is written in place of a suspended legit process's image.
+**Attacker view** — The key step of DLL injection (T1055.001) and process hollowing (T1055.012) — used to write a DLL path or shellcode into the target process's memory. In hollowing, malicious code is written in place of a suspended legit process's image.
 
-Sysmon has no direct event, but the whole chain is visible — Event 10 (ProcessAccess, access including VM_WRITE), then Event 8 (CreateRemoteThread) or new executable memory appearing in the target. EDR / ETW Threat Intelligence can record the cross-process write directly.
+**Defender view** — Sysmon has no direct event, but the whole chain is visible — Event 10 (ProcessAccess, access including VM_WRITE), then Event 8 (CreateRemoteThread) or new executable memory appearing in the target. EDR / ETW Threat Intelligence can record the cross-process write directly.
 
 Defense — alert on ProcessAccess requesting VM_WRITE + VM_OPERATION together (Sysmon 10) and keep the EDR's cross-process write telemetry on.

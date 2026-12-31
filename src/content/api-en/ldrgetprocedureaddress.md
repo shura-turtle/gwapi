@@ -92,8 +92,8 @@ if (NT_SUCCESS(st))
 
 ## Malicious usage
 
-This is the native (ntdll) version of GetProcAddress, used in Dynamic API Resolution and EDR-hook evasion (T1106 Native API, T1027). In concept, if malware looks up function addresses with this API without passing through the Win32 layer, it obtains important functions without tripping the watching hooks. Most often seen in shellcode and reflective loaders.
+**Attacker view** — This is the native (ntdll) version of GetProcAddress, used in Dynamic API Resolution and EDR-hook evasion (T1106 Native API, T1027). In concept, if malware looks up function addresses with this API without passing through the Win32 layer, it obtains important functions without tripping the watching hooks. Most often seen in shellcode and reflective loaders.
 
-Detection — there is no direct Event Log. EDRs watch function calls inside ntdll via ETW-TI and catch unusual processes resolving many native APIs. Correlate with Sysmon 7 (ImageLoad).
+**Defender view** — There is no direct Event Log. EDRs watch function calls inside ntdll via ETW-TI and catch unusual processes resolving many native APIs. Correlate with Sysmon 7 (ImageLoad).
 
 Defense — normal programs have no need to call this API directly. As a defender, send files with few imports that only look up and call native APIs for sandbox analysis, and keep the EDR updated.

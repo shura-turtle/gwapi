@@ -90,8 +90,8 @@ free(info);
 
 ## Malicious usage
 
-System Network Configuration Discovery (T1016) — host/domain/DNS အချက်တွေက စက်က ကုမ္ပဏီ domain ထဲမှာလား၊ ဘယ် DNS သုံးနေလဲ ဖော်ပြတယ်။
+**Attacker view** — System Network Configuration Discovery (T1016) — host/domain/DNS အချက်တွေက စက်က ကုမ္ပဏီ domain ထဲမှာလား၊ ဘယ် DNS သုံးနေလဲ ဖော်ပြတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။
+**Defender view** — သီးသန့် event log မရှိဘူး။
 
 Defense — Discovery chain ကို EDR မှာ စောင့်ကြည့်ပါ။

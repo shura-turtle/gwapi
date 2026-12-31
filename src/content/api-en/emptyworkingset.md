@@ -83,8 +83,8 @@ EmptyWorkingSet(GetCurrentProcess());
 
 ## Malicious usage
 
-Malware sometimes empties its own working set as an anti-forensic step before a memory dump or scan, reducing traces in RAM. The pages remain on the standby list, so they do not vanish completely.
+**Attacker view** — Malware sometimes empties its own working set as an anti-forensic step before a memory dump or scan, reducing traces in RAM. The pages remain on the standby list, so they do not vanish completely.
 
-**Defender detection:** No dedicated event log. In EDR telemetry, repeated self-trimming is worth a look.
+**Defender view** — No dedicated event log. In EDR telemetry, repeated self-trimming is worth a look.
 
 Defense — In memory forensics, examine the standby list too, not only the working set.

@@ -76,8 +76,8 @@ if (!MoveFileExW(L"C:\\data\\save.tmp", L"C:\\data\\save.dat",
 
 ## Malicious usage
 
-Ransomware uses moving/renaming files to give encrypted files a new extension (part of T1486). There is also replacing the original file with your own to impersonate it (Masquerading, T1036), and scheduling a move for reboot so it takes effect later.
+**Attacker view** — Ransomware uses moving/renaming files to give encrypted files a new extension (part of T1486). There is also replacing the original file with your own to impersonate it (Masquerading, T1036), and scheduling a move for reboot so it takes effect later.
 
-What a defender should look at — many Sysmon Event 11 (FileCreate) and 23/26 (FileDelete) pairs in sequence, and extensions all changing at once.
+**Defender view** — What a defender should look at — many Sysmon Event 11 (FileCreate) and 23/26 (FileDelete) pairs in sequence, and extensions all changing at once.
 
 Defense — EDR-alert on bulk file renames and enable backup versioning.

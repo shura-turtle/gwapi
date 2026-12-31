@@ -60,6 +60,6 @@ if (!CreateSymbolicLinkW(L"C:\\data\\latest", L"C:\\data\\v2",
 
 ## Malicious usage
 
-Symlink ကို privileged program ကို လှည့်စားပြီး သူမရေးသင့်တဲ့ နေရာမှာ ရေးစေတဲ့ link-following တိုက်ခိုက်မှုမှာ သုံးတယ် — ဥပမာ temp folder ထဲ link ထားပြီး installer က အဲဒီနေရာ ရေးမိအောင် လုပ်တာ။
+**Attacker view** — Symlink ကို privileged program ကို လှည့်စားပြီး သူမရေးသင့်တဲ့ နေရာမှာ ရေးစေတဲ့ link-following တိုက်ခိုက်မှုမှာ သုံးတယ် — ဥပမာ temp folder ထဲ link ထားပြီး installer က အဲဒီနေရာ ရေးမိအောင် လုပ်တာ။
 
-Defense — privileged program တွေက ရေးခင် reparse point ဟုတ်မဟုတ် စစ်ပြီး user ရေးလို့ရတဲ့ folder မှာ မရေးပါနဲ့။
+**Defender view** — Defense — privileged program တွေက ရေးခင် reparse point ဟုတ်မဟုတ် စစ်ပြီး user ရေးလို့ရတဲ့ folder မှာ မရေးပါနဲ့။

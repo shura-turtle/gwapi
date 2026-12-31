@@ -100,8 +100,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Opening a process as another user given a username/password — used for lateral movement / privilege escalation with stolen credentials (related to T1078 Valid Accounts). Legitimate tools like runas use this API too.
+**Attacker view** — Opening a process as another user given a username/password — used for lateral movement / privilege escalation with stolen credentials (related to T1078 Valid Accounts). Legitimate tools like runas use this API too.
 
-LogonType 2 / secondary logons appearing in Security Event 4624 (logon), and parent-child user mismatches in Sysmon 1, are the signals. Many logon failures (4625) in a short time followed by a success is a sign of credential guessing.
+**Defender view** — LogonType 2 / secondary logons appearing in Security Event 4624 (logon), and parent-child user mismatches in Sysmon 1, are the signals. Many logon failures (4625) in a short time followed by a success is a sign of credential guessing.
 
 Defense — alert on secondary logons (4624) and user-mismatch process creation, and tier admin credentials.

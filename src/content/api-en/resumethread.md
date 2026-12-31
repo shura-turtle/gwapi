@@ -72,8 +72,8 @@ ResumeThread(pi.hThread);
 
 ## Malicious usage
 
-The final step of a hollowing / hijacking chain — it makes the thread run again with replaced code or a changed instruction pointer (T1055.012 / T1055.003). In early-bird APC, too, the queued APC only starts once resume is done.
+**Attacker view** — The final step of a hollowing / hijacking chain — it makes the thread run again with replaced code or a changed instruction pointer (T1055.012 / T1055.003). In early-bird APC, too, the queued APC only starts once resume is done.
 
-The signal is in what happened before the resume — Sysmon 1 (suspended process creation), Sysmon 10 (cross-process access/write), and the process's disk image not matching the code in memory (a sign of a hollowed process). EDRs can check for image-vs-memory mismatch.
+**Defender view** — The signal is in what happened before the resume — Sysmon 1 (suspended process creation), Sysmon 10 (cross-process access/write), and the process's disk image not matching the code in memory (a sign of a hollowed process). EDRs can check for image-vs-memory mismatch.
 
 Defense — use an EDR to check whether the code running after resume matches the disk image, and keep hollowed process detection enabled.

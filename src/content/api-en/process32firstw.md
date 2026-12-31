@@ -79,8 +79,8 @@ CloseHandle(snap);
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057).** `Process32FirstW` is the function that gets the first process in the snapshot, and together with `Process32NextW` it walks through the whole process list. Malware searches this list by name for antivirus, analysis tools, or a target to inject into (e.g. browser, explorer). Because it often stops or avoids running if it finds a security tool, this is also part of anti-analysis.
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057).** `Process32FirstW` is the function that gets the first process in the snapshot, and together with `Process32NextW` it walks through the whole process list. Malware searches this list by name for antivirus, analysis tools, or a target to inject into (e.g. browser, explorer). Because it often stops or avoids running if it finds a security tool, this is also part of anti-analysis.
 
-**Defender detection:** Since there is no direct event log, look in EDR API telemetry for an unusual process doing process enumeration. If after enumeration it accesses the target with Sysmon Event ID 10 (ProcessAccess) and creates a thread with Event ID 8 (CreateRemoteThread), that signals an injection chain.
+**Defender view** — Since there is no direct event log, look in EDR API telemetry for an unusual process doing process enumeration. If after enumeration it accesses the target with Sysmon Event ID 10 (ProcessAccess) and creates a thread with Event ID 8 (CreateRemoteThread), that signals an injection chain.
 
 Defense — rather than trying to block process enumeration, configure the EDR to detect the follow-up injection actions.

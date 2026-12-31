@@ -96,8 +96,8 @@ CloseHandle(hImp);
 
 ## Malicious usage
 
-It is a main API of Access Token Manipulation — Token Impersonation/Theft (T1134.001). In principle, an attacker can copy an admin/SYSTEM process's token with this API and act while posing as that user — for example running commands as SYSTEM, or looking into another user's files. This is one of the most commonly used privilege escalation paths.
+**Attacker view** — It is a main API of Access Token Manipulation — Token Impersonation/Theft (T1134.001). In principle, an attacker can copy an admin/SYSTEM process's token with this API and act while posing as that user — for example running commands as SYSTEM, or looking into another user's files. This is one of the most commonly used privilege escalation paths.
 
-To investigate — watch Security Event ID 4624 (Logon) for unusual account changes with Logon Type 9 (NewCredentials) / Type 2, and 4672 (Special Logon). Processes opening another process to take its token in Sysmon Event ID 10 (ProcessAccess) are also a sign.
+**Defender view** — Watch Security Event ID 4624 (Logon) for unusual account changes with Logon Type 9 (NewCredentials) / Type 2, and 4672 (Special Logon). Processes opening another process to take its token in Sysmon Event ID 10 (ProcessAccess) are also a sign.
 
 Defense — Enable LSA Protection to protect admin/SYSTEM tokens, do not do daily work with an admin account, and restrict SeImpersonatePrivilege to service accounts only.

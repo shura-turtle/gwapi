@@ -62,8 +62,8 @@ if (WinHttpDetectAutoProxyConfigUrl(
 
 ## Malicious usage
 
-**Technique — WPAD poisoning။** တိုက်ခိုက်သူက DHCP/DNS မှာ PAC URL အတု ပေးထားရင် traffic အကုန် သူ့ proxy ကို ဖြတ်သွားနိုင်တယ်။
+**Attacker view** — **Technique — WPAD poisoning။** တိုက်ခိုက်သူက DHCP/DNS မှာ PAC URL အတု ပေးထားရင် traffic အကုန် သူ့ proxy ကို ဖြတ်သွားနိုင်တယ်။
 
-**Defender detection:** မသိတဲ့ PAC URL၊ wpad DNS query တွေကို စစ်ပါ။
+**Defender view** — မသိတဲ့ PAC URL၊ wpad DNS query တွေကို စစ်ပါ။
 
 Defense — WPAD ပိတ်ပြီး PAC URL ကို GPO နဲ့ သတ်မှတ်ပါ။

@@ -83,8 +83,8 @@ if (CallNamedPipeW(L"\\\\.\\pipe\\mypipe",
 
 ## Malicious usage
 
-As a client-side API that connects to a pipe, sends a message, and waits for the reply all at once, lateral movement tools use it to send commands to a service/pipe on another machine (T1021.002). It can also relay C2 commands between two of the attacker's own processes (T1071).
+**Attacker view** — As a client-side API that connects to a pipe, sends a message, and waits for the reply all at once, lateral movement tools use it to send commands to a service/pipe on another machine (T1021.002). It can also relay C2 commands between two of the attacker's own processes (T1071).
 
-What defenders should watch — pipe connections coming in over the network in Sysmon Event 18 (PipeConnected), and Security Event 5145 (share/pipe access).
+**Defender view** — Pipe connections coming in over the network in Sysmon Event 18 (PipeConnected), and Security Event 5145 (share/pipe access).
 
 Defense — restrict SMB and admin share access to only the machines that need it.

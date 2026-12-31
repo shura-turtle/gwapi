@@ -77,8 +77,8 @@ if (!SetTokenInformation(hToken, TokenSessionId,
 
 ## Malicious usage
 
-In Access Token Manipulation (T1134), it is used to change a token's information. In principle, an attacker changes a token's session ID to enter another session, tries to raise the integrity level (related to T1134.001), or prepares a token to launch a process as another user. Some UAC bypass methods also include a token-modification step (T1548.002 Bypass User Account Control).
+**Attacker view** — In Access Token Manipulation (T1134), it is used to change a token's information. In principle, an attacker changes a token's session ID to enter another session, tries to raise the integrity level (related to T1134.001), or prepares a token to launch a process as another user. Some UAC bypass methods also include a token-modification step (T1548.002 Bypass User Account Control).
 
-Detection — there is no direct log. Watch the consequences: Security 4672 (Special Logon), 4624, and processes in Sysmon 1 whose integrity level / user do not match. EDR API telemetry can also record this call.
+**Defender view** — There is no direct log. Watch the consequences: Security 4672 (Special Logon), 4624, and processes in Sysmon 1 whose integrity level / user do not match. EDR API telemetry can also record this call.
 
 Defense — keep UAC at its highest level, restrict admin accounts, and keep dangerous privileges such as SeTcbPrivilege only on SYSTEM.

@@ -84,8 +84,8 @@ if (st == STATUS_NOT_ALL_ASSIGNED) { /* privilege not present */ }
 
 ## Malicious usage
 
-This is the native (ntdll) version of AdjustTokenPrivileges, used to enable privileges such as SeDebugPrivilege while bypassing the Win32 layer (T1106 Native API, T1134). In principle, if an attacker enables a privilege while evading EDR hooks, they can go on to read LSASS memory and steal credentials (T1003.001), and steal tokens.
+**Attacker view** — This is the native (ntdll) version of AdjustTokenPrivileges, used to enable privileges such as SeDebugPrivilege while bypassing the Win32 layer (T1106 Native API, T1134). In principle, if an attacker enables a privilege while evading EDR hooks, they can go on to read LSASS memory and steal credentials (T1003.001), and steal tokens.
 
-To investigate — look at Security 4672 (Special Logon), 4673/4674 (use of a privileged object/service), and Sysmon 10 (ProcessAccess — the process opening LSASS). ETW-TI can also catch native API abuse.
+**Defender view** — Look at Security 4672 (Special Logon), 4673/4674 (use of a privileged object/service), and Sysmon 10 (ProcessAccess — the process opening LSASS). ETW-TI can also catch native API abuse.
 
 Defense — enable LSA Protection (RunAsPPL) and Credential Guard, keep SeDebugPrivilege to admins only, and keep the EDR updated.

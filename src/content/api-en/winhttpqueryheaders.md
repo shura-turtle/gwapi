@@ -72,8 +72,8 @@ WinHttpQueryHeaders(req,
 
 ## Malicious usage
 
-**Technique — C2 check-in (MITRE ATT&CK T1071.001).** Beacons use this to check for status 200 before reading commands. C2 data is also hidden in Set-Cookie / custom headers.
+**Attacker view** — **Technique — C2 check-in (MITRE ATT&CK T1071.001).** Beacons use this to check for status 200 before reading commands. C2 data is also hidden in Set-Cookie / custom headers.
 
-**Defender detection:** Regular polling of an unknown host that only checks status, in proxy logs.
+**Defender view** — Regular polling of an unknown host that only checks status, in proxy logs.
 
 Defense — alert on destination reputation and beacon intervals.

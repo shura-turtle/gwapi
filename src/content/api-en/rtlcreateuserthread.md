@@ -96,8 +96,8 @@ if (NT_SUCCESS(st)) {
 
 ## Malicious usage
 
-A lower-level thread-creation path inside ntdll — injectors that want to avoid CreateRemoteThread / NtCreateThreadEx use it (T1106 Native API, T1055.001). The result is the same: a new thread appears in the target process and starts from injected code.
+**Attacker view** — A lower-level thread-creation path inside ntdll — injectors that want to avoid CreateRemoteThread / NtCreateThreadEx use it (T1106 Native API, T1055.001). The result is the same: a new thread appears in the target process and starts from injected code.
 
-Because the kernel still sees the thread creation, it shows up in Sysmon Event 8 and ETW Threat Intelligence. StartAddress being in private executable memory, and an unusual source-target pair, are the main signals.
+**Defender view** — Because the kernel still sees the thread creation, it shows up in Sysmon Event 8 and ETW Threat Intelligence. StartAddress being in private executable memory, and an unusual source-target pair, are the main signals.
 
 Defense — monitor thread creation from kernel telemetry (Sysmon 8 / ETW-TI) and do not rely on the API name.

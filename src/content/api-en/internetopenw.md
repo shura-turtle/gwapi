@@ -68,8 +68,8 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-**Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** `InternetOpenW` starts a WinINet session, and malware heavily uses WinINet for HTTP/HTTPS C2 because, like a browser, it automatically follows proxy settings, so it can often get out even inside a corporate network. The User-Agent string can be set to anything, so it can impersonate a normal browser. This function only starts the session; the real danger is in the requests that follow.
+**Attacker view** — **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** `InternetOpenW` starts a WinINet session, and malware heavily uses WinINet for HTTP/HTTPS C2 because, like a browser, it automatically follows proxy settings, so it can often get out even inside a corporate network. The User-Agent string can be set to anything, so it can impersonate a normal browser. This function only starts the session; the real danger is in the requests that follow.
 
-**Defender detection:** In proxy logs, unusual User-Agents and non-browser processes sending HTTP requests. In Sysmon Event ID 3 (NetworkConnect), correlate the process name with the destination.
+**Defender view** — In proxy logs, unusual User-Agents and non-browser processes sending HTTP requests. In Sysmon Event ID 3 (NetworkConnect), correlate the process name with the destination.
 
 Defense — enable proxy authentication and checks by User-Agent / process, and monitor web traffic from non-browser processes.

@@ -88,8 +88,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-The API that sends a control code to a device/driver is used in BYOVD (Bring Your Own Vulnerable Driver) attacks — the attacker loads a legitimate driver with a weakness themselves and uses this API to command that driver and gain kernel-level access (Exploitation for Privilege Escalation, T1068). From there they go on to things like disabling the EDR and removing defenses (Impair Defenses, T1562.001).
+**Attacker view** — The API that sends a control code to a device/driver is used in BYOVD (Bring Your Own Vulnerable Driver) attacks — the attacker loads a legitimate driver with a weakness themselves and uses this API to command that driver and gain kernel-level access (Exploitation for Privilege Escalation, T1068). From there they go on to things like disabling the EDR and removing defenses (Impair Defenses, T1562.001).
 
-What a defender should watch — an unexpected new driver appearing in Sysmon Event 6 (DriverLoaded), and drivers from Microsoft's vulnerable driver blocklist showing up.
+**Defender view** — What a defender should watch — an unexpected new driver appearing in Sysmon Event 6 (DriverLoaded), and drivers from Microsoft's vulnerable driver blocklist showing up.
 
 Defense — Enable HVCI/memory integrity and the Microsoft vulnerable driver blocklist, and alert on every new driver load.

@@ -56,8 +56,8 @@ if (GetAsyncKeyState(VK_SPACE) & 0x8000) {
 
 ## Malicious usage
 
-**Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001)။** `GetAsyncKeyState` က ခလုတ်တစ်ခု အခု နှိပ်ထားသလား ဆိုတာကို ချက်ချင်း မေးနိုင်လို့ keylogger အရိုးရှင်းဆုံးတွေက ဒါကို loop ထဲမှာ ခလုတ်အားလုံးအတွက် ဆက်တိုက် poll လုပ်ပြီး ရိုက်သမျှကို မှတ်ထားတတ်တယ်။ Hook မတပ်ရလို့ code တိုပြီး DLL injection လည်း မလိုဘူး။ အားနည်းချက်က CPU သုံးစွဲမှု မြင့်တတ်ပြီး ခလုတ်အမြန်ရိုက်ရင် လွတ်သွားနိုင်တာပါ။ Game cheat တွေလည်း ဒါကို သုံးတတ်လို့ ဒီ API တစ်ခုတည်းက malware သက်သေ မဟုတ်ဘူး။
+**Attacker view** — **Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001)။** `GetAsyncKeyState` က ခလုတ်တစ်ခု အခု နှိပ်ထားသလား ဆိုတာကို ချက်ချင်း မေးနိုင်လို့ keylogger အရိုးရှင်းဆုံးတွေက ဒါကို loop ထဲမှာ ခလုတ်အားလုံးအတွက် ဆက်တိုက် poll လုပ်ပြီး ရိုက်သမျှကို မှတ်ထားတတ်တယ်။ Hook မတပ်ရလို့ code တိုပြီး DLL injection လည်း မလိုဘူး။ အားနည်းချက်က CPU သုံးစွဲမှု မြင့်တတ်ပြီး ခလုတ်အမြန်ရိုက်ရင် လွတ်သွားနိုင်တာပါ။ Game cheat တွေလည်း ဒါကို သုံးတတ်လို့ ဒီ API တစ်ခုတည်းက malware သက်သေ မဟုတ်ဘူး။
 
-**Defender detection:** သီးသန့် Windows event log မရှိဘူး။ EDR API telemetry မှာ `GetAsyncKeyState` ကို အကြိမ်ရေအများကြီး ဆက်တိုက်ခေါ်နေတဲ့ process ကို ကြည့်ရတယ်။ CPU သုံးစွဲမှု ပုံမှန်မဟုတ်ဘဲ မြင့်နေပြီး network connection လည်း ရှိနေရင် တွဲသံသယရှိရမယ်။
+**Defender view** — သီးသန့် Windows event log မရှိဘူး။ EDR API telemetry မှာ `GetAsyncKeyState` ကို အကြိမ်ရေအများကြီး ဆက်တိုက်ခေါ်နေတဲ့ process ကို ကြည့်ရတယ်။ CPU သုံးစွဲမှု ပုံမှန်မဟုတ်ဘဲ မြင့်နေပြီး network connection လည်း ရှိနေရင် တွဲသံသယရှိရမယ်။
 
 Defense — EDR behavior detection ကို ဖွင့်ထားပြီး MFA နဲ့ password manager သုံးကာ ခိုးခံရတဲ့ password တစ်ခုတည်းနဲ့ အကောင့်မပါအောင် လုပ်ထားပါ။

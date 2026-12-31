@@ -82,8 +82,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-As the native (NT) form of CreateFileMappingW, it is often called directly from a lower level in section-based injection (Process Injection, T1055). The idea is to use the NT API directly when you want to bypass hooks watching Win32 APIs (Native API, T1106). It is the start of the chain that puts a payload in a section and maps it in another process.
+**Attacker view** — As the native (NT) form of CreateFileMappingW, it is often called directly from a lower level in section-based injection (Process Injection, T1055). The idea is to use the NT API directly when you want to bypass hooks watching Win32 APIs (Native API, T1106). It is the start of the chain that puts a payload in a section and maps it in another process.
 
-What a defender should look at — Sysmon Event 10 (ProcessAccess) and 8 (CreateRemoteThread), and unsigned processes calling ntdll directly.
+**Defender view** — What a defender should look at — Sysmon Event 10 (ProcessAccess) and 8 (CreateRemoteThread), and unsigned processes calling ntdll directly.
 
 Defense — use an EDR with kernel-level telemetry; a user-mode hook alone is not enough.

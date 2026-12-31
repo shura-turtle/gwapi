@@ -95,8 +95,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-A key step in privilege escalation — especially used to enable SeDebugPrivilege (seen with T1134 Access Token Manipulation and T1055 Process Injection). In principle, an attacker with admin-level access who enables this privilege can open other users' / SYSTEM processes, enabling credential theft (e.g. reading LSASS memory, T1003.001) and token theft. Enabling SeBackupPrivilege can also let them read files bypassing file permissions.
+**Attacker view** — A key step in privilege escalation — especially used to enable SeDebugPrivilege (seen with T1134 Access Token Manipulation and T1055 Process Injection). In principle, an attacker with admin-level access who enables this privilege can open other users' / SYSTEM processes, enabling credential theft (e.g. reading LSASS memory, T1003.001) and token theft. Enabling SeBackupPrivilege can also let them read files bypassing file permissions.
 
-Detection — watch Security Event ID 4672 (Special Logon — logon with important privileges), 4673 / 4674 (use of a privileged service/object). Monitoring Sysmon Event ID 10 (ProcessAccess) for processes opening LSASS is the most effective.
+**Defender view** — Watch Security Event ID 4672 (Special Logon — logon with important privileges), 4673 / 4674 (use of a privileged service/object). Monitoring Sysmon Event ID 10 (ProcessAccess) for processes opening LSASS is the most effective.
 
 Defense — grant admin accounts only as needed, enable LSA Protection (RunAsPPL), use Credential Guard, and remove SeDebugPrivilege from normal users.

@@ -45,8 +45,8 @@ wprintf(L"cmd: %s\n", GetCommandLineW());
 
 ## Malicious usage
 
-Passwords/tokens passed on a command line can be read by other processes from the process list. Malware also inspects its own arguments to guess whether it is being analysed.
+**Attacker view** — Passwords/tokens passed on a command line can be read by other processes from the process list. Malware also inspects its own arguments to guess whether it is being analysed.
 
-What defenders should watch — the CommandLine field in Sysmon Event 1 (ProcessCreate).
+**Defender view** — The CommandLine field in Sysmon Event 1 (ProcessCreate).
 
 Defense — never put secrets on a command line.

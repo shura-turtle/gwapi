@@ -70,8 +70,8 @@ freeaddrinfo(res);
 
 ## Malicious usage
 
-**Technique — C2 domain resolution (MITRE ATT&CK T1071.004 DNS, T1568 Dynamic Resolution).** Because `getaddrinfo` converts a domain name into an IP address, malware has to call it every time it is about to connect to a C2 server. Malware using DGA generates hundreds of random domains and tries resolving them one by one — the attacker registers only one of them for real, so the rest fail and only one succeeds. DNS itself can also be used as a channel for stealing data (DNS tunneling, T1048.003).
+**Attacker view** — **Technique — C2 domain resolution (MITRE ATT&CK T1071.004 DNS, T1568 Dynamic Resolution).** Because `getaddrinfo` converts a domain name into an IP address, malware has to call it every time it is about to connect to a C2 server. Malware using DGA generates hundreds of random domains and tries resolving them one by one — the attacker registers only one of them for real, so the rest fail and only one succeeds. DNS itself can also be used as a channel for stealing data (DNS tunneling, T1048.003).
 
-**Defender detection:** In Sysmon Event ID 22 (DNSQuery), many random-looking domains, repeated NXDOMAINs, and long subdomains are signs of DGA / tunneling. Also watch for abnormal query volume in DNS server logs.
+**Defender view** — In Sysmon Event ID 22 (DNSQuery), many random-looking domains, repeated NXDOMAINs, and long subdomains are signs of DGA / tunneling. Also watch for abnormal query volume in DNS server logs.
 
 Defense — force DNS through your own resolver only, and enable DNS filtering with DGA detection.

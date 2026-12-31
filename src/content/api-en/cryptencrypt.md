@@ -127,8 +127,8 @@ int main(void) {
 
 ## Malicious usage
 
-**Technique — Ransomware encryption (MITRE ATT&CK T1486) and hiding data (T1027).** `CryptEncrypt` is the old CryptoAPI (CAPI) encrypt function, and old malware and some ransomware variants still keep using it. The conceptual chain is the same as with BCrypt — generate a key, read the victim's files, encrypt them, delete or overwrite the originals, and drop a ransom note. Using CAPI may mean the sample is old, or that it was chosen for compatibility.
+**Attacker view** — **Technique — Ransomware encryption (MITRE ATT&CK T1486) and hiding data (T1027).** `CryptEncrypt` is the old CryptoAPI (CAPI) encrypt function, and old malware and some ransomware variants still keep using it. The conceptual chain is the same as with BCrypt — generate a key, read the victim's files, encrypt them, delete or overwrite the originals, and drop a ransom note. Using CAPI may mean the sample is old, or that it was chosen for compatibility.
 
-**Defender detection:** An explosion of file rewrites with Sysmon Event ID 11 (FileCreate), new extensions, many high-entropy files appearing, and shadow copy deletion seen together with it. In an EDR you can watch for a process calling CAPI encrypt repeatedly over many files.
+**Defender view** — An explosion of file rewrites with Sysmon Event ID 11 (FileCreate), new extensions, many high-entropy files appearing, and shadow copy deletion seen together with it. In an EDR you can watch for a process calling CAPI encrypt repeatedly over many files.
 
 Defense — Keep tested offline backups and alert on a process that rewrites many files quickly.

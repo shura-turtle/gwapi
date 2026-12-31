@@ -97,8 +97,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-**Technique — Process / Module Discovery (MITRE ATT&CK T1057, T1518 Software Discovery).** Because `EnumProcessModules` returns the list of DLLs loaded in a process, malware can check whether a security DLL is in the target process, whether a module it injected has arrived, or which DLL version is present. Looking at its own process's module list to check whether an analysis tool's DLL is present is also an anti-analysis method.
+**Attacker view** — **Technique — Process / Module Discovery (MITRE ATT&CK T1057, T1518 Software Discovery).** Because `EnumProcessModules` returns the list of DLLs loaded in a process, malware can check whether a security DLL is in the target process, whether a module it injected has arrived, or which DLL version is present. Looking at its own process's module list to check whether an analysis tool's DLL is present is also an anti-analysis method.
 
-**Defender detection:** There is no direct event log, so in EDR API telemetry you watch for a process going through another process's module list. In Sysmon Event ID 10 (ProcessAccess), entering many processes in a row with query rights is a discovery pattern.
+**Defender view** — There is no direct event log, so in EDR API telemetry you watch for a process going through another process's module list. In Sysmon Event ID 10 (ProcessAccess), entering many processes in a row with query rights is a discovery pattern.
 
 Defense — Enable EDR behavior detection and alert on injection following module enumeration.

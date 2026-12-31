@@ -94,8 +94,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-Because it is a file-reading API, attackers use it at the stage of reading and collecting documents, config files, and files containing credentials (Data from Local System, T1005). There is also staging the read data in one place before sending it out (Local Data Staging, T1074.001). They also read back their own payload file to extract the next stage.
+**Attacker view** — Because it is a file-reading API, attackers use it at the stage of reading and collecting documents, config files, and files containing credentials (Data from Local System, T1005). There is also staging the read data in one place before sending it out (Local Data Staging, T1074.001). They also read back their own payload file to extract the next stage.
 
-What defenders look for — an unusual process reading many document folders in succession, Security Event 4663/4656 (for files with SACL auditing enabled), and a lot of data leaving over the network shortly after reading.
+**Defender view** — An unusual process reading many document folders in succession, Security Event 4663/4656 (for files with SACL auditing enabled), and a lot of data leaving over the network shortly after reading.
 
 Defense — restrict important files with ACLs and monitor outgoing traffic with data loss prevention (DLP).

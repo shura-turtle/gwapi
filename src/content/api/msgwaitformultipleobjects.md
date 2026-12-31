@@ -68,6 +68,6 @@ if (r == WAIT_OBJECT_0 + 1) { /* message arrived: fetch with PeekMessage */ }
 
 ## Malicious usage
 
-UI thread မှာ စောင့်ရင်း message လက်ခံနိုင်တာကို malware က keylogger/message hook နဲ့ တွဲသုံးတတ်တယ်။ တိုက်ရိုက် အန္တရာယ်တော့ နည်းတယ်။
+**Attacker view** — UI thread မှာ စောင့်ရင်း message လက်ခံနိုင်တာကို malware က keylogger/message hook နဲ့ တွဲသုံးတတ်တယ်။ တိုက်ရိုက် အန္တရာယ်တော့ နည်းတယ်။
 
-Defense — မလိုအပ်တဲ့ global hook တွေနဲ့ message စောင့်နေတဲ့ ထူးဆန်းတဲ့ process တွေကို စစ်ပါ။
+**Defender view** — Defense — မလိုအပ်တဲ့ global hook တွေနဲ့ message စောင့်နေတဲ့ ထူးဆန်းတဲ့ process တွေကို စစ်ပါ။

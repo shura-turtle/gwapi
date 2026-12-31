@@ -73,8 +73,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-WriteProcessMemory ရဲ့ NT version — injected code ကို target memory ထဲ ရေးတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001 / T1055.012)။ Direct syscall သုံးတဲ့ loader တွေမှာ အသုံးများတယ်။
+**Attacker view** — WriteProcessMemory ရဲ့ NT version — injected code ကို target memory ထဲ ရေးတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001 / T1055.012)။ Direct syscall သုံးတဲ့ loader တွေမှာ အသုံးများတယ်။
 
-Kernel telemetry မှာ မြင်သာတုန်းပဲ — ETW Threat Intelligence ရဲ့ cross-process write event၊ Sysmon 10 မှာ VM_WRITE access။ ရေးပြီးရင် protection flip ဒါမှမဟုတ် remote thread (Sysmon 8) လိုက်လာတတ်တယ်။
+**Defender view** — Kernel telemetry မှာ မြင်သာတုန်းပဲ — ETW Threat Intelligence ရဲ့ cross-process write event၊ Sysmon 10 မှာ VM_WRITE access။ ရေးပြီးရင် protection flip ဒါမှမဟုတ် remote thread (Sysmon 8) လိုက်လာတတ်တယ်။
 
 Defense — cross-process write ကို ETW-TI / EDR နဲ့ monitor လုပ်ပြီး Sysmon 8+10 chain နဲ့ တွဲ alert လုပ်ပါ။

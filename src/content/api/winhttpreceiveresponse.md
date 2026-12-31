@@ -56,8 +56,8 @@ if (!WinHttpReceiveResponse(req, NULL))
 
 ## Malicious usage
 
-**Technique — C2 response / payload staging (MITRE ATT&CK T1071.001)။** C2 server ရဲ့ အမိန့်နဲ့ နောက်ထပ် payload က ဒီအဆင့်ကနေ စဝင်လာတယ်။ Status code စစ်ပြီး 200 ရမှ body ဖတ်တဲ့ pattern က beacon code မှာ အတွေ့များတယ်။
+**Attacker view** — **Technique — C2 response / payload staging (MITRE ATT&CK T1071.001)။** C2 server ရဲ့ အမိန့်နဲ့ နောက်ထပ် payload က ဒီအဆင့်ကနေ စဝင်လာတယ်။ Status code စစ်ပြီး 200 ရမှ body ဖတ်တဲ့ pattern က beacon code မှာ အတွေ့များတယ်။
 
-**Defender detection:** မသိတဲ့ host ကနေ response လက်ခံပြီး ချက်ချင်း memory execute / file ရေးတဲ့ process တွေကို စစ်ပါ။
+**Defender view** — မသိတဲ့ host ကနေ response လက်ခံပြီး ချက်ချင်း memory execute / file ရေးတဲ့ process တွေကို စစ်ပါ။
 
 Defense — proxy log မှာ destination reputation စစ်ပြီး download-to-execute chain ကို EDR နဲ့ စောင့်ကြည့်ပါ။

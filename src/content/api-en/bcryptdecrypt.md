@@ -122,8 +122,8 @@ free(pbPlain);
 
 ## Malicious usage
 
-**Technique — unpacking an encrypted payload (MITRE ATT&CK T1140: Deobfuscate/Decode Files or Information, T1027).** Malware often keeps its main code or next-stage payload encrypted and only unpacks it at run time with `BCryptDecrypt`. That way an antivirus scanning the file on disk never sees the real code inside. On the ransomware side, after payment the decryptor may also use this API to unlock files. The conceptual chain is: unpack the hidden data in memory, then execute that code.
+**Attacker view** — **Technique — unpacking an encrypted payload (MITRE ATT&CK T1140: Deobfuscate/Decode Files or Information, T1027).** Malware often keeps its main code or next-stage payload encrypted and only unpacks it at run time with `BCryptDecrypt`. That way an antivirus scanning the file on disk never sees the real code inside. On the ransomware side, after payment the decryptor may also use this API to unlock files. The conceptual chain is: unpack the hidden data in memory, then execute that code.
 
-**Defender detection:** There is little suspicious on disk, but watch for new code appearing in memory, unusual DLL loads in Sysmon Event ID 7 (ImageLoad), and writes into other processes via Event ID 10 (ProcessAccess) together. An EDR memory scan is the best way to catch the decrypted payload.
+**Defender view** — There is little suspicious on disk, but watch for new code appearing in memory, unusual DLL loads in Sysmon Event ID 7 (ImageLoad), and writes into other processes via Event ID 10 (ProcessAccess) together. An EDR memory scan is the best way to catch the decrypted payload.
 
 Defense — enable behavior-based EDR with memory scanning, and run unknown binaries in a sandbox before allowing them.

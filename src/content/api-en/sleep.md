@@ -64,8 +64,8 @@ printf("1 second later\n");
 
 ## Malicious usage
 
-A waiting API is used in sandbox evasion — if malware runs and waits several minutes without doing anything immediately, a sandbox that only inspects briefly may think nothing happens and let it go (Time Based Evasion, T1497.003). There is also spacing out contacts with a C2 so they go unnoticed.
+**Attacker view** — A waiting API is used in sandbox evasion — if malware runs and waits several minutes without doing anything immediately, a sandbox that only inspects briefly may think nothing happens and let it go (Time Based Evasion, T1497.003). There is also spacing out contacts with a C2 so they go unnoticed.
 
-What defenders should watch — a process that waits a long time doing nothing after running, and network contact appearing late after Sysmon Event 1 (ProcessCreate).
+**Defender view** — A process that waits a long time doing nothing after running, and network contact appearing late after Sysmon Event 1 (ProcessCreate).
 
 Defense — enable the sandbox setting that accelerates/skips sleep, and treat waiting processes with suspicion too.

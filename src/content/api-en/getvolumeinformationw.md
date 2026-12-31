@@ -72,6 +72,6 @@ if (GetVolumeInformationW(L"C:\\", NULL, 0, &serial, NULL, NULL, fs, MAX_PATH + 
 
 ## Malicious usage
 
-The volume serial is used as a machine fingerprint for sandbox checks and licensing; ransomware also collects drive details to choose what to encrypt.
+**Attacker view** — The volume serial is used as a machine fingerprint for sandbox checks and licensing; ransomware also collects drive details to choose what to encrypt.
 
-Defense — judge drive enumeration together with other signals, not on its own.
+**Defender view** — Defense — judge drive enumeration together with other signals, not on its own.

@@ -68,6 +68,6 @@ DWORD r = WaitForMultipleObjectsEx(2, hs, TRUE, INFINITE, TRUE);
 
 ## Malicious usage
 
-Alertable wait က APC injection ပစ်မှတ် ဖြစ်တတ်တယ် (T1055.004) — စောင့်နေတဲ့ thread မှာ queue လုပ်ထားတဲ့ code run တယ်။
+**Attacker view** — Alertable wait က APC injection ပစ်မှတ် ဖြစ်တတ်တယ် (T1055.004) — စောင့်နေတဲ့ thread မှာ queue လုပ်ထားတဲ့ code run တယ်။
 
-Defense — မလိုရင် alertable wait မသုံးပါနဲ့၊ တခြား process ဆီ APC queue လုပ်တာကို စောင့်ကြည့်ပါ။
+**Defender view** — Defense — မလိုရင် alertable wait မသုံးပါနဲ့၊ တခြား process ဆီ APC queue လုပ်တာကို စောင့်ကြည့်ပါ။

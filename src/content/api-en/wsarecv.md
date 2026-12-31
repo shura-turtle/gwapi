@@ -86,8 +86,8 @@ if (WSARecv(s, &wbuf, 1, &got, &flags, NULL, NULL) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — receiving C2 commands (MITRE ATT&CK T1071) and downloading tools (T1105).** `WSARecv` is a function that receives data in overlapped form, so malware uses it to wait for and take the attacker's commands. Being async, it can do other work while waiting for commands. The next-stage payload or hacking tool is also often downloaded this way and run in memory only, sometimes leaving no file on disk.
+**Attacker view** — **Technique — receiving C2 commands (MITRE ATT&CK T1071) and downloading tools (T1105).** `WSARecv` is a function that receives data in overlapped form, so malware uses it to wait for and take the attacker's commands. Being async, it can do other work while waiting for commands. The next-stage payload or hacking tool is also often downloaded this way and run in memory only, sometimes leaving no file on disk.
 
-**Defender detection:** Look at the correlation of Sysmon Event ID 3 (NetworkConnect) followed by Event ID 1 (ProcessCreate) or Event ID 11 (FileCreate) with a new executable appearing. Also check download volume and unknown destinations in the proxy log.
+**Defender view** — Look at the correlation of Sysmon Event ID 3 (NetworkConnect) followed by Event ID 1 (ProcessCreate) or Event ID 11 (FileCreate) with a new executable appearing. Also check download volume and unknown destinations in the proxy log.
 
 Defense — inspect downloads at the proxy and block executables from unknown sources running, with application control.

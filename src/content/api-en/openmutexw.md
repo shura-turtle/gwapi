@@ -70,8 +70,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-Malware uses this API, which tries to open an existing mutex, to check "have I already run on this machine" — an infection-marker check where it stops instead of running again if the mutex already exists. It can also be used to avoid running twice in a sandbox (related to Native API, T1106).
+**Attacker view** — Malware uses this API, which tries to open an existing mutex, to check "have I already run on this machine" — an infection-marker check where it stops instead of running again if the mutex already exists. It can also be used to avoid running twice in a sandbox (related to Native API, T1106).
 
-What defenders look for — processes in EDR telemetry trying to open known malware mutex names, and processes that stop immediately after starting.
+**Defender view** — Processes in EDR telemetry trying to open known malware mutex names, and processes that stop immediately after starting.
 
 Defense — collect mutex indicators and record mutex names during sandbox analysis.

@@ -77,8 +77,8 @@ IcmpCloseHandle(icmp);
 
 ## Malicious usage
 
-Ping sweep (network အတွင်း စက်တွေ ရှာတာ) ရဲ့ စတင်အဆင့် — IcmpSendEcho နဲ့ တွဲပြီး ကြည့်ပါ။ Admin မလိုဘဲ ping ရတာမို့ ပုံမှန် tool တွေလည်း အများကြီး သုံးတယ်။
+**Attacker view** — Ping sweep (network အတွင်း စက်တွေ ရှာတာ) ရဲ့ စတင်အဆင့် — IcmpSendEcho နဲ့ တွဲပြီး ကြည့်ပါ။ Admin မလိုဘဲ ping ရတာမို့ ပုံမှန် tool တွေလည်း အများကြီး သုံးတယ်။
 
-**Defender detection:** API ကိုယ်တိုင်ထက် ထွက်သွားတဲ့ ICMP traffic ပုံစံကို ကြည့်ပါ။
+**Defender view** — API ကိုယ်တိုင်ထက် ထွက်သွားတဲ့ ICMP traffic ပုံစံကို ကြည့်ပါ။
 
 Defense — Firewall မှာ မလိုတဲ့ ICMP ကို ကန့်သတ်ထားပါ။

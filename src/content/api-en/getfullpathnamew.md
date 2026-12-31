@@ -64,6 +64,6 @@ if (n && n < MAX_PATH) wprintf(L"%s\n", full);
 
 ## Malicious usage
 
-Attackers use `..` paths against programs that canonicalise with this API and then check, hoping the checked path differs from the opened one; symlinks can also redirect the result elsewhere.
+**Attacker view** — Attackers use `..` paths against programs that canonicalise with this API and then check, hoping the checked path differs from the opened one; symlinks can also redirect the result elsewhere.
 
-Defense — after canonicalising, verify the path really sits under the allowed folder, and account for symlinks.
+**Defender view** — Defense — after canonicalising, verify the path really sits under the allowed folder, and account for symlinks.

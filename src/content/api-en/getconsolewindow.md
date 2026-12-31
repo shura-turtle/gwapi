@@ -48,8 +48,8 @@ if (hwnd) ShowWindow(hwnd, SW_HIDE);  /* hide console */
 
 ## Malicious usage
 
-Malware may open a console with AllocConsole and hide it with GetConsoleWindow + ShowWindow(SW_HIDE) — the shell runs in the background where the user cannot see it.
+**Attacker view** — Malware may open a console with AllocConsole and hide it with GetConsoleWindow + ShowWindow(SW_HIDE) — the shell runs in the background where the user cannot see it.
 
-What defenders should watch — console processes (cmd/powershell) running with no visible window.
+**Defender view** — Console processes (cmd/powershell) running with no visible window.
 
 Defense — monitor the process tree and parent-child relationships, and alert on shells with no window.

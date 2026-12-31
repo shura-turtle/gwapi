@@ -69,8 +69,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-This is the first step of most process injection — DLL injection (MITRE ATT&CK T1055.001), APC injection (T1055.004), and thread hijacking (T1055.003) all first open the target process with access such as reading/writing memory and creating threads. In LSASS credential dumping (T1003.001), too, opening LSASS with VM_READ is the starting point.
+**Attacker view** — This is the first step of most process injection — DLL injection (MITRE ATT&CK T1055.001), APC injection (T1055.004), and thread hijacking (T1055.003) all first open the target process with access such as reading/writing memory and creating threads. In LSASS credential dumping (T1003.001), too, opening LSASS with VM_READ is the starting point.
 
-What defenders look at — Sysmon Event ID 10 (ProcessAccess) records which source process opened which target with what GrantedAccess. An unknown process opening LSASS with access like 0x1010 / 0x1410, or asking for PROCESS_ALL_ACCESS to explorer / svchost, is suspicious. The ETW Threat Intelligence provider can also see process access from kernel level.
+**Defender view** — Sysmon Event ID 10 (ProcessAccess) records which source process opened which target with what GrantedAccess. An unknown process opening LSASS with access like 0x1010 / 0x1410, or asking for PROCESS_ALL_ACCESS to explorer / svchost, is suspicious. The ETW Threat Intelligence provider can also see process access from kernel level.
 
 Defense — alert on Sysmon Event 10 for LSASS and sensitive processes, and enable Protected Process Light (PPL) for LSASS.

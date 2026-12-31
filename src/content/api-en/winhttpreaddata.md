@@ -62,8 +62,8 @@ while (WinHttpReadData(req, buf, sizeof(buf), &got) && got > 0) {
 
 ## Malicious usage
 
-**Technique — Ingress Tool Transfer (MITRE ATT&CK T1105).** Next-stage payloads/tools are commonly pulled down with this loop — read into a buffer and executed in memory, leaving no file on disk.
+**Attacker view** — **Technique — Ingress Tool Transfer (MITRE ATT&CK T1105).** Next-stage payloads/tools are commonly pulled down with this loop — read into a buffer and executed in memory, leaving no file on disk.
 
-**Defender detection:** A VirtualAlloc + execute pattern after a network read; look for PE headers in process memory.
+**Defender view** — A VirtualAlloc + execute pattern after a network read; look for PE headers in process memory.
 
 Defense — route downloads through proxy/AV scanning and watch in-memory execution with EDR.

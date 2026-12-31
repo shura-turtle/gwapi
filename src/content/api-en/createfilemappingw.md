@@ -80,8 +80,8 @@ if (!map) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-As an API that creates a shared section in memory, it is central to section-based injection — creating a section in your own process, putting a payload in it, then mapping that section into another process and having it run (Process Injection, T1055). Being able to do it entirely in memory without dropping a file on disk makes life hard for defenders.
+**Attacker view** — As an API that creates a shared section in memory, it is central to section-based injection — creating a section in your own process, putting a payload in it, then mapping that section into another process and having it run (Process Injection, T1055). Being able to do it entirely in memory without dropping a file on disk makes life hard for defenders.
 
-What defenders should watch — another process opened with unusual access in Sysmon Event 10 (ProcessAccess), combined with Sysmon 8 (CreateRemoteThread), and private executable regions in memory.
+**Defender view** — Another process opened with unusual access in Sysmon Event 10 (ProcessAccess), combined with Sysmon 8 (CreateRemoteThread), and private executable regions in memory.
 
 Defense — enable your EDR's memory scanning and process-injection detection.

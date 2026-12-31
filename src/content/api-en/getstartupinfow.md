@@ -55,6 +55,6 @@ if (si.dwFlags & STARTF_USESHOWWINDOW) printf("show: %u\n", si.wShowWindow);
 
 ## Malicious usage
 
-A process started hidden (SW_HIDE) can be a suspicious sign — malware often starts that way — though services and helpers do it legitimately too.
+**Attacker view** — A process started hidden (SW_HIDE) can be a suspicious sign — malware often starts that way — though services and helpers do it legitimately too.
 
-Defense — do not judge on hidden windows alone; look at the parent process and command line together.
+**Defender view** — Defense — do not judge on hidden windows alone; look at the parent process and command line together.

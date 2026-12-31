@@ -78,8 +78,8 @@ if (rc == ERROR_SUCCESS) {
 
 ## Malicious usage
 
-Network configuration discovery (T1016) — malware က C2 server ဆီ ဘယ် gateway/interface ကနေ ထွက်မလဲ ကြိုစစ်တာမျိုး တွေ့ရတယ်။ ကိုယ်တိုင်က အန္တရာယ် နည်းတယ်။
+**Attacker view** — Network configuration discovery (T1016) — malware က C2 server ဆီ ဘယ် gateway/interface ကနေ ထွက်မလဲ ကြိုစစ်တာမျိုး တွေ့ရတယ်။ ကိုယ်တိုင်က အန္တရာယ် နည်းတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။
+**Defender view** — သီးသန့် event log မရှိဘူး။
 
 Defense — Discovery chain ကို EDR မှာ စောင့်ကြည့်ပါ။

@@ -69,8 +69,8 @@ if (!CopyFileExW(L"C:\\data\\big.iso", L"D:\\big.iso", NULL, NULL, &cancel, 0))
 
 ## Malicious usage
 
-ဖိုင်ကြီးတွေကို staging folder ထဲ စုကူးတာ၊ payload ကို တခြားစက်ဆီ ပို့တာမှာ သုံးတယ် (T1074.001 / T1570)။ Progress callback ရှိတာက GUI ရှိတဲ့ program ပုံစံ ဖြစ်စေတယ်။
+**Attacker view** — ဖိုင်ကြီးတွေကို staging folder ထဲ စုကူးတာ၊ payload ကို တခြားစက်ဆီ ပို့တာမှာ သုံးတယ် (T1074.001 / T1570)။ Progress callback ရှိတာက GUI ရှိတဲ့ program ပုံစံ ဖြစ်စေတယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 (FileCreate) မှာ share ကနေ executable အသစ် ရောက်လာတာပါ။
+**Defender view** — Sysmon Event 11 (FileCreate) မှာ share ကနေ executable အသစ် ရောက်လာတာပါ။
 
 Defense — admin share ဝင်ခွင့် ကန့်သတ်ပြီး share ကနေ ရောက်တဲ့ ဖိုင်အသစ်တိုင်း စစ်ပါ။

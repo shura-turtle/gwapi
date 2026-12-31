@@ -52,8 +52,8 @@ if (GetConsoleWindow() == NULL) {
 
 ## Malicious usage
 
-GUI ပုံစံနဲ့ ဟန်ဆောင်ထားတဲ့ malware က နောက်ကွယ်မှာ console ဖွင့်ပြီး shell command တွေ run တာ၊ reverse shell ရဲ့ input/output ကို console နဲ့ ချိတ်တာမျိုး လုပ်တတ်တယ်။ Window ပေါ်လာတာကို ဖုံးဖို့ GetConsoleWindow + ShowWindow(SW_HIDE) နဲ့ တွဲသုံးတတ်တယ်။
+**Attacker view** — GUI ပုံစံနဲ့ ဟန်ဆောင်ထားတဲ့ malware က နောက်ကွယ်မှာ console ဖွင့်ပြီး shell command တွေ run တာ၊ reverse shell ရဲ့ input/output ကို console နဲ့ ချိတ်တာမျိုး လုပ်တတ်တယ်။ Window ပေါ်လာတာကို ဖုံးဖို့ GetConsoleWindow + ShowWindow(SW_HIDE) နဲ့ တွဲသုံးတတ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — GUI process ကနေ console window ရုတ်တရက် ပေါ်လာတာ၊ cmd.exe/powershell.exe ကို GUI app က မွေးထုတ်တာမျိုးပါ။
+**Defender view** — GUI process ကနေ console window ရုတ်တရက် ပေါ်လာတာ၊ cmd.exe/powershell.exe ကို GUI app က မွေးထုတ်တာမျိုးပါ။
 
 Defense — process tree ကို Sysmon Event 1 (ProcessCreate) နဲ့ စောင့်ကြည့်ပြီး ပုံမှန်မဟုတ်တဲ့ parent-child ဆက်နွယ်မှုကို alert တင်ပါ။

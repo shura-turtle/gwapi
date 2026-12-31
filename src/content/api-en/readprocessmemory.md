@@ -84,8 +84,8 @@ if (!ok) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-Because it can read another process's memory, it is used in credential dumping (T1003.001) to pull password hashes / tickets out of LSASS memory. Checking a target's memory layout before injection, and a cheat / info-stealer reading a token inside a browser process, also use this API.
+**Attacker view** — Because it can read another process's memory, it is used in credential dumping (T1003.001) to pull password hashes / tickets out of LSASS memory. Checking a target's memory layout before injection, and a cheat / info-stealer reading a token inside a browser process, also use this API.
 
-By itself it does not produce a direct event in Sysmon — so defenders look at it together with the earlier step, whether Sysmon Event 10 (ProcessAccess) included VM_READ access and who the source was. ETW Threat Intelligence and EDRs can see cross-process memory reads from a kernel callback.
+**Defender view** — By itself it does not produce a direct event in Sysmon — so defenders look at it together with the earlier step, whether Sysmon Event 10 (ProcessAccess) included VM_READ access and who the source was. ETW Threat Intelligence and EDRs can see cross-process memory reads from a kernel callback.
 
 Defense — monitor LSASS access (Sysmon 10) and enable Credential Guard and LSASS PPL.

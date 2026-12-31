@@ -68,8 +68,8 @@ WinHttpSetCredentials(req, WINHTTP_AUTH_TARGET_SERVER,
 
 ## Malicious usage
 
-**Technique — Valid Accounts / credential use (MITRE ATT&CK T1078).** Stolen credentials can be supplied here to reach internal servers/proxies. NTLM/Negotiate also relates to hash relay.
+**Attacker view** — **Technique — Valid Accounts / credential use (MITRE ATT&CK T1078).** Stolen credentials can be supplied here to reach internal servers/proxies. NTLM/Negotiate also relates to hash relay.
 
-**Defender detection:** Many failed auth challenges from an unusual process; NTLM auth to unknown servers.
+**Defender view** — Many failed auth challenges from an unusual process; NTLM auth to unknown servers.
 
 Defense — disable Basic auth, use MFA/SSO, restrict outbound NTLM.

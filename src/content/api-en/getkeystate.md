@@ -55,8 +55,8 @@ BOOL shift  = GetKeyState(VK_SHIFT)   & 0x8000;
 
 ## Malicious usage
 
-**Technique — Keylogging aid / Input Capture (MITRE ATT&CK T1056.001).** Because `GetKeyState` reports key state in connection with the message queue, keyloggers use it as an aid to know the Shift / Caps Lock state, or to tell whether a typed character is uppercase or lowercase. On its own it does not make a complete keylogger, but combined with `GetAsyncKeyState` or a keyboard hook, the stolen text can be reconstructed accurately. It can also be used for anti-analysis checks of whether a human is really typing inside a sandbox.
+**Attacker view** — **Technique — Keylogging aid / Input Capture (MITRE ATT&CK T1056.001).** Because `GetKeyState` reports key state in connection with the message queue, keyloggers use it as an aid to know the Shift / Caps Lock state, or to tell whether a typed character is uppercase or lowercase. On its own it does not make a complete keylogger, but combined with `GetAsyncKeyState` or a keyboard hook, the stolen text can be reconstructed accurately. It can also be used for anti-analysis checks of whether a human is really typing inside a sandbox.
 
-**Defender detection:** There is no dedicated event log, so in EDR API telemetry watch for the pattern of calling key-state functions continuously. If it appears together with hook installation (many DLL loads in Sysmon Event ID 7), be more suspicious.
+**Defender view** — There is no dedicated event log, so in EDR API telemetry watch for the pattern of calling key-state functions continuously. If it appears together with hook installation (many DLL loads in Sysmon Event ID 7), be more suspicious.
 
 Defense — combine EDR behavior detection with MFA, and reduce how often passwords are typed by using a password manager.

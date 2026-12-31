@@ -57,6 +57,6 @@ if (GetCurrentDirectoryW(MAX_PATH, cwd)) wprintf(L"cwd: %s\n", cwd);
 
 ## Malicious usage
 
-Current directory က user ထိန်းချုပ်တဲ့ folder (ဥပမာ Downloads) ဖြစ်နေရင် relative နာမည်နဲ့ DLL/program ရှာတဲ့ program တွေက အတုဖိုင်ကို load လုပ်မိနိုင်တယ် (binary planting)။
+**Attacker view** — Current directory က user ထိန်းချုပ်တဲ့ folder (ဥပမာ Downloads) ဖြစ်နေရင် relative နာမည်နဲ့ DLL/program ရှာတဲ့ program တွေက အတုဖိုင်ကို load လုပ်မိနိုင်တယ် (binary planting)။
 
-Defense — relative လမ်းကြောင်းအစား အပြည့်အစုံ လမ်းကြောင်း သုံးပြီး current directory ကို မယုံပါနဲ့။
+**Defender view** — Defense — relative လမ်းကြောင်းအစား အပြည့်အစုံ လမ်းကြောင်း သုံးပြီး current directory ကို မယုံပါနဲ့။

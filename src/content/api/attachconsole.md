@@ -66,8 +66,8 @@ if (AttachConsole(ATTACH_PARENT_PROCESS)) {
 
 ## Malicious usage
 
-တခြား process ရဲ့ console ကို ဝင်ချိတ်နိုင်တာက console injection ရဲ့ အစဖြစ်နိုင်တယ် — ချိတ်ပြီးရင် WriteConsoleInput နဲ့ အဲဒီ console ထဲကို ကိုယ်ရိုက်သလို key တွေ ပို့ပြီး command run ခိုင်းလို့ရတယ် (ဥပမာ admin ရဲ့ terminal ထဲကို)။ Session တူ၊ integrity level တူရင် လုပ်လို့ရတတ်တယ်။
+**Attacker view** — တခြား process ရဲ့ console ကို ဝင်ချိတ်နိုင်တာက console injection ရဲ့ အစဖြစ်နိုင်တယ် — ချိတ်ပြီးရင် WriteConsoleInput နဲ့ အဲဒီ console ထဲကို ကိုယ်ရိုက်သလို key တွေ ပို့ပြီး command run ခိုင်းလို့ရတယ် (ဥပမာ admin ရဲ့ terminal ထဲကို)။ Session တူ၊ integrity level တူရင် လုပ်လို့ရတတ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — ပုံမှန်မဟုတ်တဲ့ process က admin/shell console ကို attach လုပ်တာ၊ ကိုယ်မရိုက်ဘဲ terminal ထဲ command တွေ ဝင်လာတာမျိုးပါ။
+**Defender view** — ပုံမှန်မဟုတ်တဲ့ process က admin/shell console ကို attach လုပ်တာ၊ ကိုယ်မရိုက်ဘဲ terminal ထဲ command တွေ ဝင်လာတာမျိုးပါ။
 
 Defense — admin terminal ကို သီးသန့် session/integrity နဲ့ run ပါ၊ မလိုတဲ့ process တွေကို တူညီ session မှာ မထားပါနဲ့။

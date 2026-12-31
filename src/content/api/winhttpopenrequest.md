@@ -69,8 +69,8 @@ HINTERNET req = WinHttpOpenRequest(conn, L"GET", L"/",
 
 ## Malicious usage
 
-**Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001)။** Request ဆောက်တဲ့နေရာမှာ method နဲ့ path ကို သတ်မှတ်တယ် — malware က C2 path ကို ပုံမှန် URL လို ဟန်ဆောင်ထားတတ်ပြီး POST နဲ့ beacon ပို့တတ်တယ်။ `WINHTTP_FLAG_SECURE` ပါရင် TLS ဖြစ်လို့ လမ်းမှာ content မမြင်ရဘူး။
+**Attacker view** — **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001)။** Request ဆောက်တဲ့နေရာမှာ method နဲ့ path ကို သတ်မှတ်တယ် — malware က C2 path ကို ပုံမှန် URL လို ဟန်ဆောင်ထားတတ်ပြီး POST နဲ့ beacon ပို့တတ်တယ်။ `WINHTTP_FLAG_SECURE` ပါရင် TLS ဖြစ်လို့ လမ်းမှာ content မမြင်ရဘူး။
 
-**Defender detection:** Process က WinHTTP သုံးပြီး မသိတဲ့ host/path တွေကို မှန်မှန် request ပို့နေတာ၊ Sysmon Event ID 3 နဲ့ proxy log မှာ စစ်ပါ။
+**Defender view** — Process က WinHTTP သုံးပြီး မသိတဲ့ host/path တွေကို မှန်မှန် request ပို့နေတာ၊ Sysmon Event ID 3 နဲ့ proxy log မှာ စစ်ပါ။
 
 Defense — egress ကို proxy ဖြတ်ခိုင်းပြီး မသိတဲ့ destination တွေကို alert ထားပါ။

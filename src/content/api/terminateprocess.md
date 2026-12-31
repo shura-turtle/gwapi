@@ -81,8 +81,8 @@ if (h) {
 
 ## Malicious usage
 
-တခြား process ကို အတင်း ပိတ်ပစ်တာကြောင့် တိုက်ခိုက်သူတွေက antivirus / EDR process တွေ၊ backup agent တွေ ပိတ်ဖို့ (T1489 Service Stop / defense evasion)၊ ransomware က database process တွေ ပိတ်ပြီး file unlock လုပ်ဖို့ သုံးကြတယ်။
+**Attacker view** — တခြား process ကို အတင်း ပိတ်ပစ်တာကြောင့် တိုက်ခိုက်သူတွေက antivirus / EDR process တွေ၊ backup agent တွေ ပိတ်ဖို့ (T1489 Service Stop / defense evasion)၊ ransomware က database process တွေ ပိတ်ပြီး file unlock လုပ်ဖို့ သုံးကြတယ်။
 
-Sysmon မှာ တိုက်ရိုက် terminate event မရှိပေမယ့် Sysmon 10 မှာ PROCESS_TERMINATE access တောင်းတာ ပေါ်တယ် — အထူးသဖြင့် security product ကို target လုပ်တာ။ EDR ကိုယ်တိုင်ကလည်း ကိုယ့်ကို ပိတ်ဖို့ ကြိုးစားတာကို tamper protection နဲ့ မှတ်နိုင်တယ်။
+**Defender view** — Sysmon မှာ တိုက်ရိုက် terminate event မရှိပေမယ့် Sysmon 10 မှာ PROCESS_TERMINATE access တောင်းတာ ပေါ်တယ် — အထူးသဖြင့် security product ကို target လုပ်တာ။ EDR ကိုယ်တိုင်ကလည်း ကိုယ့်ကို ပိတ်ဖို့ ကြိုးစားတာကို tamper protection နဲ့ မှတ်နိုင်တယ်။
 
 Defense — security process တွေကို PROCESS_TERMINATE နဲ့ ဖွင့်တာ (Sysmon 10) ကို alert ထားပြီး EDR tamper protection ကို ဖွင့်ထားပါ။

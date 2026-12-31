@@ -99,8 +99,8 @@ WTSSendMessageW(NULL, session, title,
 
 ## Malicious usage
 
-Scareware and fake-warning malware uses this to show messages inside the user session such as “your PC is infected, call this number”. Coming from service level it can look more trustworthy.
+**Attacker view** — Scareware and fake-warning malware uses this to show messages inside the user session such as “your PC is infected, call this number”. Coming from service level it can look more trustworthy.
 
-**Defender detection:** No dedicated event log. Investigate an unknown service/process showing session messages.
+**Defender view** — No dedicated event log. Investigate an unknown service/process showing session messages.
 
 Defense — Warn users: Windows does not show message boxes telling them to phone a number.

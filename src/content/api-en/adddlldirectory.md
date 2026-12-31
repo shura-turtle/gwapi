@@ -62,8 +62,8 @@ HMODULE h = LoadLibraryExW(L"mylib.dll", NULL,
 
 ## Malicious usage
 
-Related to DLL Search Order Hijacking (T1574.001). Because this API can add a new folder to the DLL search list, an attacker who can get it called inside a program can insert a folder containing their own DLL into the search list and replace DLLs loaded afterwards. It also shows up in hijacks that abuse plugin systems.
+**Attacker view** — Related to DLL Search Order Hijacking (T1574.001). Because this API can add a new folder to the DLL search list, an attacker who can get it called inside a program can insert a folder containing their own DLL into the search list and replace DLLs loaded afterwards. It also shows up in hijacks that abuse plugin systems.
 
-Detection — in Sysmon Event ID 7 (ImageLoad), look for DLLs loaded from a location that is not the program's normal folder. EDR API telemetry may also show this function being called by a suspicious process.
+**Defender view** — In Sysmon Event ID 7 (ImageLoad), look for DLLs loaded from a location that is not the program's normal folder. EDR API telemetry may also show this function being called by a suspicious process.
 
 Defense — make sure directories your program adds are writable only by admins, and never pass a path that came from user input directly to this API.

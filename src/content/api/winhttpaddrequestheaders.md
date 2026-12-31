@@ -64,8 +64,8 @@ WinHttpAddRequestHeaders(req,
 
 ## Malicious usage
 
-**Technique — C2 header spoofing (MITRE ATT&CK T1071.001)။** User-Agent ကို browser လို ဟန်ဆောင်တာ၊ custom header ထဲမှာ C2 token/data ဝှက်ပို့တာတွေ ဒီနေရာက ဖြစ်တယ်။
+**Attacker view** — **Technique — C2 header spoofing (MITRE ATT&CK T1071.001)။** User-Agent ကို browser လို ဟန်ဆောင်တာ၊ custom header ထဲမှာ C2 token/data ဝှက်ပို့တာတွေ ဒီနေရာက ဖြစ်တယ်။
 
-**Defender detection:** User-Agent နဲ့ process/TLS fingerprint မကိုက်တာ၊ custom header ထဲမှာ base64 လို data ပါတာ။
+**Defender view** — User-Agent နဲ့ process/TLS fingerprint မကိုက်တာ၊ custom header ထဲမှာ base64 လို data ပါတာ။
 
 Defense — proxy မှာ header anomaly စစ်ပြီး UA/process mismatch ကို alert ထားပါ။

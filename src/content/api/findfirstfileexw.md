@@ -74,8 +74,8 @@ if (h != INVALID_HANDLE_VALUE) { /* fd သုံး၊ ပြီးရင် Fin
 
 ## Malicious usage
 
-Folder ထဲက ဖိုင်အကုန် စာရင်းပြုပြီး data စုဆောင်းဖို့၊ encrypt မယ့် ဖိုင်တွေ ရွေးဖို့ ransomware/malware က သုံးတယ် (T1083 / T1486)။
+**Attacker view** — Folder ထဲက ဖိုင်အကုန် စာရင်းပြုပြီး data စုဆောင်းဖို့၊ encrypt မယ့် ဖိုင်တွေ ရွေးဖို့ ransomware/malware က သုံးတယ် (T1083 / T1486)။
 
-ကာကွယ်သူကြည့်ရမှာ — user folder အများကြီးကို အမြန် လှည့်ရှာနေတဲ့ process ပါ။
+**Defender view** — user folder အများကြီးကို အမြန် လှည့်ရှာနေတဲ့ process ပါ။
 
 Defense — ဖိုင်စာရင်း အစုလိုက် ယူတာကို EDR နဲ့ စောင့်ကြည့်ပြီး backup ကို offline ထားပါ။

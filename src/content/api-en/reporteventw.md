@@ -78,8 +78,8 @@ DeregisterEventSource(hSrc);
 
 ## Malicious usage
 
-An attacker can flood the log with fake events (log flooding) or hide their actions behind events that look normal. Writing events is itself normal app behavior.
+**Attacker view** — An attacker can flood the log with fake events (log flooding) or hide their actions behind events that look normal. Writing events is itself normal app behavior.
 
-What defenders should watch — a sudden flood of events from an unknown source, and the log filling up so old records are lost.
+**Defender view** — A sudden flood of events from an unknown source, and the log filling up so old records are lost.
 
 Defense — size log retention generously, forward logs to another server, and alert on new sources.

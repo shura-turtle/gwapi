@@ -70,8 +70,8 @@ SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)myData);
 
 ## Malicious usage
 
-**Technique — Subclassing နဲ့ message ခိုးနားထောင်ခြင်း။** Inject လုပ်ထားတဲ့ DLL က `GWLP_WNDPROC` ကို ကိုယ့် function နဲ့ အစားထိုးလိုက်ရင် အဲဒီ window ကို လာတဲ့ keyboard/message အကုန် မြင်ရတယ်။ Banking trojan တွေက browser window ကို ဒီနည်းနဲ့ စောင့်ကြည့်ခဲ့ကြတယ်။
+**Attacker view** — **Technique — Subclassing နဲ့ message ခိုးနားထောင်ခြင်း။** Inject လုပ်ထားတဲ့ DLL က `GWLP_WNDPROC` ကို ကိုယ့် function နဲ့ အစားထိုးလိုက်ရင် အဲဒီ window ကို လာတဲ့ keyboard/message အကုန် မြင်ရတယ်။ Banking trojan တွေက browser window ကို ဒီနည်းနဲ့ စောင့်ကြည့်ခဲ့ကြတယ်။
 
-**Defender detection:** မသိတဲ့ module တစ်ခုက WndProc ကို လဲလိုက်တာ EDR API telemetry မှာ မြင်နိုင်တယ်။
+**Defender view** — မသိတဲ့ module တစ်ခုက WndProc ကို လဲလိုက်တာ EDR API telemetry မှာ မြင်နိုင်တယ်။
 
 Defense — Injection ကို ကာကွယ်တာက အဓိကပါ။ ကိုယ့် app ထဲမှာ subclassing သုံးတာကတော့ ပုံမှန်ပဲ။

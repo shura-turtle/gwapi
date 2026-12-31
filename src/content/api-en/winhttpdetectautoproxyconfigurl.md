@@ -62,8 +62,8 @@ if (WinHttpDetectAutoProxyConfigUrl(
 
 ## Malicious usage
 
-**Technique — WPAD poisoning.** If an attacker serves a fake PAC URL via DHCP/DNS, all traffic can be routed through their proxy.
+**Attacker view** — **Technique — WPAD poisoning.** If an attacker serves a fake PAC URL via DHCP/DNS, all traffic can be routed through their proxy.
 
-**Defender detection:** Unknown PAC URLs and wpad DNS queries.
+**Defender view** — Unknown PAC URLs and wpad DNS queries.
 
 Defense — disable WPAD and pin the PAC URL via GPO.

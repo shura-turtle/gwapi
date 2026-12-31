@@ -73,8 +73,8 @@ EvtClose(hQuery);
 
 ## Malicious usage
 
-Attacker က Security log ကို query လုပ်ပြီး logon record၊ process creation စတာတွေ ဖတ်ကာ ကိုယ့်ခြေရာ စစ်တာ၊ ဒါမှမဟုတ် ပစ်မှတ်အချက်အလက် စုတာမျိုး လုပ်နိုင်တယ်။ ဒါပေမယ့် EvtQuery က admin/SIEM tool တွေလည်း ပုံမှန် သုံးတဲ့ API ပါ။
+**Attacker view** — Attacker က Security log ကို query လုပ်ပြီး logon record၊ process creation စတာတွေ ဖတ်ကာ ကိုယ့်ခြေရာ စစ်တာ၊ ဒါမှမဟုတ် ပစ်မှတ်အချက်အလက် စုတာမျိုး လုပ်နိုင်တယ်။ ဒါပေမယ့် EvtQuery က admin/SIEM tool တွေလည်း ပုံမှန် သုံးတဲ့ API ပါ။
 
-ကာကွယ်သူကြည့်ရမှာ — ပုံမှန်မဟုတ်တဲ့ process က Security channel ကို အများကြီး query လုပ်တာ၊ အဲဒီနောက် log ရှင်းတာ (1102) လိုက်လာတာမျိုးပါ။
+**Defender view** — ပုံမှန်မဟုတ်တဲ့ process က Security channel ကို အများကြီး query လုပ်တာ၊ အဲဒီနောက် log ရှင်းတာ (1102) လိုက်လာတာမျိုးပါ။
 
 Defense — Security log ဖတ်ခွင့်ကို ကန့်သတ်ပြီး log forward လုပ်ထားပါ၊ 1102/104 ကို alert တင်ပါ။

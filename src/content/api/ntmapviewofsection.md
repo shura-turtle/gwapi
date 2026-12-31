@@ -87,8 +87,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-Section ကို process တစ်ခုရဲ့ memory ထဲ map လုပ်ပေးတဲ့ NT API ဖြစ်ပြီး section-based injection နဲ့ process hollowing တို့မှာ အဓိက အဆင့်ဖြစ်တယ် (Process Injection, T1055 / Process Hollowing, T1055.012)။ ကိုယ့် section ကို ပစ်မှတ် process ထဲ map လုပ်လိုက်တာနဲ့ payload က အဲဒီ process ရဲ့ memory ထဲ ရောက်သွားတဲ့ သဘောပါ။
+**Attacker view** — Section ကို process တစ်ခုရဲ့ memory ထဲ map လုပ်ပေးတဲ့ NT API ဖြစ်ပြီး section-based injection နဲ့ process hollowing တို့မှာ အဓိက အဆင့်ဖြစ်တယ် (Process Injection, T1055 / Process Hollowing, T1055.012)။ ကိုယ့် section ကို ပစ်မှတ် process ထဲ map လုပ်လိုက်တာနဲ့ payload က အဲဒီ process ရဲ့ memory ထဲ ရောက်သွားတဲ့ သဘောပါ။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) မှာ VM operation access တွေ၊ Sysmon 25 (ProcessTampering, hollowing/herpaderping လက္ခဏာ) ပါ။
+**Defender view** — Sysmon Event 10 (ProcessAccess) မှာ VM operation access တွေ၊ Sysmon 25 (ProcessTampering, hollowing/herpaderping လက္ခဏာ) ပါ။
 
 Defense — EDR ရဲ့ process tampering detection ကို ဖွင့်ထားပြီး Sysmon 25 ကို alert တင်ပါ။

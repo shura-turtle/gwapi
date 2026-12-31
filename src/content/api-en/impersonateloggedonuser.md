@@ -78,8 +78,8 @@ if (LogonUserW(L"alice", L".", L"password",
 
 ## Malicious usage
 
-This is the API that directly performs Token Impersonation (T1134.001). In concept, if an attacker puts on another user's token they have obtained using this API, their thread can act as that user — gaining that user's rights for accessing files and network shares. In privilege escalation that abuses SeImpersonatePrivilege in web servers / services (for example the "Potato" family of techniques), this API often appears at the final step.
+**Attacker view** — This is the API that directly performs Token Impersonation (T1134.001). In concept, if an attacker puts on another user's token they have obtained using this API, their thread can act as that user — gaining that user's rights for accessing files and network shares. In privilege escalation that abuses SeImpersonatePrivilege in web servers / services (for example the "Potato" family of techniques), this API often appears at the final step.
 
-Detection — watch Security 4624 / 4672 and Sysmon 1 (ProcessCreate) for a process unexpectedly emerging from a service process as a different user. EDRs can catch impersonation calls through API telemetry.
+**Defender view** — Watch Security 4624 / 4672 and Sysmon 1 (ProcessCreate) for a process unexpectedly emerging from a service process as a different user. EDRs can catch impersonation calls through API telemetry.
 
 Defense — run services with least-privilege accounts, remove SeImpersonatePrivilege from accounts that do not need it, and keep web apps patched.

@@ -64,8 +64,8 @@ if (r == WAIT_IO_COMPLETION) printf("APC arrived\n");
 
 ## Malicious usage
 
-Alertable waits are a target for APC injection — code queued with QueueUserAPC runs in a thread waiting alertably (T1055.004).
+**Attacker view** — Alertable waits are a target for APC injection — code queued with QueueUserAPC runs in a thread waiting alertably (T1055.004).
 
-What defenders should watch — a process queueing APCs to another process's threads.
+**Defender view** — A process queueing APCs to another process's threads.
 
 Defense — avoid alertable waits when not needed, and monitor APC queueing in the EDR.

@@ -62,6 +62,6 @@ if (GetDiskFreeSpaceExW(L"C:\\", &freeBytes, &total, NULL))
 
 ## Malicious usage
 
-A small disk is used as an anti-VM sandbox guess; ransomware also sizes up how much data it can encrypt.
+**Attacker view** — A small disk is used as an anti-VM sandbox guess; ransomware also sizes up how much data it can encrypt.
 
-Defense — judge this together with other signals, not alone.
+**Defender view** — Defense — judge this together with other signals, not alone.

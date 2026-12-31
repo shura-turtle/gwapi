@@ -92,8 +92,8 @@ if (WTSEnumerateSessionsW(NULL, 0, 1, &info, &count)) {
 
 ## Malicious usage
 
-**Technique — System Owner/User Discovery (MITRE ATT&CK T1033) / session discovery.** Malware and lateral-movement tools use this API to see which users are logged on and whether RDP sessions exist, then pick a target for session hijacking or token theft.
+**Attacker view** — **Technique — System Owner/User Discovery (MITRE ATT&CK T1033) / session discovery.** Malware and lateral-movement tools use this API to see which users are logged on and whether RDP sessions exist, then pick a target for session hijacking or token theft.
 
-**Defender detection:** No dedicated event log. In EDR API telemetry, look at it together with later `WTSQueryUserToken` / token use.
+**Defender view** — No dedicated event log. In EDR API telemetry, look at it together with later `WTSQueryUserToken` / token use.
 
 Defense — Detect the chain from session enumeration to token use in your EDR.

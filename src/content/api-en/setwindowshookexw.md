@@ -75,8 +75,8 @@ if (!hook) return 1;
 
 ## Malicious usage
 
-**Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001) and DLL injection (T1055.001).** Because `SetWindowsHookExW` can install a global hook, it is extremely useful to attackers. With a keyboard hook (WH_KEYBOARD / WH_KEYBOARD_LL) installed, every key the user types can be seen, so passwords can be stolen. Most global hooks automatically inject the hook DLL into other processes, so it is also a code injection path — which is why banking trojans used this method to get into browsers.
+**Attacker view** — **Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001) and DLL injection (T1055.001).** Because `SetWindowsHookExW` can install a global hook, it is extremely useful to attackers. With a keyboard hook (WH_KEYBOARD / WH_KEYBOARD_LL) installed, every key the user types can be seen, so passwords can be stolen. Most global hooks automatically inject the hook DLL into other processes, so it is also a code injection path — which is why banking trojans used this method to get into browsers.
 
-**Defender detection:** In Sysmon Event ID 7 (ImageLoad), an unknown DLL loading into many processes at once signals a global hook. In EDR API telemetry, you can also watch for a process calling `SetWindowsHookExW` with global scope.
+**Defender view** — In Sysmon Event ID 7 (ImageLoad), an unknown DLL loading into many processes at once signals a global hook. In EDR API telemetry, you can also watch for a process calling `SetWindowsHookExW` with global scope.
 
 Defense — monitor global hook installation with an EDR, and use a password manager and MFA so accounts stay safe even if a keylogger steals input.

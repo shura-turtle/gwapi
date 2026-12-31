@@ -86,8 +86,8 @@ if (WSASend(s, bufs, 2, &sent, 0, NULL, NULL) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041).** `WSASend` is a function that sends data in overlapped form, and malware uses it to send stolen data to the attacker. Because many buffers can be sent in one go, it is convenient for splitting large files into pieces to send. It is often encrypted/compressed before sending, so just watching the network does not reveal what is being sent. Sending a small beacon can also be done with this function.
+**Attacker view** — **Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041).** `WSASend` is a function that sends data in overlapped form, and malware uses it to send stolen data to the attacker. Because many buffers can be sent in one go, it is convenient for splitting large files into pieces to send. It is often encrypted/compressed before sending, so just watching the network does not reveal what is being sent. Sending a small beacon can also be done with this function.
 
-**Defender detection:** Look at bytes-out volume per process in the proxy/firewall log — a process that normally should not upload sending a lot of data, or outbound far exceeding inbound, is a signal. Sysmon Event ID 3 ties together which process connected where.
+**Defender view** — Look at bytes-out volume per process in the proxy/firewall log — a process that normally should not upload sending a lot of data, or outbound far exceeding inbound, is a signal. Sysmon Event ID 3 ties together which process connected where.
 
 Defense — monitor outbound volume and use DLP together with egress filtering.

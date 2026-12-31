@@ -77,8 +77,8 @@ HICON icon = (HICON)LoadImageW(NULL, L"app.ico", IMAGE_ICON,
 
 ## Malicious usage
 
-**Technique — အတု icon နဲ့ လှည့်ဖြားခြင်း။** Malware က ဖိုင်တွဲ/စာရွက်စာတမ်း icon ပုံစံကို LoadImageW နဲ့ load ပြီး ကိုယ့် window/shortcut မှာ တပ်ကာ user ကို အစစ်ထင်အောင် လှည့်တတ်တယ်။ Resource ထဲက icon ကို လဲတာလည်း phishing မှာ သုံးတယ်။
+**Attacker view** — **Technique — အတု icon နဲ့ လှည့်ဖြားခြင်း။** Malware က ဖိုင်တွဲ/စာရွက်စာတမ်း icon ပုံစံကို LoadImageW နဲ့ load ပြီး ကိုယ့် window/shortcut မှာ တပ်ကာ user ကို အစစ်ထင်အောင် လှည့်တတ်တယ်။ Resource ထဲက icon ကို လဲတာလည်း phishing မှာ သုံးတယ်။
 
-**Defender detection:** Icon ကိုယ်တိုင်က အချက်ပြမဟုတ်ဘူး။ ဖိုင်အမျိုးအစားနဲ့ icon မကိုက်တာကို user သတိထားဖို့ လိုတယ် (ဥပမာ .exe က PDF icon နဲ့)။
+**Defender view** — Icon ကိုယ်တိုင်က အချက်ပြမဟုတ်ဘူး။ ဖိုင်အမျိုးအစားနဲ့ icon မကိုက်တာကို user သတိထားဖို့ လိုတယ် (ဥပမာ .exe က PDF icon နဲ့)။
 
 Defense — ဖိုင်အမျိုးအစား extension ကို ပြထားပြီး icon တစ်ခုတည်းကို မယုံပါနဲ့။

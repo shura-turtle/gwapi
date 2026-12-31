@@ -75,8 +75,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-The NT version of VirtualAllocEx — a route for requesting executable memory in another process while evading hooks (T1106), one step of an injection chain (T1055.001). Requesting RWX in your own process is also used by shellcode loaders.
+**Attacker view** — The NT version of VirtualAllocEx — a route for requesting executable memory in another process while evading hooks (T1106), one step of an injection chain (T1055.001). Requesting RWX in your own process is also used by shellcode loaders.
 
-ETW Threat Intelligence can record a remote allocation from the kernel, and VM_OPERATION access appears in Sysmon 10. If a private RWX region appears in the target followed by a thread / APC, the chain is clear.
+**Defender view** — ETW Threat Intelligence can record a remote allocation from the kernel, and VM_OPERATION access appears in Sysmon 10. If a private RWX region appears in the target followed by a thread / APC, the chain is clear.
 
 Defense — watch ETW-TI allocation events together with Sysmon 10, and alert on cross-process RWX allocation.

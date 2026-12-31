@@ -77,8 +77,8 @@ if (!StartServiceW(hSvc, 0, NULL)) {
 
 ## Malicious usage
 
-Service Persistence (T1543.003) နဲ့ Lateral Movement မှာ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ဖန်တီးထားတဲ့ (ဒါမှမဟုတ် binary ပြောင်းထားတဲ့) service ကို ဒီ API နဲ့ ချက်ချင်း စတင်လိုက်ရင် malware က SYSTEM အဆင့်နဲ့ ချက်ချင်း run သွားတယ် — restart စောင့်စရာ မလိုဘူး။ Remote စက်က service ကို စတင်တာက lateral movement ရဲ့ ပုံမှန် နည်းလမ်းတစ်ခုပါ (PsExec ပုံစံ၊ T1021.002)။
+**Attacker view** — Service Persistence (T1543.003) နဲ့ Lateral Movement မှာ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ဖန်တီးထားတဲ့ (ဒါမှမဟုတ် binary ပြောင်းထားတဲ့) service ကို ဒီ API နဲ့ ချက်ချင်း စတင်လိုက်ရင် malware က SYSTEM အဆင့်နဲ့ ချက်ချင်း run သွားတယ် — restart စောင့်စရာ မလိုဘူး။ Remote စက်က service ကို စတင်တာက lateral movement ရဲ့ ပုံမှန် နည်းလမ်းတစ်ခုပါ (PsExec ပုံစံ၊ T1021.002)။
 
-စစ်ဆေးရန် — System 7045 (Service Installed) ပြီးနောက် 7036 (Service entered running state) ဆက်ပေါ်တာ၊ Security 4624 Type 3 (network logon) နဲ့ တွဲပေါ်တာကို ကြည့်ပါ။ Sysmon 1 မှာ services.exe က parent ဖြစ်ပြီး မသိတဲ့ binary run နေတာလည်း သံသယပါ။
+**Defender view** — System 7045 (Service Installed) ပြီးနောက် 7036 (Service entered running state) ဆက်ပေါ်တာ၊ Security 4624 Type 3 (network logon) နဲ့ တွဲပေါ်တာကို ကြည့်ပါ။ Sysmon 1 မှာ services.exe က parent ဖြစ်ပြီး မသိတဲ့ binary run နေတာလည်း သံသယပါ။
 
 Defense — service စတင်မှုတွေကို စောင့်ကြည့်ပါ၊ admin အကောင့် ကန့်သတ်ပါ၊ မလိုတဲ့ remote service စီမံခွင့်ကို firewall နဲ့ ပိတ်ထားပါ။

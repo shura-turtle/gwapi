@@ -96,8 +96,8 @@ if (NT_SUCCESS(st)) {
 
 ## Malicious usage
 
-Ntdll ထဲက ပိုနိမ့်တဲ့ thread-creation လမ်းကြောင်း — CreateRemoteThread / NtCreateThreadEx ကို ရှောင်ချင်တဲ့ injector တွေက သုံးကြတယ် (T1106 Native API, T1055.001)။ ရလဒ်ကတော့ အတူတူပဲ၊ target process ထဲမှာ thread အသစ် ပေါ်လာပြီး injected code ကနေ စတယ်။
+**Attacker view** — Ntdll ထဲက ပိုနိမ့်တဲ့ thread-creation လမ်းကြောင်း — CreateRemoteThread / NtCreateThreadEx ကို ရှောင်ချင်တဲ့ injector တွေက သုံးကြတယ် (T1106 Native API, T1055.001)။ ရလဒ်ကတော့ အတူတူပဲ၊ target process ထဲမှာ thread အသစ် ပေါ်လာပြီး injected code ကနေ စတယ်။
 
-Kernel က thread ဖန်တီးတာကို မြင်နေတုန်းမို့ Sysmon Event 8 နဲ့ ETW Threat Intelligence မှာ ပေါ်တယ်။ StartAddress က private executable memory ဖြစ်နေတာ၊ source-target pair က ပုံမှန်မဟုတ်တာက အဓိက signal ပဲ။
+**Defender view** — Kernel က thread ဖန်တီးတာကို မြင်နေတုန်းမို့ Sysmon Event 8 နဲ့ ETW Threat Intelligence မှာ ပေါ်တယ်။ StartAddress က private executable memory ဖြစ်နေတာ၊ source-target pair က ပုံမှန်မဟုတ်တာက အဓိက signal ပဲ။
 
 Defense — thread creation ကို kernel telemetry (Sysmon 8 / ETW-TI) ကနေ စောင့်ကြည့်ပြီး API name အပေါ် မမှီခိုပါနဲ့။

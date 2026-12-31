@@ -73,8 +73,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of ReadProcessMemory — reading LSASS memory to extract credentials (T1003.001), called directly to evade hooks (T1106). Stealers that read browsers / tokens use it too.
+**Attacker view** — The NT version of ReadProcessMemory — reading LSASS memory to extract credentials (T1003.001), called directly to evade hooks (T1106). Stealers that read browsers / tokens use it too.
 
-Opening LSASS with VM_READ access in Sysmon 10 is the main signal, and ETW Threat Intelligence can record the read itself. A source process that has no normal reason to read LSASS is suspicious.
+**Defender view** — Opening LSASS with VM_READ access in Sysmon 10 is the main signal, and ETW Threat Intelligence can record the read itself. A source process that has no normal reason to read LSASS is suspicious.
 
 Defense — alert on opening LSASS with VM_READ (Sysmon 10) and enable Credential Guard / LSASS PPL.

@@ -61,8 +61,8 @@ if (GetFileAttributesExW(L"C:\\data\\save.dat", GetFileExInfoStandard, &d))
 
 ## Malicious usage
 
-Malware checks whether target files exist, their size and times, to guess at a sandbox/VM or to record original times before timestomping.
+**Attacker view** — Malware checks whether target files exist, their size and times, to guess at a sandbox/VM or to record original times before timestomping.
 
-What defenders should watch — a process probing many unrelated files in a short burst.
+**Defender view** — A process probing many unrelated files in a short burst.
 
 Defense — never treat file times alone as proof of trust; check hashes and signatures.

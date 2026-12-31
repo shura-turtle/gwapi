@@ -66,8 +66,8 @@ if (AttachConsole(ATTACH_PARENT_PROCESS)) {
 
 ## Malicious usage
 
-Attaching to another process's console can be the start of console injection — once attached, WriteConsoleInput can send keystrokes into that console as if typed, running commands in it (for example an admin's terminal). It generally works within the same session and integrity level.
+**Attacker view** — Attaching to another process's console can be the start of console injection — once attached, WriteConsoleInput can send keystrokes into that console as if typed, running commands in it (for example an admin's terminal). It generally works within the same session and integrity level.
 
-What defenders should watch — an unusual process attaching to an admin/shell console, and commands appearing in a terminal nobody typed.
+**Defender view** — An unusual process attaching to an admin/shell console, and commands appearing in a terminal nobody typed.
 
 Defense — run admin terminals in a separate session/integrity level, and do not leave unneeded processes in the same session.

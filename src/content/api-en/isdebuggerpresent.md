@@ -70,8 +70,8 @@ if (IsDebuggerPresent()) {
 
 ## Malicious usage
 
-**Technique — Anti-debugging / Debugger Evasion (MITRE ATT&CK T1622).** `IsDebuggerPresent` is the simplest function for checking whether a debugger is attached to your own process, so malware often calls it right at the start and, if it finds a debugger, stops, sleeps, or shows fake behavior. The goal is to waste the analyst's time and look harmless in automated sandbox checks. This check alone is easy to bypass, so malware usually combines it with other anti-debug techniques.
+**Attacker view** — **Technique — Anti-debugging / Debugger Evasion (MITRE ATT&CK T1622).** `IsDebuggerPresent` is the simplest function for checking whether a debugger is attached to your own process, so malware often calls it right at the start and, if it finds a debugger, stops, sleeps, or shows fake behavior. The goal is to waste the analyst's time and look harmless in automated sandbox checks. This check alone is easy to bypass, so malware usually combines it with other anti-debug techniques.
 
-**Defender detection:** There is no event log for this API. For an analyst, the mere fact that a binary imports this function is a signal of possible anti-analysis intent. Compare its behavior in a sandbox run without a debugger.
+**Defender view** — There is no event log for this API. For an analyst, the mere fact that a binary imports this function is a signal of possible anti-analysis intent. Compare its behavior in a sandbox run without a debugger.
 
 Defense — configure the sandbox so it shows no signs of a debugger, and examine binaries containing anti-debug checks more carefully.

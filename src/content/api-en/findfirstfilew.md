@@ -69,8 +69,8 @@ FindClose(h);
 
 ## Malicious usage
 
-Because this API lists the files in a folder, ransomware uses it as the main step for finding files to encrypt, and data thieves use it to look for interesting documents (File and Directory Discovery, T1083). This is reconnaissance of the environment before an attack begins.
+**Attacker view** — Because this API lists the files in a folder, ransomware uses it as the main step for finding files to encrypt, and data thieves use it to look for interesting documents (File and Directory Discovery, T1083). This is reconnaissance of the environment before an attack begins.
 
-What defenders should watch — a process that is not a normal program sweeping broadly through user folders and network shares, and Security Event 4663 (if auditing is enabled). Do not judge on this alone; look at it together with the file changes that follow.
+**Defender view** — A process that is not a normal program sweeping broadly through user folders and network shares, and Security Event 4663 (if auditing is enabled). Do not judge on this alone; look at it together with the file changes that follow.
 
 Defense — restrict file access following least privilege, and monitor share enumeration.

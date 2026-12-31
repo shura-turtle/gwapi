@@ -64,8 +64,8 @@ if (r == WAIT_IO_COMPLETION) printf("APC arrived\n");
 
 ## Malicious usage
 
-Alertable wait က APC injection ရဲ့ ပစ်မှတ် ဖြစ်တတ်တယ် — thread က alertable အခြေအနေမှာ စောင့်နေရင် QueueUserAPC နဲ့ ထည့်ထားတဲ့ code က အဲဒီ thread မှာ run တယ် (T1055.004)။
+**Attacker view** — Alertable wait က APC injection ရဲ့ ပစ်မှတ် ဖြစ်တတ်တယ် — thread က alertable အခြေအနေမှာ စောင့်နေရင် QueueUserAPC နဲ့ ထည့်ထားတဲ့ code က အဲဒီ thread မှာ run တယ် (T1055.004)။
 
-ကာကွယ်သူကြည့်ရမှာ — တခြား process ရဲ့ thread ဆီ APC queue လုပ်နေတဲ့ process ပါ။
+**Defender view** — တခြား process ရဲ့ thread ဆီ APC queue လုပ်နေတဲ့ process ပါ။
 
 Defense — မလိုရင် alertable wait မသုံးပါနဲ့၊ APC queue လုပ်တာကို EDR နဲ့ စောင့်ကြည့်ပါ။

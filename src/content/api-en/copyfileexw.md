@@ -69,8 +69,8 @@ if (!CopyFileExW(L"C:\\data\\big.iso", L"D:\\big.iso", NULL, NULL, &cancel, 0))
 
 ## Malicious usage
 
-Used to gather large files into a staging folder or send a payload to another machine (T1074.001 / T1570); the progress callback makes it look like a GUI program.
+**Attacker view** — Used to gather large files into a staging folder or send a payload to another machine (T1074.001 / T1570); the progress callback makes it look like a GUI program.
 
-What defenders should watch — new executables arriving from a share in Sysmon Event 11 (FileCreate).
+**Defender view** — New executables arriving from a share in Sysmon Event 11 (FileCreate).
 
 Defense — restrict admin shares and inspect every new file arriving over a share.

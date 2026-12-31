@@ -96,8 +96,8 @@ FreeLibrary(h);
 
 ## Malicious usage
 
-Mainly used in DLL Sideloading / DLL Search Order Hijacking (MITRE ATT&CK T1574.002 / T1574.001). In concept, if an attacker places a fake DLL with the same name next to a legitimate program, the program loads the fake instead of the real one with this API, and the attacker's code runs under the legitimate program's name. Another kind is Reflective Loading / Manual Mapping (T1620) — techniques that load a DLL only from memory with no file on disk also use it to fool the loader.
+**Attacker view** — Mainly used in DLL Sideloading / DLL Search Order Hijacking (MITRE ATT&CK T1574.002 / T1574.001). In concept, if an attacker places a fake DLL with the same name next to a legitimate program, the program loads the fake instead of the real one with this API, and the attacker's code runs under the legitimate program's name. Another kind is Reflective Loading / Manual Mapping (T1620) — techniques that load a DLL only from memory with no file on disk also use it to fool the loader.
 
-Detection — in Sysmon Event ID 7 (ImageLoad), watch for a legitimate exe loading a DLL from an unusual folder (Temp, Downloads, user folder), and loads of DLLs without a signature. The Microsoft-Windows-CodeIntegrity/Operational log and the ETW Microsoft-Windows-Threat-Intelligence provider can also catch suspicious loads.
+**Defender view** — In Sysmon Event ID 7 (ImageLoad), watch for a legitimate exe loading a DLL from an unusual folder (Temp, Downloads, user folder), and loads of DLLs without a signature. The Microsoft-Windows-CodeIntegrity/Operational log and the ETW Microsoft-Windows-Threat-Intelligence provider can also catch suspicious loads.
 
 Defense — do not load DLLs by short name; use a full path, restrict the search location with a flag such as `LOAD_LIBRARY_SEARCH_SYSTEM32`, and set permissions so users cannot write to the program folder.

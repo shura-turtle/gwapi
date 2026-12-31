@@ -56,8 +56,8 @@ if (!MoveFileW(L"C:\\data\\a.txt", L"C:\\data\\b.txt"))
 
 ## Malicious usage
 
-Ransomware uses rename APIs to give encrypted files new extensions (T1486), and attackers replace original files with their own to masquerade (T1036).
+**Attacker view** — Ransomware uses rename APIs to give encrypted files new extensions (T1486), and attackers replace original files with their own to masquerade (T1036).
 
-What defenders should watch — bursts of Sysmon Event 11 with 23/26, and many extensions changing at once.
+**Defender view** — Bursts of Sysmon Event 11 with 23/26, and many extensions changing at once.
 
 Defense — alert on mass renames in the EDR and keep backup versioning on.

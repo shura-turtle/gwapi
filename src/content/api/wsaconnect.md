@@ -80,8 +80,8 @@ if (WSAConnect(s, (struct sockaddr*)&addr, sizeof(addr),
 
 ## Malicious usage
 
-**Technique — C2 beaconing (MITRE ATT&CK T1071.001/.004)။** `WSAConnect` က overlapped I/O နဲ့ server ကို ချိတ်တဲ့ Winsock function ဖြစ်ပြီး malware ရဲ့ C2 စက်ဝန်းမှာ `connect` နေရာမှာ သုံးတယ်။ Beaconing ပုံစံက အတူတူပဲ — အချိန်ခြားပြီး server ကို ပြန်ပြန်ချိတ်၊ jitter ထည့်ပြီး ပုံမှန်အချိန်မှန်မှုကို ဖုံးထားတယ်။ Connect data အဖြစ် ပထမဆုံး packet ထဲမှာ စက်အချက်အလက်လို data ကို တစ်ခါတည်း ထည့်ပို့နိုင်တာကလည်း malware အတွက် အဆင်ပြေစေတယ်။
+**Attacker view** — **Technique — C2 beaconing (MITRE ATT&CK T1071.001/.004)။** `WSAConnect` က overlapped I/O နဲ့ server ကို ချိတ်တဲ့ Winsock function ဖြစ်ပြီး malware ရဲ့ C2 စက်ဝန်းမှာ `connect` နေရာမှာ သုံးတယ်။ Beaconing ပုံစံက အတူတူပဲ — အချိန်ခြားပြီး server ကို ပြန်ပြန်ချိတ်၊ jitter ထည့်ပြီး ပုံမှန်အချိန်မှန်မှုကို ဖုံးထားတယ်။ Connect data အဖြစ် ပထမဆုံး packet ထဲမှာ စက်အချက်အလက်လို data ကို တစ်ခါတည်း ထည့်ပို့နိုင်တာကလည်း malware အတွက် အဆင်ပြေစေတယ်။
 
-**Defender detection:** Sysmon Event ID 3 (NetworkConnect) မှာ တူညီတဲ့ destination ကို ထပ်ခါထပ်ခါ ချိတ်တဲ့ pattern၊ proxy/DNS log မှာ မသိတဲ့ domain တွေ။ အချိန်ခြား ပျမ်းမျှ မှန်နေပြီး jitter နည်းနည်းပဲ ကွာရင် beacon ဖြစ်ဖို့ များတယ်။
+**Defender view** — Sysmon Event ID 3 (NetworkConnect) မှာ တူညီတဲ့ destination ကို ထပ်ခါထပ်ခါ ချိတ်တဲ့ pattern၊ proxy/DNS log မှာ မသိတဲ့ domain တွေ။ အချိန်ခြား ပျမ်းမျှ မှန်နေပြီး jitter နည်းနည်းပဲ ကွာရင် beacon ဖြစ်ဖို့ များတယ်။
 
 Defense — egress ကို proxy ဖြတ်ခိုင်းပြီး ပုံမှန်အချိန်ခြား ပြန်ချိတ်တဲ့ connection တွေကို monitoring မှာ alert ထားပါ။

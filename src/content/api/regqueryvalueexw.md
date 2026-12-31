@@ -71,8 +71,8 @@ RegQueryValueExW(h, L"InstallPath", NULL, &type, (LPBYTE)buf, &size);
 
 ## Malicious usage
 
-Registry ကနေ အချက်အလက် ရှာဖွေတာ (Discovery) နဲ့ credential ရှာတာမှာ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက registry ထဲမှာ သိမ်းထားတဲ့ password တွေ (T1552.002 Credentials in Registry — ဥပမာ autologon password, VNC password) ကို ဒီ API နဲ့ ဖတ်ယူတယ်၊ စက်ရဲ့ အချက်အလက် (တပ်ထားတဲ့ software, security tool ရှိမရှိ — T1518) ကိုလည်း ရှာကြည့်တယ်။ Malware က သူ့ configuration ကို registry ထဲ ဝှက်သိမ်းပြီး ပြန်ဖတ်တာလည်း များတယ်။
+**Attacker view** — Registry ကနေ အချက်အလက် ရှာဖွေတာ (Discovery) နဲ့ credential ရှာတာမှာ သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက registry ထဲမှာ သိမ်းထားတဲ့ password တွေ (T1552.002 Credentials in Registry — ဥပမာ autologon password, VNC password) ကို ဒီ API နဲ့ ဖတ်ယူတယ်၊ စက်ရဲ့ အချက်အလက် (တပ်ထားတဲ့ software, security tool ရှိမရှိ — T1518) ကိုလည်း ရှာကြည့်တယ်။ Malware က သူ့ configuration ကို registry ထဲ ဝှက်သိမ်းပြီး ပြန်ဖတ်တာလည်း များတယ်။
 
-စစ်ဆေးရန် — တိုက်ရိုက် log မရှိသလောက် နည်းတယ်။ Sysmon မှာ registry ဖတ်တာကို မမှတ်ဘူး၊ EDR API telemetry နဲ့မှ မြင်ရတယ်။ Autologon/SAM လို အရေးကြီး key တွေကို Security 4663 audit နဲ့ စောင့်ကြည့်နိုင်တယ်။
+**Defender view** — တိုက်ရိုက် log မရှိသလောက် နည်းတယ်။ Sysmon မှာ registry ဖတ်တာကို မမှတ်ဘူး၊ EDR API telemetry နဲ့မှ မြင်ရတယ်။ Autologon/SAM လို အရေးကြီး key တွေကို Security 4663 audit နဲ့ စောင့်ကြည့်နိုင်တယ်။
 
 Defense — password ကို registry ထဲမှာ plaintext ဘယ်တော့မှ မသိမ်းပါနဲ့၊ autologon ပိတ်ထားပါ၊ credential တွေကို Windows Credential Manager / vault ထဲမှာ သိမ်းပါ။

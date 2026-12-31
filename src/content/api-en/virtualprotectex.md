@@ -68,8 +68,8 @@ VirtualProtectEx(h, addr, 16, old, &old);
 
 ## Malicious usage
 
-The remote version of VirtualProtect — it changes another process's memory permissions. In injection it is most often used to flip a payload written as RW over to RX inside the target and execute it (T1055.001). Process hollowing (T1055.012) also needs it to make the replaced image executable again.
+**Attacker view** — The remote version of VirtualProtect — it changes another process's memory permissions. In injection it is most often used to flip a payload written as RW over to RX inside the target and execute it (T1055.001). Process hollowing (T1055.012) also needs it to make the replaced image executable again.
 
-The signal is in the chain — Sysmon 10 (ProcessAccess with VM_OPERATION), then a private region in the target becoming executable, then Sysmon 8 (CreateRemoteThread) following. ETW Threat Intelligence can see a remote protection change directly.
+**Defender view** — The signal is in the chain — Sysmon 10 (ProcessAccess with VM_OPERATION), then a private region in the target becoming executable, then Sysmon 8 (CreateRemoteThread) following. ETW Threat Intelligence can see a remote protection change directly.
 
 Defense — monitor cross-process protection changes with the EDR and read them together with Sysmon 8/10.

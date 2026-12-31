@@ -64,8 +64,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-The NT-layer version of GetThreadContext — calling it directly just to read registers for thread hijacking (T1055.003) while evading user-mode hooks (T1106). A process that is not a debugger reading another thread's context is itself a warning sign.
+**Attacker view** — The NT-layer version of GetThreadContext — calling it directly just to read registers for thread hijacking (T1055.003) while evading user-mode hooks (T1106). A process that is not a debugger reading another thread's context is itself a warning sign.
 
-It still shows up the same in kernel telemetry — ETW Threat Intelligence and THREAD_GET_CONTEXT in Sysmon 10's GrantedAccess. If NtSetContextThread and a resume follow, the hijacking chain is clear.
+**Defender view** — It still shows up the same in kernel telemetry — ETW Threat Intelligence and THREAD_GET_CONTEXT in Sysmon 10's GrantedAccess. If NtSetContextThread and a resume follow, the hijacking chain is clear.
 
 Defense — use kernel-level telemetry (ETW-TI, Sysmon 10) and watch context access regardless of API name.

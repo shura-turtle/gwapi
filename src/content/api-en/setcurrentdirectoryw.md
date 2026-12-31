@@ -54,6 +54,6 @@ if (!SetCurrentDirectoryW(L"C:\\data"))
 
 ## Malicious usage
 
-Malware moves the current directory to its payload folder and keeps working with relative names, or leaves it in a user folder to mislead another program.
+**Attacker view** — Malware moves the current directory to its payload folder and keeps working with relative names, or leaves it in a user folder to mislead another program.
 
-Defense — audit loads that depend on the current directory and use full paths.
+**Defender view** — Defense — audit loads that depend on the current directory and use full paths.

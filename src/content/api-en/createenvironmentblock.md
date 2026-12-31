@@ -107,8 +107,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Part of the chain for opening a new process with a token (T1134.002 Create Process with Token). Conceptually, when an attacker opens a process with a stolen token of another user, building that user's environment (paths like USERPROFILE and APPDATA) with this API makes the process run more naturally as if it were that real user — better camouflage.
+**Attacker view** — Part of the chain for opening a new process with a token (T1134.002 Create Process with Token). Conceptually, when an attacker opens a process with a stolen token of another user, building that user's environment (paths like USERPROFILE and APPDATA) with this API makes the process run more naturally as if it were that real user — better camouflage.
 
-Detection — there is no direct log for this API. Look at the resulting Sysmon 1 (ProcessCreate) for processes whose user does not match the parent, and Security 4624 Type 9 logons.
+**Defender view** — There is no direct log for this API. Look at the resulting Sysmon 1 (ProcessCreate) for processes whose user does not match the parent, and Security 4624 Type 9 logons.
 
 Defense — the main thing is stopping token theft itself: restrict admin accounts, enable LSA Protection, and limit SeImpersonatePrivilege.

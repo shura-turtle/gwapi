@@ -69,8 +69,8 @@ if (!LookupPrivilegeValueW(NULL, SE_DEBUG_NAME, &luid)) {
 
 ## Malicious usage
 
-This API converts a privilege name into a LUID number and is always the preparatory step before calling AdjustTokenPrivileges. In principle, an attacker looks up a name like "SeDebugPrivilege" with this API and then continues the chain that enables the privilege (T1134, seen together with credential access T1003.001 reading LSASS). So in malware analysis, seeing this API together with AdjustTokenPrivileges can be taken as a privilege escalation attempt.
+**Attacker view** — This API converts a privilege name into a LUID number and is always the preparatory step before calling AdjustTokenPrivileges. In principle, an attacker looks up a name like "SeDebugPrivilege" with this API and then continues the chain that enables the privilege (T1134, seen together with credential access T1003.001 reading LSASS). So in malware analysis, seeing this API together with AdjustTokenPrivileges can be taken as a privilege escalation attempt.
 
-To investigate — there is no direct log. Watch the downstream effects: Security 4672 (Special Logon), 4673/4674, and Sysmon 10 (LSASS ProcessAccess).
+**Defender view** — There is no direct log. Watch the downstream effects: Security 4672 (Special Logon), 4673/4674, and Sysmon 10 (LSASS ProcessAccess).
 
 Defense — remove dangerous privileges such as SeDebugPrivilege and SeBackupPrivilege from non-admin accounts, and enable LSA Protection.

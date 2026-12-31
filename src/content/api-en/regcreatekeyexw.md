@@ -76,8 +76,8 @@ RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\MyApp", 0, NULL,
 
 ## Malicious usage
 
-Used to create a new key in the Registry Persistence (T1547.001) chain. In concept, if a Run key does not exist yet, an attacker first creates it with this API and then writes the value; there is also creating a new service key to get service persistence (T1543.003). It is also used to create a new CLSID key for COM hijacking (T1546.015).
+**Attacker view** — Used to create a new key in the Registry Persistence (T1547.001) chain. In concept, if a Run key does not exist yet, an attacker first creates it with this API and then writes the value; there is also creating a new service key to get service persistence (T1543.003). It is also used to create a new CLSID key for COM hijacking (T1546.015).
 
-To investigate — look in Sysmon Event ID 12 (Registry Create/Delete) for a new key appearing under the Run, Services, and CLSID paths. It can also be caught with Security 4657/4663 auditing.
+**Defender view** — Look in Sysmon Event ID 12 (Registry Create/Delete) for a new key appearing under the Run, Services, and CLSID paths. It can also be caught with Security 4657/4663 auditing.
 
 Defense — tighten permissions on important registry paths, monitor Sysmon 12/13 in the SIEM, and compare against a baseline.

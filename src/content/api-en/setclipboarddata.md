@@ -74,8 +74,8 @@ CloseClipboard();
 
 ## Malicious usage
 
-**Technique — clipper / clipboard replacement.** Malware watches what the user copies and, when it looks like a crypto wallet address, silently replaces it with the attacker's address via `SetClipboardData`. If the user pastes without checking, the money is lost.
+**Attacker view** — **Technique — clipper / clipboard replacement.** Malware watches what the user copies and, when it looks like a crypto wallet address, silently replaces it with the attacker's address via `SetClipboardData`. If the user pastes without checking, the money is lost.
 
-**Defender detection:** The clipboard owner being an unknown process, or the clipboard changing without user action (watch WM_CLIPBOARDUPDATE), is suspicious.
+**Defender view** — The clipboard owner being an unknown process, or the clipboard changing without user action (watch WM_CLIPBOARDUPDATE), is suspicious.
 
 Defense — Before sending, carefully compare the first/last characters of the address.

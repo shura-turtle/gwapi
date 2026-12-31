@@ -62,8 +62,8 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-Related to DLL Search Order Hijacking (T1574.001). Because this API can change the DLL search path, if an attacker manages to call it inside a program, they can redirect later DLL loads to be searched first in a folder they control. In concept, this is the step that pulls the search order to their side.
+**Attacker view** — Related to DLL Search Order Hijacking (T1574.001). Because this API can change the DLL search path, if an attacker manages to call it inside a program, they can redirect later DLL loads to be searched first in a folder they control. In concept, this is the step that pulls the search order to their side.
 
-To investigate — there is no direct log, but the consequence can be seen in Sysmon Event ID 7 (ImageLoad) — if a legitimate program loads a DLL from a user folder / Temp, be suspicious. An EDR's API monitoring can also record calls to this function.
+**Defender view** — There is no direct log, but the consequence can be seen in Sysmon Event ID 7 (ImageLoad) — if a legitimate program loads a DLL from a user folder / Temp, be suspicious. An EDR's API monitoring can also record calls to this function.
 
 Defense — in your own program, set the search directory with this API only to a safe place, and never point it at a folder users can write to. Better still, restrict the location exactly with LoadLibraryExW flags.

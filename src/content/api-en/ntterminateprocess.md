@@ -63,8 +63,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of TerminateProcess — the same killing of security tools, called directly to evade user-mode hooks (T1106). Terminating its own process is also used as anti-analysis.
+**Attacker view** — The NT version of TerminateProcess — the same killing of security tools, called directly to evade user-mode hooks (T1106). Terminating its own process is also used as anti-analysis.
 
-The kernel still sees process termination — PROCESS_TERMINATE access in Sysmon 10 and EDR tamper events. Changing the API path does not evade kernel telemetry.
+**Defender view** — The kernel still sees process termination — PROCESS_TERMINATE access in Sysmon 10 and EDR tamper events. Changing the API path does not evade kernel telemetry.
 
 Defense — rely on kernel-level telemetry and alert on terminate access requested against security processes.

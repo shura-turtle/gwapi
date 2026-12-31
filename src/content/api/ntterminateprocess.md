@@ -63,8 +63,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-TerminateProcess ရဲ့ NT version — security tool တွေ ပိတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ ကိုယ့် process ကို ကိုယ်ပိတ်တဲ့ ပုံစံလည်း anti-analysis အဖြစ် သုံးကြတယ်။
+**Attacker view** — TerminateProcess ရဲ့ NT version — security tool တွေ ပိတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ ကိုယ့် process ကို ကိုယ်ပိတ်တဲ့ ပုံစံလည်း anti-analysis အဖြစ် သုံးကြတယ်။
 
-Kernel က process termination ကို မြင်တုန်းပဲ — Sysmon 10 ရဲ့ PROCESS_TERMINATE access၊ EDR tamper event တွေ။ API လမ်းကြောင်း ပြောင်းသွားတာက kernel telemetry ကို မရှောင်နိုင်ဘူး။
+**Defender view** — Kernel က process termination ကို မြင်တုန်းပဲ — Sysmon 10 ရဲ့ PROCESS_TERMINATE access၊ EDR tamper event တွေ။ API လမ်းကြောင်း ပြောင်းသွားတာက kernel telemetry ကို မရှောင်နိုင်ဘူး။
 
 Defense — kernel-level telemetry ကို အားကိုးပြီး security process ကို terminate access တောင်းတာကို alert ထားပါ။

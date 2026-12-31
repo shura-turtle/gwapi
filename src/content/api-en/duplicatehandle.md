@@ -87,8 +87,8 @@ if (DuplicateHandle(GetCurrentProcess(), hFile,
 
 ## Malicious usage
 
-The API that duplicates an existing handle is used in credential-stealing methods — duplicating another process's (for example LSASS's) handle and reading that process's memory to extract password hashes (LSASS Memory, T1003.001). It is also a form that makes it harder to notice than opening LSASS directly.
+**Attacker view** — The API that duplicates an existing handle is used in credential-stealing methods — duplicating another process's (for example LSASS's) handle and reading that process's memory to extract password hashes (LSASS Memory, T1003.001). It is also a form that makes it harder to notice than opening LSASS directly.
 
-What a defender should watch — access targeting lsass.exe in Sysmon Event 10 (ProcessAccess), and processes that are not normal programs holding many handles.
+**Defender view** — What a defender should watch — access targeting lsass.exe in Sysmon Event 10 (ProcessAccess), and processes that are not normal programs holding many handles.
 
 Defense — Enable Protected Process Light (PPL) and Credential Guard for LSASS, and alert on lsass access in Sysmon 10.

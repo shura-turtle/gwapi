@@ -69,8 +69,8 @@ if (connect(s, (sockaddr*)&addr, sizeof(addr)) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — C2 beaconing (MITRE ATT&CK T1071).** `connect` is the step that actually connects a socket to the attacker's server. Malware reconnecting to its server on every boot or every few minutes to ask "I'm still here, any orders?" is called beaconing. To make it harder to catch, the timing often includes jitter (random variation) instead of being exact. The conceptual chain is a cycle: create a socket, connect to the server, wait for orders, carry them out, reconnect.
+**Attacker view** — **Technique — C2 beaconing (MITRE ATT&CK T1071).** `connect` is the step that actually connects a socket to the attacker's server. Malware reconnecting to its server on every boot or every few minutes to ask "I'm still here, any orders?" is called beaconing. To make it harder to catch, the timing often includes jitter (random variation) instead of being exact. The conceptual chain is a cycle: create a socket, connect to the server, wait for orders, carry them out, reconnect.
 
-**Defender detection:** Look in Sysmon Event ID 3 (NetworkConnect) and firewall/proxy logs for repeated connections to the same destination at regular intervals. Even with jitter, the average interval tends to stay consistent. Unknown IPs, foreign hosting, and unusual ports are also signals.
+**Defender view** — Look in Sysmon Event ID 3 (NetworkConnect) and firewall/proxy logs for repeated connections to the same destination at regular intervals. Even with jitter, the average interval tends to stay consistent. Unknown IPs, foreign hosting, and unusual ports are also signals.
 
 Defense — use egress filtering, force traffic through a proxy, and alert in network monitoring on regular-interval connections like beacons.

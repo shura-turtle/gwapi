@@ -78,8 +78,8 @@ if (rc == ERROR_SUCCESS) {
 
 ## Malicious usage
 
-Network configuration discovery (T1016) — malware may check which gateway/interface traffic to its C2 server would leave through. Low risk by itself.
+**Attacker view** — Network configuration discovery (T1016) — malware may check which gateway/interface traffic to its C2 server would leave through. Low risk by itself.
 
-**Defender detection:** No dedicated event log.
+**Defender view** — No dedicated event log.
 
 Defense — Monitor the discovery chain in your EDR.

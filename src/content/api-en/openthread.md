@@ -64,8 +64,8 @@ if (t) { SuspendThread(t); ResumeThread(t); CloseHandle(t); }
 
 ## Malicious usage
 
-Getting a handle to a thread is the preparatory step for APC injection (T1055.004) and thread hijacking (T1055.003) — only after opening it with THREAD_SET_CONTEXT / THREAD_SUSPEND_RESUME access do they go on to queue an APC or change the context.
+**Attacker view** — Getting a handle to a thread is the preparatory step for APC injection (T1055.004) and thread hijacking (T1055.003) — only after opening it with THREAD_SET_CONTEXT / THREAD_SUSPEND_RESUME access do they go on to queue an APC or change the context.
 
-Because Sysmon has no dedicated event for thread access, defenders look at ETW Threat Intelligence and EDR thread-access telemetry. GrantedAccess containing SET_CONTEXT where the source is not a debugger is suspicious.
+**Defender view** — Because Sysmon has no dedicated event for thread access, defenders look at ETW Threat Intelligence and EDR thread-access telemetry. GrantedAccess containing SET_CONTEXT where the source is not a debugger is suspicious.
 
 Defense — collect ETW-TI thread access events and alert specifically on SET_CONTEXT access.

@@ -92,8 +92,8 @@ if (!ChangeServiceConfigW(hSvc, SERVICE_NO_CHANGE,
 
 ## Malicious usage
 
-The key API of the Service Binary Modification technique (T1543.003 Windows Service, related to T1574.011). In principle, instead of creating a new service, an attacker redirects an existing legitimate service's binary path (binPath) to their malware, so every time that service starts the malware runs at SYSTEM level — and since the service name is legitimate, it is better hidden. Changing the start type to auto for persistence is also common.
+**Attacker view** — The key API of the Service Binary Modification technique (T1543.003 Windows Service, related to T1574.011). In principle, instead of creating a new service, an attacker redirects an existing legitimate service's binary path (binPath) to their malware, so every time that service starts the malware runs at SYSTEM level — and since the service name is legitimate, it is better hidden. Changing the start type to auto for persistence is also common.
 
-Detection — System 7045 only appears for new services, so catch binPath changes via Sysmon Event ID 13 (Registry Value Set) on `Services\<name>\ImagePath` changing. With Security 4657 (Registry Value Modified) auditing enabled, it is visible there too.
+**Defender view** — System 7045 only appears for new services, so catch binPath changes via Sysmon Event ID 13 (Registry Value Set) on `Services\<name>\ImagePath` changing. With Security 4657 (Registry Value Modified) auditing enabled, it is visible there too.
 
 Defense — tighten service registry permissions so only admins can write, alert on every ImagePath change, and keep a baseline of the normal service list to compare against.

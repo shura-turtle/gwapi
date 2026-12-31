@@ -68,8 +68,8 @@ CloseServiceHandle(hScm);
 
 ## Malicious usage
 
-It is the first step of the Service Persistence (T1543.003) chain — you must open the Service Control Manager first before you can create/change a service. In concept, once an attacker can open the SCM with this API they can go on to add a new service or change an existing service's binary path (related to T1543.003 / T1574.011 Service Registry Permissions Weakness). There is also opening another machine's SCM remotely for lateral movement (combined with T1021.002 SMB/Windows Admin Shares).
+**Attacker view** — It is the first step of the Service Persistence (T1543.003) chain — you must open the Service Control Manager first before you can create/change a service. In concept, once an attacker can open the SCM with this API they can go on to add a new service or change an existing service's binary path (related to T1543.003 / T1574.011 Service Registry Permissions Weakness). There is also opening another machine's SCM remotely for lateral movement (combined with T1021.002 SMB/Windows Admin Shares).
 
-To investigate — look at the follow-up 7045 / 4697 (Service Installed) events and Security 4624 (remote logon, Type 3). Services registry changes also show up in Sysmon 12/13.
+**Defender view** — Look at the follow-up 7045 / 4697 (Service Installed) events and Security 4624 (remote logon, Type 3). Services registry changes also show up in Sysmon 12/13.
 
 Defense — allow only admins to open the SCM, open SMB/RPC in the firewall only where needed, and alert on every service creation.

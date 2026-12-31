@@ -72,8 +72,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-VirtualProtectEx ရဲ့ NT version — ရေးထားတဲ့ payload ကို target ထဲမှာ executable ပြောင်းတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001)။ RW→RX flip က loader တွေရဲ့ ပုံမှန် အဆင့်ပဲ။
+**Attacker view** — VirtualProtectEx ရဲ့ NT version — ရေးထားတဲ့ payload ကို target ထဲမှာ executable ပြောင်းတာကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ (T1055.001)။ RW→RX flip က loader တွေရဲ့ ပုံမှန် အဆင့်ပဲ။
 
-ETW Threat Intelligence က remote protection change ကို kernel ကနေ မြင်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Private memory executable ဖြစ်သွားပြီး အဲဒီက code run သွားတာနဲ့ တွဲမြင်ရင် အတည်ပြုနိုင်တယ်။
+**Defender view** — ETW Threat Intelligence က remote protection change ကို kernel ကနေ မြင်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Private memory executable ဖြစ်သွားပြီး အဲဒီက code run သွားတာနဲ့ တွဲမြင်ရင် အတည်ပြုနိုင်တယ်။
 
 Defense — ETW-TI protection-change event တွေကို စောင့်ကြည့်ပြီး cross-process RW→RX flip ကို alert ထားပါ။

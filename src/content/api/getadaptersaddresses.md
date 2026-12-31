@@ -88,8 +88,8 @@ free(list);
 
 ## Malicious usage
 
-**Technique — System Network Configuration Discovery (T1016)။** IP/MAC/DNS/gateway အကုန်ကို တစ်ခါတည်း ရလို့ malware ရဲ့ စက် fingerprint နဲ့ sandbox စစ်တဲ့ အဆင့်မှာ အသုံးများတယ်။ MAC prefix က VM vendor ကို ဖော်ပြနိုင်တယ်။
+**Attacker view** — **Technique — System Network Configuration Discovery (T1016)။** IP/MAC/DNS/gateway အကုန်ကို တစ်ခါတည်း ရလို့ malware ရဲ့ စက် fingerprint နဲ့ sandbox စစ်တဲ့ အဆင့်မှာ အသုံးများတယ်။ MAC prefix က VM vendor ကို ဖော်ပြနိုင်တယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ Discovery API အစုလိုက် ခေါ်တာကို EDR မှာ ကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ Discovery API အစုလိုက် ခေါ်တာကို EDR မှာ ကြည့်ပါ။
 
 Defense — Discovery chain ကို EDR behavior rule နဲ့ စောင့်ကြည့်ပါ။

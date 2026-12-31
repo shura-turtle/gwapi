@@ -80,8 +80,8 @@ if (n) wprintf(L"exe: %s\n", path);
 
 ## Malicious usage
 
-Malware uses this API, which asks for its own exe/DLL path, to check where it is running from — for example doing nothing if the path is a temp folder or an analysis environment's path, or copying its own file elsewhere to set up persistence (System Information Discovery, T1082 / System Checks, T1497.001).
+**Attacker view** — Malware uses this API, which asks for its own exe/DLL path, to check where it is running from — for example doing nothing if the path is a temp folder or an analysis environment's path, or copying its own file elsewhere to set up persistence (System Information Discovery, T1082 / System Checks, T1497.001).
 
-What defenders should watch for — executables running from temp/AppData (the Image path in Sysmon Event 1), and processes that stop after checking their path.
+**Defender view** — Executables running from temp/AppData (the Image path in Sysmon Event 1), and processes that stop after checking their path.
 
 Defense — restrict running executables from user-writable folders with AppLocker/WDAC.

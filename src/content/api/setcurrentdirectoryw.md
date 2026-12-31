@@ -54,6 +54,6 @@ if (!SetCurrentDirectoryW(L"C:\\data"))
 
 ## Malicious usage
 
-Malware က ကိုယ့် payload ရှိတဲ့ folder ဆီ current directory ရွှေ့ပြီး relative နာမည်တွေနဲ့ ဆက်အလုပ်လုပ်တာ၊ ဒါမှမဟုတ် တခြား program ကို လှည့်စားဖို့ current directory ကို user folder ဆီ ထားခဲ့တာမျိုး ရှိတယ်။
+**Attacker view** — Malware က ကိုယ့် payload ရှိတဲ့ folder ဆီ current directory ရွှေ့ပြီး relative နာမည်တွေနဲ့ ဆက်အလုပ်လုပ်တာ၊ ဒါမှမဟုတ် တခြား program ကို လှည့်စားဖို့ current directory ကို user folder ဆီ ထားခဲ့တာမျိုး ရှိတယ်။
 
-Defense — current directory အပေါ် မှီခိုတဲ့ load တွေကို စစ်ပြီး အပြည့်အစုံ လမ်းကြောင်း သုံးပါ။
+**Defender view** — Defense — current directory အပေါ် မှီခိုတဲ့ load တွေကို စစ်ပြီး အပြည့်အစုံ လမ်းကြောင်း သုံးပါ။

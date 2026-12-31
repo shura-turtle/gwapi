@@ -95,8 +95,8 @@ CloseHandle(hImp);
 
 ## Malicious usage
 
-Access Token Manipulation — Token Impersonation/Theft (T1134.001) ရဲ့ အဓိက API ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက admin/SYSTEM process တစ်ခုရဲ့ token ကို ဒီ API နဲ့ မိတ္တူကူးယူပြီး အဲဒီ user အဖြစ် ဟန်ဆောင်လုပ်ဆောင်နိုင်သွားတယ် — ဥပမာ SYSTEM အဖြစ် command run တာ၊ တခြား user ရဲ့ ဖိုင်တွေ ဝင်ကြည့်တာမျိုးပါ။ ဒါက privilege escalation ရဲ့ အသုံးအများဆုံး လမ်းကြောင်းတစ်ခုပါ။
+**Attacker view** — Access Token Manipulation — Token Impersonation/Theft (T1134.001) ရဲ့ အဓိက API ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက admin/SYSTEM process တစ်ခုရဲ့ token ကို ဒီ API နဲ့ မိတ္တူကူးယူပြီး အဲဒီ user အဖြစ် ဟန်ဆောင်လုပ်ဆောင်နိုင်သွားတယ် — ဥပမာ SYSTEM အဖြစ် command run တာ၊ တခြား user ရဲ့ ဖိုင်တွေ ဝင်ကြည့်တာမျိုးပါ။ ဒါက privilege escalation ရဲ့ အသုံးအများဆုံး လမ်းကြောင်းတစ်ခုပါ။
 
-စစ်ဆေးရန် — Security Event ID 4624 (Logon) မှာ Logon Type 9 (NewCredentials) / Type 2 နဲ့ ပုံမှန်မဟုတ်တဲ့ အကောင့်ပြောင်းမှုတွေ၊ 4672 (Special Logon) ကို ကြည့်ပါ။ Sysmon Event ID 10 (ProcessAccess) မှာ token ယူဖို့ တခြား process ကို ဖွင့်တဲ့ process တွေလည်း အရိပ်အယောင် ဖြစ်တယ်။
+**Defender view** — Security Event ID 4624 (Logon) မှာ Logon Type 9 (NewCredentials) / Type 2 နဲ့ ပုံမှန်မဟုတ်တဲ့ အကောင့်ပြောင်းမှုတွေ၊ 4672 (Special Logon) ကို ကြည့်ပါ။ Sysmon Event ID 10 (ProcessAccess) မှာ token ယူဖို့ တခြား process ကို ဖွင့်တဲ့ process တွေလည်း အရိပ်အယောင် ဖြစ်တယ်။
 
 Defense — admin/SYSTEM token တွေကို ကာကွယ်ဖို့ LSA Protection ဖွင့်ပါ၊ admin အကောင့်နဲ့ နေ့စဉ် အလုပ်မလုပ်ပါနဲ့၊ SeImpersonatePrivilege ကို service အကောင့်တွေမှာပဲ ကန့်သတ်ထားပါ။

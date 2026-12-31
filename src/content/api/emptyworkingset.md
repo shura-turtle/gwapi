@@ -84,8 +84,8 @@ EmptyWorkingSet(GetCurrentProcess());
 
 ## Malicious usage
 
-Malware က memory dump မလုပ်ခင် ဒါမှမဟုတ် scan မခံခင် ကိုယ့် working set ကို ရှင်းပြီး RAM ထဲက အမှတ်အသားတွေ လျှော့ချတဲ့ anti-forensic အဆင့်အဖြစ် သုံးတတ်တယ်။ Page တွေက standby list မှာ ကျန်နေသေးလို့ အကုန် ပျောက်တာ မဟုတ်ဘူး။
+**Attacker view** — Malware က memory dump မလုပ်ခင် ဒါမှမဟုတ် scan မခံခင် ကိုယ့် working set ကို ရှင်းပြီး RAM ထဲက အမှတ်အသားတွေ လျှော့ချတဲ့ anti-forensic အဆင့်အဖြစ် သုံးတတ်တယ်။ Page တွေက standby list မှာ ကျန်နေသေးလို့ အကုန် ပျောက်တာ မဟုတ်ဘူး။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ EDR telemetry မှာ ကိုယ့်ကိုယ်ကို trim လုပ်တာ ထပ်ခါထပ်ခါ ဖြစ်နေရင် သတိထားပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ EDR telemetry မှာ ကိုယ့်ကိုယ်ကို trim လုပ်တာ ထပ်ခါထပ်ခါ ဖြစ်နေရင် သတိထားပါ။
 
 Defense — Memory forensic လုပ်ရင် standby list ကိုပါ ထည့်စစ်ပါ၊ working set ပဲ မကြည့်ပါနဲ့။

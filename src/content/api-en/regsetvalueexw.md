@@ -71,8 +71,8 @@ RegSetValueExW(h, L"Enabled", 0, REG_DWORD, (BYTE*)&v, sizeof(v));
 
 ## Malicious usage
 
-This is the main API for Registry Run Key Persistence (T1547.001 Registry Run Keys / Startup Folder). In concept, if an attacker writes their malware path under the `Run` / `RunOnce` key with this API, the malware runs again every time the user logs on. Other registry persistence, such as changing a service binPath (T1543.003) or adding an Image File Execution Options debugger (T1546.012), also uses this same API.
+**Attacker view** — This is the main API for Registry Run Key Persistence (T1547.001 Registry Run Keys / Startup Folder). In concept, if an attacker writes their malware path under the `Run` / `RunOnce` key with this API, the malware runs again every time the user logs on. Other registry persistence, such as changing a service binPath (T1543.003) or adding an Image File Execution Options debugger (T1546.012), also uses this same API.
 
-To investigate — in Sysmon Event ID 13 (Registry Value Set), watch for changes to the Run/RunOnce/Winlogon/Services keys. If the Security 4657 (Registry Value Modified) audit is enabled, it also records them.
+**Defender view** — In Sysmon Event ID 13 (Registry Value Set), watch for changes to the Run/RunOnce/Winlogon/Services keys. If the Security 4657 (Registry Value Modified) audit is enabled, it also records them.
 
 Defense — check startup locations regularly with a tool like Autoruns, alert on Run key changes, and do not give normal users write access under HKLM.

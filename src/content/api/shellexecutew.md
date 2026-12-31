@@ -81,8 +81,8 @@ ShellExecuteW(NULL, L"open", L"notepad.exe",
 
 ## Malicious usage
 
-ဖိုင်တစ်ခု/URL တစ်ခုကို သက်ဆိုင်ရာ program နဲ့ ဖွင့်ပေးတဲ့ API ဖြစ်လို့ malware က နောက်ထပ် payload ကို run စေတဲ့ နေရာမှာ သုံးတယ်။ Windows ရဲ့ ကိုယ်ပိုင် program (LOLBin) တွေကို ကြားခံသုံးပြီး ကိုယ့် code ကို run စေတာမျိုးလည်း ရှိတယ် (System Binary Proxy Execution, T1218)၊ user ကို လှည့်စားပြီး ဖွင့်မိစေတဲ့ မှတ်တမ်းနဲ့လည်း ဆက်စပ်တယ် (User Execution, T1204)။
+**Attacker view** — ဖိုင်တစ်ခု/URL တစ်ခုကို သက်ဆိုင်ရာ program နဲ့ ဖွင့်ပေးတဲ့ API ဖြစ်လို့ malware က နောက်ထပ် payload ကို run စေတဲ့ နေရာမှာ သုံးတယ်။ Windows ရဲ့ ကိုယ်ပိုင် program (LOLBin) တွေကို ကြားခံသုံးပြီး ကိုယ့် code ကို run စေတာမျိုးလည်း ရှိတယ် (System Binary Proxy Execution, T1218)၊ user ကို လှည့်စားပြီး ဖွင့်မိစေတဲ့ မှတ်တမ်းနဲ့လည်း ဆက်စပ်တယ် (User Execution, T1204)။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 1 (ProcessCreate) မှာ parent process ထူးဆန်းတာ၊ Office/browser ကနေ shell ဒါမှမဟုတ် script host တွေ မွေးလာတာမျိုးပါ။
+**Defender view** — Sysmon Event 1 (ProcessCreate) မှာ parent process ထူးဆန်းတာ၊ Office/browser ကနေ shell ဒါမှမဟုတ် script host တွေ မွေးလာတာမျိုးပါ။
 
 Defense — AppLocker/WDAC နဲ့ run ခွင့်ရှိတဲ့ program ကို ကန့်သတ်ပြီး LOLBin အသုံးပြုမှုကို စောင့်ကြည့်ပါ။

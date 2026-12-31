@@ -69,8 +69,8 @@ RegCloseKey(h);
 
 ## Malicious usage
 
-This is the preparation step in registry persistence and credential access chains. In concept, an attacker first opens the Run key / service key with this API, then goes on to write/read values (T1547.001). Attempts to steal credentials from the SAM/SECURITY hive (T1003.002 Security Account Manager) also include a registry-opening step.
+**Attacker view** — This is the preparation step in registry persistence and credential access chains. In concept, an attacker first opens the Run key / service key with this API, then goes on to write/read values (T1547.001). Attempts to steal credentials from the SAM/SECURITY hive (T1003.002 Security Account Manager) also include a registry-opening step.
 
-To investigate — this API alone is also used a lot by normal programs, so it cannot be treated as suspicious by itself. Look at it together with Sysmon 12/13 (key create/value set) and processes opening the SAM hive. If the Security 4663 (Object Access) audit is enabled, it records openings of important keys.
+**Defender view** — This API alone is also used a lot by normal programs, so it cannot be treated as suspicious by itself. Look at it together with Sysmon 12/13 (key create/value set) and processes opening the SAM hive. If the Security 4663 (Object Access) audit is enabled, it records openings of important keys.
 
 Defense — keep the SAM/SECURITY hive readable only by SYSTEM, restrict admin accounts, and monitor registry changes with Sysmon.

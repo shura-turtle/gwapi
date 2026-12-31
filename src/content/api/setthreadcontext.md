@@ -73,8 +73,8 @@ ResumeThread(pi.hThread);
 
 ## Malicious usage
 
-Thread execution hijacking (T1055.003) ရဲ့ အဓိက အဆင့် — suspend ထားတဲ့ target thread ရဲ့ instruction pointer ကို injected code ဆီ လွှဲလိုက်ပြီး resume လုပ်ရင် thread အသစ်မဖွင့်ဘဲ code run သွားတယ်။ Sysmon 8 (CreateRemoteThread) ကို ရှောင်တဲ့ နည်းလမ်းပဲ။
+**Attacker view** — Thread execution hijacking (T1055.003) ရဲ့ အဓိက အဆင့် — suspend ထားတဲ့ target thread ရဲ့ instruction pointer ကို injected code ဆီ လွှဲလိုက်ပြီး resume လုပ်ရင် thread အသစ်မဖွင့်ဘဲ code run သွားတယ်။ Sysmon 8 (CreateRemoteThread) ကို ရှောင်တဲ့ နည်းလမ်းပဲ။
 
-ကာကွယ်သူတွေ ကြည့်တာ — Sysmon 10 မှာ THREAD_SET_CONTEXT access၊ ETW Threat Intelligence ရဲ့ set-context event၊ thread ရဲ့ start / current address က private executable memory ထဲ ရောက်သွားတာ။ Legit software က တခြား process ရဲ့ thread context ကို ပြောင်းတာ ရှားတယ်။
+**Defender view** — Sysmon 10 မှာ THREAD_SET_CONTEXT access၊ ETW Threat Intelligence ရဲ့ set-context event၊ thread ရဲ့ start / current address က private executable memory ထဲ ရောက်သွားတာ။ Legit software က တခြား process ရဲ့ thread context ကို ပြောင်းတာ ရှားတယ်။
 
 Defense — cross-process SetThreadContext ကို ETW-TI / EDR နဲ့ monitor လုပ်ပြီး Sysmon 10 မှာ THREAD_SET_CONTEXT ကို alert ထားပါ။

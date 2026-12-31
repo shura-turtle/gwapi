@@ -68,8 +68,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-QueueUserAPC ရဲ့ NT-layer version — APC injection (T1055.004) ကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ Special user APC ဆိုတဲ့ variant က alertable wait မလိုဘဲ thread ကို အတင်း run စေနိုင်လို့ ပိုပြီး အသုံးများလာတယ်။
+**Attacker view** — QueueUserAPC ရဲ့ NT-layer version — APC injection (T1055.004) ကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ Special user APC ဆိုတဲ့ variant က alertable wait မလိုဘဲ thread ကို အတင်း run စေနိုင်လို့ ပိုပြီး အသုံးများလာတယ်။
 
-Kernel အဆင့်မှာ APC queue လုပ်တာက မြင်သာတုန်းပဲ — ETW Threat Intelligence နဲ့ EDR kernel callback တွေက မှတ်နိုင်တယ်။ Sysmon မှာ တိုက်ရိုက် APC event မရှိလို့ Sysmon 10 (ProcessAccess) နဲ့ target ထဲက private executable memory ကို တွဲကြည့်ရတယ်။
+**Defender view** — Kernel အဆင့်မှာ APC queue လုပ်တာက မြင်သာတုန်းပဲ — ETW Threat Intelligence နဲ့ EDR kernel callback တွေက မှတ်နိုင်တယ်။ Sysmon မှာ တိုက်ရိုက် APC event မရှိလို့ Sysmon 10 (ProcessAccess) နဲ့ target ထဲက private executable memory ကို တွဲကြည့်ရတယ်။
 
 Defense — ETW-TI APC event တွေကို collect လုပ်ပြီး Sysmon 10 access pattern နဲ့ တွဲ alert လုပ်ပါ။

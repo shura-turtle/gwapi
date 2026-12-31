@@ -74,8 +74,8 @@ if (h != INVALID_HANDLE_VALUE) { /* fd သုံး၊ ပြီးရင် Fin
 
 ## Malicious usage
 
-Malware enumerates folders to collect data or pick files to encrypt (T1083 / T1486).
+**Attacker view** — Malware enumerates folders to collect data or pick files to encrypt (T1083 / T1486).
 
-What defenders should watch — a process rapidly walking many user folders.
+**Defender view** — A process rapidly walking many user folders.
 
 Defense — monitor mass file enumeration in the EDR and keep backups offline.

@@ -82,8 +82,8 @@ ResumeThread(pi.hThread);
 
 ## Malicious usage
 
-The main API of APC injection (T1055.004) — it queues a function into the target thread's APC queue and makes that function run when the thread enters an alertable wait. Because it does not open a new thread like CreateRemoteThread, it is used as a way to avoid showing up in Sysmon 8. Early-bird APC queues to the main thread of a suspended process and then resumes it.
+**Attacker view** — The main API of APC injection (T1055.004) — it queues a function into the target thread's APC queue and makes that function run when the thread enters an alertable wait. Because it does not open a new thread like CreateRemoteThread, it is used as a way to avoid showing up in Sysmon 8. Early-bird APC queues to the main thread of a suspended process and then resumes it.
 
-What defenders look at — access including THREAD_SET_CONTEXT / VM_WRITE in Sysmon 10, EDR APC queue telemetry, and ETW Threat Intelligence queue-APC events. Code running from private memory inside the target without a new thread appearing is also a signal.
+**Defender view** — Access including THREAD_SET_CONTEXT / VM_WRITE in Sysmon 10, EDR APC queue telemetry, and ETW Threat Intelligence queue-APC events. Code running from private memory inside the target without a new thread appearing is also a signal.
 
 Defense — enable ETW Threat Intelligence / EDR APC telemetry and alert on cross-process APC queuing.

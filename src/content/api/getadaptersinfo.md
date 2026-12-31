@@ -80,8 +80,8 @@ free(list);
 
 ## Malicious usage
 
-**Technique — System Network Configuration Discovery (MITRE ATT&CK T1016)။** Malware က စက်ရဲ့ IP/MAC/gateway ကို စုပြီး စက်ကို မှတ်မိဖို့ (fingerprint)၊ VM/sandbox ဟုတ်/မဟုတ် စစ်ဖို့၊ network အတွင်း ဘယ်မှာလဲ သိဖို့ သုံးတယ်။
+**Attacker view** — **Technique — System Network Configuration Discovery (MITRE ATT&CK T1016)။** Malware က စက်ရဲ့ IP/MAC/gateway ကို စုပြီး စက်ကို မှတ်မိဖို့ (fingerprint)၊ VM/sandbox ဟုတ်/မဟုတ် စစ်ဖို့၊ network အတွင်း ဘယ်မှာလဲ သိဖို့ သုံးတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ Discovery API တွေ အစုလိုက် ခေါ်နေရင် EDR မှာ သတိထားပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ Discovery API တွေ အစုလိုက် ခေါ်နေရင် EDR မှာ သတိထားပါ။
 
 Defense — Discovery အဆင့်ကို EDR behavior rule နဲ့ စောင့်ကြည့်ပါ။

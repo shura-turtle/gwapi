@@ -45,8 +45,8 @@ wprintf(L"cmd: %s\n", GetCommandLineW());
 
 ## Malicious usage
 
-Command line ထဲမှာ password/token ထည့်ပေးထားရင် တခြား process တွေက process စာရင်းကနေ ဖတ်နိုင်တယ်။ Malware ကလည်း ကိုယ့် argument တွေကို စစ်ပြီး analysis ဟုတ်မဟုတ် ခန့်မှန်းတတ်တယ်။
+**Attacker view** — Command line ထဲမှာ password/token ထည့်ပေးထားရင် တခြား process တွေက process စာရင်းကနေ ဖတ်နိုင်တယ်။ Malware ကလည်း ကိုယ့် argument တွေကို စစ်ပြီး analysis ဟုတ်မဟုတ် ခန့်မှန်းတတ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 1 (ProcessCreate) ရဲ့ CommandLine အကွက်ပါ။
+**Defender view** — Sysmon Event 1 (ProcessCreate) ရဲ့ CommandLine အကွက်ပါ။
 
 Defense — လျှို့ဝှက်ချက်ကို command line မှာ မထည့်ပါနဲ့။

@@ -79,8 +79,8 @@ if (!map) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-Memory ထဲမှာ shared section ဖန်တီးတဲ့ API ဖြစ်လို့ section-based injection မှာ အဓိက သုံးတယ် — ကိုယ့် process မှာ section တစ်ခု လုပ်ပြီး payload ထည့်ထားတယ်၊ ပြီးရင် တခြား process ထဲမှာ အဲဒီ section ကို map လုပ်ပြီး run စေတဲ့ သဘောပါ (Process Injection, T1055)။ Disk ပေါ် ဖိုင်မချဘဲ memory ထဲမှာပဲ လုပ်လို့ရတာက ကာကွယ်သူ့အတွက် ခက်ခဲစေတယ်။
+**Attacker view** — Memory ထဲမှာ shared section ဖန်တီးတဲ့ API ဖြစ်လို့ section-based injection မှာ အဓိက သုံးတယ် — ကိုယ့် process မှာ section တစ်ခု လုပ်ပြီး payload ထည့်ထားတယ်၊ ပြီးရင် တခြား process ထဲမှာ အဲဒီ section ကို map လုပ်ပြီး run စေတဲ့ သဘောပါ (Process Injection, T1055)။ Disk ပေါ် ဖိုင်မချဘဲ memory ထဲမှာပဲ လုပ်လို့ရတာက ကာကွယ်သူ့အတွက် ခက်ခဲစေတယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) မှာ တခြား process ကို ထူးဆန်းတဲ့ access နဲ့ ဖွင့်တာ၊ Sysmon 8 (CreateRemoteThread) နဲ့ တွဲဖြစ်တာ၊ memory ထဲမှာ executable ဖြစ်နေတဲ့ private region တွေပါ။
+**Defender view** — Sysmon Event 10 (ProcessAccess) မှာ တခြား process ကို ထူးဆန်းတဲ့ access နဲ့ ဖွင့်တာ၊ Sysmon 8 (CreateRemoteThread) နဲ့ တွဲဖြစ်တာ၊ memory ထဲမှာ executable ဖြစ်နေတဲ့ private region တွေပါ။
 
 Defense — EDR ရဲ့ memory scanning နဲ့ process injection detection ကို ဖွင့်ထားပါ။

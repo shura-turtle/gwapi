@@ -55,6 +55,6 @@ if (si.dwFlags & STARTF_USESHOWWINDOW) printf("show: %u\n", si.wShowWindow);
 
 ## Malicious usage
 
-Window ဖျောက်ပြီး (SW_HIDE) စထားတဲ့ process က သံသယဖြစ်စရာ လက္ခဏာတစ်ခု ဖြစ်နိုင်တယ် — malware က မမြင်ရအောင် ဒီလိုစတတ်တယ်။ ဒါပေမယ့် service/helper program တွေလည်း ပုံမှန် သုံးတယ်။
+**Attacker view** — Window ဖျောက်ပြီး (SW_HIDE) စထားတဲ့ process က သံသယဖြစ်စရာ လက္ခဏာတစ်ခု ဖြစ်နိုင်တယ် — malware က မမြင်ရအောင် ဒီလိုစတတ်တယ်။ ဒါပေမယ့် service/helper program တွေလည်း ပုံမှန် သုံးတယ်။
 
-Defense — window ဖျောက်ထားတာတစ်ခုတည်းနဲ့ မဆုံးဖြတ်ဘဲ parent process နဲ့ command line တွဲကြည့်ပါ။
+**Defender view** — Defense — window ဖျောက်ထားတာတစ်ခုတည်းနဲ့ မဆုံးဖြတ်ဘဲ parent process နဲ့ command line တွဲကြည့်ပါ။

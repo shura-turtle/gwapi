@@ -60,6 +60,6 @@ if (!CreateSymbolicLinkW(L"C:\\data\\latest", L"C:\\data\\v2",
 
 ## Malicious usage
 
-Symlinks enable link-following attacks that trick a privileged program into writing where it should not — for example a link in a temp folder that an installer then writes through.
+**Attacker view** — Symlinks enable link-following attacks that trick a privileged program into writing where it should not — for example a link in a temp folder that an installer then writes through.
 
-Defense — privileged programs should check for reparse points before writing and avoid user-writable folders.
+**Defender view** — Defense — privileged programs should check for reparse points before writing and avoid user-writable folders.

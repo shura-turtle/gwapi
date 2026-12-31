@@ -68,6 +68,6 @@ DWORD r = WaitForMultipleObjectsEx(2, hs, TRUE, INFINITE, TRUE);
 
 ## Malicious usage
 
-Alertable waits are an APC-injection target (T1055.004) — queued code runs in the waiting thread.
+**Attacker view** — Alertable waits are an APC-injection target (T1055.004) — queued code runs in the waiting thread.
 
-Defense — avoid alertable waits when not needed, and monitor APC queueing into other processes.
+**Defender view** — Defense — avoid alertable waits when not needed, and monitor APC queueing into other processes.

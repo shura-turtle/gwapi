@@ -102,8 +102,8 @@ FreeLibrary(h);
 
 ## Malicious usage
 
-Used like LoadLibraryW in DLL Sideloading (T1574.002) and Search Order Hijacking (T1574.001), but this API has more flags. Attackers exploit the flags to make the DLL be searched for first where they placed it, or load it as a data file to fool inspection tools (often combined with T1036 Masquerading). Reflective loading loaders also pull in dependency DLLs with this API.
+**Attacker view** — Used like LoadLibraryW in DLL Sideloading (T1574.002) and Search Order Hijacking (T1574.001), but this API has more flags. Attackers exploit the flags to make the DLL be searched for first where they placed it, or load it as a data file to fool inspection tools (often combined with T1036 Masquerading). Reflective loading loaders also pull in dependency DLLs with this API.
 
-Detection — in Sysmon Event ID 7 (ImageLoad), watch for DLLs loaded from a user folder / Temp and DLLs without a signature. Unsigned image loads also appear in the CodeIntegrity log.
+**Defender view** — In Sysmon Event ID 7 (ImageLoad), watch for DLLs loaded from a user folder / Temp and DLLs without a signature. Unsigned image loads also appear in the CodeIntegrity log.
 
 Defense — in your own programs, use this API's `LOAD_LIBRARY_SEARCH_SYSTEM32` / `LOAD_LIBRARY_SEARCH_APPLICATION_DIR` flags to tightly restrict where it searches, and if not needed, never search the current directory.

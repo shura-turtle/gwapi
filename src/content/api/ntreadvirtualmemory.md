@@ -73,8 +73,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-ReadProcessMemory ရဲ့ NT version — LSASS memory ဖတ်ပြီး credential ထုတ်တာ (T1003.001) ကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်ကြတယ်။ Browser / token ဖတ်တဲ့ stealer တွေလည်း သုံးတယ်။
+**Attacker view** — ReadProcessMemory ရဲ့ NT version — LSASS memory ဖတ်ပြီး credential ထုတ်တာ (T1003.001) ကို hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်ကြတယ်။ Browser / token ဖတ်တဲ့ stealer တွေလည်း သုံးတယ်။
 
-Sysmon 10 မှာ VM_READ access နဲ့ LSASS ကို ဖွင့်တာက အဓိက signal ပဲ၊ ETW Threat Intelligence က read ကိုယ်တိုင်ကိုလည်း မှတ်နိုင်တယ်။ Source process က ပုံမှန် LSASS ကို ဖတ်စရာ မရှိတဲ့ program ဖြစ်နေတာက သံသယဖြစ်စရာ။
+**Defender view** — Sysmon 10 မှာ VM_READ access နဲ့ LSASS ကို ဖွင့်တာက အဓိက signal ပဲ၊ ETW Threat Intelligence က read ကိုယ်တိုင်ကိုလည်း မှတ်နိုင်တယ်။ Source process က ပုံမှန် LSASS ကို ဖတ်စရာ မရှိတဲ့ program ဖြစ်နေတာက သံသယဖြစ်စရာ။
 
 Defense — LSASS ကို VM_READ နဲ့ ဖွင့်တာ (Sysmon 10) ကို alert ထားပြီး Credential Guard / LSASS PPL ဖွင့်ထားပါ။

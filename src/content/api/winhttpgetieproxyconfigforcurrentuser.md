@@ -53,8 +53,8 @@ if (WinHttpGetIEProxyConfigForCurrentUser(&cfg)) {
 
 ## Malicious usage
 
-**Technique — Proxy-aware C2။** Malware က user ရဲ့ proxy setting ကို ဖတ်ပြီး အဲဒီ proxy ကို ဖြတ်ထွက်ရင် firewall log မှာ ပုံမှန် browser traffic လို ထင်ရတယ်။
+**Attacker view** — **Technique — Proxy-aware C2။** Malware က user ရဲ့ proxy setting ကို ဖတ်ပြီး အဲဒီ proxy ကို ဖြတ်ထွက်ရင် firewall log မှာ ပုံမှန် browser traffic လို ထင်ရတယ်။
 
-**Defender detection:** Browser မဟုတ်တဲ့ process က proxy ဖြတ်ပြီး မသိတဲ့ host ကို ချိတ်တာ။
+**Defender view** — Browser မဟုတ်တဲ့ process က proxy ဖြတ်ပြီး မသိတဲ့ host ကို ချိတ်တာ။
 
 Defense — proxy log မှာ process/User-Agent ကို စစ်ပါ။

@@ -92,8 +92,8 @@ free(table);
 
 ## Malicious usage
 
-**Technique — Network Connections Discovery (T1049).** With the PID included, malware can tell exactly which process opened which port and which server a security tool is talking to. Defenders use the same call to hunt backdoor listening ports.
+**Attacker view** — **Technique — Network Connections Discovery (T1049).** With the PID included, malware can tell exactly which process opened which port and which server a security tool is talking to. Defenders use the same call to hunt backdoor listening ports.
 
-**Defender detection:** No dedicated event log. Look at it with Sysmon Event ID 3 (NetworkConnect).
+**Defender view** — No dedicated event log. Look at it with Sysmon Event ID 3 (NetworkConnect).
 
 Defense — Audit listening ports regularly and investigate unknown PID/port pairs.

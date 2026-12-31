@@ -79,8 +79,8 @@ for (DWORD i = 0; i < count; i++)
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057).** `EnumProcesses` is a PSAPI function that returns the list of running process IDs, and it is another way malware checks the processes on a machine. Using a different API from the snapshot method may be to evade some detection rules. From the PID list it gets, it goes on to look up process names and decides whether a security tool is present and whether there is a target to inject into.
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057).** `EnumProcesses` is a PSAPI function that returns the list of running process IDs, and it is another way malware checks the processes on a machine. Using a different API from the snapshot method may be to evade some detection rules. From the PID list it gets, it goes on to look up process names and decides whether a security tool is present and whether there is a target to inject into.
 
-**Defender detection:** There is no dedicated event log, so you have to watch EDR API telemetry and behavior — if injection steps such as Sysmon Event ID 10 (ProcessAccess) and Event ID 8 (CreateRemoteThread) follow the enumeration, the whole chain should be alerted on.
+**Defender view** — There is no dedicated event log, so you have to watch EDR API telemetry and behavior — if injection steps such as Sysmon Event ID 10 (ProcessAccess) and Event ID 8 (CreateRemoteThread) follow the enumeration, the whole chain should be alerted on.
 
 Defense — Configure your EDR to detect the related behavior chain from discovery through to injection.

@@ -58,8 +58,8 @@ if (focused == GetDlgItem(hDlg, IDC_NAME)) { /* နာမည်ရိုက်�
 
 ## Malicious usage
 
-**Technique — Keylogger context စစ်ဆေးခြင်း။** Keylogger တွေက key နှိပ်သမျှ ဖမ်းရင်း `GetForegroundWindow`/`GetFocus` နဲ့ ဘယ် app / ဘယ် textbox မှာ ရိုက်နေလဲ တွဲမှတ်တတ်တယ် — password အကွက်မှာ ရိုက်တာကို ခွဲထုတ်ဖို့ပါ။
+**Attacker view** — **Technique — Keylogger context စစ်ဆေးခြင်း။** Keylogger တွေက key နှိပ်သမျှ ဖမ်းရင်း `GetForegroundWindow`/`GetFocus` နဲ့ ဘယ် app / ဘယ် textbox မှာ ရိုက်နေလဲ တွဲမှတ်တတ်တယ် — password အကွက်မှာ ရိုက်တာကို ခွဲထုတ်ဖို့ပါ။
 
-**Defender detection:** ဒီ API တစ်ခုတည်းက အန္တရာယ်မရှိဘူး။ Hook/GetAsyncKeyState နဲ့ တွဲခေါ်နေရင် သံသယရှိစရာပါ။
+**Defender view** — ဒီ API တစ်ခုတည်းက အန္တရာယ်မရှိဘူး။ Hook/GetAsyncKeyState နဲ့ တွဲခေါ်နေရင် သံသယရှိစရာပါ။
 
 Defense — Password manager နဲ့ MFA သုံးပါ။

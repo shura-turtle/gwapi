@@ -69,8 +69,8 @@ if (connect(s, (sockaddr*)&addr, sizeof(addr)) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — C2 beaconing (MITRE ATT&CK T1071)။** `connect` က socket ကို တိုက်ခိုက်သူရဲ့ server ဆီ တကယ် ချိတ်ဆက်တဲ့ အဆင့်ပါ။ Malware က စက်ဖွင့်တိုင်း ဒါမှမဟုတ် မိနစ်အနည်းငယ်ခြားတိုင်း server ကို ပြန်ချိတ်ပြီး "ငါရှိနေသေးတယ်၊ အမိန့်ရှိလား" လို့ မေးတာကို beaconing လို့ ခေါ်တယ်။ ဖမ်းမိခက်အောင် အချိန်ကို အတိအကျမဟုတ်ဘဲ jitter (ကျပန်း အတိုးအလျှော့) ထည့်ထားတတ်တယ်။ Conceptual chain က — socket ဖန်တီး၊ server ကို connect လုပ်၊ အမိန့်စောင့်၊ လုပ်ဆောင်ပြီး ပြန်ချိတ် ဆိုတဲ့ စက်ဝန်းပါ။
+**Attacker view** — **Technique — C2 beaconing (MITRE ATT&CK T1071)။** `connect` က socket ကို တိုက်ခိုက်သူရဲ့ server ဆီ တကယ် ချိတ်ဆက်တဲ့ အဆင့်ပါ။ Malware က စက်ဖွင့်တိုင်း ဒါမှမဟုတ် မိနစ်အနည်းငယ်ခြားတိုင်း server ကို ပြန်ချိတ်ပြီး "ငါရှိနေသေးတယ်၊ အမိန့်ရှိလား" လို့ မေးတာကို beaconing လို့ ခေါ်တယ်။ ဖမ်းမိခက်အောင် အချိန်ကို အတိအကျမဟုတ်ဘဲ jitter (ကျပန်း အတိုးအလျှော့) ထည့်ထားတတ်တယ်။ Conceptual chain က — socket ဖန်တီး၊ server ကို connect လုပ်၊ အမိန့်စောင့်၊ လုပ်ဆောင်ပြီး ပြန်ချိတ် ဆိုတဲ့ စက်ဝန်းပါ။
 
-**Defender detection:** Sysmon Event ID 3 (NetworkConnect) နဲ့ firewall/proxy log တွေမှာ တူညီတဲ့ destination ကို ပုံမှန်အချိန်ခြားပြီး ထပ်ခါထပ်ခါ ချိတ်နေတဲ့ pattern ကို ရှာပါ။ Jitter ရှိရင်တောင် ပျမ်းမျှအချိန်ခြားက မှန်နေတတ်တယ်။ မသိတဲ့ IP၊ နိုင်ငံခြား hosting၊ ပုံမှန်မဟုတ်တဲ့ port တွေကလည်း အချက်ပြပါ။
+**Defender view** — Sysmon Event ID 3 (NetworkConnect) နဲ့ firewall/proxy log တွေမှာ တူညီတဲ့ destination ကို ပုံမှန်အချိန်ခြားပြီး ထပ်ခါထပ်ခါ ချိတ်နေတဲ့ pattern ကို ရှာပါ။ Jitter ရှိရင်တောင် ပျမ်းမျှအချိန်ခြားက မှန်နေတတ်တယ်။ မသိတဲ့ IP၊ နိုင်ငံခြား hosting၊ ပုံမှန်မဟုတ်တဲ့ port တွေကလည်း အချက်ပြပါ။
 
 Defense — egress filtering နဲ့ proxy ကို ဖြတ်ခိုင်းပြီး beacon လို ပုံမှန်အချိန်ခြား connection တွေကို network monitoring မှာ alert ထည့်ထားပါ။

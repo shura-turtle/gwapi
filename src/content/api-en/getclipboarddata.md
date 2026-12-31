@@ -63,8 +63,8 @@ CloseClipboard();
 
 ## Malicious usage
 
-**Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware calls `GetClipboardData(CF_UNICODETEXT)` on a timer to steal everything copied (passwords, seed phrases).
+**Attacker view** — **Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware calls `GetClipboardData(CF_UNICODETEXT)` on a timer to steal everything copied (passwords, seed phrases).
 
-**Defender detection:** An unknown process reading the clipboard continuously is visible to EDR.
+**Defender view** — An unknown process reading the clipboard continuously is visible to EDR.
 
 Defense — Enable password-manager auto-clear, and never put a seed phrase on the clipboard.

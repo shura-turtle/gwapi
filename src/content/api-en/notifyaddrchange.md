@@ -95,8 +95,8 @@ CloseHandle(ov.hEvent);
 
 ## Malicious usage
 
-Malware can wait for a network change (a VPN connecting, joining the company network) and use it as a trigger to contact C2 or act. By itself it is an API many normal programs use.
+**Attacker view** — Malware can wait for a network change (a VPN connecting, joining the company network) and use it as a trigger to contact C2 or act. By itself it is an API many normal programs use.
 
-**Defender detection:** No dedicated event log.
+**Defender view** — No dedicated event log.
 
 Defense — Watch for unusual connections appearing right after a network change.

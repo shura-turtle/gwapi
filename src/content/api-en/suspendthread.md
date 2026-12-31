@@ -76,8 +76,8 @@ ResumeThread(t);
 
 ## Malicious usage
 
-The first step of process hollowing (T1055.012) and thread execution hijacking (T1055.003) — only with the target thread stopped can memory be replaced and context changed without races. Early-bird APC injection also uses a suspended new process.
+**Attacker view** — The first step of process hollowing (T1055.012) and thread execution hijacking (T1055.003) — only with the target thread stopped can memory be replaced and context changed without races. Early-bird APC injection also uses a suspended new process.
 
-On its own it is not suspicious (debuggers use it too) — but the chain is visible: a new process appears with CREATE_SUSPENDED (Sysmon 1), then another process opens it with VM_WRITE access (Sysmon 10), and finally it is resumed and runs code that does not match the image.
+**Defender view** — On its own it is not suspicious (debuggers use it too) — but the chain is visible: a new process appears with CREATE_SUSPENDED (Sysmon 1), then another process opens it with VM_WRITE access (Sysmon 10), and finally it is resumed and runs code that does not match the image.
 
 Defense — monitor the chain of creating a suspended process followed by a cross-process write with Sysmon 1+10.

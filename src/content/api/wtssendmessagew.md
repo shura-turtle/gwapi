@@ -100,8 +100,8 @@ WTSSendMessageW(NULL, session, title,
 
 ## Malicious usage
 
-Scareware/fake warning ပြတဲ့ malware က user session ထဲကို “စက် virus ဝင်နေပြီ၊ ဒီနံပါတ်ကို ဖုန်းဆက်ပါ” လို message တွေ ပြဖို့ သုံးတတ်တယ်။ Service အဆင့်ကနေ ပြတာမို့ ယုံကြည်စရာ ပိုကောင်းသလို ဖြစ်နေတယ်။
+**Attacker view** — Scareware/fake warning ပြတဲ့ malware က user session ထဲကို “စက် virus ဝင်နေပြီ၊ ဒီနံပါတ်ကို ဖုန်းဆက်ပါ” လို message တွေ ပြဖို့ သုံးတတ်တယ်။ Service အဆင့်ကနေ ပြတာမို့ ယုံကြည်စရာ ပိုကောင်းသလို ဖြစ်နေတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ မသိတဲ့ service/process က session message ပြနေရင် စစ်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ မသိတဲ့ service/process က session message ပြနေရင် စစ်ပါ။
 
 Defense — User တွေကို သတိပေးထားပါ: Windows က ဖုန်းဆက်ခိုင်းတဲ့ message box မပြဘူး။

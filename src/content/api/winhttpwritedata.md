@@ -60,8 +60,8 @@ WinHttpWriteData(req, data, dataLen, &written);
 
 ## Malicious usage
 
-**Technique — Exfiltration Over Web Service / C2 Channel (MITRE ATT&CK T1041)။** ခိုးထားတဲ့ data ကို chunk ခွဲပြီး HTTPS POST နဲ့ တင်ပို့တာ ဒီ function ကနေ ဖြစ်တယ်။
+**Attacker view** — **Technique — Exfiltration Over Web Service / C2 Channel (MITRE ATT&CK T1041)။** ခိုးထားတဲ့ data ကို chunk ခွဲပြီး HTTPS POST နဲ့ တင်ပို့တာ ဒီ function ကနေ ဖြစ်တယ်။
 
-**Defender detection:** Proxy log မှာ bytes-out ပမာဏ ကြီးတာ၊ အလုပ်ချိန်ပြင်ပ upload တွေကို စစ်ပါ။
+**Defender view** — Proxy log မှာ bytes-out ပမာဏ ကြီးတာ၊ အလုပ်ချိန်ပြင်ပ upload တွေကို စစ်ပါ။
 
 Defense — egress DLP / proxy inspection ထားပြီး upload ပမာဏကို alert ထားပါ။

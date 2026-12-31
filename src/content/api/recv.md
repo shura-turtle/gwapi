@@ -69,8 +69,8 @@ else { printf("recv fail: %d\n", WSAGetLastError()); }
 
 ## Malicious usage
 
-**Technique — C2 အမိန့်နဲ့ payload လက်ခံခြင်း (MITRE ATT&CK T1071, T1105 Ingress Tool Transfer)။** `recv` က server ကနေ data လက်ခံတဲ့ function ဖြစ်လို့ malware က တိုက်ခိုက်သူရဲ့ အမိန့် (ဖိုင်ခိုးပါ၊ screenshot ရိုက်ပါ၊ နောက်ထပ် tool ချပါ စသဖြင့်) ကို ဒီကနေ စောင့်ယူတယ်။ နောက်အဆင့် malware ဒါမှမဟုတ် hacking tool ကိုယ်တိုင်ကိုလည်း ဒီလမ်းကြောင်းကနေ ချယူနိုင်တယ်။ လက်ခံရရှိတဲ့ data ကို encrypt လုပ်ထားတတ်လို့ network မှာ ကြည့်ရုံနဲ့ အမိန့်ကို မမြင်ရဘူး။
+**Attacker view** — **Technique — C2 အမိန့်နဲ့ payload လက်ခံခြင်း (MITRE ATT&CK T1071, T1105 Ingress Tool Transfer)။** `recv` က server ကနေ data လက်ခံတဲ့ function ဖြစ်လို့ malware က တိုက်ခိုက်သူရဲ့ အမိန့် (ဖိုင်ခိုးပါ၊ screenshot ရိုက်ပါ၊ နောက်ထပ် tool ချပါ စသဖြင့်) ကို ဒီကနေ စောင့်ယူတယ်။ နောက်အဆင့် malware ဒါမှမဟုတ် hacking tool ကိုယ်တိုင်ကိုလည်း ဒီလမ်းကြောင်းကနေ ချယူနိုင်တယ်။ လက်ခံရရှိတဲ့ data ကို encrypt လုပ်ထားတတ်လို့ network မှာ ကြည့်ရုံနဲ့ အမိန့်ကို မမြင်ရဘူး။
 
-**Defender detection:** Sysmon Event ID 3 (NetworkConnect) မှာ မသိတဲ့ destination က connection တွေ၊ ပြီးနောက် Sysmon Event ID 11 (FileCreate) နဲ့ executable ဖိုင်အသစ် ပေါ်လာတာ၊ Event ID 1 (ProcessCreate) နဲ့ process အသစ် စလာတာတွေ ဆက်တိုက်ဖြစ်ရင် သံသယရှိရမယ်။ Proxy log မှာ download ပမာဏနဲ့ content type ကိုလည်း စစ်ပါ။
+**Defender view** — Sysmon Event ID 3 (NetworkConnect) မှာ မသိတဲ့ destination က connection တွေ၊ ပြီးနောက် Sysmon Event ID 11 (FileCreate) နဲ့ executable ဖိုင်အသစ် ပေါ်လာတာ၊ Event ID 1 (ProcessCreate) နဲ့ process အသစ် စလာတာတွေ ဆက်တိုက်ဖြစ်ရင် သံသယရှိရမယ်။ Proxy log မှာ download ပမာဏနဲ့ content type ကိုလည်း စစ်ပါ။
 
 Defense — မသိတဲ့ destination က download တွေကို proxy မှာ စစ်ဆေးပြီး executable ချယူမှုကို ကန့်သတ်ထားပါ။

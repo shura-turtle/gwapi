@@ -70,8 +70,8 @@ VirtualFree(mem, 0, MEM_RELEASE);
 
 ## Malicious usage
 
-ကိုယ့် process ထဲမှာပဲ memory တောင်းတာမို့ သူ့ဘာသာ အန္တရာယ်မကြီးပေမယ့် shellcode loader တွေက decrypt လုပ်ထားတဲ့ payload ကို ထားဖို့ executable memory တောင်းရာမှာ အသုံးများတယ်။ ဒါက defense evasion / in-memory execution (T1620 Reflective Code Loading နဲ့ ဆက်စပ်) ရဲ့ အစိတ်အပိုင်းပဲ — file အဖြစ် disk ပေါ် မချဘဲ memory ထဲကပဲ run တာ။
+**Attacker view** — ကိုယ့် process ထဲမှာပဲ memory တောင်းတာမို့ သူ့ဘာသာ အန္တရာယ်မကြီးပေမယ့် shellcode loader တွေက decrypt လုပ်ထားတဲ့ payload ကို ထားဖို့ executable memory တောင်းရာမှာ အသုံးများတယ်။ ဒါက defense evasion / in-memory execution (T1620 Reflective Code Loading နဲ့ ဆက်စပ်) ရဲ့ အစိတ်အပိုင်းပဲ — file အဖြစ် disk ပေါ် မချဘဲ memory ထဲကပဲ run တာ။
 
-RWX (ဖတ်+ရေး+run) memory တောင်းတာက သံသယ signal တစ်ခု၊ အထူးသဖြင့် Office / script host လို ပုံမှန် မတောင်းသင့်တဲ့ process တွေမှာ။ EDR တွေက private executable region ပေါ်လာပြီး အဲဒီကနေ thread စတာကို ETW / kernel callback နဲ့ စောင့်ကြည့်တယ်။ Sysmon မှာတော့ တိုက်ရိုက် event မရှိဘူး။
+**Defender view** — RWX (ဖတ်+ရေး+run) memory တောင်းတာက သံသယ signal တစ်ခု၊ အထူးသဖြင့် Office / script host လို ပုံမှန် မတောင်းသင့်တဲ့ process တွေမှာ။ EDR တွေက private executable region ပေါ်လာပြီး အဲဒီကနေ thread စတာကို ETW / kernel callback နဲ့ စောင့်ကြည့်တယ်။ Sysmon မှာတော့ တိုက်ရိုက် event မရှိဘူး။
 
 Defense — RWX private memory + အဲဒီက စတဲ့ thread ကို EDR မှာ alert ထားပြီး AMSI / script scanning ကို ဖွင့်ထားပါ။

@@ -56,8 +56,8 @@ if (!WinHttpReceiveResponse(req, NULL))
 
 ## Malicious usage
 
-**Technique — C2 response / payload staging (MITRE ATT&CK T1071.001).** Commands and next-stage payloads from the C2 server start arriving at this step. Checking the status code and only reading the body on 200 is a common beacon pattern.
+**Attacker view** — **Technique — C2 response / payload staging (MITRE ATT&CK T1071.001).** Commands and next-stage payloads from the C2 server start arriving at this step. Checking the status code and only reading the body on 200 is a common beacon pattern.
 
-**Defender detection:** Processes that receive a response from an unknown host and immediately execute from memory or write a file.
+**Defender view** — Processes that receive a response from an unknown host and immediately execute from memory or write a file.
 
 Defense — check destination reputation in proxy logs and watch download-to-execute chains with EDR.

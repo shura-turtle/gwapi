@@ -53,8 +53,8 @@ if (WinHttpGetIEProxyConfigForCurrentUser(&cfg)) {
 
 ## Malicious usage
 
-**Technique — Proxy-aware C2.** Malware reads the user's proxy settings and exits through that proxy, looking like normal browser traffic in firewall logs.
+**Attacker view** — **Technique — Proxy-aware C2.** Malware reads the user's proxy settings and exits through that proxy, looking like normal browser traffic in firewall logs.
 
-**Defender detection:** A non-browser process going through the proxy to an unknown host.
+**Defender view** — A non-browser process going through the proxy to an unknown host.
 
 Defense — check process/User-Agent in proxy logs.

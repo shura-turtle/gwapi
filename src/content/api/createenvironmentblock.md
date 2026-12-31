@@ -108,8 +108,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Token နဲ့ process အသစ်ဖွင့်တဲ့ chain (T1134.002 Create Process with Token) မှာ ပါဝင်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ခိုးယူထားတဲ့ တခြား user ရဲ့ token နဲ့ process ဖွင့်တဲ့အခါ အဲဒီ user ရဲ့ environment (USERPROFILE, APPDATA စတဲ့ လမ်းကြောင်းတွေ) ကို ဒီ API နဲ့ တည်ဆောက်ပေးရင် process က အဲဒီ user အစစ်လို ပိုပြီး သဘာဝကျကျ run နိုင်တယ် — ဖုံးကွယ်မှု ပိုကောင်းသွားတယ်။
+**Attacker view** — Token နဲ့ process အသစ်ဖွင့်တဲ့ chain (T1134.002 Create Process with Token) မှာ ပါဝင်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက ခိုးယူထားတဲ့ တခြား user ရဲ့ token နဲ့ process ဖွင့်တဲ့အခါ အဲဒီ user ရဲ့ environment (USERPROFILE, APPDATA စတဲ့ လမ်းကြောင်းတွေ) ကို ဒီ API နဲ့ တည်ဆောက်ပေးရင် process က အဲဒီ user အစစ်လို ပိုပြီး သဘာဝကျကျ run နိုင်တယ် — ဖုံးကွယ်မှု ပိုကောင်းသွားတယ်။
 
-စစ်ဆေးရန် — ဒီ API အတွက် တိုက်ရိုက် log မရှိဘူး။ အကျိုးဆက်ဖြစ်တဲ့ Sysmon 1 (ProcessCreate) မှာ parent နဲ့ user မကိုက်တဲ့ process၊ Security 4624 Type 9 logon တွေကို ကြည့်ပါ။
+**Defender view** — ဒီ API အတွက် တိုက်ရိုက် log မရှိဘူး။ အကျိုးဆက်ဖြစ်တဲ့ Sysmon 1 (ProcessCreate) မှာ parent နဲ့ user မကိုက်တဲ့ process၊ Security 4624 Type 9 logon တွေကို ကြည့်ပါ။
 
 Defense — token ခိုးမှုကိုယ်တိုင်ကို တားဖို့ admin အကောင့် ကန့်သတ်တာ၊ LSA Protection ဖွင့်တာ၊ SeImpersonatePrivilege ကန့်သတ်တာတွေက အဓိကပါ။

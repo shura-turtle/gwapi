@@ -63,8 +63,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-SetThreadContext ရဲ့ NT version — thread execution hijacking (T1055.003) ကို hook ရှောင်ပြီး (T1106) လုပ်တဲ့ လမ်းကြောင်း။ Instruction pointer ကို injected code ဆီ လွှဲတာက အဓိက အဆင့်ပဲ။
+**Attacker view** — SetThreadContext ရဲ့ NT version — thread execution hijacking (T1055.003) ကို hook ရှောင်ပြီး (T1106) လုပ်တဲ့ လမ်းကြောင်း။ Instruction pointer ကို injected code ဆီ လွှဲတာက အဓိက အဆင့်ပဲ။
 
-ETW Threat Intelligence က set-context ကို kernel ကနေ မှတ်နိုင်ပြီး Sysmon 10 မှာ THREAD_SET_CONTEXT access ပေါ်တယ်။ Thread က private memory ကနေ run နေတာနဲ့ တွဲမြင်ရင် အတည်ပြုနိုင်တယ်။
+**Defender view** — ETW Threat Intelligence က set-context ကို kernel ကနေ မှတ်နိုင်ပြီး Sysmon 10 မှာ THREAD_SET_CONTEXT access ပေါ်တယ်။ Thread က private memory ကနေ run နေတာနဲ့ တွဲမြင်ရင် အတည်ပြုနိုင်တယ်။
 
 Defense — ETW-TI set-context event တွေကို collect လုပ်ပြီး cross-process context change ကို alert ထားပါ။

@@ -56,8 +56,8 @@ CloseEventLog(hLog);
 
 ## Malicious usage
 
-An attacker may read logs to check how much trace they left (recon) — for example logon records in the Security log. Reading logs is also normal admin work, so this alone proves nothing.
+**Attacker view** — An attacker may read logs to check how much trace they left (recon) — for example logon records in the Security log. Reading logs is also normal admin work, so this alone proves nothing.
 
-What defenders should watch — an unusual process/user opening the Security log, followed by a log-clear event (1102/104).
+**Defender view** — An unusual process/user opening the Security log, followed by a log-clear event (1102/104).
 
 Defense — restrict Security log read access to admins and forward logs to another server.

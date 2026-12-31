@@ -85,8 +85,8 @@ if (ShellExecuteExW(&sei)) {
 
 ## Malicious usage
 
-As the detailed form of ShellExecuteW that also returns the handle of the process it ran, malware uses it to run a payload and watch it, and to request running with admin rights (runas). It also pairs with using LOLBins as intermediaries (System Binary Proxy Execution, T1218), and can be an attempt to elevate privileges.
+**Attacker view** — As the detailed form of ShellExecuteW that also returns the handle of the process it ran, malware uses it to run a payload and watch it, and to request running with admin rights (runas). It also pairs with using LOLBins as intermediaries (System Binary Proxy Execution, T1218), and can be an attempt to elevate privileges.
 
-What defenders should watch — parent/child relationships and command lines in Sysmon Event 1 (ProcessCreate), and UAC prompts appearing strangely.
+**Defender view** — Parent/child relationships and command lines in Sysmon Event 1 (ProcessCreate), and UAC prompts appearing strangely.
 
 Defense — work with standard user rights and do not click admin prompts without checking them.

@@ -82,8 +82,8 @@ HINTERNET c = InternetConnectW(h, L"example.com",
 
 ## Malicious usage
 
-**Technique — connecting to a C2 server (MITRE ATT&CK T1071.001).** `InternetConnectW` is the step that connects from a WinINet session to a specified server (usually the attacker's C2 domain). The domain may be hard-coded, or a DGA (domain generation algorithm) may generate fresh domains daily and try connecting to see if any works — this evades blocklists. It can also connect to an FTP service, so it can be a channel for sending out stolen data.
+**Attacker view** — **Technique — connecting to a C2 server (MITRE ATT&CK T1071.001).** `InternetConnectW` is the step that connects from a WinINet session to a specified server (usually the attacker's C2 domain). The domain may be hard-coded, or a DGA (domain generation algorithm) may generate fresh domains daily and try connecting to see if any works — this evades blocklists. It can also connect to an FTP service, so it can be a channel for sending out stolen data.
 
-**Defender detection:** In Sysmon Event ID 22 (DNSQuery), many consecutive queries for random-letter domains with most failing is a DGA signal. Also check proxy logs for unknown domains and newly registered domains.
+**Defender view** — In Sysmon Event ID 22 (DNSQuery), many consecutive queries for random-letter domains with most failing is a DGA signal. Also check proxy logs for unknown domains and newly registered domains.
 
 Defense — use DNS filtering to block newly registered domains and monitor DNS query logs.

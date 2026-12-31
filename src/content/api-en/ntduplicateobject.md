@@ -95,8 +95,8 @@ A handle is what Windows gives you — it is not the object itself. On this page
 
 ## Malicious usage
 
-As the NT form of DuplicateHandle, it is used to duplicate a handle from a lower level — part of the chain that duplicates an LSASS handle to extract credentials (T1003.001). The idea is to use the NT API directly to bypass Win32 API hooks (Native API, T1106).
+**Attacker view** — As the NT form of DuplicateHandle, it is used to duplicate a handle from a lower level — part of the chain that duplicates an LSASS handle to extract credentials (T1003.001). The idea is to use the NT API directly to bypass Win32 API hooks (Native API, T1106).
 
-What a defender should look at — Sysmon Event 10 (ProcessAccess) records targeting lsass.exe, and processes enumerating handles.
+**Defender view** — What a defender should look at — Sysmon Event 10 (ProcessAccess) records targeting lsass.exe, and processes enumerating handles.
 
 Defense — enable Credential Guard and LSASS PPL, and use an EDR with kernel telemetry.

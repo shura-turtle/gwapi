@@ -61,6 +61,6 @@ if (GetShortPathNameW(L"C:\\Program Files\\app", shortPath, MAX_PATH))
 
 ## Malicious usage
 
-Short 8.3 names bypass path checks — if a blocklist holds only the long name, the `PROGRA~1` form slips through.
+**Attacker view** — Short 8.3 names bypass path checks — if a blocklist holds only the long name, the `PROGRA~1` form slips through.
 
-Defense — expand short names back to long form before checking paths, and disable 8.3 names on the volume if possible.
+**Defender view** — Defense — expand short names back to long form before checking paths, and disable 8.3 names on the volume if possible.

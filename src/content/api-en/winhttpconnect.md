@@ -80,8 +80,8 @@ HINTERNET c = WinHttpConnect(h, L"example.com",
 
 ## Malicious usage
 
-**Technique — connecting to a C2 server (MITRE ATT&CK T1071.001).** `WinHttpConnect` is the step that connects from a WinHTTP session to the attacker's C2 server. The domain may be hardcoded, or it may try connecting one by one to a list of DGA-generated domains. Using an IP address directly leaves nothing in the DNS log and can skip proxy inspection, making it harder for a defender.
+**Attacker view** — **Technique — connecting to a C2 server (MITRE ATT&CK T1071.001).** `WinHttpConnect` is the step that connects from a WinHTTP session to the attacker's C2 server. The domain may be hardcoded, or it may try connecting one by one to a list of DGA-generated domains. Using an IP address directly leaves nothing in the DNS log and can skip proxy inspection, making it harder for a defender.
 
-**Defender detection:** Many random DGA-like domains failing in Sysmon Event ID 22 (DNSQuery), and connecting directly to an IP with no DNS in Event ID 3 (NetworkConnect). Check unknown IPs and foreign hosting in the firewall log.
+**Defender view** — Many random DGA-like domains failing in Sysmon Event ID 22 (DNSQuery), and connecting directly to an IP with no DNS in Event ID 3 (NetworkConnect). Check unknown IPs and foreign hosting in the firewall log.
 
 Defense — restrict direct-IP egress and keep DNS filtering and domain reputation checking on.

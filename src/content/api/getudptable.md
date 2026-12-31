@@ -88,8 +88,8 @@ free(table);
 
 ## Malicious usage
 
-Network Connections Discovery (T1049) ရဲ့ UDP ဘက် — ဖွင့်ထားတဲ့ UDP port တွေကနေ DNS/DHCP/VPN service တွေ ရှိမရှိ ခန့်မှန်းလို့ရတယ်။
+**Attacker view** — Network Connections Discovery (T1049) ရဲ့ UDP ဘက် — ဖွင့်ထားတဲ့ UDP port တွေကနေ DNS/DHCP/VPN service တွေ ရှိမရှိ ခန့်မှန်းလို့ရတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။
+**Defender view** — သီးသန့် event log မရှိဘူး။
 
 Defense — မလိုတဲ့ UDP service တွေ ပိတ်ထားပါ။

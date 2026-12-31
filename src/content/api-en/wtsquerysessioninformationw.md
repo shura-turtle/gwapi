@@ -89,8 +89,8 @@ if (WTSQuerySessionInformationW(NULL, WTS_CURRENT_SESSION,
 
 ## Malicious usage
 
-**Technique — System Owner/User Discovery (T1033).** Seen in the discovery step that collects each session's user/domain/client details to learn who is logged on and which machine is connected over RDP.
+**Attacker view** — **Technique — System Owner/User Discovery (T1033).** Seen in the discovery step that collects each session's user/domain/client details to learn who is logged on and which machine is connected over RDP.
 
-**Defender detection:** No dedicated event log. Watch it together with session enumeration in EDR telemetry.
+**Defender view** — No dedicated event log. Watch it together with session enumeration in EDR telemetry.
 
 Defense — Monitor the discovery chain in your EDR and restrict unnecessary remote session access.

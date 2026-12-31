@@ -92,8 +92,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-It is one route for Token Theft (T1134.001). In principle, an attacker at SYSTEM level can use this API to take the logged-on user's token directly and open a process as that user — for example showing a program on the user's desktop from a SYSTEM service, or going in and taking the user's credentials. It is seen in session-hijacking style attacks.
+**Attacker view** — It is one route for Token Theft (T1134.001). In principle, an attacker at SYSTEM level can use this API to take the logged-on user's token directly and open a process as that user — for example showing a program on the user's desktop from a SYSTEM service, or going in and taking the user's credentials. It is seen in session-hijacking style attacks.
 
-To check — look in Security 4624/4672 and Sysmon 1 (ProcessCreate) for a process coming out as the user from a SYSTEM parent. Note that only SYSTEM can call this API, so the calling process is already highly privileged.
+**Defender view** — To check — look in Security 4624/4672 and Sysmon 1 (ProcessCreate) for a process coming out as the user from a SYSTEM parent. Note that only SYSTEM can call this API, so the calling process is already highly privileged.
 
 Defense — preventing SYSTEM/admin level from being reached is the main thing — keep patches applied, restrict admin accounts, and run services with the least rights.

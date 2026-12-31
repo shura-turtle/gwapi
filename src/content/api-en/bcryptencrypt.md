@@ -149,8 +149,8 @@ int main(void) {
 
 ## Malicious usage
 
-**Technique — ransomware encryption (MITRE ATT&CK T1486: Data Encrypted for Impact) and protecting payload / C2 data (T1027, T1573).** Because `BCryptEncrypt` is Windows' legitimate CNG crypto API, ransomware often uses it to encrypt files instead of writing its own crypto. The conceptual chain: generate a random key, read document files one by one, encrypt them and save with a changed extension, wrap the key with the attacker's public key, and leave a ransom note. Another variant is malware hiding its config or the data it sends to its C2 with this API.
+**Attacker view** — **Technique — ransomware encryption (MITRE ATT&CK T1486: Data Encrypted for Impact) and protecting payload / C2 data (T1027, T1573).** Because `BCryptEncrypt` is Windows' legitimate CNG crypto API, ransomware often uses it to encrypt files instead of writing its own crypto. The conceptual chain: generate a random key, read document files one by one, encrypt them and save with a changed extension, wrap the key with the attacker's public key, and leave a ransom note. Another variant is malware hiding its config or the data it sends to its C2 with this API.
 
-**Defender detection:** The API itself produces no log, but the effect is obvious — many new files in a short time in Sysmon Event ID 11 (FileCreate), extensions changing one after another, file entropy rising, often together with shadow copy deletion. With an EDR, API telemetry can catch a process calling `BCryptEncrypt` repeatedly over many files.
+**Defender view** — The API itself produces no log, but the effect is obvious — many new files in a short time in Sysmon Event ID 11 (FileCreate), extensions changing one after another, file entropy rising, often together with shadow copy deletion. With an EDR, API telemetry can catch a process calling `BCryptEncrypt` repeatedly over many files.
 
 Defense — keep offline / immutable backups and test restoring them, and alert on a process rewriting many files in a short time.

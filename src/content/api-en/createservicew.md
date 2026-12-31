@@ -101,8 +101,8 @@ CloseServiceHandle(hScm);
 
 ## Malicious usage
 
-The main API for Windows Service Persistence (T1543.003). Conceptually, once an attacker gains admin, they can create a new service with this API and make their malware auto-run at SYSTEM level on every boot — it comes back after a restart. The service binary is often disguised with a legitimate name (T1036).
+**Attacker view** — The main API for Windows Service Persistence (T1543.003). Conceptually, once an attacker gains admin, they can create a new service with this API and make their malware auto-run at SYSTEM level on every boot — it comes back after a restart. The service binary is often disguised with a legitimate name (T1036).
 
-Detection — System Event ID 7045 (Service Installed) and Security 4697 (Service Installed) are the main signals — check the service name, binary path, and start type. New entries under the Services key also show in Sysmon Event ID 12/13 (Registry).
+**Defender view** — System Event ID 7045 (Service Installed) and Security 4697 (Service Installed) are the main signals — check the service name, binary path, and start type. New entries under the Services key also show in Sysmon Event ID 12/13 (Registry).
 
 Defense — restrict admin accounts, alert on 7045/4697 events in your SIEM, and fix unquoted service path weaknesses (a space in the service binary path with no quotes, T1574.009).

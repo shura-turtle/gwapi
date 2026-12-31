@@ -106,8 +106,8 @@ int main(void) {
 
 ## Malicious usage
 
-**Technique — generating ransomware keys / IVs (a supporting step for MITRE ATT&CK T1486) and C2 session keys (T1573).** Because `BCryptGenRandom` produces high-quality random numbers, attackers take per-file ransomware keys and IVs, or session keys for C2 communication, from here. It is more reliable than writing their own random generator, and the code is shorter. Calling this API alone is not malicious — every browser and password manager uses it too. The danger only appears combined with the encryption that follows.
+**Attacker view** — **Technique — generating ransomware keys / IVs (a supporting step for MITRE ATT&CK T1486) and C2 session keys (T1573).** Because `BCryptGenRandom` produces high-quality random numbers, attackers take per-file ransomware keys and IVs, or session keys for C2 communication, from here. It is more reliable than writing their own random generator, and the code is shorter. Calling this API alone is not malicious — every browser and password manager uses it too. The danger only appears combined with the encryption that follows.
 
-**Defender detection:** There is no dedicated Windows event log for this API. In EDR API telemetry, watch for the pattern of `BCryptGenRandom` followed by `BCryptEncrypt` called repeatedly over many files. Mass Sysmon Event ID 11 (FileCreate) with extension changes is the practical signal.
+**Defender view** — There is no dedicated Windows event log for this API. In EDR API telemetry, watch for the pattern of `BCryptGenRandom` followed by `BCryptEncrypt` called repeatedly over many files. Mass Sysmon Event ID 11 (FileCreate) with extension changes is the practical signal.
 
 Defense — don't try to block this API; instead detect the behavior of many files being encrypted, and protect your backups.

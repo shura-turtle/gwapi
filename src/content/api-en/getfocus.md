@@ -58,8 +58,8 @@ if (focused == GetDlgItem(hDlg, IDC_NAME)) { /* typing the name */ }
 
 ## Malicious usage
 
-**Technique — keylogger context.** Keyloggers record keystrokes together with `GetForegroundWindow`/`GetFocus` to know which app / textbox was being typed in — to pick out password fields.
+**Attacker view** — **Technique — keylogger context.** Keyloggers record keystrokes together with `GetForegroundWindow`/`GetFocus` to know which app / textbox was being typed in — to pick out password fields.
 
-**Defender detection:** This API alone is harmless. Combined with hooks/GetAsyncKeyState polling it becomes suspicious.
+**Defender view** — This API alone is harmless. Combined with hooks/GetAsyncKeyState polling it becomes suspicious.
 
 Defense — Use a password manager and MFA.

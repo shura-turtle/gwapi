@@ -65,8 +65,8 @@ WinHttpSetOption(session, WINHTTP_OPTION_SECURE_PROTOCOLS,
 
 ## Malicious usage
 
-**Technique — Impair Defenses / certificate validation bypass.** Malware sets `SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_CN_INVALID` etc. via `WINHTTP_OPTION_SECURITY_FLAGS` to talk to C2 with a self-signed cert — TLS without validation.
+**Attacker view** — **Technique — Impair Defenses / certificate validation bypass.** Malware sets `SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_CN_INVALID` etc. via `WINHTTP_OPTION_SECURITY_FLAGS` to talk to C2 with a self-signed cert — TLS without validation.
 
-**Defender detection:** SECURITY_FLAG_IGNORE_* constants in code; processes connecting out with self-signed certs.
+**Defender view** — SECURITY_FLAG_IGNORE_* constants in code; processes connecting out with self-signed certs.
 
 Defense — enforce certificate validation at the TLS inspection proxy and flag binaries using ignore flags.

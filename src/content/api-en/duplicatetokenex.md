@@ -93,8 +93,8 @@ CloseHandle(hPrimary);
 
 ## Malicious usage
 
-It is the fuller version of DuplicateToken and is used in Token Impersonation/Theft (T1134.001) and in opening a new process with a token (T1134.002 Create Process with Token). In principle, an attacker can convert a stolen token into a primary token and open a new process at that user's level — such as getting a shell as SYSTEM.
+**Attacker view** — It is the fuller version of DuplicateToken and is used in Token Impersonation/Theft (T1134.001) and in opening a new process with a token (T1134.002 Create Process with Token). In principle, an attacker can convert a stolen token into a primary token and open a new process at that user's level — such as getting a shell as SYSTEM.
 
-To investigate — check Security 4624 (Logon Type 9/2), 4672 (Special Logon), and 4688 (Process Creation — look at whether the parent process and user match). In Sysmon Event ID 1 (ProcessCreate), processes whose User field differs from the parent's are suspicious.
+**Defender view** — Check Security 4624 (Logon Type 9/2), 4672 (Special Logon), and 4688 (Process Creation — look at whether the parent process and user match). In Sysmon Event ID 1 (ProcessCreate), processes whose User field differs from the parent's are suspicious.
 
 Defense — Keep SeImpersonatePrivilege / SeAssignPrimaryTokenPrivilege only on the service accounts that need them, restrict admin account use, and enable LSA Protection.

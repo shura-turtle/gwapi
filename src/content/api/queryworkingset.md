@@ -98,8 +98,8 @@ free(wsi);
 
 ## Malicious usage
 
-ကိုယ်တိုင်က တိုက်ခိုက်တဲ့ API မဟုတ်ပေမယ့် process memory ကို အသေးစိတ် စစ်တဲ့ tool တွေ (ရော malware ရဲ့ ကိုယ့်ကိုယ်ကို စစ်တဲ့ အဆင့်တွေမှာပါ) တွေ့ရတယ် — ဥပမာ inject လုပ်ထားတဲ့ page တွေ ရှိမရှိ၊ dump မလုပ်ခင် memory အခြေအနေ ဘယ်လိုလဲ ကြည့်တာ။
+**Attacker view** — ကိုယ်တိုင်က တိုက်ခိုက်တဲ့ API မဟုတ်ပေမယ့် process memory ကို အသေးစိတ် စစ်တဲ့ tool တွေ (ရော malware ရဲ့ ကိုယ့်ကိုယ်ကို စစ်တဲ့ အဆင့်တွေမှာပါ) တွေ့ရတယ် — ဥပမာ inject လုပ်ထားတဲ့ page တွေ ရှိမရှိ၊ dump မလုပ်ခင် memory အခြေအနေ ဘယ်လိုလဲ ကြည့်တာ။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ တခြား process ကို `PROCESS_VM_READ` နဲ့ ဖွင့်တာ (Sysmon Event ID 10) နဲ့ တွဲကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ တခြား process ကို `PROCESS_VM_READ` နဲ့ ဖွင့်တာ (Sysmon Event ID 10) နဲ့ တွဲကြည့်ပါ။
 
 Defense — တခြား process ကို VM_READ နဲ့ ဖွင့်တဲ့ program တွေကို EDR မှာ စောင့်ကြည့်ထားပါ။

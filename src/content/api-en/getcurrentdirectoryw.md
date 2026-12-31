@@ -57,6 +57,6 @@ if (GetCurrentDirectoryW(MAX_PATH, cwd)) wprintf(L"cwd: %s\n", cwd);
 
 ## Malicious usage
 
-If the current directory is a user-controlled folder such as Downloads, programs that look up DLLs/programs by relative name can load a planted fake (binary planting).
+**Attacker view** — If the current directory is a user-controlled folder such as Downloads, programs that look up DLLs/programs by relative name can load a planted fake (binary planting).
 
-Defense — use full paths instead of relative ones, and never trust the current directory.
+**Defender view** — Defense — use full paths instead of relative ones, and never trust the current directory.

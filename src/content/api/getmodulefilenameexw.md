@@ -100,8 +100,8 @@ if (h) CloseHandle(h);
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057)။** Malware က process စာရင်းကနေ exe လမ်းကြောင်းအပြည့်အစုံကို ယူပြီး security tool တွေ ဘယ်မှာလဲ၊ ကိုယ် inject လုပ်မယ့် target က ဘယ် folder က run နေလဲ ခွဲခြားတယ်။ နာမည်တူ အတုတွေ (ဥပမာ System32 မဟုတ်တဲ့နေရာက svchost.exe) ကိုလည်း ဒီနည်းနဲ့ပဲ defender က ဖမ်းတယ်။
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057)။** Malware က process စာရင်းကနေ exe လမ်းကြောင်းအပြည့်အစုံကို ယူပြီး security tool တွေ ဘယ်မှာလဲ၊ ကိုယ် inject လုပ်မယ့် target က ဘယ် folder က run နေလဲ ခွဲခြားတယ်။ နာမည်တူ အတုတွေ (ဥပမာ System32 မဟုတ်တဲ့နေရာက svchost.exe) ကိုလည်း ဒီနည်းနဲ့ပဲ defender က ဖမ်းတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ EDR API telemetry မှာ enumeration ပြီးနောက် `OpenProcess` (Sysmon Event ID 10) လို access တွေ ဆက်ဖြစ်လာရင် chain အဖြစ် ကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ EDR API telemetry မှာ enumeration ပြီးနောက် `OpenProcess` (Sysmon Event ID 10) လို access တွေ ဆက်ဖြစ်လာရင် chain အဖြစ် ကြည့်ပါ။
 
 Defense — EDR မှာ discovery ကနေ injection အထိ ဆက်စပ်တဲ့ behavior chain ကို detect လုပ်အောင် ပြင်ဆင်ထားပါ။

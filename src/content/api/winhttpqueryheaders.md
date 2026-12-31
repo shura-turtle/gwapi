@@ -72,8 +72,8 @@ WinHttpQueryHeaders(req,
 
 ## Malicious usage
 
-**Technique — C2 check-in (MITRE ATT&CK T1071.001)။** Beacon က status code 200 ရမှ အမိန့် ဆက်ဖတ်တဲ့ စစ်ဆေးမှုကို ဒီ function နဲ့ လုပ်တယ်။ Set-Cookie / custom header ထဲမှာ C2 data ဝှက်ထားတာလည်း ရှိတယ်။
+**Attacker view** — **Technique — C2 check-in (MITRE ATT&CK T1071.001)။** Beacon က status code 200 ရမှ အမိန့် ဆက်ဖတ်တဲ့ စစ်ဆေးမှုကို ဒီ function နဲ့ လုပ်တယ်။ Set-Cookie / custom header ထဲမှာ C2 data ဝှက်ထားတာလည်း ရှိတယ်။
 
-**Defender detection:** မသိတဲ့ host ကို မှန်မှန် poll လုပ်ပြီး status ပဲ စစ်နေတဲ့ pattern ကို proxy log မှာ ရှာပါ။
+**Defender view** — မသိတဲ့ host ကို မှန်မှန် poll လုပ်ပြီး status ပဲ စစ်နေတဲ့ pattern ကို proxy log မှာ ရှာပါ။
 
 Defense — destination reputation နဲ့ beacon interval ကို alert ထားပါ။

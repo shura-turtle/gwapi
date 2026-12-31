@@ -86,8 +86,8 @@ if (WSASend(s, bufs, 2, &sent, 0, NULL, NULL) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041)။** `WSASend` က overlapped ပုံစံနဲ့ data ပို့တဲ့ function ဖြစ်ပြီး malware က ခိုးထားတဲ့ data ကို တိုက်ခိုက်သူဆီ ပို့ရာမှာ သုံးတယ်။ Buffer အများကြီးကို တစ်ခါတည်း ပို့နိုင်လို့ ဖိုင်ကြီးတွေကို အပိုင်းလိုက် ခွဲပို့ဖို့ အဆင်ပြေတယ်။ ပို့ခါနီး encrypt/compress လုပ်ထားတတ်လို့ network မှာ ကြည့်ရုံနဲ့ ဘာပို့နေမှန်း မသိရဘူး။ Beacon အသေးပို့တာလည်း ဒီ function နဲ့ပဲ ဖြစ်နိုင်တယ်။
+**Attacker view** — **Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041)။** `WSASend` က overlapped ပုံစံနဲ့ data ပို့တဲ့ function ဖြစ်ပြီး malware က ခိုးထားတဲ့ data ကို တိုက်ခိုက်သူဆီ ပို့ရာမှာ သုံးတယ်။ Buffer အများကြီးကို တစ်ခါတည်း ပို့နိုင်လို့ ဖိုင်ကြီးတွေကို အပိုင်းလိုက် ခွဲပို့ဖို့ အဆင်ပြေတယ်။ ပို့ခါနီး encrypt/compress လုပ်ထားတတ်လို့ network မှာ ကြည့်ရုံနဲ့ ဘာပို့နေမှန်း မသိရဘူး။ Beacon အသေးပို့တာလည်း ဒီ function နဲ့ပဲ ဖြစ်နိုင်တယ်။
 
-**Defender detection:** Proxy/firewall log မှာ process အလိုက် bytes-out ပမာဏကို ကြည့်ပါ — upload ပုံမှန်မလုပ်သင့်တဲ့ process က data အများကြီး ပို့တာ၊ အထွက်က အဝင်ထက် အဆမတန် များတာက အချက်ပြပါ။ Sysmon Event ID 3 က ဘယ် process က ဘယ်ကို ချိတ်တယ်ဆိုတာ တွဲပေးတယ်။
+**Defender view** — Proxy/firewall log မှာ process အလိုက် bytes-out ပမာဏကို ကြည့်ပါ — upload ပုံမှန်မလုပ်သင့်တဲ့ process က data အများကြီး ပို့တာ၊ အထွက်က အဝင်ထက် အဆမတန် များတာက အချက်ပြပါ။ Sysmon Event ID 3 က ဘယ် process က ဘယ်ကို ချိတ်တယ်ဆိုတာ တွဲပေးတယ်။
 
 Defense — outbound ပမာဏကို စောင့်ကြည့်ပြီး DLP နဲ့ egress filtering ကို တွဲသုံးပါ။

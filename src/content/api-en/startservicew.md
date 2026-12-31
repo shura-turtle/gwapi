@@ -77,8 +77,8 @@ if (!StartServiceW(hSvc, 0, NULL)) {
 
 ## Malicious usage
 
-Used in Service Persistence (T1543.003) and Lateral Movement. In principle, if an attacker immediately starts a service they created (or whose binary they replaced) with this API, the malware runs at SYSTEM level right away — no need to wait for a restart. Starting a service on a remote machine is a standard lateral movement method (PsExec style, T1021.002).
+**Attacker view** — Used in Service Persistence (T1543.003) and Lateral Movement. In principle, if an attacker immediately starts a service they created (or whose binary they replaced) with this API, the malware runs at SYSTEM level right away — no need to wait for a restart. Starting a service on a remote machine is a standard lateral movement method (PsExec style, T1021.002).
 
-Detection — watch System 7045 (Service Installed) followed by 7036 (Service entered running state), appearing together with Security 4624 Type 3 (network logon). An unknown binary running with services.exe as parent in Sysmon 1 is also suspicious.
+**Defender view** — Watch System 7045 (Service Installed) followed by 7036 (Service entered running state), appearing together with Security 4624 Type 3 (network logon). An unknown binary running with services.exe as parent in Sysmon 1 is also suspicious.
 
 Defense — monitor service starts, restrict admin accounts, and block unneeded remote service management rights with the firewall.

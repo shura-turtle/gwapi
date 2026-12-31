@@ -88,8 +88,8 @@ if (NT_SUCCESS(st)) {
 
 ## Malicious usage
 
-As the NT form of DeviceIoControl, it is often called directly in BYOVD attacks to bypass Win32-level monitoring (T1068). It is the key step in the chain that sends a control code to a vulnerable driver to corrupt kernel memory and kill EDR processes (T1562.001).
+**Attacker view** — As the NT form of DeviceIoControl, it is often called directly in BYOVD attacks to bypass Win32-level monitoring (T1068). It is the key step in the chain that sends a control code to a vulnerable driver to corrupt kernel memory and kill EDR processes (T1562.001).
 
-What a defender should look at — Sysmon Event 6 (DriverLoaded), a new driver file arriving on disk (Sysmon 11), and an EDR service suddenly stopping.
+**Defender view** — What a defender should look at — Sysmon Event 6 (DriverLoaded), a new driver file arriving on disk (Sysmon 11), and an EDR service suddenly stopping.
 
 Defense — enable the driver blocklist and HVCI, and restrict kernel driver loading to admins only.

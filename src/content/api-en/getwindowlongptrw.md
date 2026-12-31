@@ -68,8 +68,8 @@ if (style & WS_VISIBLE) { /* visible */ }
 
 ## Malicious usage
 
-**Technique — preparing window subclassing.** An attacker reads `GWLP_WNDPROC` of another program's window, saves the original WndProc, then replaces it with their own function via SetWindowLongPtrW. Every message passes through them — a keylogging pattern (it works inside your own process, so it is usually paired with injection).
+**Attacker view** — **Technique — preparing window subclassing.** An attacker reads `GWLP_WNDPROC` of another program's window, saves the original WndProc, then replaces it with their own function via SetWindowLongPtrW. Every message passes through them — a keylogging pattern (it works inside your own process, so it is usually paired with injection).
 
-**Defender detection:** EDR can watch an unknown DLL calling `GetWindowLongPtrW`/`SetWindowLongPtrW` with `GWLP_WNDPROC`.
+**Defender view** — EDR can watch an unknown DLL calling `GetWindowLongPtrW`/`SetWindowLongPtrW` with `GWLP_WNDPROC`.
 
 Defense — Prevent process injection first (EDR, code-signing checks). Subclassing itself is a normal UI technique, so judge it in context.

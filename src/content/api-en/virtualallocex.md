@@ -66,8 +66,8 @@ if (!mem) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-Because this API requests new memory space inside another process, it is normally the second step of an injection chain — open with OpenProcess, request RWX memory with this, write code with WriteProcessMemory, run it with CreateRemoteThread / APC (T1055.001 / T1055.004). It is also used in process hollowing (T1055.012) to request space for the replacement image.
+**Attacker view** — Because this API requests new memory space inside another process, it is normally the second step of an injection chain — open with OpenProcess, request RWX memory with this, write code with WriteProcessMemory, run it with CreateRemoteThread / APC (T1055.001 / T1055.004). It is also used in process hollowing (T1055.012) to request space for the replacement image.
 
-What defenders watch — VM_OPERATION access in Sysmon 10, a new private executable (RWX) region appearing in the target process, then Sysmon 8 (CreateRemoteThread) following it. ETW Threat Intelligence can see remote allocation from the kernel.
+**Defender view** — VM_OPERATION access in Sysmon 10, a new private executable (RWX) region appearing in the target process, then Sysmon 8 (CreateRemoteThread) following it. ETW Threat Intelligence can see remote allocation from the kernel.
 
 Defense — watch RWX allocation into another process with an EDR rule and alert on the Sysmon 8+10 chain together.

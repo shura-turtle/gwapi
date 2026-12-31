@@ -48,8 +48,8 @@ if (hwnd) ShowWindow(hwnd, SW_HIDE);  /* hide console */
 
 ## Malicious usage
 
-Malware က AllocConsole နဲ့ console ဖွင့်ပြီး GetConsoleWindow + ShowWindow(SW_HIDE) နဲ့ window ကို ဖျောက်ထားတတ်တယ် — shell က နောက်ကွယ်မှာ run နေပေမယ့် user မမြင်ရဘူး။
+**Attacker view** — Malware က AllocConsole နဲ့ console ဖွင့်ပြီး GetConsoleWindow + ShowWindow(SW_HIDE) နဲ့ window ကို ဖျောက်ထားတတ်တယ် — shell က နောက်ကွယ်မှာ run နေပေမယ့် user မမြင်ရဘူး။
 
-ကာကွယ်သူကြည့်ရမှာ — မြင်ရတဲ့ window မရှိဘဲ console process (cmd/powershell) run နေတာမျိုးပါ။
+**Defender view** — မြင်ရတဲ့ window မရှိဘဲ console process (cmd/powershell) run နေတာမျိုးပါ။
 
 Defense — process tree နဲ့ parent-child ဆက်နွယ်မှုကို စောင့်ကြည့်ပြီး window မရှိတဲ့ shell ကို alert တင်ပါ။

@@ -66,6 +66,6 @@ if (r == WAIT_OBJECT_0) printf("reply ready\n");
 
 ## Malicious usage
 
-Little direct risk, but synchronization APIs show up where malware threads coordinate, and named event/mutex names often act as infection markers.
+**Attacker view** — Little direct risk, but synchronization APIs show up where malware threads coordinate, and named event/mutex names often act as infection markers.
 
-Defense — inspect unusual named synchronization objects.
+**Defender view** — Defense — inspect unusual named synchronization objects.

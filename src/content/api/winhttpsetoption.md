@@ -65,8 +65,8 @@ WinHttpSetOption(session, WINHTTP_OPTION_SECURE_PROTOCOLS,
 
 ## Malicious usage
 
-**Technique — Impair Defenses / cert validation bypass။** Malware က `WINHTTP_OPTION_SECURITY_FLAGS` မှာ `SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_CN_INVALID` စသည် ထည့်ပြီး self-signed cert နဲ့ C2 ကို ချိတ်တယ် — TLS ရှိပေမယ့် စစ်ဆေးမှု မရှိတော့ဘူး။
+**Attacker view** — **Technique — Impair Defenses / cert validation bypass။** Malware က `WINHTTP_OPTION_SECURITY_FLAGS` မှာ `SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_CN_INVALID` စသည် ထည့်ပြီး self-signed cert နဲ့ C2 ကို ချိတ်တယ် — TLS ရှိပေမယ့် စစ်ဆေးမှု မရှိတော့ဘူး။
 
-**Defender detection:** Code ထဲမှာ SECURITY_FLAG_IGNORE_* constant တွေ၊ self-signed cert နဲ့ အပြင်ချိတ်နေတဲ့ process တွေကို ရှာပါ။
+**Defender view** — Code ထဲမှာ SECURITY_FLAG_IGNORE_* constant တွေ၊ self-signed cert နဲ့ အပြင်ချိတ်နေတဲ့ process တွေကို ရှာပါ။
 
 Defense — TLS inspection proxy မှာ cert validation ကို အတင်းလုပ်ပြီး ignore-flag သုံးတဲ့ binary တွေကို flag လုပ်ပါ။

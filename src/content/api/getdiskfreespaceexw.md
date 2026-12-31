@@ -62,6 +62,6 @@ if (GetDiskFreeSpaceExW(L"C:\\", &freeBytes, &total, NULL))
 
 ## Malicious usage
 
-Disk အရွယ်အစား သေးရင် sandbox လို့ ခန့်မှန်းတဲ့ anti-VM စစ်ဆေးမှုမှာ သုံးတယ်။ Ransomware ကလည်း encrypt မယ့် data ပမာဏ ခန့်မှန်းဖို့ ကြည့်တယ်။
+**Attacker view** — Disk အရွယ်အစား သေးရင် sandbox လို့ ခန့်မှန်းတဲ့ anti-VM စစ်ဆေးမှုမှာ သုံးတယ်။ Ransomware ကလည်း encrypt မယ့် data ပမာဏ ခန့်မှန်းဖို့ ကြည့်တယ်။
 
-Defense — disk အရွယ်တစ်ခုတည်းနဲ့ malware ဆုံးဖြတ်တာ မဟုတ်ဘဲ တခြား လက္ခဏာတွေနဲ့ တွဲကြည့်ပါ။
+**Defender view** — Defense — disk အရွယ်တစ်ခုတည်းနဲ့ malware ဆုံးဖြတ်တာ မဟုတ်ဘဲ တခြား လက္ခဏာတွေနဲ့ တွဲကြည့်ပါ။

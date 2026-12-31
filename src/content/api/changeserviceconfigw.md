@@ -93,8 +93,8 @@ if (!ChangeServiceConfigW(hSvc, SERVICE_NO_CHANGE,
 
 ## Malicious usage
 
-Service Binary Modification ဆိုတဲ့ နည်းလမ်းရဲ့ အဓိက API ဖြစ်တယ် (T1543.003 Windows Service၊ T1574.011 နဲ့ ဆက်စပ်)။ သဘောတရားအရ တိုက်ခိုက်သူက service အသစ် မဖန်တီးဘဲ ရှိပြီးသား တရားဝင် service တစ်ခုရဲ့ binary လမ်းကြောင်း (binPath) ကို သူ့ malware ဆီ ပြောင်းညွှန်လိုက်ရင် အဲဒီ service စတင်တိုင်း malware က SYSTEM အဆင့်နဲ့ run သွားတယ် — service နာမည်က တရားဝင်ဖြစ်နေတော့ ပိုပြီး ဖုံးကွယ်နိုင်တယ်။ Start type ကို auto ပြောင်းပြီး persistence ယူတာလည်း ပါတတ်တယ်။
+**Attacker view** — Service Binary Modification ဆိုတဲ့ နည်းလမ်းရဲ့ အဓိက API ဖြစ်တယ် (T1543.003 Windows Service၊ T1574.011 နဲ့ ဆက်စပ်)။ သဘောတရားအရ တိုက်ခိုက်သူက service အသစ် မဖန်တီးဘဲ ရှိပြီးသား တရားဝင် service တစ်ခုရဲ့ binary လမ်းကြောင်း (binPath) ကို သူ့ malware ဆီ ပြောင်းညွှန်လိုက်ရင် အဲဒီ service စတင်တိုင်း malware က SYSTEM အဆင့်နဲ့ run သွားတယ် — service နာမည်က တရားဝင်ဖြစ်နေတော့ ပိုပြီး ဖုံးကွယ်နိုင်တယ်။ Start type ကို auto ပြောင်းပြီး persistence ယူတာလည်း ပါတတ်တယ်။
 
-စစ်ဆေးရန် — System 7045 က service အသစ်အတွက်ပဲ ပေါ်တာမို့ binPath ပြောင်းတာကို Sysmon Event ID 13 (Registry Value Set) မှာ `Services\<name>\ImagePath` ပြောင်းတာနဲ့ ဖမ်းပါ။ Security 4657 (Registry Value Modified) audit ဖွင့်ထားရင်လည်း မြင်ရတယ်။
+**Defender view** — System 7045 က service အသစ်အတွက်ပဲ ပေါ်တာမို့ binPath ပြောင်းတာကို Sysmon Event ID 13 (Registry Value Set) မှာ `Services\<name>\ImagePath` ပြောင်းတာနဲ့ ဖမ်းပါ။ Security 4657 (Registry Value Modified) audit ဖွင့်ထားရင်လည်း မြင်ရတယ်။
 
 Defense — service တွေရဲ့ registry permission ကို admin ပဲ ရေးနိုင်အောင် တင်းကျပ်ပါ၊ ImagePath ပြောင်းလဲမှုတိုင်းကို alert လုပ်ပါ၊ ပုံမှန် service စာရင်းကို baseline ထားပြီး နှိုင်းယှဉ်စစ်ပါ။

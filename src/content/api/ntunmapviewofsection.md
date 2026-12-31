@@ -63,8 +63,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-Map လုပ်ထားတဲ့ section ကို memory ကနေ ဖြုတ်ချတဲ့ NT API ကို process hollowing မှာ သုံးတယ် — ပစ်မှတ် process ရဲ့ မူရင်း image ကို unmap လုပ်ပြီး နေရာလွတ်မှာ ကိုယ့် payload ကို အစားထိုး တင်တဲ့ သဘောပါ (Process Hollowing, T1055.012)။ ဒါကြောင့် process နာမည်က ပုံမှန်လိုထင်ရပေမယ့် အထဲမှာ run နေတာက malware ဖြစ်နေတတ်တယ်။
+**Attacker view** — Map လုပ်ထားတဲ့ section ကို memory ကနေ ဖြုတ်ချတဲ့ NT API ကို process hollowing မှာ သုံးတယ် — ပစ်မှတ် process ရဲ့ မူရင်း image ကို unmap လုပ်ပြီး နေရာလွတ်မှာ ကိုယ့် payload ကို အစားထိုး တင်တဲ့ သဘောပါ (Process Hollowing, T1055.012)။ ဒါကြောင့် process နာမည်က ပုံမှန်လိုထင်ရပေမယ့် အထဲမှာ run နေတာက malware ဖြစ်နေတတ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 25 (ProcessTampering)၊ process ရဲ့ disk ပေါ်က image နဲ့ memory ထဲက image မတူတာ၊ parent-child ဆက်ဆံရေး ထူးဆန်းတာမျိုးပါ။
+**Defender view** — Sysmon Event 25 (ProcessTampering)၊ process ရဲ့ disk ပေါ်က image နဲ့ memory ထဲက image မတူတာ၊ parent-child ဆက်ဆံရေး ထူးဆန်းတာမျိုးပါ။
 
 Defense — Sysmon 25 နဲ့ EDR hollow detection ကို ဖွင့်ထားပါ။

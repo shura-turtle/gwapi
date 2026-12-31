@@ -54,6 +54,6 @@ ExitProcess(0);
 
 ## Malicious usage
 
-Malware exits immediately when it spots analysis, or leaves quickly after its work to reduce traces; the exit code can also carry a signal.
+**Attacker view** — Malware exits immediately when it spots analysis, or leaves quickly after its work to reduce traces; the exit code can also carry a signal.
 
-Defense — record process exits too, with Sysmon Event 5 (ProcessTerminate).
+**Defender view** — Defense — record process exits too, with Sysmon Event 5 (ProcessTerminate).

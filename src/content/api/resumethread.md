@@ -73,8 +73,8 @@ ResumeThread(pi.hThread);
 
 ## Malicious usage
 
-Hollowing / hijacking chain ရဲ့ နောက်ဆုံးအဆင့် — အစားထိုးထားတဲ့ code ဒါမှမဟုတ် ပြောင်းထားတဲ့ instruction pointer နဲ့ thread ကို ပြန် run စေတယ် (T1055.012 / T1055.003)။ Early-bird APC မှာလည်း resume လုပ်လိုက်မှ queued APC က စတယ်။
+**Attacker view** — Hollowing / hijacking chain ရဲ့ နောက်ဆုံးအဆင့် — အစားထိုးထားတဲ့ code ဒါမှမဟုတ် ပြောင်းထားတဲ့ instruction pointer နဲ့ thread ကို ပြန် run စေတယ် (T1055.012 / T1055.003)။ Early-bird APC မှာလည်း resume လုပ်လိုက်မှ queued APC က စတယ်။
 
-Signal က resume မတိုင်ခင် ဖြစ်ခဲ့တာတွေမှာ ရှိတယ် — Sysmon 1 (suspended process creation)၊ Sysmon 10 (cross-process access/write)၊ ပြီးတော့ process ရဲ့ disk image နဲ့ memory ထဲက code မကိုက်တာ (hollowed process လက္ခဏာ)။ EDR တွေက image-vs-memory mismatch ကို စစ်နိုင်တယ်။
+**Defender view** — Signal က resume မတိုင်ခင် ဖြစ်ခဲ့တာတွေမှာ ရှိတယ် — Sysmon 1 (suspended process creation)၊ Sysmon 10 (cross-process access/write)၊ ပြီးတော့ process ရဲ့ disk image နဲ့ memory ထဲက code မကိုက်တာ (hollowed process လက္ခဏာ)။ EDR တွေက image-vs-memory mismatch ကို စစ်နိုင်တယ်။
 
 Defense — resume ပြီးမှ run တဲ့ code က disk image နဲ့ ကိုက်လား EDR နဲ့ စစ်ပြီး hollowed process detection ကို ဖွင့်ထားပါ။

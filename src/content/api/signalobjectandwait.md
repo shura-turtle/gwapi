@@ -66,6 +66,6 @@ if (r == WAIT_OBJECT_0) printf("reply ready\n");
 
 ## Malicious usage
 
-တိုက်ရိုက် အန္တရာယ် နည်းတယ်။ ဒါပေမယ့် malware ရဲ့ thread တွေ အချင်းချင်း ညှိနှိုင်းတဲ့နေရာမှာ synchronization API တွေ တွေ့ရတတ်ပြီး named event/mutex နာမည်တွေက infection marker ဖြစ်နေတတ်တယ်။
+**Attacker view** — တိုက်ရိုက် အန္တရာယ် နည်းတယ်။ ဒါပေမယ့် malware ရဲ့ thread တွေ အချင်းချင်း ညှိနှိုင်းတဲ့နေရာမှာ synchronization API တွေ တွေ့ရတတ်ပြီး named event/mutex နာမည်တွေက infection marker ဖြစ်နေတတ်တယ်။
 
-Defense — ထူးဆန်းတဲ့ named synchronization object တွေကို စစ်ဆေးပါ။
+**Defender view** — Defense — ထူးဆန်းတဲ့ named synchronization object တွေကို စစ်ဆေးပါ။

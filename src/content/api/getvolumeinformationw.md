@@ -72,6 +72,6 @@ if (GetVolumeInformationW(L"C:\\", NULL, 0, &serial, NULL, NULL, fs, MAX_PATH + 
 
 ## Malicious usage
 
-Volume serial ကို machine fingerprint အဖြစ် သုံးပြီး sandbox ဟုတ်မဟုတ် စစ်တာ၊ license ချိတ်တာမျိုး ရှိတယ်။ Ransomware က ဘယ် drive တွေကို encrypt မလဲ ရွေးရာမှာလည်း drive အချက်အလက် စုတယ်။
+**Attacker view** — Volume serial ကို machine fingerprint အဖြစ် သုံးပြီး sandbox ဟုတ်မဟုတ် စစ်တာ၊ license ချိတ်တာမျိုး ရှိတယ်။ Ransomware က ဘယ် drive တွေကို encrypt မလဲ ရွေးရာမှာလည်း drive အချက်အလက် စုတယ်။
 
-Defense — fingerprint တစ်ခုတည်းနဲ့ ဆုံးဖြတ်တဲ့ malware ကို ကျော်ဖို့ မကြိုးစားဘဲ၊ drive စာရင်းပြုတာကို တခြား လက္ခဏာတွေနဲ့ တွဲကြည့်ပါ။
+**Defender view** — Defense — fingerprint တစ်ခုတည်းနဲ့ ဆုံးဖြတ်တဲ့ malware ကို ကျော်ဖို့ မကြိုးစားဘဲ၊ drive စာရင်းပြုတာကို တခြား လက္ခဏာတွေနဲ့ တွဲကြည့်ပါ။

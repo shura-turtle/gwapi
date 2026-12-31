@@ -69,8 +69,8 @@ else { printf("recv fail: %d\n", WSAGetLastError()); }
 
 ## Malicious usage
 
-**Technique — Receiving C2 commands and payloads (MITRE ATT&CK T1071, T1105 Ingress Tool Transfer).** Because `recv` is the function that receives data from a server, malware waits here for the attacker's commands (steal a file, take a screenshot, download another tool, and so on). The next-stage malware or a hacking tool itself can also be downloaded through this channel. The received data is usually encrypted, so just watching the network does not reveal the commands.
+**Attacker view** — **Technique — Receiving C2 commands and payloads (MITRE ATT&CK T1071, T1105 Ingress Tool Transfer).** Because `recv` is the function that receives data from a server, malware waits here for the attacker's commands (steal a file, take a screenshot, download another tool, and so on). The next-stage malware or a hacking tool itself can also be downloaded through this channel. The received data is usually encrypted, so just watching the network does not reveal the commands.
 
-**Defender detection:** Be suspicious if connections to an unknown destination in Sysmon Event ID 3 (NetworkConnect) are followed in succession by a new executable file appearing with Sysmon Event ID 11 (FileCreate) and a new process starting with Event ID 1 (ProcessCreate). Also check the download size and content type in the proxy log.
+**Defender view** — Be suspicious if connections to an unknown destination in Sysmon Event ID 3 (NetworkConnect) are followed in succession by a new executable file appearing with Sysmon Event ID 11 (FileCreate) and a new process starting with Event ID 1 (ProcessCreate). Also check the download size and content type in the proxy log.
 
 Defense — inspect downloads from unknown destinations at the proxy and restrict executable downloads.

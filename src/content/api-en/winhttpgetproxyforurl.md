@@ -68,8 +68,8 @@ WinHttpGetProxyForUrl(session, L"https://example.com/", &opt, &info);
 
 ## Malicious usage
 
-**Technique — Proxy evasion / WPAD abuse (MITRE ATT&CK T1090).** Malware uses this to find the enterprise proxy and get out; poisoned WPAD can send traffic to an attacker proxy.
+**Attacker view** — **Technique — Proxy evasion / WPAD abuse (MITRE ATT&CK T1090).** Malware uses this to find the enterprise proxy and get out; poisoned WPAD can send traffic to an attacker proxy.
 
-**Defender detection:** Unknown PAC URLs via WPAD/DHCP/DNS; sudden proxy setting changes.
+**Defender view** — Unknown PAC URLs via WPAD/DHCP/DNS; sudden proxy setting changes.
 
 Defense — disable/control WPAD and pin the PAC URL via GPO.

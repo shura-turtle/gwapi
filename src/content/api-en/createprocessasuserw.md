@@ -109,8 +109,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Because it opens a process with another user's token, it is often the final step of a token theft / impersonation chain — opening a process as system / admin with a stolen token for privilege escalation (T1134 Access Token Manipulation). Services use it legitimately, but it requires SeAssignPrimaryTokenPrivilege.
+**Attacker view** — Because it opens a process with another user's token, it is often the final step of a token theft / impersonation chain — opening a process as system / admin with a stolen token for privilege escalation (T1134 Access Token Manipulation). Services use it legitimately, but it requires SeAssignPrimaryTokenPrivilege.
 
-In Sysmon Event 1, a process whose user differs from the parent process's user, or a SYSTEM process appearing from an unusual parent, is the signal. Correlate with token / logon events in the Security log.
+**Defender view** — In Sysmon Event 1, a process whose user differs from the parent process's user, or a SYSTEM process appearing from an unusual parent, is the signal. Correlate with token / logon events in the Security log.
 
 Defense — alert on process creation with a user mismatch in Sysmon 1, and restrict accounts holding SeAssignPrimaryTokenPrivilege.

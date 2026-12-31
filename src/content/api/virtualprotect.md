@@ -67,8 +67,8 @@ FlushInstructionCache(GetCurrentProcess(), addr, 16);
 
 ## Malicious usage
 
-Memory ရဲ့ permission ပြောင်းပေးတာကြောင့် loader တွေက အရင် RW အဖြစ် ရေးထားတဲ့ payload ကို RX ပြောင်းပြီး run ဖို့ သုံးကြတယ် — W^X ကို ရှောင်တဲ့ ပုံစံပဲ (T1620 / defense evasion)။ ကိုယ့် code section ကို writable လုပ်ပြီး patch လုပ်တာ၊ hook ဖြုတ်တာမျိုးလည်း ဒီ API နဲ့ပဲ လုပ်ကြတယ်။
+**Attacker view** — Memory ရဲ့ permission ပြောင်းပေးတာကြောင့် loader တွေက အရင် RW အဖြစ် ရေးထားတဲ့ payload ကို RX ပြောင်းပြီး run ဖို့ သုံးကြတယ် — W^X ကို ရှောင်တဲ့ ပုံစံပဲ (T1620 / defense evasion)။ ကိုယ့် code section ကို writable လုပ်ပြီး patch လုပ်တာ၊ hook ဖြုတ်တာမျိုးလည်း ဒီ API နဲ့ပဲ လုပ်ကြတယ်။
 
-ကာကွယ်သူတွေ ကြည့်တာ — private memory က RW ကနေ RX/RWX ပြောင်းသွားတာ၊ image section တွေ writable ဖြစ်သွားတာ။ EDR / ETW Threat Intelligence က protection change ကို မှတ်နိုင်ပြီး၊ Sysmon မှာတော့ တိုက်ရိုက် event မရှိလို့ chain နဲ့ တွဲကြည့်ရတယ်။
+**Defender view** — private memory က RW ကနေ RX/RWX ပြောင်းသွားတာ၊ image section တွေ writable ဖြစ်သွားတာ။ EDR / ETW Threat Intelligence က protection change ကို မှတ်နိုင်ပြီး၊ Sysmon မှာတော့ တိုက်ရိုက် event မရှိလို့ chain နဲ့ တွဲကြည့်ရတယ်။
 
 Defense — RW→RX protection flip ကို EDR telemetry မှာ စောင့်ကြည့်ပြီး unsigned process တွေရဲ့ executable memory အပြောင်းအလဲကို alert လုပ်ပါ။

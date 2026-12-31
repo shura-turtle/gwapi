@@ -87,8 +87,8 @@ if (DuplicateHandle(GetCurrentProcess(), hFile,
 
 ## Malicious usage
 
-ရှိပြီးသား handle ကို ပွားယူတဲ့ API ကို credential ခိုးတဲ့ နည်းလမ်းမှာ သုံးတယ် — တခြား process (ဥပမာ LSASS) ရဲ့ handle ကို ပွားယူပြီး အဲဒီ process ရဲ့ memory ကို ဖတ်ကာ password hash တွေ ထုတ်ယူတဲ့ သဘောပါ (LSASS Memory, T1003.001)။ တိုက်ရိုက် LSASS ကို ဖွင့်တာထက် သတိထားမိဖို့ ခက်အောင် လုပ်တဲ့ ပုံစံလည်း ဖြစ်တယ်။
+**Attacker view** — ရှိပြီးသား handle ကို ပွားယူတဲ့ API ကို credential ခိုးတဲ့ နည်းလမ်းမှာ သုံးတယ် — တခြား process (ဥပမာ LSASS) ရဲ့ handle ကို ပွားယူပြီး အဲဒီ process ရဲ့ memory ကို ဖတ်ကာ password hash တွေ ထုတ်ယူတဲ့ သဘောပါ (LSASS Memory, T1003.001)။ တိုက်ရိုက် LSASS ကို ဖွင့်တာထက် သတိထားမိဖို့ ခက်အောင် လုပ်တဲ့ ပုံစံလည်း ဖြစ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) မှာ lsass.exe ကို ပစ်မှတ်ထားတဲ့ access တွေ၊ ပုံမှန် program မဟုတ်ဘဲ handle အများကြီး ကိုင်ထားတဲ့ process တွေပါ။
+**Defender view** — Sysmon Event 10 (ProcessAccess) မှာ lsass.exe ကို ပစ်မှတ်ထားတဲ့ access တွေ၊ ပုံမှန် program မဟုတ်ဘဲ handle အများကြီး ကိုင်ထားတဲ့ process တွေပါ။
 
 Defense — LSASS ကို Protected Process Light (PPL) နဲ့ Credential Guard ဖွင့်ထားပြီး Sysmon 10 မှာ lsass access ကို alert တင်ပါ။

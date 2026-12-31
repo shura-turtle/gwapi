@@ -69,8 +69,8 @@ HINTERNET req = WinHttpOpenRequest(conn, L"GET", L"/",
 
 ## Malicious usage
 
-**Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** The method and path are set here — malware disguises its C2 path as a normal URL and often beacons with POST. With `WINHTTP_FLAG_SECURE` it is TLS, so content is not visible in transit.
+**Attacker view** — **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** The method and path are set here — malware disguises its C2 path as a normal URL and often beacons with POST. With `WINHTTP_FLAG_SECURE` it is TLS, so content is not visible in transit.
 
-**Defender detection:** A process using WinHTTP to regularly request unknown hosts/paths; check Sysmon Event ID 3 and proxy logs.
+**Defender view** — A process using WinHTTP to regularly request unknown hosts/paths; check Sysmon Event ID 3 and proxy logs.
 
 Defense — force egress through a proxy and alert on unknown destinations.

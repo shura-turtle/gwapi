@@ -83,8 +83,8 @@ free(table);
 
 ## Malicious usage
 
-**Technique — Network Connections Discovery (MITRE ATT&CK T1049)။** Malware က ဖွင့်ထားတဲ့ port နဲ့ ချိတ်ထားတဲ့ စက်တွေကို စစ်ပြီး security tool ရှိမရှိ၊ C2 connection ပေါ်နေလား ကြည့်တယ် — netstat ကို program ထဲက ခေါ်တဲ့ သဘောပဲ။
+**Attacker view** — **Technique — Network Connections Discovery (MITRE ATT&CK T1049)။** Malware က ဖွင့်ထားတဲ့ port နဲ့ ချိတ်ထားတဲ့ စက်တွေကို စစ်ပြီး security tool ရှိမရှိ၊ C2 connection ပေါ်နေလား ကြည့်တယ် — netstat ကို program ထဲက ခေါ်တဲ့ သဘောပဲ။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ Discovery အဆင့်အဖြစ် EDR မှာ ကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ Discovery အဆင့်အဖြစ် EDR မှာ ကြည့်ပါ။
 
 Defense — မလိုတဲ့ listening port တွေ ပိတ်ထားပြီး discovery chain ကို စောင့်ကြည့်ပါ။

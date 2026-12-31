@@ -62,6 +62,6 @@ printf("thread exit: %lu\n", code);
 
 ## Malicious usage
 
-တိုက်ရိုက် အန္တရာယ် နည်းတယ်။ Remote thread injection လုပ်တဲ့ malware က ထည့်ထားတဲ့ thread ပြီးမပြီး စစ်တဲ့နေရာမှာ သုံးတတ်တယ် (T1055)။
+**Attacker view** — တိုက်ရိုက် အန္တရာယ် နည်းတယ်။ Remote thread injection လုပ်တဲ့ malware က ထည့်ထားတဲ့ thread ပြီးမပြီး စစ်တဲ့နေရာမှာ သုံးတတ်တယ် (T1055)။
 
-Defense — တခြား process ထဲ thread ဖန်တီးတာကိုပဲ အဓိက စောင့်ကြည့်ပါ (Sysmon Event 8)။
+**Defender view** — Defense — တခြား process ထဲ thread ဖန်တီးတာကိုပဲ အဓိက စောင့်ကြည့်ပါ (Sysmon Event 8)။

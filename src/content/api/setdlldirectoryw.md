@@ -62,8 +62,8 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-DLL Search Order Hijacking (T1574.001) နဲ့ ဆက်စပ်တယ်။ ဒီ API က DLL ရှာတဲ့ လမ်းကြောင်းကို ပြောင်းပေးနိုင်တာမို့ တိုက်ခိုက်သူက program တစ်ခုအတွင်း ဒါကို ခေါ်နိုင်သွားရင် နောက်ပိုင်း load မယ့် DLL တွေကို သူထိန်းချုပ်ထားတဲ့ folder ကနေ အရင်ရှာအောင် လှည့်ပေးနိုင်တယ်။ သဘောတရားအရ ဒါက search order ကို ကိုယ့်ဘက် ဆွဲယူတဲ့ အဆင့်ဖြစ်တယ်။
+**Attacker view** — DLL Search Order Hijacking (T1574.001) နဲ့ ဆက်စပ်တယ်။ ဒီ API က DLL ရှာတဲ့ လမ်းကြောင်းကို ပြောင်းပေးနိုင်တာမို့ တိုက်ခိုက်သူက program တစ်ခုအတွင်း ဒါကို ခေါ်နိုင်သွားရင် နောက်ပိုင်း load မယ့် DLL တွေကို သူထိန်းချုပ်ထားတဲ့ folder ကနေ အရင်ရှာအောင် လှည့်ပေးနိုင်တယ်။ သဘောတရားအရ ဒါက search order ကို ကိုယ့်ဘက် ဆွဲယူတဲ့ အဆင့်ဖြစ်တယ်။
 
-စစ်ဆေးရန် — တိုက်ရိုက် log မရှိပေမဲ့ အကျိုးဆက်ကို Sysmon Event ID 7 (ImageLoad) မှာ မြင်ရတယ် — တရားဝင် program က user folder / Temp ထဲက DLL ကို load လုပ်နေရင် သံသယပါ။ EDR ရဲ့ API စောင့်ကြည့်မှုကလည်း ဒီ function ခေါ်တာကို မှတ်နိုင်တယ်။
+**Defender view** — တိုက်ရိုက် log မရှိပေမဲ့ အကျိုးဆက်ကို Sysmon Event ID 7 (ImageLoad) မှာ မြင်ရတယ် — တရားဝင် program က user folder / Temp ထဲက DLL ကို load လုပ်နေရင် သံသယပါ။ EDR ရဲ့ API စောင့်ကြည့်မှုကလည်း ဒီ function ခေါ်တာကို မှတ်နိုင်တယ်။
 
 Defense — ကိုယ့် program မှာ ဒီ API နဲ့ search directory ကို လုံခြုံတဲ့နေရာမှာပဲ သတ်မှတ်ပါ၊ user ရေးလို့ရတဲ့ folder ကို ဘယ်တော့မှ မညွှန်ပါနဲ့။ ပိုကောင်းတာက LoadLibraryExW flag တွေနဲ့ နေရာအတိအကျ ကန့်သတ်တာပါ။

@@ -86,8 +86,8 @@ if (WSARecv(s, &wbuf, 1, &got, &flags, NULL, NULL) == SOCKET_ERROR) {
 
 ## Malicious usage
 
-**Technique — C2 အမိန့်လက်ခံခြင်း (MITRE ATT&CK T1071) နဲ့ tool ချယူခြင်း (T1105)။** `WSARecv` က overlapped ပုံစံနဲ့ data လက်ခံတဲ့ function ဖြစ်လို့ malware က တိုက်ခိုက်သူရဲ့ အမိန့်တွေကို စောင့်ယူတဲ့နေရာမှာ သုံးတယ်။ Async ဖြစ်လို့ အမိန့်စောင့်နေရင်း တခြားအလုပ်လည်း လုပ်နေနိုင်တယ်။ နောက်အဆင့် payload ဒါမှမဟုတ် hacking tool ကိုလည်း ဒီလမ်းကနေ ချယူပြီး memory ထဲမှာပဲ run တတ်လို့ disk ပေါ်မှာ ဖိုင်မကျန်တာလည်း ရှိတယ်။
+**Attacker view** — **Technique — C2 အမိန့်လက်ခံခြင်း (MITRE ATT&CK T1071) နဲ့ tool ချယူခြင်း (T1105)။** `WSARecv` က overlapped ပုံစံနဲ့ data လက်ခံတဲ့ function ဖြစ်လို့ malware က တိုက်ခိုက်သူရဲ့ အမိန့်တွေကို စောင့်ယူတဲ့နေရာမှာ သုံးတယ်။ Async ဖြစ်လို့ အမိန့်စောင့်နေရင်း တခြားအလုပ်လည်း လုပ်နေနိုင်တယ်။ နောက်အဆင့် payload ဒါမှမဟုတ် hacking tool ကိုလည်း ဒီလမ်းကနေ ချယူပြီး memory ထဲမှာပဲ run တတ်လို့ disk ပေါ်မှာ ဖိုင်မကျန်တာလည်း ရှိတယ်။
 
-**Defender detection:** Sysmon Event ID 3 (NetworkConnect) ပြီးနောက် Event ID 1 (ProcessCreate) ဒါမှမဟုတ် Event ID 11 (FileCreate) နဲ့ executable အသစ် ပေါ်လာတဲ့ ဆက်စပ်မှုကို ကြည့်ပါ။ Proxy log မှာ download ပမာဏနဲ့ မသိတဲ့ destination တွေကိုလည်း စစ်ပါ။
+**Defender view** — Sysmon Event ID 3 (NetworkConnect) ပြီးနောက် Event ID 1 (ProcessCreate) ဒါမှမဟုတ် Event ID 11 (FileCreate) နဲ့ executable အသစ် ပေါ်လာတဲ့ ဆက်စပ်မှုကို ကြည့်ပါ။ Proxy log မှာ download ပမာဏနဲ့ မသိတဲ့ destination တွေကိုလည်း စစ်ပါ။
 
 Defense — download တွေကို proxy မှာ စစ်ဆေးပြီး မသိတဲ့ source က executable run တာကို application control နဲ့ တားထားပါ။

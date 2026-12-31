@@ -65,8 +65,8 @@ WinHttpCrackUrl(L"https://example.com/a", 0, 0, &uc);
 
 ## Malicious usage
 
-**Technique — C2 URL parsing။** Config ထဲက C2 URL ကို host/path ခွဲပြီး WinHttpConnect/OpenRequest ကို ဆက်ပေးတဲ့ chain မှာ ဒါ ပါတတ်တယ်။
+**Attacker view** — **Technique — C2 URL parsing။** Config ထဲက C2 URL ကို host/path ခွဲပြီး WinHttpConnect/OpenRequest ကို ဆက်ပေးတဲ့ chain မှာ ဒါ ပါတတ်တယ်။
 
-**Defender detection:** Hardcoded URL စာသားနဲ့ ဒီ API တွဲသုံးထားတဲ့ binary တွေကို string analysis မှာ ရှာပါ။
+**Defender view** — Hardcoded URL စာသားနဲ့ ဒီ API တွဲသုံးထားတဲ့ binary တွေကို string analysis မှာ ရှာပါ။
 
 Defense — URL/domain reputation filtering ထားပါ။

@@ -94,8 +94,8 @@ if (CryptDecrypt(hKey, 0, TRUE, 0, buf, &cbData)) {
 
 ## Malicious usage
 
-**Technique — Opening an encrypted payload / config (MITRE ATT&CK T1140, T1027).** Malware often keeps its C2 address, config, or next-stage code encrypted, and opens it back up in memory with `CryptDecrypt` only when needed. That is why just searching the file's strings often does not reveal the C2 domain. Ransomware decryptors can also use this CAPI path.
+**Attacker view** — **Technique — Opening an encrypted payload / config (MITRE ATT&CK T1140, T1027).** Malware often keeps its C2 address, config, or next-stage code encrypted, and opens it back up in memory with `CryptDecrypt` only when needed. That is why just searching the file's strings often does not reveal the C2 domain. Ransomware decryptors can also use this CAPI path.
 
-**Defender detection:** The API itself has no log, so you have to watch the consequences — after decrypting, connecting to an unknown server with Sysmon Event ID 3 (NetworkConnect), loading an unusual module with Event ID 7 (ImageLoad), or new executable code appearing in memory. EDR memory scanning and sandbox dynamic analysis are the most effective.
+**Defender view** — The API itself has no log, so you have to watch the consequences — after decrypting, connecting to an unknown server with Sysmon Event ID 3 (NetworkConnect), loading an unusual module with Event ID 7 (ImageLoad), or new executable code appearing in memory. EDR memory scanning and sandbox dynamic analysis are the most effective.
 
 Defense — Do not trust static scanning alone; combine it with behavior-based EDR and sandbox examination.

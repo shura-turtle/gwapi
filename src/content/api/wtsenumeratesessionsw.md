@@ -93,8 +93,8 @@ if (WTSEnumerateSessionsW(NULL, 0, 1, &info, &count)) {
 
 ## Malicious usage
 
-**Technique — System Owner/User Discovery (MITRE ATT&CK T1033) / session discovery။** Malware နဲ့ lateral movement tool တွေက ဘယ် user တွေ logon ဝင်ထားလဲ၊ RDP session ရှိမရှိ ဒီ API နဲ့ စစ်ပြီး session hijack လုပ်ဖို့ ဒါမှမဟုတ် token ယူဖို့ target ရွေးတယ်။
+**Attacker view** — **Technique — System Owner/User Discovery (MITRE ATT&CK T1033) / session discovery။** Malware နဲ့ lateral movement tool တွေက ဘယ် user တွေ logon ဝင်ထားလဲ၊ RDP session ရှိမရှိ ဒီ API နဲ့ စစ်ပြီး session hijack လုပ်ဖို့ ဒါမှမဟုတ် token ယူဖို့ target ရွေးတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ EDR API telemetry နဲ့ နောက်ဆက်တွဲ `WTSQueryUserToken` / token အသုံးပြုမှုကို တွဲကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ EDR API telemetry နဲ့ နောက်ဆက်တွဲ `WTSQueryUserToken` / token အသုံးပြုမှုကို တွဲကြည့်ပါ။
 
 Defense — Session enumeration ကနေ token အသုံးပြုမှုအထိ chain ကို EDR မှာ detect လုပ်ထားပါ။

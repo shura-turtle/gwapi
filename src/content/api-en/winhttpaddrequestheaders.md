@@ -64,8 +64,8 @@ WinHttpAddRequestHeaders(req,
 
 ## Malicious usage
 
-**Technique — C2 header spoofing (MITRE ATT&CK T1071.001).** Spoofing a browser User-Agent and hiding C2 tokens/data in custom headers happens here.
+**Attacker view** — **Technique — C2 header spoofing (MITRE ATT&CK T1071.001).** Spoofing a browser User-Agent and hiding C2 tokens/data in custom headers happens here.
 
-**Defender detection:** User-Agent that does not match the process/TLS fingerprint; base64-like data in custom headers.
+**Defender view** — User-Agent that does not match the process/TLS fingerprint; base64-like data in custom headers.
 
 Defense — header anomaly checks at the proxy; alert on UA/process mismatch.

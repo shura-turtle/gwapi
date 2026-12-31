@@ -63,8 +63,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of SetThreadContext — a path for thread execution hijacking (T1055.003) while evading hooks (T1106). Redirecting the instruction pointer to injected code is the key step.
+**Attacker view** — The NT version of SetThreadContext — a path for thread execution hijacking (T1055.003) while evading hooks (T1106). Redirecting the instruction pointer to injected code is the key step.
 
-ETW Threat Intelligence can record set-context from the kernel, and Sysmon 10 shows THREAD_SET_CONTEXT access. Combined with a thread running from private memory, this confirms the activity.
+**Defender view** — ETW Threat Intelligence can record set-context from the kernel, and Sysmon 10 shows THREAD_SET_CONTEXT access. Combined with a thread running from private memory, this confirms the activity.
 
 Defense — collect ETW-TI set-context events and alert on cross-process context changes.

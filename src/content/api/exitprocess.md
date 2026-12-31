@@ -54,6 +54,6 @@ ExitProcess(0);
 
 ## Malicious usage
 
-Malware က analysis တွေ့ရင် ချက်ချင်း ထွက်သွားပြီး၊ ဒါမှမဟုတ် ကိုယ့် အလုပ်ပြီးရင် အစအန ဖျောက်ဖို့ မြန်မြန်ထွက်တတ်တယ်။ Exit code ကိုလည်း အချက်ပြဖို့ သုံးနိုင်တယ်။
+**Attacker view** — Malware က analysis တွေ့ရင် ချက်ချင်း ထွက်သွားပြီး၊ ဒါမှမဟုတ် ကိုယ့် အလုပ်ပြီးရင် အစအန ဖျောက်ဖို့ မြန်မြန်ထွက်တတ်တယ်။ Exit code ကိုလည်း အချက်ပြဖို့ သုံးနိုင်တယ်။
 
-Defense — process ထွက်သွားတာကိုပါ Sysmon Event 5 (ProcessTerminate) နဲ့ မှတ်ထားပါ။
+**Defender view** — Defense — process ထွက်သွားတာကိုပါ Sysmon Event 5 (ProcessTerminate) နဲ့ မှတ်ထားပါ။

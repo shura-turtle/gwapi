@@ -71,8 +71,8 @@ if (!CopyFileW(L"C:\\data\\save.dat", L"C:\\data\\save.bak", FALSE)) {
 
 ## Malicious usage
 
-A file-copy API is used in the lateral-movement step of sending a payload to another machine and running it there (Lateral Tool Transfer, T1570). It also appears in copying itself into another folder to prepare persistence, and gathering collected data into a staging folder (T1074.001).
+**Attacker view** — A file-copy API is used in the lateral-movement step of sending a payload to another machine and running it there (Lateral Tool Transfer, T1570). It also appears in copying itself into another folder to prepare persistence, and gathering collected data into a staging folder (T1074.001).
 
-What defenders should watch — new executable files appearing from an admin share (C$ and similar) in Sysmon Event 11 (FileCreate); combined with Security Events 5140/5145 (share access) it becomes clearer.
+**Defender view** — New executable files appearing from an admin share (C$ and similar) in Sysmon Event 11 (FileCreate); combined with Security Events 5140/5145 (share access) it becomes clearer.
 
 Defense — restrict admin-share access and inspect every new file arriving over a share.

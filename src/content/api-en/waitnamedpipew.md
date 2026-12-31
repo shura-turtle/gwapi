@@ -77,8 +77,8 @@ for (;;) {
 
 ## Malicious usage
 
-An attacker can use this client API, which watches whether a pipe is available yet, to check whether a C2 pipe has appeared, and in pipe squatting — taking a normal program's pipe name in advance to trick whoever connects (T1071 / Masquerading, T1036). It can also be the pattern of waiting a while and only then moving to the next stage.
+**Attacker view** — An attacker can use this client API, which watches whether a pipe is available yet, to check whether a C2 pipe has appeared, and in pipe squatting — taking a normal program's pipe name in advance to trick whoever connects (T1071 / Masquerading, T1036). It can also be the pattern of waiting a while and only then moving to the next stage.
 
-What a defender should watch — in Sysmon Event 17 (PipeCreated), an unusual process creating a pipe with a normal software name.
+**Defender view** — What a defender should watch — in Sysmon Event 17 (PipeCreated), an unusual process creating a pipe with a normal software name.
 
 Defense — keep a rule that checks the path and signature of the process creating the pipe, from Sysmon 17.

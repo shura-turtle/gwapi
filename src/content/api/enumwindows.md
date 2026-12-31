@@ -14,7 +14,7 @@ pitfalls:
   - "Callback က `TRUE` ပြန်ရင် ဆက်လှည့်တယ်၊ `FALSE` ပြန်ရင် ရပ်တယ်။ ပြောင်းပြန် မှတ်မိတတ်တယ်။"
   - "ဖျောက်ထားတဲ့ window တွေပါ ပါလာတယ်။ `IsWindowVisible` နဲ့ ထပ်စစ်ရတတ်တယ်။"
 keywords: [enum windows, window စာရင်း, window အကုန်လှည့်, callback]
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 ## Prototype
@@ -62,3 +62,11 @@ BOOL CALLBACK Cb(HWND hwnd, LPARAM l) {
 }
 EnumWindows(Cb, 0);
 ```
+
+## Malicious usage
+
+**Attacker view** — Callback API တွေကို shellcode execution အတွက် အလွဲသုံးတတ်တယ် — API က attacker ထိန်းထားတဲ့ function pointer ကို ခေါ်ပေးတာကိုး (concept အနေနဲ့ VX-API ရဲ့ `MpfSceVia*` မိသားစုလို ပုံစံ)။ Window စာရင်းလှည့်တာက ဖွင့်ထားတဲ့ program တွေ၊ banking/security tool တွေ ရှိမရှိ စူးစမ်းဖို့လည်း သုံးတယ် (MITRE ATT&CK T1055 / T1082)။
+
+**Defender view** — ဒီ API အတွက် သီးသန့် Sysmon event မရှိဘူး။ EDR ရဲ့ API monitoring နဲ့ပဲ မြင်နိုင်တယ် — callback လိပ်စာက ပုံမှန် module ထဲမှာ မဟုတ်ဘဲ executable private memory ထဲ ညွှန်နေတာ၊ ပုံမှန်မဟုတ်တဲ့ process က window တွေ လိုက်လှည့်ကြည့်တာမျိုးက သံသယဖြစ်စရာပဲ။
+
+Defense — EDR မှာ callback လိပ်စာ executable private memory ထဲ ညွှန်နေတဲ့ enum API ခေါ်ဆိုမှုတွေကို alert ထားပါ။

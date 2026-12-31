@@ -21,6 +21,7 @@ const rows = [
   ['Process / System Discovery', 'T1057 / T1082', 'CreateToolhelp32Snapshot, EnumProcesses, NtQuerySystemInformation', 'Sysmon 1; discovery command တွေ စုလာတာ'],
   ['Timestomping', 'T1070.006', 'SetFileInformationByHandle / SetFileAttributesW', 'Sysmon 2 (FileCreateTime changed)'],
   ['Section-based Injection', 'T1055', 'NtCreateSection → NtMapViewOfSection (remote)', 'Sysmon 10; ETW-TI MapView signal'],
+  ['Callback Execution (Enum* API)', 'T1055', 'EnumDesktopsW / EnumWindows / EnumFontsW — callback pointer ကို API က ခေါ်ပေးတာ', 'Sysmon သီးသန့်မရှိ; EDR API monitoring, callback က executable memory ကို ညွှန်နေတာ'],
   ['Direct NT Syscalls (EDR ရှောင်)', 'T1106', 'NtAllocateVirtualMemory, NtWriteVirtualMemory, NtCreateThreadEx', 'User-mode hook ကျော်တာ; ETW-TI / kernel callback နဲ့ ဖမ်းရတယ်'],
 ];
 ---

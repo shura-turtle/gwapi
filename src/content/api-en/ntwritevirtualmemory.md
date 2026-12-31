@@ -73,8 +73,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of WriteProcessMemory — called directly to write injected code into target memory while avoiding hooks (T1106) (T1055.001 / T1055.012). It is common in loaders that use direct syscalls.
+**Attacker view** — The NT version of WriteProcessMemory — called directly to write injected code into target memory while avoiding hooks (T1106) (T1055.001 / T1055.012). It is common in loaders that use direct syscalls.
 
-It is still visible in kernel telemetry — the ETW Threat Intelligence cross-process write event, and VM_WRITE access in Sysmon 10. After the write, a protection flip or a remote thread (Sysmon 8) often follows.
+**Defender view** — It is still visible in kernel telemetry — the ETW Threat Intelligence cross-process write event, and VM_WRITE access in Sysmon 10. After the write, a protection flip or a remote thread (Sysmon 8) often follows.
 
 Defense — monitor cross-process writes with ETW-TI / an EDR and alert on them together with the Sysmon 8+10 chain.

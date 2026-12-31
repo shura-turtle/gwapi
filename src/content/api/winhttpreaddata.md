@@ -62,8 +62,8 @@ while (WinHttpReadData(req, buf, sizeof(buf), &got) && got > 0) {
 
 ## Malicious usage
 
-**Technique — Ingress Tool Transfer (MITRE ATT&CK T1105)။** နောက်ထပ် payload / tool ကို ဒီ loop နဲ့ ဆွဲချတာ အတွေ့များတယ် — buffer ထဲ ဖတ်ပြီး memory ထဲမှာပဲ execute လုပ်ရင် disk ပေါ် file မကျန်ဘူး။
+**Attacker view** — **Technique — Ingress Tool Transfer (MITRE ATT&CK T1105)။** နောက်ထပ် payload / tool ကို ဒီ loop နဲ့ ဆွဲချတာ အတွေ့များတယ် — buffer ထဲ ဖတ်ပြီး memory ထဲမှာပဲ execute လုပ်ရင် disk ပေါ် file မကျန်ဘူး။
 
-**Defender detection:** Network read ပြီးနောက် VirtualAlloc + execute pattern၊ process memory မှာ PE header ရှာပါ။
+**Defender view** — Network read ပြီးနောက် VirtualAlloc + execute pattern၊ process memory မှာ PE header ရှာပါ။
 
 Defense — download တွေကို proxy/AV scan ဖြတ်ခိုင်းပြီး memory execute ကို EDR နဲ့ စောင့်ကြည့်ပါ။

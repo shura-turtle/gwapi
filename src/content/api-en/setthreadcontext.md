@@ -73,8 +73,8 @@ ResumeThread(pi.hThread);
 
 ## Malicious usage
 
-The key step of thread execution hijacking (T1055.003) — redirect a suspended target thread's instruction pointer to injected code and resume it, and the code runs without creating a new thread. It is a way to evade Sysmon 8 (CreateRemoteThread).
+**Attacker view** — The key step of thread execution hijacking (T1055.003) — redirect a suspended target thread's instruction pointer to injected code and resume it, and the code runs without creating a new thread. It is a way to evade Sysmon 8 (CreateRemoteThread).
 
-What defenders watch — THREAD_SET_CONTEXT access in Sysmon 10, ETW Threat Intelligence set-context events, and a thread's start/current address landing in private executable memory. Legitimate software rarely changes another process's thread context.
+**Defender view** — THREAD_SET_CONTEXT access in Sysmon 10, ETW Threat Intelligence set-context events, and a thread's start/current address landing in private executable memory. Legitimate software rarely changes another process's thread context.
 
 Defense — monitor cross-process SetThreadContext with ETW-TI / EDR and alert on THREAD_SET_CONTEXT in Sysmon 10.

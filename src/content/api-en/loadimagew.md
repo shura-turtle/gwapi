@@ -77,8 +77,8 @@ HICON icon = (HICON)LoadImageW(NULL, L"app.ico", IMAGE_ICON,
 
 ## Malicious usage
 
-**Technique — fake-icon deception.** Malware loads a folder/document icon with LoadImageW and puts it on its window/shortcut so users think it is genuine. Swapping resource icons is also used in phishing.
+**Attacker view** — **Technique — fake-icon deception.** Malware loads a folder/document icon with LoadImageW and puts it on its window/shortcut so users think it is genuine. Swapping resource icons is also used in phishing.
 
-**Defender detection:** The icon itself is not a signal. Users should notice icon/file-type mismatches (e.g. an .exe with a PDF icon).
+**Defender view** — The icon itself is not a signal. Users should notice icon/file-type mismatches (e.g. an .exe with a PDF icon).
 
 Defense — Show file extensions and never trust an icon alone.

@@ -50,8 +50,8 @@ printf("took %llu ms\n", elapsed);
 
 ## Malicious usage
 
-This API, which measures how long the machine has been running, is used in sandbox checks — if the machine hasn't been on long, malware may assume it's an analysis environment and do nothing; there's also sleeping and then re-measuring to check whether real time actually passed (Time Based Evasion, T1497.003 / System Checks, T1497.001).
+**Attacker view** — This API, which measures how long the machine has been running, is used in sandbox checks — if the machine hasn't been on long, malware may assume it's an analysis environment and do nothing; there's also sleeping and then re-measuring to check whether real time actually passed (Time Based Evasion, T1497.003 / System Checks, T1497.001).
 
-What defenders should watch for — process patterns that measure uptime repeatedly and then stop, and the EDR's anti-evasion telemetry.
+**Defender view** — Process patterns that measure uptime repeatedly and then stop, and the EDR's anti-evasion telemetry.
 
 Defense — keep analysis machines with a long uptime like a normal user machine, and add signs of being in use.

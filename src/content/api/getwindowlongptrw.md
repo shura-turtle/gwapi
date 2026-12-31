@@ -68,8 +68,8 @@ if (style & WS_VISIBLE) { /* ပေါ်နေတယ် */ }
 
 ## Malicious usage
 
-**Technique — Window subclassing ပြင်ဆင်မှု။** တိုက်ခိုက်သူက တခြား program ရဲ့ window မှာ `GWLP_WNDPROC` ကို ဖတ်ပြီး မူရင်း WndProc ကို သိမ်းထားကာ SetWindowLongPtrW နဲ့ ကိုယ့် function ကို အစားထိုးတတ်တယ်။ Message အကုန် ကြားဝင်မြင်ရလို့ keylogging ပုံစံ ဖြစ်သွားတယ် (ကိုယ့် process ထဲမှာပဲ အလုပ်လုပ်တာမို့ အများအားဖြင့် injection နဲ့ တွဲသုံးတယ်)။
+**Attacker view** — **Technique — Window subclassing ပြင်ဆင်မှု။** တိုက်ခိုက်သူက တခြား program ရဲ့ window မှာ `GWLP_WNDPROC` ကို ဖတ်ပြီး မူရင်း WndProc ကို သိမ်းထားကာ SetWindowLongPtrW နဲ့ ကိုယ့် function ကို အစားထိုးတတ်တယ်။ Message အကုန် ကြားဝင်မြင်ရလို့ keylogging ပုံစံ ဖြစ်သွားတယ် (ကိုယ့် process ထဲမှာပဲ အလုပ်လုပ်တာမို့ အများအားဖြင့် injection နဲ့ တွဲသုံးတယ်)။
 
-**Defender detection:** EDR မှာ မသိတဲ့ DLL က `GetWindowLongPtrW`/`SetWindowLongPtrW` ကို `GWLP_WNDPROC` နဲ့ တွဲခေါ်တာ စောင့်ကြည့်နိုင်တယ်။
+**Defender view** — EDR မှာ မသိတဲ့ DLL က `GetWindowLongPtrW`/`SetWindowLongPtrW` ကို `GWLP_WNDPROC` နဲ့ တွဲခေါ်တာ စောင့်ကြည့်နိုင်တယ်။
 
 Defense — Process injection ကို အရင်ကာကွယ်ပါ (EDR၊ code signing စစ်ဆေးမှု)။ Subclassing ကိုယ်တိုင်က ပုံမှန် UI နည်းပညာမို့ context နဲ့ တွဲကြည့်ရတယ်။

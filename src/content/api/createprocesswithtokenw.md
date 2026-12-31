@@ -97,8 +97,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Token တစ်ခုပေးပြီး အဲဒီ token ရဲ့ user အဖြစ် process ဖွင့်တာ — ခိုးထားတဲ့ / duplicate လုပ်ထားတဲ့ token နဲ့ တခြားသူ အယောင်ဆောင်ပြီး run ဖို့ သုံးကြတယ် (T1134.001 Token Impersonation/Theft)။ Credential မသိဘဲ logged-on user ရဲ့ session ထဲ ဝင်တဲ့ နည်းလမ်းပဲ။
+**Attacker view** — Token တစ်ခုပေးပြီး အဲဒီ token ရဲ့ user အဖြစ် process ဖွင့်တာ — ခိုးထားတဲ့ / duplicate လုပ်ထားတဲ့ token နဲ့ တခြားသူ အယောင်ဆောင်ပြီး run ဖို့ သုံးကြတယ် (T1134.001 Token Impersonation/Theft)။ Credential မသိဘဲ logged-on user ရဲ့ session ထဲ ဝင်တဲ့ နည်းလမ်းပဲ။
 
-Sysmon 1 မှာ parent နဲ့ child ရဲ့ user မတူတာ၊ service မဟုတ်တဲ့ process က တခြား user အဖြစ် child မွေးတာက သံသယဖြစ်စရာ။ အရင်အဆင့် token duplication ကို EDR / ETW က မြင်နိုင်ပြီး Security log ရဲ့ logon event တွေနဲ့ တွဲစစ်ရတယ်။
+**Defender view** — Sysmon 1 မှာ parent နဲ့ child ရဲ့ user မတူတာ၊ service မဟုတ်တဲ့ process က တခြား user အဖြစ် child မွေးတာက သံသယဖြစ်စရာ။ အရင်အဆင့် token duplication ကို EDR / ETW က မြင်နိုင်ပြီး Security log ရဲ့ logon event တွေနဲ့ တွဲစစ်ရတယ်။
 
 Defense — user ပြောင်းသွားတဲ့ process creation (Sysmon 1) ကို monitor လုပ်ပြီး token duplication telemetry ကို EDR မှာ ဖွင့်ထားပါ။

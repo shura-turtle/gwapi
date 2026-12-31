@@ -84,8 +84,8 @@ if (CallNamedPipeW(L"\\\\.\\pipe\\mypipe",
 
 ## Malicious usage
 
-Pipe ကို ချိတ်ပြီး message ပို့၊ အဖြေစောင့်တာကို တစ်ခါတည်း လုပ်ပေးတဲ့ client-side API ဖြစ်လို့ lateral movement tool တွေက တခြားစက်က service/pipe ဆီ အမိန့်ပို့တဲ့ နေရာမှာ သုံးတယ် (T1021.002)။ ကိုယ့် process နှစ်ခုကြား C2 အမိန့် လွှဲပြောင်းတဲ့ နေရာမှာလည်း သုံးနိုင်တယ် (T1071)။
+**Attacker view** — Pipe ကို ချိတ်ပြီး message ပို့၊ အဖြေစောင့်တာကို တစ်ခါတည်း လုပ်ပေးတဲ့ client-side API ဖြစ်လို့ lateral movement tool တွေက တခြားစက်က service/pipe ဆီ အမိန့်ပို့တဲ့ နေရာမှာ သုံးတယ် (T1021.002)။ ကိုယ့် process နှစ်ခုကြား C2 အမိန့် လွှဲပြောင်းတဲ့ နေရာမှာလည်း သုံးနိုင်တယ် (T1071)။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 18 (PipeConnected) မှာ network ကနေ ဝင်လာတဲ့ pipe ချိတ်ဆက်မှုတွေ၊ Security Event 5145 (share/pipe access) ပါ။
+**Defender view** — Sysmon Event 18 (PipeConnected) မှာ network ကနေ ဝင်လာတဲ့ pipe ချိတ်ဆက်မှုတွေ၊ Security Event 5145 (share/pipe access) ပါ။
 
 Defense — SMB နဲ့ admin share ဝင်ခွင့်ကို လိုအပ်တဲ့ စက်တွေအတွက်ပဲ ကန့်သတ်ထားပါ။

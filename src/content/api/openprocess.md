@@ -69,8 +69,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-ဒါက process injection တော်တော်များများရဲ့ ပထမအဆင့် ဖြစ်တယ် — DLL injection (MITRE ATT&CK T1055.001), APC injection (T1055.004), thread hijacking (T1055.003) အားလုံး target process ကို memory ဖတ်/ရေး၊ thread ဖန်တီး စတဲ့ access နဲ့ အရင်ဖွင့်ရတယ်။ LSASS credential dumping (T1003.001) မှာလည်း LSASS ကို VM_READ နဲ့ ဖွင့်တာက စမှတ်ပဲ။
+**Attacker view** — ဒါက process injection တော်တော်များများရဲ့ ပထမအဆင့် ဖြစ်တယ် — DLL injection (MITRE ATT&CK T1055.001), APC injection (T1055.004), thread hijacking (T1055.003) အားလုံး target process ကို memory ဖတ်/ရေး၊ thread ဖန်တီး စတဲ့ access နဲ့ အရင်ဖွင့်ရတယ်။ LSASS credential dumping (T1003.001) မှာလည်း LSASS ကို VM_READ နဲ့ ဖွင့်တာက စမှတ်ပဲ။
 
-ကာကွယ်သူတွေ ကြည့်တာ — Sysmon Event ID 10 (ProcessAccess) မှာ source process က ဘယ် target ကို ဘယ် GrantedAccess နဲ့ ဖွင့်လဲ ဆိုတာ မှတ်ထားတယ်။ LSASS ကို 0x1010 / 0x1410 လို access နဲ့ ဖွင့်တဲ့ အမည်မသိ process၊ explorer / svchost ကို PROCESS_ALL_ACCESS တောင်းတာတွေက သံသယဖြစ်စရာပဲ။ ETW Threat Intelligence provider ကလည်း process access ကို kernel အဆင့်ကနေ မြင်နိုင်တယ်။
+**Defender view** — Sysmon Event ID 10 (ProcessAccess) မှာ source process က ဘယ် target ကို ဘယ် GrantedAccess နဲ့ ဖွင့်လဲ ဆိုတာ မှတ်ထားတယ်။ LSASS ကို 0x1010 / 0x1410 လို access နဲ့ ဖွင့်တဲ့ အမည်မသိ process၊ explorer / svchost ကို PROCESS_ALL_ACCESS တောင်းတာတွေက သံသယဖြစ်စရာပဲ။ ETW Threat Intelligence provider ကလည်း process access ကို kernel အဆင့်ကနေ မြင်နိုင်တယ်။
 
 Defense — Sysmon Event 10 ကို LSASS နဲ့ sensitive process တွေအတွက် alert ထားပြီး၊ LSASS ကို Protected Process Light (PPL) ဖွင့်ထားပါ။

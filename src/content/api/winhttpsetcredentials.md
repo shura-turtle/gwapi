@@ -68,8 +68,8 @@ WinHttpSetCredentials(req, WINHTTP_AUTH_TARGET_SERVER,
 
 ## Malicious usage
 
-**Technique — Valid Accounts / credential use (MITRE ATT&CK T1078)။** ခိုးထားတဲ့ credential ကို ဒီ function နဲ့ ထည့်ပြီး internal server / proxy ကို ဝင်တာ ဖြစ်နိုင်တယ်။ NTLM/Negotiate ဆိုရင် hash relay နဲ့လည်း ဆက်စပ်တယ်။
+**Attacker view** — **Technique — Valid Accounts / credential use (MITRE ATT&CK T1078)။** ခိုးထားတဲ့ credential ကို ဒီ function နဲ့ ထည့်ပြီး internal server / proxy ကို ဝင်တာ ဖြစ်နိုင်တယ်။ NTLM/Negotiate ဆိုရင် hash relay နဲ့လည်း ဆက်စပ်တယ်။
 
-**Defender detection:** ပုံမှန်မဟုတ်တဲ့ process ကနေ auth challenge အများကြီး fail ဖြစ်တာ၊ မသိတဲ့ server ကို NTLM auth ပို့တာ။
+**Defender view** — ပုံမှန်မဟုတ်တဲ့ process ကနေ auth challenge အများကြီး fail ဖြစ်တာ၊ မသိတဲ့ server ကို NTLM auth ပို့တာ။
 
 Defense — Basic auth ပိတ်ပြီး MFA/SSO သုံး၊ outbound NTLM ကို ကန့်သတ်ပါ။

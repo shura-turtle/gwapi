@@ -58,8 +58,8 @@ for (WCHAR *p = drives; *p; p += wcslen(p) + 1) wprintf(L"%s\n", p);
 
 ## Malicious usage
 
-Ransomware lists every drive to encrypt, including USB/network drives (T1486).
+**Attacker view** — Ransomware lists every drive to encrypt, including USB/network drives (T1486).
 
-What defenders should watch — a process walking all drives modifying files.
+**Defender view** — A process walking all drives modifying files.
 
 Defense — limit network-drive access and keep backups separate from reachable drives.

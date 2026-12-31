@@ -88,8 +88,8 @@ CloseHandle(h);   /* သုံးပြီးရင် ပိတ်ဖို့ 
 
 ## Malicious usage
 
-ဒီ API က ဖိုင်ဖွင့်တဲ့ တံခါးပေါက်ဖြစ်လို့ malware တော်တော်များများက ဒီကနေစတယ်။ Ransomware ဆိုရင် စာရွက်စာတမ်းဖိုင်တွေကို ရေးခွင့်နဲ့ ဖွင့်ပြီး အထဲက အချက်အလက်ကို encrypt လုပ်ထားတဲ့ ပုံစံနဲ့ အစားထိုးပစ်တဲ့ သဘောမျိုး သုံးတယ် (Data Encrypted for Impact, MITRE ATT&CK T1486)။ Backup နဲ့ shadow copy တွေကို ပြန်လည်ရယူလို့ မရအောင် ဖျက်ဆီးတဲ့ အဆင့်နဲ့လည်း တွဲလာတတ်တယ် (Inhibit System Recovery, T1490)။ Device နဲ့ pipe တွေကိုလည်း ဒီ API နဲ့ပဲ ဖွင့်လို့ရလို့ driver ဆက်သွယ်မှုနဲ့ named pipe C2 ရဲ့ အစလည်း ဖြစ်နိုင်တယ်။
+**Attacker view** — ဒီ API က ဖိုင်ဖွင့်တဲ့ တံခါးပေါက်ဖြစ်လို့ malware တော်တော်များများက ဒီကနေစတယ်။ Ransomware ဆိုရင် စာရွက်စာတမ်းဖိုင်တွေကို ရေးခွင့်နဲ့ ဖွင့်ပြီး အထဲက အချက်အလက်ကို encrypt လုပ်ထားတဲ့ ပုံစံနဲ့ အစားထိုးပစ်တဲ့ သဘောမျိုး သုံးတယ် (Data Encrypted for Impact, MITRE ATT&CK T1486)။ Backup နဲ့ shadow copy တွေကို ပြန်လည်ရယူလို့ မရအောင် ဖျက်ဆီးတဲ့ အဆင့်နဲ့လည်း တွဲလာတတ်တယ် (Inhibit System Recovery, T1490)။ Device နဲ့ pipe တွေကိုလည်း ဒီ API နဲ့ပဲ ဖွင့်လို့ရလို့ driver ဆက်သွယ်မှုနဲ့ named pipe C2 ရဲ့ အစလည်း ဖြစ်နိုင်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 (FileCreate) မှာ extension အသစ်နဲ့ ဖိုင်တွေ အများကြီး ဆက်တိုက်ပေါ်လာတာ၊ Sysmon 23/26 (FileDelete) နဲ့ တွဲဖြစ်နေတာ၊ ပြီးတော့ ပုံမှန် program မဟုတ်ဘဲ user စာရွက်စာတမ်း folder တွေကို အစုလိုက် ဖွင့်နေတာမျိုးပါ။
+**Defender view** — Sysmon Event 11 (FileCreate) မှာ extension အသစ်နဲ့ ဖိုင်တွေ အများကြီး ဆက်တိုက်ပေါ်လာတာ၊ Sysmon 23/26 (FileDelete) နဲ့ တွဲဖြစ်နေတာ၊ ပြီးတော့ ပုံမှန် program မဟုတ်ဘဲ user စာရွက်စာတမ်း folder တွေကို အစုလိုက် ဖွင့်နေတာမျိုးပါ။
 
 Defense — backup ကို offline / immutable ထားပါ၊ Controlled Folder Access လို folder ကာကွယ်မှုဖွင့်ထားပြီး ဖိုင်အများကြီး ဆက်တိုက်ပြောင်းလဲနေတဲ့ process ကို alert တင်ပါ။

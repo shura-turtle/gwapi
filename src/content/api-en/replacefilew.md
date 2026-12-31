@@ -67,6 +67,6 @@ if (!ReplaceFileW(L"C:\\data\\save.dat", L"C:\\data\\save.tmp",
 
 ## Malicious usage
 
-It can swap a trusted file (config, DLL) for an attacker file for persistence/masquerading (T1036); the backup can also hide traces.
+**Attacker view** — It can swap a trusted file (config, DLL) for an attacker file for persistence/masquerading (T1036); the backup can also hide traces.
 
-Defense — watch system/config files with file-integrity monitoring.
+**Defender view** — Defense — watch system/config files with file-integrity monitoring.

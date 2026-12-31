@@ -90,8 +90,8 @@ if (WTSQuerySessionInformationW(NULL, WTS_CURRENT_SESSION,
 
 ## Malicious usage
 
-**Technique — System Owner/User Discovery (T1033)။** Session တစ်ခုချင်းစီရဲ့ user/domain/client အချက်တွေကို စုပြီး ဘယ်သူ logon ဝင်ထားလဲ၊ ဘယ်စက်က RDP ချိတ်ထားလဲ သိအောင် လုပ်တဲ့ discovery အဆင့်မှာ တွေ့ရတယ်။
+**Attacker view** — **Technique — System Owner/User Discovery (T1033)။** Session တစ်ခုချင်းစီရဲ့ user/domain/client အချက်တွေကို စုပြီး ဘယ်သူ logon ဝင်ထားလဲ၊ ဘယ်စက်က RDP ချိတ်ထားလဲ သိအောင် လုပ်တဲ့ discovery အဆင့်မှာ တွေ့ရတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။ EDR telemetry မှာ session enumeration နဲ့ တွဲပြီး ကြည့်ပါ။
+**Defender view** — သီးသန့် event log မရှိဘူး။ EDR telemetry မှာ session enumeration နဲ့ တွဲပြီး ကြည့်ပါ။
 
 Defense — Discovery chain ကို EDR မှာ စောင့်ကြည့်ပြီး မလိုတဲ့ remote session access ကို ကန့်သတ်ထားပါ။

@@ -56,8 +56,8 @@ if (!MoveFileW(L"C:\\data\\a.txt", L"C:\\data\\b.txt"))
 
 ## Malicious usage
 
-Ransomware က encrypt ပြီးသားဖိုင်တွေကို extension အသစ် ပြောင်းပေးတဲ့နေရာမှာ rename API တွေ သုံးတယ် (T1486)။ မူရင်းဖိုင်နေရာမှာ ကိုယ့်ဖိုင်နဲ့ အစားထိုးပြီး ဟန်ဆောင်တာလည်း ရှိတယ် (T1036)။
+**Attacker view** — Ransomware က encrypt ပြီးသားဖိုင်တွေကို extension အသစ် ပြောင်းပေးတဲ့နေရာမှာ rename API တွေ သုံးတယ် (T1486)။ မူရင်းဖိုင်နေရာမှာ ကိုယ့်ဖိုင်နဲ့ အစားထိုးပြီး ဟန်ဆောင်တာလည်း ရှိတယ် (T1036)။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 11 နဲ့ 23/26 အတွဲလိုက် အများကြီး၊ extension တွေ တစ်ပြိုင်နက် ပြောင်းတာပါ။
+**Defender view** — Sysmon Event 11 နဲ့ 23/26 အတွဲလိုက် အများကြီး၊ extension တွေ တစ်ပြိုင်နက် ပြောင်းတာပါ။
 
 Defense — rename အစုလိုက် ဖြစ်တာကို EDR alert တင်ပြီး backup versioning ဖွင့်ထားပါ။

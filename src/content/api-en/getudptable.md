@@ -88,8 +88,8 @@ free(table);
 
 ## Malicious usage
 
-The UDP side of Network Connections Discovery (T1049) — open UDP ports hint at DNS/DHCP/VPN services.
+**Attacker view** — The UDP side of Network Connections Discovery (T1049) — open UDP ports hint at DNS/DHCP/VPN services.
 
-**Defender detection:** No dedicated event log.
+**Defender view** — No dedicated event log.
 
 Defense — Turn off UDP services you do not need.

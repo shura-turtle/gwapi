@@ -79,8 +79,8 @@ SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0,
 
 ## Malicious usage
 
-**Technique — UI overlay / clickjacking ပုံစံ။** Malware က ကိုယ့် window ကို `HWND_TOPMOST` နဲ့ အမြဲအပေါ်ဆုံးထားပြီး bank/login window အပေါ်မှာ အတု form အုပ်ပြတတ်တယ်။ User က အစစ်ထင်ပြီး password ရိုက်မိတယ်။
+**Attacker view** — **Technique — UI overlay / clickjacking ပုံစံ။** Malware က ကိုယ့် window ကို `HWND_TOPMOST` နဲ့ အမြဲအပေါ်ဆုံးထားပြီး bank/login window အပေါ်မှာ အတု form အုပ်ပြတတ်တယ်။ User က အစစ်ထင်ပြီး password ရိုက်မိတယ်။
 
-**Defender detection:** မသိတဲ့ process တစ်ခုရဲ့ window က topmost ဖြစ်ပြီး တခြား app ရဲ့ login နေရာကို အုပ်နေရင် သံသယရှိစရာပါ။ EDR မှာ `SetWindowPos` ကို `HWND_TOPMOST` နဲ့ ခေါ်တာကို စောင့်ကြည့်နိုင်တယ်။
+**Defender view** — မသိတဲ့ process တစ်ခုရဲ့ window က topmost ဖြစ်ပြီး တခြား app ရဲ့ login နေရာကို အုပ်နေရင် သံသယရှိစရာပါ။ EDR မှာ `SetWindowPos` ကို `HWND_TOPMOST` နဲ့ ခေါ်တာကို စောင့်ကြည့်နိုင်တယ်။
 
 Defense — Password manager က domain မတူရင် auto-fill မလုပ်တာကို အားကိုးပါ၊ သံသယရှိရင် Alt+Tab နဲ့ window အစစ်ကို စစ်ပါ။

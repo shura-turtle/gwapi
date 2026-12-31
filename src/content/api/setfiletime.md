@@ -66,8 +66,8 @@ if (!SetFileTime(hFile, NULL, NULL, &t))
 
 ## Malicious usage
 
-ဒါက timestomping ရဲ့ အဓိက API ပဲ (T1070.006) — malware ဖိုင်ရဲ့ အချိန်ကို system ဖိုင်ဟောင်းတစ်ခုနဲ့ တူအောင် ပြောင်းပြီး forensic timeline ကို လှည့်စားတယ်။
+**Attacker view** — ဒါက timestomping ရဲ့ အဓိက API ပဲ (T1070.006) — malware ဖိုင်ရဲ့ အချိန်ကို system ဖိုင်ဟောင်းတစ်ခုနဲ့ တူအောင် ပြောင်းပြီး forensic timeline ကို လှည့်စားတယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — $STANDARD_INFORMATION နဲ့ $FILE_NAME အချိန်တွေ မတူတာ၊ USN journal မှာ အချိန်ပြောင်းတဲ့ မှတ်တမ်းပါ။
+**Defender view** — $STANDARD_INFORMATION နဲ့ $FILE_NAME အချိန်တွေ မတူတာ၊ USN journal မှာ အချိန်ပြောင်းတဲ့ မှတ်တမ်းပါ။
 
 Defense — ဖိုင်အချိန်တစ်ခုတည်းနဲ့ timeline မဆွဲဘဲ MFT အချိန်အကုန် တွဲကြည့်ပါ။

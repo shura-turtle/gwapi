@@ -75,8 +75,8 @@ if (!hook) return 1;
 
 ## Malicious usage
 
-**Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001) နဲ့ DLL injection (T1055.001)။** `SetWindowsHookExW` က global hook တပ်နိုင်လို့ တိုက်ခိုက်သူတွေအတွက် အလွန်အသုံးဝင်တယ်။ Keyboard hook (WH_KEYBOARD / WH_KEYBOARD_LL) တပ်ထားရင် user ရိုက်သမျှ ခလုတ်ကို မြင်ရလို့ password တွေ ခိုးနိုင်တယ်။ Global hook အများစုက hook DLL ကို တခြား process တွေထဲ အလိုအလျောက် inject လုပ်ပေးတာမို့ code injection လမ်းကြောင်းလည်း ဖြစ်တယ် — ဒါကြောင့် banking trojan တွေက browser ထဲ ဝင်ဖို့ ဒီနည်းကို သုံးခဲ့ကြတယ်။
+**Attacker view** — **Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001) နဲ့ DLL injection (T1055.001)။** `SetWindowsHookExW` က global hook တပ်နိုင်လို့ တိုက်ခိုက်သူတွေအတွက် အလွန်အသုံးဝင်တယ်။ Keyboard hook (WH_KEYBOARD / WH_KEYBOARD_LL) တပ်ထားရင် user ရိုက်သမျှ ခလုတ်ကို မြင်ရလို့ password တွေ ခိုးနိုင်တယ်။ Global hook အများစုက hook DLL ကို တခြား process တွေထဲ အလိုအလျောက် inject လုပ်ပေးတာမို့ code injection လမ်းကြောင်းလည်း ဖြစ်တယ် — ဒါကြောင့် banking trojan တွေက browser ထဲ ဝင်ဖို့ ဒီနည်းကို သုံးခဲ့ကြတယ်။
 
-**Defender detection:** Sysmon Event ID 7 (ImageLoad) မှာ မသိတဲ့ DLL တစ်ခု process အများကြီးထဲ တပြိုင်နက် load ဖြစ်နေရင် global hook အချက်ပြပါ။ EDR API telemetry မှာ `SetWindowsHookExW` ကို global scope နဲ့ ခေါ်တဲ့ process ကိုလည်း ကြည့်နိုင်တယ်။
+**Defender view** — Sysmon Event ID 7 (ImageLoad) မှာ မသိတဲ့ DLL တစ်ခု process အများကြီးထဲ တပြိုင်နက် load ဖြစ်နေရင် global hook အချက်ပြပါ။ EDR API telemetry မှာ `SetWindowsHookExW` ကို global scope နဲ့ ခေါ်တဲ့ process ကိုလည်း ကြည့်နိုင်တယ်။
 
 Defense — EDR နဲ့ global hook တပ်မှုကို စောင့်ကြည့်ပြီး password manager နဲ့ MFA သုံးကာ keylogger ခိုးသွားရင်တောင် အကောင့် မပါအောင် ကာကွယ်ပါ။

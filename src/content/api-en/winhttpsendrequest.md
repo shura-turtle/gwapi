@@ -86,8 +86,8 @@ WinHttpReceiveResponse(req, NULL);
 
 ## Malicious usage
 
-**Technique — C2 beacon / exfiltration (MITRE ATT&CK T1071.001, T1041).** `WinHttpSendRequest` is the step that actually sends the WinHTTP request, so the beacon and stolen data leave through here. With HTTPS the content cannot be seen on the way. Malware running as a service can keep sending beacons at intervals even when no user is present, so it stands out in night-time traffic. Jitter is often added to hide the regularity of the timing.
+**Attacker view** — **Technique — C2 beacon / exfiltration (MITRE ATT&CK T1071.001, T1041).** `WinHttpSendRequest` is the step that actually sends the WinHTTP request, so the beacon and stolen data leave through here. With HTTPS the content cannot be seen on the way. Malware running as a service can keep sending beacons at intervals even when no user is present, so it stands out in night-time traffic. Jitter is often added to hide the regularity of the timing.
 
-**Defender detection:** Regularly spaced request patterns, out-of-hours traffic, and bytes-out volume in the proxy/firewall log. Read Sysmon Event ID 3 (NetworkConnect) and Event ID 22 (DNSQuery) together with the process name, and check the service binary's location too.
+**Defender view** — Regularly spaced request patterns, out-of-hours traffic, and bytes-out volume in the proxy/firewall log. Read Sysmon Event ID 3 (NetworkConnect) and Event ID 22 (DNSQuery) together with the process name, and check the service binary's location too.
 
 Defense — force egress through the proxy and alert on beacon patterns and out-of-hours uploads.

@@ -57,8 +57,8 @@ if (hLog) {
 
 ## Malicious usage
 
-Log ရှင်းတာက attacker ရဲ့ ခြေရာဖျောက်နည်း အဓိကတစ်ခုပါ (Clear Windows Event Logs, MITRE ATT&CK T1070.001) — Security/System/Application log တွေ ရှင်းပြီး ကိုယ် ဘာလုပ်ခဲ့လဲ မသိအောင် လုပ်တယ်။ ဒါပေမယ့် ရှင်းတဲ့ လုပ်ရပ်ကိုယ်တိုင်က event 1102 (Security log cleared) နဲ့ 104 (System log cleared) အဖြစ် မှတ်ကျန်တယ်။
+**Attacker view** — Log ရှင်းတာက attacker ရဲ့ ခြေရာဖျောက်နည်း အဓိကတစ်ခုပါ (Clear Windows Event Logs, MITRE ATT&CK T1070.001) — Security/System/Application log တွေ ရှင်းပြီး ကိုယ် ဘာလုပ်ခဲ့လဲ မသိအောင် လုပ်တယ်။ ဒါပေမယ့် ရှင်းတဲ့ လုပ်ရပ်ကိုယ်တိုင်က event 1102 (Security log cleared) နဲ့ 104 (System log cleared) အဖြစ် မှတ်ကျန်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Event ID 1102 နဲ့ 104၊ အထူးသဖြင့် ပုံမှန်မဟုတ်တဲ့ အချိန်/user နဲ့ တွဲဖြစ်နေရင်။ wevtutil cl / Clear-EventLog command တွေလည်း ဒီ API ကိုပဲ နောက်ကွယ်က သုံးတယ်။
+**Defender view** — Event ID 1102 နဲ့ 104၊ အထူးသဖြင့် ပုံမှန်မဟုတ်တဲ့ အချိန်/user နဲ့ တွဲဖြစ်နေရင်။ wevtutil cl / Clear-EventLog command တွေလည်း ဒီ API ကိုပဲ နောက်ကွယ်က သုံးတယ်။
 
 Defense — log တွေကို တခြား server/SIEM ဆီ real-time forward လုပ်ပါ (ရှင်းလည်း copy ကျန်တယ်)၊ 1102/104 ကို alert တင်ပါ၊ log ရှင်းခွင့်ကို admin အနည်းဆုံးပဲ ပေးပါ။

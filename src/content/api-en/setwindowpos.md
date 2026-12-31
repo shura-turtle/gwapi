@@ -79,8 +79,8 @@ SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0,
 
 ## Malicious usage
 
-**Technique — UI overlay / clickjacking style.** Malware keeps its window always on top with `HWND_TOPMOST` and draws a fake form over a bank/login window. The user types their password into the fake.
+**Attacker view** — **Technique — UI overlay / clickjacking style.** Malware keeps its window always on top with `HWND_TOPMOST` and draws a fake form over a bank/login window. The user types their password into the fake.
 
-**Defender detection:** An unknown process owning a topmost window covering another app's login area is suspicious. EDR can watch `SetWindowPos` calls with `HWND_TOPMOST`.
+**Defender view** — An unknown process owning a topmost window covering another app's login area is suspicious. EDR can watch `SetWindowPos` calls with `HWND_TOPMOST`.
 
 Defense — Rely on a password manager refusing to auto-fill on the wrong domain, and check the real window with Alt+Tab when in doubt.

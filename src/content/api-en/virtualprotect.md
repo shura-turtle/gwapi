@@ -67,8 +67,8 @@ FlushInstructionCache(GetCurrentProcess(), addr, 16);
 
 ## Malicious usage
 
-Because it changes memory permissions, loaders use it to flip a payload first written as RW over to RX and run it — a way around W^X (T1620 / defense evasion). Making your own code section writable to patch it or remove hooks is also done with this API.
+**Attacker view** — Because it changes memory permissions, loaders use it to flip a payload first written as RW over to RX and run it — a way around W^X (T1620 / defense evasion). Making your own code section writable to patch it or remove hooks is also done with this API.
 
-What defenders watch — private memory changing from RW to RX/RWX, and image sections becoming writable. EDR / ETW Threat Intelligence can record the protection change; Sysmon has no direct event, so it has to be read as part of a chain.
+**Defender view** — Private memory changing from RW to RX/RWX, and image sections becoming writable. EDR / ETW Threat Intelligence can record the protection change; Sysmon has no direct event, so it has to be read as part of a chain.
 
 Defense — watch the RW→RX protection flip in EDR telemetry and alert on executable-memory changes in unsigned processes.

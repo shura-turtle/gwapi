@@ -73,8 +73,8 @@ CloseHandle(snap);
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057).** Because `CreateToolhelp32Snapshot` can capture the list of running processes, threads, and modules in one go, malware uses it a lot at the very start to check what is present on the machine. From this snapshot it can tell whether antivirus / EDR processes are present, whether sandbox tools are running, and whether there is a suitable target process to inject into. This is the reconnaissance stage, looking at the environment before the attack begins.
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057).** Because `CreateToolhelp32Snapshot` can capture the list of running processes, threads, and modules in one go, malware uses it a lot at the very start to check what is present on the machine. From this snapshot it can tell whether antivirus / EDR processes are present, whether sandbox tools are running, and whether there is a suitable target process to inject into. This is the reconnaissance stage, looking at the environment before the attack begins.
 
-**Defender detection:** Taking a snapshot does not itself produce an event log entry, but in EDR API telemetry you can see an unusual process repeatedly taking the process list. If that is followed by Sysmon Event ID 10 (ProcessAccess) accessing another process, it should raise more suspicion.
+**Defender view** — Taking a snapshot does not itself produce an event log entry, but in EDR API telemetry you can see an unusual process repeatedly taking the process list. If that is followed by Sysmon Event ID 10 (ProcessAccess) accessing another process, it should raise more suspicion.
 
 Defense — Enable EDR behavior detection and alert on injection activity that follows process enumeration.

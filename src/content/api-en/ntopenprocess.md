@@ -74,8 +74,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT version of OpenProcess — the same process-handle acquisition used for injection (T1055) and LSASS dumping (T1003.001), called directly to evade user-mode hooks (T1106 Native API). Direct-syscall variants follow the same path.
+**Attacker view** — The NT version of OpenProcess — the same process-handle acquisition used for injection (T1055) and LSASS dumping (T1003.001), called directly to evade user-mode hooks (T1106 Native API). Direct-syscall variants follow the same path.
 
-The kernel still sees the handle being opened, so Sysmon Event 10 (ProcessAccess) shows the source, target, and GrantedAccess. ETW Threat Intelligence sees the same. Changing the API name therefore does not evade detection.
+**Defender view** — The kernel still sees the handle being opened, so Sysmon Event 10 (ProcessAccess) shows the source, target, and GrantedAccess. ETW Threat Intelligence sees the same. Changing the API name therefore does not evade detection.
 
 Defense — alert on Sysmon 10 for LSASS and other sensitive targets, and rely primarily on kernel telemetry.

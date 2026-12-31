@@ -69,8 +69,8 @@ while (sent < len) {
 
 ## Malicious usage
 
-**Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041) and sending C2 data (T1071).** Because `send` is the function that sends data out through a socket, it is used to send stolen documents, passwords, and screenshots to the attacker. Before sending, the data is often encrypted or compressed, so capturing it in transit shows no meaning. Sending small beacons also uses this same function, and when the data volume grows large it is likely exfiltration.
+**Attacker view** — **Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041) and sending C2 data (T1071).** Because `send` is the function that sends data out through a socket, it is used to send stolen documents, passwords, and screenshots to the attacker. Before sending, the data is often encrypted or compressed, so capturing it in transit shows no meaning. Sending small beacons also uses this same function, and when the data volume grows large it is likely exfiltration.
 
-**Defender detection:** Sysmon Event ID 3 shows only the connection, not the volume, so look at the bytes-out volume in proxy/firewall logs. A process that should not normally upload sending a lot of data, with outbound far exceeding inbound, is a signal. DLP tools also help here.
+**Defender view** — Sysmon Event ID 3 shows only the connection, not the volume, so look at the bytes-out volume in proxy/firewall logs. A process that should not normally upload sending a lot of data, with outbound far exceeding inbound, is a signal. DLP tools also help here.
 
 Defense — monitor outbound data volume per process and set alerts for unusual large uploads.

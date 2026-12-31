@@ -66,8 +66,8 @@ if (!DeleteFileW(L"C:\\temp\\old.log")) {
 
 ## Malicious usage
 
-The file-deleting API is used to erase evidence — deleting its own dropper file, deleting logs (File Deletion, T1070.004). Ransomware uses it at the stage of blocking recovery by deleting backup files and shadow-copy-related files (Inhibit System Recovery, T1490), and it is also a main step in wipers that destroy data completely (Data Destruction, T1485).
+**Attacker view** — The file-deleting API is used to erase evidence — deleting its own dropper file, deleting logs (File Deletion, T1070.004). Ransomware uses it at the stage of blocking recovery by deleting backup files and shadow-copy-related files (Inhibit System Recovery, T1490), and it is also a main step in wipers that destroy data completely (Data Destruction, T1485).
 
-What a defender should watch — Sysmon Event 23 (FileDelete, which archives the deleted file) and 26 (FileDeleteDetected), and shadow-copy-deleting commands appearing in Sysmon Event 1.
+**Defender view** — What a defender should watch — Sysmon Event 23 (FileDelete, which archives the deleted file) and 26 (FileDeleteDetected), and shadow-copy-deleting commands appearing in Sysmon Event 1.
 
 Defense — Enable Sysmon 23/26 and keep backups somewhere the attacker cannot reach (offline/immutable).

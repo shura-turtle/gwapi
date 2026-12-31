@@ -82,8 +82,8 @@ HINTERNET req = HttpOpenRequestW(c, L"GET", L"/",
 
 ## Malicious usage
 
-**Technique — preparing a C2 request (MITRE ATT&CK T1071.001).** `HttpOpenRequestW` is the step that sets the HTTP request's method (GET/POST) and path, so malware uses it to prepare a beacon disguised as a GET request, or to put stolen data into a POST body for sending. Information such as a machine ID is often hidden in the URL path, so in proxy logs the URL looks long and random. Headers can also be adjusted to impersonate a browser.
+**Attacker view** — **Technique — preparing a C2 request (MITRE ATT&CK T1071.001).** `HttpOpenRequestW` is the step that sets the HTTP request's method (GET/POST) and path, so malware uses it to prepare a beacon disguised as a GET request, or to put stolen data into a POST body for sending. Information such as a machine ID is often hidden in the URL path, so in proxy logs the URL looks long and random. Headers can also be adjusted to impersonate a browser.
 
-**Defender detection:** Look in proxy logs for long, random-looking URL paths, unusual header ordering, and beacon patterns repeatedly requesting the same path at intervals. Correlate the process with Sysmon Event ID 3.
+**Defender view** — Look in proxy logs for long, random-looking URL paths, unusual header ordering, and beacon patterns repeatedly requesting the same path at intervals. Correlate the process with Sysmon Event ID 3.
 
 Defense — inspect URL patterns with a TLS-inspecting proxy and alert on beacon-like requests.

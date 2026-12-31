@@ -73,8 +73,8 @@ CloseHandle(snap);
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057)။** `CreateToolhelp32Snapshot` က run နေတဲ့ process၊ thread၊ module စာရင်းကို တစ်ခါတည်း ရိုက်ယူနိုင်လို့ malware က စစချင်းမှာ စက်ပေါ်မှာ ဘာတွေရှိနေသလဲ စစ်တဲ့နေရာမှာ အလွန်သုံးတယ်။ Antivirus / EDR process ရှိနေသလား၊ sandbox tool တွေ run နေသလား၊ inject လုပ်ဖို့ သင့်တော်တဲ့ target process ရှိသလား ဆိုတာတွေကို ဒီ snapshot ကနေ သိနိုင်တယ်။ ဒါဟာ တိုက်ခိုက်မှု မစခင် ပတ်ဝန်းကျင်ကို ကြည့်တဲ့ reconnaissance အဆင့်ပါ။
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057)။** `CreateToolhelp32Snapshot` က run နေတဲ့ process၊ thread၊ module စာရင်းကို တစ်ခါတည်း ရိုက်ယူနိုင်လို့ malware က စစချင်းမှာ စက်ပေါ်မှာ ဘာတွေရှိနေသလဲ စစ်တဲ့နေရာမှာ အလွန်သုံးတယ်။ Antivirus / EDR process ရှိနေသလား၊ sandbox tool တွေ run နေသလား၊ inject လုပ်ဖို့ သင့်တော်တဲ့ target process ရှိသလား ဆိုတာတွေကို ဒီ snapshot ကနေ သိနိုင်တယ်။ ဒါဟာ တိုက်ခိုက်မှု မစခင် ပတ်ဝန်းကျင်ကို ကြည့်တဲ့ reconnaissance အဆင့်ပါ။
 
-**Defender detection:** Snapshot ယူတာကိုယ်တိုင်မှာ event log မထွက်ပေမယ့် EDR API telemetry မှာ process စာရင်းကို ထပ်ခါထပ်ခါ ယူနေတဲ့ ပုံမှန်မဟုတ်တဲ့ process ကို မြင်နိုင်တယ်။ နောက်ဆက်တွဲ Sysmon Event ID 10 (ProcessAccess) နဲ့ တခြား process ကို ဝင်တာ တွဲလာရင် ပိုသံသယရှိရမယ်။
+**Defender view** — Snapshot ယူတာကိုယ်တိုင်မှာ event log မထွက်ပေမယ့် EDR API telemetry မှာ process စာရင်းကို ထပ်ခါထပ်ခါ ယူနေတဲ့ ပုံမှန်မဟုတ်တဲ့ process ကို မြင်နိုင်တယ်။ နောက်ဆက်တွဲ Sysmon Event ID 10 (ProcessAccess) နဲ့ တခြား process ကို ဝင်တာ တွဲလာရင် ပိုသံသယရှိရမယ်။
 
 Defense — EDR behavior detection ကို ဖွင့်ထားပြီး process enumeration ပြီးနောက် injection လုပ်ရပ်တွေ ဆက်ဖြစ်တာကို alert ထားပါ။

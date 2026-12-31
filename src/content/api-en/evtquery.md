@@ -73,8 +73,8 @@ EvtClose(hQuery);
 
 ## Malicious usage
 
-An attacker can query the Security log to read logon records, process creation, and more — checking their own traces or gathering target information. But EvtQuery is also a normal API for admin/SIEM tools.
+**Attacker view** — An attacker can query the Security log to read logon records, process creation, and more — checking their own traces or gathering target information. But EvtQuery is also a normal API for admin/SIEM tools.
 
-What defenders should watch — an unusual process heavily querying the Security channel, followed by log clearing (1102).
+**Defender view** — An unusual process heavily querying the Security channel, followed by log clearing (1102).
 
 Defense — restrict Security log read access, forward logs off-box, and alert on 1102/104.

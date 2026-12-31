@@ -102,8 +102,8 @@ FreeLibrary(h);
 
 ## Malicious usage
 
-DLL Sideloading (T1574.002) နဲ့ Search Order Hijacking (T1574.001) မှာ LoadLibraryW လိုပဲ သုံးပေမဲ့ ဒီ API က flag ပိုစုံတယ်။ တိုက်ခိုက်သူတွေက flag တွေကို အသုံးချပြီး DLL ကို သူတို့ထားတဲ့နေရာကနေ အရင်ရှာအောင် လုပ်တာ၊ ဒါမှမဟုတ် data file အနေနဲ့ load လုပ်ပြီး စစ်ဆေးတဲ့ tool တွေကို လှည့်စားတာ (T1036 Masquerading နဲ့ တွဲသုံးတတ်တယ်) မျိုး လုပ်ကြတယ်။ Reflective loading loader တွေကလည်း dependency DLL တွေကို ဒီ API နဲ့ ဆက်ဆွဲကြတယ်။
+**Attacker view** — DLL Sideloading (T1574.002) နဲ့ Search Order Hijacking (T1574.001) မှာ LoadLibraryW လိုပဲ သုံးပေမဲ့ ဒီ API က flag ပိုစုံတယ်။ တိုက်ခိုက်သူတွေက flag တွေကို အသုံးချပြီး DLL ကို သူတို့ထားတဲ့နေရာကနေ အရင်ရှာအောင် လုပ်တာ၊ ဒါမှမဟုတ် data file အနေနဲ့ load လုပ်ပြီး စစ်ဆေးတဲ့ tool တွေကို လှည့်စားတာ (T1036 Masquerading နဲ့ တွဲသုံးတတ်တယ်) မျိုး လုပ်ကြတယ်။ Reflective loading loader တွေကလည်း dependency DLL တွေကို ဒီ API နဲ့ ဆက်ဆွဲကြတယ်။
 
-စစ်ဆေးရန် — Sysmon Event ID 7 (ImageLoad) မှာ user folder / Temp ကနေ load ဖြစ်တဲ့ DLL၊ signature မရှိတဲ့ DLL တွေကို စောင့်ကြည့်ပါ။ CodeIntegrity log မှာ unsigned image load တွေလည်း ပေါ်တတ်တယ်။
+**Defender view** — Sysmon Event ID 7 (ImageLoad) မှာ user folder / Temp ကနေ load ဖြစ်တဲ့ DLL၊ signature မရှိတဲ့ DLL တွေကို စောင့်ကြည့်ပါ။ CodeIntegrity log မှာ unsigned image load တွေလည်း ပေါ်တတ်တယ်။
 
 Defense — ကိုယ့် program မှာတော့ ဒီ API ရဲ့ `LOAD_LIBRARY_SEARCH_SYSTEM32` / `LOAD_LIBRARY_SEARCH_APPLICATION_DIR` flag တွေကို သုံးပြီး ရှာတဲ့နေရာကို တင်းတင်းကျပ်ကျပ် ကန့်သတ်ထားပါ၊ မလိုရင် current directory ကနေ လုံးဝ မရှာအောင် လုပ်ပါ။

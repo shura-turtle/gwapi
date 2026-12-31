@@ -56,8 +56,8 @@ CloseEventLog(hLog);
 
 ## Malicious usage
 
-Attacker က ကိုယ့်ခြေရာ ဘယ်လောက် ကျန်လဲ စစ်ဖို့ log တွေ ဖတ်ကြည့်တတ်တယ် (recon) — ဥပမာ Security log ထဲက logon record တွေ။ Log ဖတ်တာကိုယ်တိုင်က ပုံမှန် admin အလုပ်လည်း ဖြစ်လို့ တစ်ခုတည်းနဲ့ မဆုံးဖြတ်နိုင်ဘူး။
+**Attacker view** — Attacker က ကိုယ့်ခြေရာ ဘယ်လောက် ကျန်လဲ စစ်ဖို့ log တွေ ဖတ်ကြည့်တတ်တယ် (recon) — ဥပမာ Security log ထဲက logon record တွေ။ Log ဖတ်တာကိုယ်တိုင်က ပုံမှန် admin အလုပ်လည်း ဖြစ်လို့ တစ်ခုတည်းနဲ့ မဆုံးဖြတ်နိုင်ဘူး။
 
-ကာကွယ်သူကြည့်ရမှာ — ပုံမှန်မဟုတ်တဲ့ process/user က Security log ကို ဖွင့်ဖတ်တာ၊ အဲဒီနောက် log ရှင်းတဲ့ event (1102/104) လာတာမျိုးပါ။
+**Defender view** — ပုံမှန်မဟုတ်တဲ့ process/user က Security log ကို ဖွင့်ဖတ်တာ၊ အဲဒီနောက် log ရှင်းတဲ့ event (1102/104) လာတာမျိုးပါ။
 
 Defense — Security log ဖတ်ခွင့်ကို admin တွေဆီပဲ ကန့်သတ်ပြီး log တွေကို တခြား server ဆီ forward လုပ်ထားပါ။

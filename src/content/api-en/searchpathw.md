@@ -68,8 +68,8 @@ if (SearchPathW(NULL, L"notepad.exe", NULL, MAX_PATH, found, NULL))
 
 ## Malicious usage
 
-Searching the current folder early enables DLL/binary planting (T1574.001 / T1574.002) — a fake file in the folder the user opened from is found first.
+**Attacker view** — Searching the current folder early enables DLL/binary planting (T1574.001 / T1574.002) — a fake file in the folder the user opened from is found first.
 
-What defenders should watch — processes loading DLLs/executables from user folders such as Downloads.
+**Defender view** — Processes loading DLLs/executables from user folders such as Downloads.
 
 Defense — use full known paths and keep the current directory out of the search.

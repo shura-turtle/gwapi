@@ -52,8 +52,8 @@ if (GetConsoleWindow() == NULL) {
 
 ## Malicious usage
 
-Malware disguised as a GUI app may open a console behind the scenes to run shell commands, or wire a reverse shell's input/output to a console. It is often paired with GetConsoleWindow + ShowWindow(SW_HIDE) to hide the window.
+**Attacker view** — Malware disguised as a GUI app may open a console behind the scenes to run shell commands, or wire a reverse shell's input/output to a console. It is often paired with GetConsoleWindow + ShowWindow(SW_HIDE) to hide the window.
 
-What defenders should watch — a console window suddenly appearing from a GUI process, and cmd.exe/powershell.exe spawned by a GUI app.
+**Defender view** — A console window suddenly appearing from a GUI process, and cmd.exe/powershell.exe spawned by a GUI app.
 
 Defense — watch the process tree with Sysmon Event 1 (ProcessCreate) and alert on unusual parent-child relationships.

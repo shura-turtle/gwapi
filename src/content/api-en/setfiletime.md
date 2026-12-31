@@ -66,8 +66,8 @@ if (!SetFileTime(hFile, NULL, NULL, &t))
 
 ## Malicious usage
 
-This is the core timestomping API (T1070.006) — malware matches its file's times to an old system file to fool forensic timelines.
+**Attacker view** — This is the core timestomping API (T1070.006) — malware matches its file's times to an old system file to fool forensic timelines.
 
-What defenders should watch — $STANDARD_INFORMATION vs $FILE_NAME time mismatches, and time-change records in the USN journal.
+**Defender view** — $STANDARD_INFORMATION vs $FILE_NAME time mismatches, and time-change records in the USN journal.
 
 Defense — build timelines from all MFT times, not one file time.

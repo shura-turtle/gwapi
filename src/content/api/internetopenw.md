@@ -68,8 +68,8 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-**Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001)။** `InternetOpenW` က WinINet session စတဲ့ function ဖြစ်ပြီး malware တွေက HTTP/HTTPS C2 အတွက် WinINet ကို အလွန်သုံးကြတယ်၊ ဘာလို့လဲဆိုတော့ browser လိုပဲ proxy setting တွေကို အလိုအလျောက် လိုက်နာလို့ ကုမ္ပဏီ network ထဲမှာလည်း အပြင်ထွက်လို့ ရတတ်လို့ပါ။ User-Agent string ကို ကိုယ်ကြိုက်တာ ထားနိုင်လို့ ပုံမှန် browser လို ဟန်ဆောင်နိုင်တယ်။ ဒီ function က session စရုံပဲ ရှိသေးပြီး တကယ့် အန္တရာယ်က နောက်က request တွေမှာပါ။
+**Attacker view** — **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001)။** `InternetOpenW` က WinINet session စတဲ့ function ဖြစ်ပြီး malware တွေက HTTP/HTTPS C2 အတွက် WinINet ကို အလွန်သုံးကြတယ်၊ ဘာလို့လဲဆိုတော့ browser လိုပဲ proxy setting တွေကို အလိုအလျောက် လိုက်နာလို့ ကုမ္ပဏီ network ထဲမှာလည်း အပြင်ထွက်လို့ ရတတ်လို့ပါ။ User-Agent string ကို ကိုယ်ကြိုက်တာ ထားနိုင်လို့ ပုံမှန် browser လို ဟန်ဆောင်နိုင်တယ်။ ဒီ function က session စရုံပဲ ရှိသေးပြီး တကယ့် အန္တရာယ်က နောက်က request တွေမှာပါ။
 
-**Defender detection:** Proxy log မှာ ပုံမှန်မဟုတ်တဲ့ User-Agent၊ browser မဟုတ်တဲ့ process က HTTP request ပို့နေတာ။ Sysmon Event ID 3 (NetworkConnect) မှာ process နာမည်နဲ့ destination ကို တွဲကြည့်ပါ။
+**Defender view** — Proxy log မှာ ပုံမှန်မဟုတ်တဲ့ User-Agent၊ browser မဟုတ်တဲ့ process က HTTP request ပို့နေတာ။ Sysmon Event ID 3 (NetworkConnect) မှာ process နာမည်နဲ့ destination ကို တွဲကြည့်ပါ။
 
 Defense — proxy authentication နဲ့ User-Agent / process အလိုက် စစ်ဆေးမှုကို ဖွင့်ထားပြီး browser မဟုတ်တဲ့ process ရဲ့ web traffic ကို စောင့်ကြည့်ပါ။

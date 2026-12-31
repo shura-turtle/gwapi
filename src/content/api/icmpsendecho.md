@@ -101,8 +101,8 @@ IcmpCloseHandle(icmp);
 
 ## Malicious usage
 
-**Technique — Network Service Discovery (T1046) ရဲ့ အခြေခံ ping sweep။** IP range တစ်ခုလုံးကို တစ်ခုချင်း ping လုပ်ပြီး အသက်ရှင်တဲ့ စက်တွေ စာရင်း ဆောက်တာ lateral movement မတိုင်ခင် အဆင့်မှာ တွေ့ရတယ်။
+**Attacker view** — **Technique — Network Service Discovery (T1046) ရဲ့ အခြေခံ ping sweep။** IP range တစ်ခုလုံးကို တစ်ခုချင်း ping လုပ်ပြီး အသက်ရှင်တဲ့ စက်တွေ စာရင်း ဆောက်တာ lateral movement မတိုင်ခင် အဆင့်မှာ တွေ့ရတယ်။
 
-**Defender detection:** ICMP echo တွေ အများကြီး အစဉ်လိုက် ထွက်နေရင် network monitoring မှာ ပေါ်တယ်။
+**Defender view** — ICMP echo တွေ အများကြီး အစဉ်လိုက် ထွက်နေရင် network monitoring မှာ ပေါ်တယ်။
 
 Defense — Firewall/IDS မှာ ping sweep ပုံစံကို alert လုပ်ထားပါ။

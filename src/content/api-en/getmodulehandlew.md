@@ -56,8 +56,8 @@ printf("LoadLibraryW = %p\n", fn);
 
 ## Malicious usage
 
-This API, which takes the address of an already-loaded DLL, is used in dynamic API resolution — finding the functions it needs only while running, so the names don't show in the import table (Native API, T1106). It can also be the start of the unhooking technique, taking ntdll's address to strip EDR hooks (Impair Defenses, T1562.001).
+**Attacker view** — This API, which takes the address of an already-loaded DLL, is used in dynamic API resolution — finding the functions it needs only while running, so the names don't show in the import table (Native API, T1106). It can also be the start of the unhooking technique, taking ntdll's address to strip EDR hooks (Impair Defenses, T1562.001).
 
-What defenders should watch for — processes with very few imports that resolve lots of APIs at runtime, and strange DLL loads in Sysmon Event 7 (ImageLoaded).
+**Defender view** — Processes with very few imports that resolve lots of APIs at runtime, and strange DLL loads in Sysmon Event 7 (ImageLoaded).
 
 Defense — keep the EDR's behavior detection on, and don't decide on static import checks alone.

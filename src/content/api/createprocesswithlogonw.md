@@ -100,8 +100,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Username/password ပေးပြီး တခြား user အဖြစ် process ဖွင့်တာ — ခိုးထားတဲ့ credential နဲ့ lateral movement / privilege escalation လုပ်ရာမှာ သုံးကြတယ် (T1078 Valid Accounts နဲ့ ဆက်စပ်)။ Runas လို legit tool တွေလည်း ဒီ API ကို သုံးတယ်။
+**Attacker view** — Username/password ပေးပြီး တခြား user အဖြစ် process ဖွင့်တာ — ခိုးထားတဲ့ credential နဲ့ lateral movement / privilege escalation လုပ်ရာမှာ သုံးကြတယ် (T1078 Valid Accounts နဲ့ ဆက်စပ်)။ Runas လို legit tool တွေလည်း ဒီ API ကို သုံးတယ်။
 
-Security Event 4624 (logon) မှာ LogonType 2 / secondary logon ပေါ်လာတာ၊ Sysmon 1 မှာ parent-child user မတူတာက signal ပဲ။ အချိန်တိုအတွင်း logon ကျရှုံးမှုတွေ (4625) များပြီးမှ အောင်မြင်တာမျိုးက credential guessing လက္ခဏာပဲ။
+**Defender view** — Security Event 4624 (logon) မှာ LogonType 2 / secondary logon ပေါ်လာတာ၊ Sysmon 1 မှာ parent-child user မတူတာက signal ပဲ။ အချိန်တိုအတွင်း logon ကျရှုံးမှုတွေ (4625) များပြီးမှ အောင်မြင်တာမျိုးက credential guessing လက္ခဏာပဲ။
 
 Defense — secondary logon (4624) နဲ့ user-mismatch process creation ကို alert ထားပြီး admin credential တွေကို tier ခွဲသုံးပါ။

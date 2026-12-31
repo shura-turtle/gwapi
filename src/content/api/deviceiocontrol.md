@@ -88,8 +88,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-Device/driver ဆီ control code ပို့တဲ့ API ကို BYOVD (Bring Your Own Vulnerable Driver) တိုက်ခိုက်မှုမှာ သုံးတယ် — တိုက်ခိုက်သူက အားနည်းချက်ရှိတဲ့ တရားဝင် driver တစ်ခုကို ကိုယ်တိုင် တင်ပြီး ဒီ API နဲ့ အဲဒီ driver ကို အမိန့်ပေးကာ kernel အဆင့် အခွင့်ရယူတယ် (Exploitation for Privilege Escalation, T1068)။ အဲဒီကနေမှ EDR ကို ပိတ်တာ၊ ကာကွယ်မှုတွေ ဖြုတ်တာမျိုး ဆက်လုပ်တယ် (Impair Defenses, T1562.001)။
+**Attacker view** — Device/driver ဆီ control code ပို့တဲ့ API ကို BYOVD (Bring Your Own Vulnerable Driver) တိုက်ခိုက်မှုမှာ သုံးတယ် — တိုက်ခိုက်သူက အားနည်းချက်ရှိတဲ့ တရားဝင် driver တစ်ခုကို ကိုယ်တိုင် တင်ပြီး ဒီ API နဲ့ အဲဒီ driver ကို အမိန့်ပေးကာ kernel အဆင့် အခွင့်ရယူတယ် (Exploitation for Privilege Escalation, T1068)။ အဲဒီကနေမှ EDR ကို ပိတ်တာ၊ ကာကွယ်မှုတွေ ဖြုတ်တာမျိုး ဆက်လုပ်တယ် (Impair Defenses, T1562.001)။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 6 (DriverLoaded) မှာ မမျှော်လင့်တဲ့ driver အသစ် တက်လာတာ၊ Microsoft ရဲ့ vulnerable driver blocklist ထဲက driver တွေ ပါလာတာမျိုးပါ။
+**Defender view** — Sysmon Event 6 (DriverLoaded) မှာ မမျှော်လင့်တဲ့ driver အသစ် တက်လာတာ၊ Microsoft ရဲ့ vulnerable driver blocklist ထဲက driver တွေ ပါလာတာမျိုးပါ။
 
 Defense — HVCI/memory integrity နဲ့ Microsoft vulnerable driver blocklist ကို ဖွင့်ထားပြီး driver load အသစ်တိုင်းကို alert တင်ပါ။

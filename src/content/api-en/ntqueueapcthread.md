@@ -68,8 +68,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-The NT-layer version of QueueUserAPC — the same APC injection (T1055.004), called directly to evade user-mode hooks (T1106). The special user APC variant is increasingly used because it can force a thread to run it without an alertable wait.
+**Attacker view** — The NT-layer version of QueueUserAPC — the same APC injection (T1055.004), called directly to evade user-mode hooks (T1106). The special user APC variant is increasingly used because it can force a thread to run it without an alertable wait.
 
-Queuing an APC is still visible at kernel level — ETW Threat Intelligence and EDR kernel callbacks can record it. Sysmon has no direct APC event, so correlate Sysmon 10 (ProcessAccess) with private executable memory in the target.
+**Defender view** — Queuing an APC is still visible at kernel level — ETW Threat Intelligence and EDR kernel callbacks can record it. Sysmon has no direct APC event, so correlate Sysmon 10 (ProcessAccess) with private executable memory in the target.
 
 Defense — collect ETW-TI APC events and alert on them correlated with Sysmon 10 access patterns.

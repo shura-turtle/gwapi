@@ -82,8 +82,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-It is the first step of Token Theft (T1134.001). In concept, an attacker first opens an admin/SYSTEM process's token with this API, then copies it with DuplicateToken and impersonates it. It is also used when opening your own token to enable SeDebugPrivilege before credential access (T1003). That is why a call to this API is often the start of a token-stealing chain.
+**Attacker view** — It is the first step of Token Theft (T1134.001). In concept, an attacker first opens an admin/SYSTEM process's token with this API, then copies it with DuplicateToken and impersonates it. It is also used when opening your own token to enable SeDebugPrivilege before credential access (T1003). That is why a call to this API is often the start of a token-stealing chain.
 
-To investigate — look in Sysmon Event ID 10 (ProcessAccess) for processes opening other processes (especially LSASS, winlogon, services.exe). Security 4673/4674 (privileged object access) also helps.
+**Defender view** — Look in Sysmon Event ID 10 (ProcessAccess) for processes opening other processes (especially LSASS, winlogon, services.exe). Security 4673/4674 (privileged object access) also helps.
 
 Defense — enable LSA Protection (RunAsPPL), protect admin processes, and do not give normal users SeDebugPrivilege.

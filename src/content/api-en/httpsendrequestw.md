@@ -78,8 +78,8 @@ if (!HttpSendRequestW(req, NULL, 0, NULL, 0)) {
 
 ## Malicious usage
 
-**Technique — sending a C2 beacon / exfiltration (MITRE ATT&CK T1071.001, T1041).** `HttpSendRequestW` is the step that actually sends a prepared HTTP request, so beacon signals and stolen data leave through here. With HTTPS they cannot be read in transit, and a proxy only sees the destination domain. Malware runs its cycle of sending requests at intervals and reading commands from the server's reply through this function.
+**Attacker view** — **Technique — sending a C2 beacon / exfiltration (MITRE ATT&CK T1071.001, T1041).** `HttpSendRequestW` is the step that actually sends a prepared HTTP request, so beacon signals and stolen data leave through here. With HTTPS they cannot be read in transit, and a proxy only sees the destination domain. Malware runs its cycle of sending requests at intervals and reading commands from the server's reply through this function.
 
-**Defender detection:** In proxy logs, requests to the same domain at regular intervals (regular on average even with jitter), and sudden increases in bytes-out volume. Correlate the process with Sysmon Event ID 22 (DNSQuery) and Event ID 3 (NetworkConnect).
+**Defender view** — In proxy logs, requests to the same domain at regular intervals (regular on average even with jitter), and sudden increases in bytes-out volume. Correlate the process with Sysmon Event ID 22 (DNSQuery) and Event ID 3 (NetworkConnect).
 
 Defense — use an egress proxy with TLS inspection and alert on beacon patterns and abnormal upload volumes.

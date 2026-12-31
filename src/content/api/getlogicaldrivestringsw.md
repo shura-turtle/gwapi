@@ -58,8 +58,8 @@ for (WCHAR *p = drives; *p; p += wcslen(p) + 1) wprintf(L"%s\n", p);
 
 ## Malicious usage
 
-Ransomware က encrypt မယ့် drive အကုန်လုံး (USB/network drive ပါ) စာရင်းပြုတဲ့နေရာမှာ ဒါကို သုံးတယ် (T1486)။
+**Attacker view** — Ransomware က encrypt မယ့် drive အကုန်လုံး (USB/network drive ပါ) စာရင်းပြုတဲ့နေရာမှာ ဒါကို သုံးတယ် (T1486)။
 
-ကာကွယ်သူကြည့်ရမှာ — drive အကုန်လုံးကို လှည့်ပြီး ဖိုင်တွေ ပြင်နေတဲ့ process ပါ။
+**Defender view** — drive အကုန်လုံးကို လှည့်ပြီး ဖိုင်တွေ ပြင်နေတဲ့ process ပါ။
 
 Defense — network drive ဝင်ခွင့် ကန့်သတ်ပြီး backup ကို drive တွေကနေ သီးခြား ထားပါ။

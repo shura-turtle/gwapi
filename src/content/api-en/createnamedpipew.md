@@ -91,8 +91,8 @@ ConnectNamedPipe(hPipe, NULL);
 
 ## Malicious usage
 
-As a channel for processes to talk to each other, attackers use named pipes for C2 (command and control) communication and lateral movement (Application Layer Protocol, T1071). The famous pattern is the PsExec style — installing a service on another machine and sending commands / receiving results over a named pipe (SMB/Windows Admin Shares, T1021.002). Pipe names often pretend to be normal program names.
+**Attacker view** — As a channel for processes to talk to each other, attackers use named pipes for C2 (command and control) communication and lateral movement (Application Layer Protocol, T1071). The famous pattern is the PsExec style — installing a service on another machine and sending commands / receiving results over a named pipe (SMB/Windows Admin Shares, T1021.002). Pipe names often pretend to be normal program names.
 
-What defenders should watch — strange pipe names in Sysmon Event 17 (PipeCreated), combined with Security Events 7045/4697 (a new service being installed).
+**Defender view** — Strange pipe names in Sysmon Event 17 (PipeCreated), combined with Security Events 7045/4697 (a new service being installed).
 
 Defense — enable Sysmon 17/18 and check new pipe names against a baseline.

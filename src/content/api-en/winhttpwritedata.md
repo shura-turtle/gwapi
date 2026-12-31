@@ -60,8 +60,8 @@ WinHttpWriteData(req, data, dataLen, &written);
 
 ## Malicious usage
 
-**Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041).** Stolen data is uploaded in chunks over HTTPS POST through this function.
+**Attacker view** — **Technique — Exfiltration Over C2 Channel (MITRE ATT&CK T1041).** Stolen data is uploaded in chunks over HTTPS POST through this function.
 
-**Defender detection:** Large bytes-out in proxy logs and out-of-hours uploads.
+**Defender view** — Large bytes-out in proxy logs and out-of-hours uploads.
 
 Defense — egress DLP / proxy inspection and alerts on upload volume.

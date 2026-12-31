@@ -74,8 +74,8 @@ if (OpenClipboard(hwnd)) {
 
 ## Malicious usage
 
-**Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware repeatedly opens and reads the clipboard to steal passwords and crypto wallet addresses. Worse, clipper malware silently swaps a wallet address for the attacker's — when the user pastes, the money goes to the attacker.
+**Attacker view** — **Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware repeatedly opens and reads the clipboard to steal passwords and crypto wallet addresses. Worse, clipper malware silently swaps a wallet address for the attacker's — when the user pastes, the money goes to the attacker.
 
-**Defender detection:** An unknown process opening the clipboard every second, or the clipboard changing without the user copying, is suspicious.
+**Defender view** — An unknown process opening the clipboard every second, or the clipboard changing without the user copying, is suspicious.
 
 Defense — Always re-check addresses/values after pasting. Enable your password manager's auto-clear clipboard feature.

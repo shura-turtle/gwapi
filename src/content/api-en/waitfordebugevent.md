@@ -93,8 +93,8 @@ while (WaitForDebugEvent(&ev, INFINITE)) {
 
 ## Malicious usage
 
-**Technique — debugger control and process hollowing support (MITRE ATT&CK T1055.012 Process Hollowing).** `WaitForDebugEvent` is the function a debugger uses to wait for and take the debuggee's events (process start, DLL load, exception). An attacker can hold a process they created under debugger control and rewrite its memory at the right moment, so it can support techniques like process hollowing. Ordinary debuggers use it too, so context matters — which process is debugging whom.
+**Attacker view** — **Technique — debugger control and process hollowing support (MITRE ATT&CK T1055.012 Process Hollowing).** `WaitForDebugEvent` is the function a debugger uses to wait for and take the debuggee's events (process start, DLL load, exception). An attacker can hold a process they created under debugger control and rewrite its memory at the right moment, so it can support techniques like process hollowing. Ordinary debuggers use it too, so context matters — which process is debugging whom.
 
-**Defender detection:** Sysmon Event ID 1 (ProcessCreate) where an unusual parent starts a child with a debug flag, and Event ID 10 (ProcessAccess) where it enters with debug rights. If the child process's image on disk and the code in memory do not match, that signals hollowing.
+**Defender view** — Sysmon Event ID 1 (ProcessCreate) where an unusual parent starts a child with a debug flag, and Event ID 10 (ProcessAccess) where it enters with debug rights. If the child process's image on disk and the code in memory do not match, that signals hollowing.
 
 Defense — watch parent-child process relationships and memory-image mismatches in the EDR.

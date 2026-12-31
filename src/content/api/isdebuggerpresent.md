@@ -70,8 +70,8 @@ if (IsDebuggerPresent()) {
 
 ## Malicious usage
 
-**Technique — Anti-debugging / Debugger Evasion (MITRE ATT&CK T1622)။** `IsDebuggerPresent` က ကိုယ့် process ကို debugger တပ်ထားသလား စစ်တဲ့ အရိုးရှင်းဆုံး function ဖြစ်လို့ malware က စစချင်းမှာ ဒါကို ခေါ်ပြီး debugger တွေ့ရင် ရပ်ပစ်တာ၊ အိပ်ပစ်တာ ဒါမှမဟုတ် အတုအယောင် behavior ပြတာမျိုး လုပ်တတ်တယ်။ ရည်ရွယ်ချက်က analyst ကို အချိန်ကုန်စေပြီး sandbox အလိုအလျောက် စစ်ဆေးမှုမှာ အန္တရာယ်မရှိသလို ထင်ရအောင် လုပ်ဖို့ပါ။ ဒီ check တစ်ခုတည်းကတော့ ကျော်ရလွယ်လို့ malware က တခြား anti-debug နည်းတွေနဲ့ တွဲသုံးတတ်တယ်။
+**Attacker view** — **Technique — Anti-debugging / Debugger Evasion (MITRE ATT&CK T1622)။** `IsDebuggerPresent` က ကိုယ့် process ကို debugger တပ်ထားသလား စစ်တဲ့ အရိုးရှင်းဆုံး function ဖြစ်လို့ malware က စစချင်းမှာ ဒါကို ခေါ်ပြီး debugger တွေ့ရင် ရပ်ပစ်တာ၊ အိပ်ပစ်တာ ဒါမှမဟုတ် အတုအယောင် behavior ပြတာမျိုး လုပ်တတ်တယ်။ ရည်ရွယ်ချက်က analyst ကို အချိန်ကုန်စေပြီး sandbox အလိုအလျောက် စစ်ဆေးမှုမှာ အန္တရာယ်မရှိသလို ထင်ရအောင် လုပ်ဖို့ပါ။ ဒီ check တစ်ခုတည်းကတော့ ကျော်ရလွယ်လို့ malware က တခြား anti-debug နည်းတွေနဲ့ တွဲသုံးတတ်တယ်။
 
-**Defender detection:** ဒီ API အတွက် event log မရှိဘူး။ Analyst အတွက်တော့ binary ထဲမှာ ဒီ function ကို import လုပ်ထားတာကိုက anti-analysis ရည်ရွယ်ချက် ရှိနိုင်တဲ့ အချက်ပြတစ်ခုပါ။ Sandbox မှာ debugger မပါဘဲ run ကြည့်တဲ့ behavior နဲ့ နှိုင်းယှဉ်စစ်ပါ။
+**Defender view** — ဒီ API အတွက် event log မရှိဘူး။ Analyst အတွက်တော့ binary ထဲမှာ ဒီ function ကို import လုပ်ထားတာကိုက anti-analysis ရည်ရွယ်ချက် ရှိနိုင်တဲ့ အချက်ပြတစ်ခုပါ။ Sandbox မှာ debugger မပါဘဲ run ကြည့်တဲ့ behavior နဲ့ နှိုင်းယှဉ်စစ်ပါ။
 
 Defense — sandbox ကို debugger အရိပ်အယောင် မပြအောင် ပြင်ဆင်ထားပြီး anti-debug check ပါတဲ့ binary ကို ပိုသတိထားစစ်ပါ။

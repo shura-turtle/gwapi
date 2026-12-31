@@ -89,8 +89,8 @@ CloseHandle(h);   /* do not forget to close it when done */
 
 ## Malicious usage
 
-As the doorway for opening files, much malware starts here. Ransomware uses it to open document files with write access and replace their contents with an encrypted form (Data Encrypted for Impact, MITRE ATT&CK T1486). It often comes with the step of destroying backups and shadow copies so recovery is impossible (Inhibit System Recovery, T1490). Devices and pipes are also opened with this API, so it can be the start of driver communication and named-pipe C2 as well.
+**Attacker view** — As the doorway for opening files, much malware starts here. Ransomware uses it to open document files with write access and replace their contents with an encrypted form (Data Encrypted for Impact, MITRE ATT&CK T1486). It often comes with the step of destroying backups and shadow copies so recovery is impossible (Inhibit System Recovery, T1490). Devices and pipes are also opened with this API, so it can be the start of driver communication and named-pipe C2 as well.
 
-What defenders should watch — many files with a new extension appearing in a row in Sysmon Event 11 (FileCreate), combined with Sysmon 23/26 (FileDelete), and non-standard programs bulk-opening user document folders.
+**Defender view** — Many files with a new extension appearing in a row in Sysmon Event 11 (FileCreate), combined with Sysmon 23/26 (FileDelete), and non-standard programs bulk-opening user document folders.
 
 Defense — keep backups offline / immutable, enable folder protection like Controlled Folder Access, and alert on processes changing many files in a row.

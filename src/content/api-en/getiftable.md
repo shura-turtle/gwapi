@@ -81,8 +81,8 @@ free(table);
 
 ## Malicious usage
 
-Part of network configuration discovery (T1016) — interface types and traffic volumes hint at what kind of network the machine is on. Low risk by itself.
+**Attacker view** — Part of network configuration discovery (T1016) — interface types and traffic volumes hint at what kind of network the machine is on. Low risk by itself.
 
-**Defender detection:** No dedicated event log.
+**Defender view** — No dedicated event log.
 
 Defense — Watch for batches of discovery APIs in your EDR.

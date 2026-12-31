@@ -94,8 +94,8 @@ CloseHandle(pi.hProcess);
 
 ## Malicious usage
 
-Creating a process is normal in itself, but attackers use masquerading (T1036) — opening a process with a legitimate name/path; process hollowing (T1055.012) — opening a legitimate process with CREATE_SUSPENDED and replacing the code inside; and the parent PID spoofing concept — making a process that is not the real parent appear as the parent to deceive the process tree.
+**Attacker view** — Creating a process is normal in itself, but attackers use masquerading (T1036) — opening a process with a legitimate name/path; process hollowing (T1055.012) — opening a legitimate process with CREATE_SUSPENDED and replacing the code inside; and the parent PID spoofing concept — making a process that is not the real parent appear as the parent to deceive the process tree.
 
-Sysmon Event 1 (ProcessCreate) records the image path, command line, parent image, and hashes — unusual parent-child relationships (for example Office spawning PowerShell), running with a system name from a user folder, and cross-process writes following suspended creation are the signals.
+**Defender view** — Sysmon Event 1 (ProcessCreate) records the image path, command line, parent image, and hashes — unusual parent-child relationships (for example Office spawning PowerShell), running with a system name from a user folder, and cross-process writes following suspended creation are the signals.
 
 Defense — write rules watching Sysmon 1 for parent-child anomalies and masquerading paths.

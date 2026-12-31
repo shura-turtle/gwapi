@@ -102,8 +102,8 @@ IcmpCloseHandle(icmp);
 
 ## Malicious usage
 
-**The ping sweep at the base of Network Service Discovery (T1046).** Pinging a whole IP range one by one to build a list of live machines is seen before lateral movement.
+**Attacker view** — **The ping sweep at the base of Network Service Discovery (T1046).** Pinging a whole IP range one by one to build a list of live machines is seen before lateral movement.
 
-**Defender detection:** Many ICMP echoes in sequence show up in network monitoring.
+**Defender view** — Many ICMP echoes in sequence show up in network monitoring.
 
 Defense — Alert on ping-sweep patterns in your firewall/IDS.

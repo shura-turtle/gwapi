@@ -67,6 +67,6 @@ if (!ReplaceFileW(L"C:\\data\\save.dat", L"C:\\data\\save.tmp",
 
 ## Malicious usage
 
-ယုံကြည်ရတဲ့ ဖိုင် (config, DLL) နေရာမှာ ကိုယ့်ဖိုင်နဲ့ အစားထိုးပြီး persistence/masquerading လုပ်တဲ့နေရာမှာ သုံးနိုင်တယ် (T1036)။ Backup ထားခဲ့တာက အစအန ဖုံးဖို့လည်း ဖြစ်နိုင်တယ်။
+**Attacker view** — ယုံကြည်ရတဲ့ ဖိုင် (config, DLL) နေရာမှာ ကိုယ့်ဖိုင်နဲ့ အစားထိုးပြီး persistence/masquerading လုပ်တဲ့နေရာမှာ သုံးနိုင်တယ် (T1036)။ Backup ထားခဲ့တာက အစအန ဖုံးဖို့လည်း ဖြစ်နိုင်တယ်။
 
-Defense — system/config ဖိုင်တွေ အစားထိုးခံရတာကို file integrity monitoring နဲ့ စောင့်ကြည့်ပါ။
+**Defender view** — Defense — system/config ဖိုင်တွေ အစားထိုးခံရတာကို file integrity monitoring နဲ့ စောင့်ကြည့်ပါ။

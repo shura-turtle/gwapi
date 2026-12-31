@@ -61,8 +61,8 @@ GetWindowRect(desktop, &rc); /* screen အရွယ် */
 
 ## Malicious usage
 
-**Technique — Screen capture / overlay ပြင်ဆင်မှု။** Spyware က desktop handle ကနေ GetDC ယူပြီး screen ကို ဓာတ်ပုံရိုက် (BitBlt) တတ်တယ်။ Overlay malware ကလည်း desktop အရွယ်ကို တိုင်းပြီး အတု window ကို အပြည့်အုပ်တယ်။
+**Attacker view** — **Technique — Screen capture / overlay ပြင်ဆင်မှု။** Spyware က desktop handle ကနေ GetDC ယူပြီး screen ကို ဓာတ်ပုံရိုက် (BitBlt) တတ်တယ်။ Overlay malware ကလည်း desktop အရွယ်ကို တိုင်းပြီး အတု window ကို အပြည့်အုပ်တယ်။
 
-**Defender detection:** မသိတဲ့ process က desktop DC ကနေ ခဏခဏ BitBlt လုပ်နေရင် screen capture သံသယရှိစရာပါ။
+**Defender view** — မသိတဲ့ process က desktop DC ကနေ ခဏခဏ BitBlt လုပ်နေရင် screen capture သံသယရှိစရာပါ။
 
 Defense — EDR နဲ့ screen capture အပြုအမူကို စောင့်ကြည့်ပါ၊ မသိတဲ့ program ကို screen recording အခွင့် မပေးပါနဲ့။

@@ -66,6 +66,6 @@ if (GetFileTime(hFile, NULL, NULL, &write))
 
 ## Malicious usage
 
-Used to record a file's original times before timestomping, or to check how new a target file is (related to T1070.006).
+**Attacker view** — Used to record a file's original times before timestomping, or to check how new a target file is (related to T1070.006).
 
-Defense — do not trust file times alone; cross-check with evidence such as the MFT/USN journal.
+**Defender view** — Defense — do not trust file times alone; cross-check with evidence such as the MFT/USN journal.

@@ -95,8 +95,8 @@ if (!NT_SUCCESS(st))
 
 ## Malicious usage
 
-Native API (ntdll) ကို တိုက်ရိုက်သုံးတဲ့ Direct Syscall / Native API abuse နည်းလမ်းမှာ ပါဝင်တယ် (T1106 Native API)။ သဘောတရားအရ တိုက်ခိုက်သူက Win32 API (LoadLibrary) ကို ကျော်ပြီး ntdll က ဒီ function ကို တိုက်ရိုက်ခေါ်ရင် Win32 layer မှာ စောင့်ကြည့်နေတဲ့ antivirus/EDR hook တွေကို ရှောင်နိုင်တယ်။ DLL sideloading (T1574.002) နဲ့ reflective loading loader တွေမှာလည်း ဒီလို အောက်ခြေ loader ကို သုံးကြတယ်။
+**Attacker view** — Native API (ntdll) ကို တိုက်ရိုက်သုံးတဲ့ Direct Syscall / Native API abuse နည်းလမ်းမှာ ပါဝင်တယ် (T1106 Native API)။ သဘောတရားအရ တိုက်ခိုက်သူက Win32 API (LoadLibrary) ကို ကျော်ပြီး ntdll က ဒီ function ကို တိုက်ရိုက်ခေါ်ရင် Win32 layer မှာ စောင့်ကြည့်နေတဲ့ antivirus/EDR hook တွေကို ရှောင်နိုင်တယ်။ DLL sideloading (T1574.002) နဲ့ reflective loading loader တွေမှာလည်း ဒီလို အောက်ခြေ loader ကို သုံးကြတယ်။
 
-စစ်ဆေးရန် — Sysmon Event ID 7 (ImageLoad) က Win32 ကို ကျော်ခေါ်လည်း DLL load ဖြစ်တာကို မှတ်ပေးတယ်။ ETW Microsoft-Windows-Threat-Intelligence နဲ့ Kernel-Process provider တွေမှာလည်း image load event တွေ ပေါ်တယ်။ ပုံမှန် program အများစုက ဒီ API ကို တိုက်ရိုက်မခေါ်တာမို့ ခေါ်တဲ့ process ကို သံသယထားနိုင်တယ်။
+**Defender view** — Sysmon Event ID 7 (ImageLoad) က Win32 ကို ကျော်ခေါ်လည်း DLL load ဖြစ်တာကို မှတ်ပေးတယ်။ ETW Microsoft-Windows-Threat-Intelligence နဲ့ Kernel-Process provider တွေမှာလည်း image load event တွေ ပေါ်တယ်။ ပုံမှန် program အများစုက ဒီ API ကို တိုက်ရိုက်မခေါ်တာမို့ ခေါ်တဲ့ process ကို သံသယထားနိုင်တယ်။
 
 Defense — ကိုယ့် program မှာ ntdll function တွေကို တိုက်ရိုက်မသုံးပါနဲ့၊ Win32 API ပဲ သုံးပါ။ ကာကွယ်သူ အနေနဲ့ EDR ရဲ့ ETW-TI စောင့်ကြည့်မှုကို ဖွင့်ထားပြီး unsigned DLL load တွေကို alert လုပ်ပါ။

@@ -74,8 +74,8 @@ CloseClipboard();
 
 ## Malicious usage
 
-**Technique — Clipper / clipboard အစားထိုးခြင်း။** Malware က user copy လုပ်တာကို စောင့်ကြည့်ပြီး crypto wallet address လို ပုံစံတွေ့ရင် `SetClipboardData` နဲ့ တိုက်ခိုက်သူရဲ့ address ကို တိတ်တိတ်လဲပစ်တယ်။ User က paste လုပ်ပြီး မစစ်မိရင် ပိုက်ဆံ ဆုံးရှုံးတယ်။
+**Attacker view** — **Technique — Clipper / clipboard အစားထိုးခြင်း။** Malware က user copy လုပ်တာကို စောင့်ကြည့်ပြီး crypto wallet address လို ပုံစံတွေ့ရင် `SetClipboardData` နဲ့ တိုက်ခိုက်သူရဲ့ address ကို တိတ်တိတ်လဲပစ်တယ်။ User က paste လုပ်ပြီး မစစ်မိရင် ပိုက်ဆံ ဆုံးရှုံးတယ်။
 
-**Defender detection:** Clipboard ပိုင်ရှင်က မသိတဲ့ process ဖြစ်နေတာ၊ user မလုပ်ဘဲ clipboard ပြောင်းနေတာ (WM_CLIPBOARDUPDATE စောင့်ကြည့်ခြင်း) သံသယရှိစရာပါ။
+**Defender view** — Clipboard ပိုင်ရှင်က မသိတဲ့ process ဖြစ်နေတာ၊ user မလုပ်ဘဲ clipboard ပြောင်းနေတာ (WM_CLIPBOARDUPDATE စောင့်ကြည့်ခြင်း) သံသယရှိစရာပါ။
 
 Defense — ပို့ခါနီး address ရဲ့ အစ/အဆုံး အက္ခရာတွေကို သေချာ တိုက်စစ်ပါ။

@@ -74,8 +74,8 @@ if (OpenClipboard(hwnd)) {
 
 ## Malicious usage
 
-**Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware က clipboard ကို ခဏခဏ ဖွင့်ဖတ်ပြီး password၊ crypto wallet address တွေကို ခိုးတတ်တယ်။ ပိုဆိုးတာက wallet address ကို တိုက်ခိုက်သူရဲ့ address နဲ့ တိတ်တိတ်လဲပစ်တာပဲ (clipper malware) — user က paste လုပ်ရင် ပိုက်ဆံက တိုက်ခိုက်သူဆီ ရောက်သွားတယ်။
+**Attacker view** — **Technique — Clipboard theft (MITRE ATT&CK T1115).** Malware က clipboard ကို ခဏခဏ ဖွင့်ဖတ်ပြီး password၊ crypto wallet address တွေကို ခိုးတတ်တယ်။ ပိုဆိုးတာက wallet address ကို တိုက်ခိုက်သူရဲ့ address နဲ့ တိတ်တိတ်လဲပစ်တာပဲ (clipper malware) — user က paste လုပ်ရင် ပိုက်ဆံက တိုက်ခိုက်သူဆီ ရောက်သွားတယ်။
 
-**Defender detection:** မသိတဲ့ process က clipboard ကို စက္ကန့်တိုင်း ဖွင့်နေတာ၊ ဒါမှမဟုတ် user copy မလုပ်ဘဲ clipboard ပြောင်းနေတာ သံသယရှိစရာပါ။
+**Defender view** — မသိတဲ့ process က clipboard ကို စက္ကန့်တိုင်း ဖွင့်နေတာ၊ ဒါမှမဟုတ် user copy မလုပ်ဘဲ clipboard ပြောင်းနေတာ သံသယရှိစရာပါ။
 
 Defense — Paste လုပ်ပြီးရင် address/တန်ဖိုးကို သေချာ ပြန်စစ်ပါ။ Password manager က clipboard ကို အလိုအလျောက် ရှင်းပေးတဲ့ feature ကို ဖွင့်ထားပါ။

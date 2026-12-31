@@ -64,8 +64,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-GetThreadContext ရဲ့ NT-layer version — thread hijacking (T1055.003) အတွက် register ဖတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ Debugger မဟုတ်တဲ့ process က တခြား thread ရဲ့ context ကို ဖတ်နေတာက သတိထားစရာပဲ။
+**Attacker view** — GetThreadContext ရဲ့ NT-layer version — thread hijacking (T1055.003) အတွက် register ဖတ်တာကိုပဲ user-mode hook ရှောင်ဖို့ (T1106) တိုက်ရိုက် ခေါ်တာ။ Debugger မဟုတ်တဲ့ process က တခြား thread ရဲ့ context ကို ဖတ်နေတာက သတိထားစရာပဲ။
 
-Kernel telemetry မှာ အတူတူ ပေါ်တုန်းပဲ — ETW Threat Intelligence နဲ့ Sysmon 10 ရဲ့ GrantedAccess မှာ THREAD_GET_CONTEXT ပါတာ။ နောက်မှာ NtSetContextThread နဲ့ resume လိုက်လာရင် hijacking chain ရှင်းသွားပြီ။
+**Defender view** — Kernel telemetry မှာ အတူတူ ပေါ်တုန်းပဲ — ETW Threat Intelligence နဲ့ Sysmon 10 ရဲ့ GrantedAccess မှာ THREAD_GET_CONTEXT ပါတာ။ နောက်မှာ NtSetContextThread နဲ့ resume လိုက်လာရင် hijacking chain ရှင်းသွားပြီ။
 
 Defense — kernel-level telemetry (ETW-TI, Sysmon 10) ကို သုံးပြီး context access ကို API name မခွဲဘဲ စောင့်ကြည့်ပါ။

@@ -56,8 +56,8 @@ if (GetAsyncKeyState(VK_SPACE) & 0x8000) {
 
 ## Malicious usage
 
-**Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001).** Because `GetAsyncKeyState` can immediately ask whether a key is currently pressed, the simplest keyloggers poll it continuously in a loop for every key and record everything typed. No hook needs to be installed, so the code is short and no DLL injection is needed. Its weaknesses are high CPU usage and possibly missing fast typing. Game cheats also use it, so this API alone is not proof of malware.
+**Attacker view** — **Technique — Keylogging / Input Capture (MITRE ATT&CK T1056.001).** Because `GetAsyncKeyState` can immediately ask whether a key is currently pressed, the simplest keyloggers poll it continuously in a loop for every key and record everything typed. No hook needs to be installed, so the code is short and no DLL injection is needed. Its weaknesses are high CPU usage and possibly missing fast typing. Game cheats also use it, so this API alone is not proof of malware.
 
-**Defender detection:** There is no dedicated Windows event log. In EDR API telemetry, watch for a process calling `GetAsyncKeyState` continuously a huge number of times. Abnormally high CPU usage together with a network connection should raise suspicion.
+**Defender view** — There is no dedicated Windows event log. In EDR API telemetry, watch for a process calling `GetAsyncKeyState` continuously a huge number of times. Abnormally high CPU usage together with a network connection should raise suspicion.
 
 Defense — enable EDR behavior detection, and use MFA and a password manager so a single stolen password cannot take over an account.

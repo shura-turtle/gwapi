@@ -101,8 +101,8 @@ if (h) CloseHandle(h);
 
 ## Malicious usage
 
-**Technique — Process Discovery (MITRE ATT&CK T1057).** Malware takes the full exe path from the process list to tell where security tools live and which folder an injection target runs from. Defenders use the same call to catch name-alike fakes (for example an svchost.exe that is not in System32).
+**Attacker view** — **Technique — Process Discovery (MITRE ATT&CK T1057).** Malware takes the full exe path from the process list to tell where security tools live and which folder an injection target runs from. Defenders use the same call to catch name-alike fakes (for example an svchost.exe that is not in System32).
 
-**Defender detection:** There is no dedicated event log. In EDR API telemetry, watch for access such as `OpenProcess` (Sysmon Event ID 10) following the enumeration, as one chain.
+**Defender view** — There is no dedicated event log. In EDR API telemetry, watch for access such as `OpenProcess` (Sysmon Event ID 10) following the enumeration, as one chain.
 
 Defense — Configure your EDR to detect the related behavior chain from discovery through to injection.

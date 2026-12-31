@@ -68,8 +68,8 @@ WinHttpGetProxyForUrl(session, L"https://example.com/", &opt, &info);
 
 ## Malicious usage
 
-**Technique — Proxy evasion / WPAD abuse (MITRE ATT&CK T1090)။** Malware က enterprise proxy ကို ဖြတ်ပြီး ထွက်ဖို့ ဒါနဲ့ proxy ရှာတတ်သလို၊ WPAD ကို အဆိပ်ခတ်ထားရင် traffic က တိုက်ခိုက်သူ proxy ဆီ ရောက်သွားနိုင်တယ်။
+**Attacker view** — **Technique — Proxy evasion / WPAD abuse (MITRE ATT&CK T1090)။** Malware က enterprise proxy ကို ဖြတ်ပြီး ထွက်ဖို့ ဒါနဲ့ proxy ရှာတတ်သလို၊ WPAD ကို အဆိပ်ခတ်ထားရင် traffic က တိုက်ခိုက်သူ proxy ဆီ ရောက်သွားနိုင်တယ်။
 
-**Defender detection:** WPAD/DHCP/DNS မှာ မသိတဲ့ PAC URL၊ proxy setting ရုတ်တရက် ပြောင်းတာ။
+**Defender view** — WPAD/DHCP/DNS မှာ မသိတဲ့ PAC URL၊ proxy setting ရုတ်တရက် ပြောင်းတာ။
 
 Defense — WPAD ကို ပိတ်/ထိန်းချုပ်ပြီး PAC URL ကို GPO နဲ့ သတ်မှတ်ပါ။

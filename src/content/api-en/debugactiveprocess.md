@@ -75,8 +75,8 @@ while (WaitForDebugEvent(&ev, INFINITE)) {
 
 ## Malicious usage
 
-**Technique — Controlling a process by posing as a debugger (related to MITRE ATT&CK T1055 Process Injection, using T1622 in reverse).** Because `DebugActiveProcess` attaches to a running process as its debugger, whoever attached gains the right to read/write that process's memory and to stop/continue its threads. An attacker can use this to put code into another process, hold a security tool stopped, or read a process that holds credentials. Debugger rights are very powerful, so be careful about which processes are allowed to use this function.
+**Attacker view** — **Technique — Controlling a process by posing as a debugger (related to MITRE ATT&CK T1055 Process Injection, using T1622 in reverse).** Because `DebugActiveProcess` attaches to a running process as its debugger, whoever attached gains the right to read/write that process's memory and to stop/continue its threads. An attacker can use this to put code into another process, hold a security tool stopped, or read a process that holds credentials. Debugger rights are very powerful, so be careful about which processes are allowed to use this function.
 
-**Defender detection:** In Sysmon Event ID 10 (ProcessAccess), if GrantedAccess includes debug rights (such as PROCESS_ALL_ACCESS) and the target is a security tool or LSASS, that is a strong signal. Watch in your EDR for a process that is not a normal debugger attaching to another process.
+**Defender view** — In Sysmon Event ID 10 (ProcessAccess), if GrantedAccess includes debug rights (such as PROCESS_ALL_ACCESS) and the target is a security tool or LSASS, that is a strong signal. Watch in your EDR for a process that is not a normal debugger attaching to another process.
 
 Defense — Restrict SeDebugPrivilege to admin accounts only and monitor process access events.

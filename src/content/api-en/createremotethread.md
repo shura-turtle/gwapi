@@ -73,8 +73,8 @@ A thread handle on success — you can wait for it to finish with WaitForSingleO
 
 ## Malicious usage
 
-The final step of classic DLL injection (T1055.001) — opening a new thread in the target process and having it run written code / LoadLibrary. Legitimate software rarely uses this API to open a thread in another process, so the signal is quite clear.
+**Attacker view** — The final step of classic DLL injection (T1055.001) — opening a new thread in the target process and having it run written code / LoadLibrary. Legitimate software rarely uses this API to open a thread in another process, so the signal is quite clear.
 
-Sysmon Event ID 8 (CreateRemoteThread) records the source process, target process, and StartAddress. A StartAddress of LoadLibraryA/W, or pointing into private RWX memory, is a sign of injection. ETW Threat Intelligence can also see remote thread creation.
+**Defender view** — Sysmon Event ID 8 (CreateRemoteThread) records the source process, target process, and StartAddress. A StartAddress of LoadLibraryA/W, or pointing into private RWX memory, is a sign of injection. ETW Threat Intelligence can also see remote thread creation.
 
 Defense — alert on Sysmon Event 8 by default, and pay special attention when the StartAddress is private memory rather than a module.

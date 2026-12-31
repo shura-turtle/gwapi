@@ -98,8 +98,8 @@ free(wsi);
 
 ## Malicious usage
 
-Not an attacking API by itself, but it shows up in tools that inspect process memory in detail (and in malware checking its own state) — for example looking for injected pages or checking memory before a dump.
+**Attacker view** — Not an attacking API by itself, but it shows up in tools that inspect process memory in detail (and in malware checking its own state) — for example looking for injected pages or checking memory before a dump.
 
-**Defender detection:** No dedicated event log. Look at it together with opening another process with `PROCESS_VM_READ` (Sysmon Event ID 10).
+**Defender view** — No dedicated event log. Look at it together with opening another process with `PROCESS_VM_READ` (Sysmon Event ID 10).
 
 Defense — Watch programs that open other processes with VM_READ in your EDR.

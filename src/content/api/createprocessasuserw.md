@@ -109,8 +109,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-တခြား user ရဲ့ token နဲ့ process ဖွင့်ပေးတာကြောင့် token theft / impersonation chain ရဲ့ နောက်ဆုံးအဆင့် ဖြစ်တတ်တယ် — ခိုးထားတဲ့ token နဲ့ system / admin အဖြစ် process ဖွင့်ပြီး privilege escalation လုပ်တာ (T1134 Access Token Manipulation)။ Service တွေက legit သုံးပေမယ့် SeAssignPrimaryTokenPrivilege လိုတယ်။
+**Attacker view** — တခြား user ရဲ့ token နဲ့ process ဖွင့်ပေးတာကြောင့် token theft / impersonation chain ရဲ့ နောက်ဆုံးအဆင့် ဖြစ်တတ်တယ် — ခိုးထားတဲ့ token နဲ့ system / admin အဖြစ် process ဖွင့်ပြီး privilege escalation လုပ်တာ (T1134 Access Token Manipulation)။ Service တွေက legit သုံးပေမယ့် SeAssignPrimaryTokenPrivilege လိုတယ်။
 
-Sysmon Event 1 မှာ process ရဲ့ user က parent process ရဲ့ user နဲ့ မတူတာ၊ ပုံမှန်မဟုတ်တဲ့ parent ကနေ SYSTEM process ပေါ်လာတာက signal ပဲ။ Security log မှာ token / logon event တွေနဲ့ တွဲကြည့်ရတယ်။
+**Defender view** — Sysmon Event 1 မှာ process ရဲ့ user က parent process ရဲ့ user နဲ့ မတူတာ၊ ပုံမှန်မဟုတ်တဲ့ parent ကနေ SYSTEM process ပေါ်လာတာက signal ပဲ။ Security log မှာ token / logon event တွေနဲ့ တွဲကြည့်ရတယ်။
 
 Defense — Sysmon 1 မှာ user mismatch ဖြစ်တဲ့ process creation ကို alert ထားပြီး SeAssignPrimaryTokenPrivilege ရှိတဲ့ account တွေကို ကန့်သတ်ထားပါ။

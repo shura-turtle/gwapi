@@ -14,7 +14,7 @@ pitfalls:
   - "If the callback returns `TRUE` it keeps going; if it returns `FALSE` it stops. It is easy to remember backwards."
   - "Hidden windows are included too. You usually have to check again with `IsWindowVisible`."
 keywords: [enum windows, window list, iterate all windows, callback]
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 ## Prototype
@@ -62,3 +62,11 @@ BOOL CALLBACK Cb(HWND hwnd, LPARAM l) {
 }
 EnumWindows(Cb, 0);
 ```
+
+## Malicious usage
+
+**Attacker view** — Callback APIs are abused for shellcode execution: the API calls a function pointer the attacker controls (conceptually, like the VX-API `MpfSceVia*` family). Enumerating windows is also used to discover what programs are open, such as banking or security tools (MITRE ATT&CK T1055 / T1082).
+
+**Defender view** — There is no dedicated Sysmon event for this API; only EDR API monitoring sees it. A callback address pointing into executable private memory instead of a normal module, or an unusual process enumerating windows, is suspicious.
+
+Defense — alert in your EDR on enum API calls whose callback address points into executable private memory.

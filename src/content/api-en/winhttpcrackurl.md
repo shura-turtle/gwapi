@@ -65,8 +65,8 @@ WinHttpCrackUrl(L"https://example.com/a", 0, 0, &uc);
 
 ## Malicious usage
 
-**Technique — C2 URL parsing.** Often part of the chain that splits a config C2 URL into host/path for WinHttpConnect/OpenRequest.
+**Attacker view** — **Technique — C2 URL parsing.** Often part of the chain that splits a config C2 URL into host/path for WinHttpConnect/OpenRequest.
 
-**Defender detection:** Binaries combining hardcoded URL strings with this API, in string analysis.
+**Defender view** — Binaries combining hardcoded URL strings with this API, in string analysis.
 
 Defense — URL/domain reputation filtering.

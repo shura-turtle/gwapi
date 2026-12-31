@@ -95,8 +95,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-DuplicateHandle ရဲ့ NT ပုံစံဖြစ်လို့ handle ပွားယူတဲ့ နည်းလမ်းကို အောက်အဆင့်ကနေ လုပ်ဖို့ သုံးတယ် — LSASS handle ကို ပွားယူပြီး credential ထုတ်ယူတဲ့ chain မှာ ပါဝင်တယ် (T1003.001)။ Win32 API hook တွေကို ကျော်သွားချင်လို့ NT API ကို တိုက်ရိုက်သုံးတဲ့ သဘောပါ (Native API, T1106)။
+**Attacker view** — DuplicateHandle ရဲ့ NT ပုံစံဖြစ်လို့ handle ပွားယူတဲ့ နည်းလမ်းကို အောက်အဆင့်ကနေ လုပ်ဖို့ သုံးတယ် — LSASS handle ကို ပွားယူပြီး credential ထုတ်ယူတဲ့ chain မှာ ပါဝင်တယ် (T1003.001)။ Win32 API hook တွေကို ကျော်သွားချင်လို့ NT API ကို တိုက်ရိုက်သုံးတဲ့ သဘောပါ (Native API, T1106)။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) မှာ lsass.exe ပစ်မှတ်ထားတဲ့ မှတ်တမ်းတွေ၊ handle enumeration လုပ်နေတဲ့ process တွေပါ။
+**Defender view** — Sysmon Event 10 (ProcessAccess) မှာ lsass.exe ပစ်မှတ်ထားတဲ့ မှတ်တမ်းတွေ၊ handle enumeration လုပ်နေတဲ့ process တွေပါ။
 
 Defense — Credential Guard နဲ့ LSASS PPL ကို ဖွင့်ထားပြီး kernel telemetry ရှိတဲ့ EDR သုံးပါ။

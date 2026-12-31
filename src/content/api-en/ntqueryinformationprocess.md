@@ -76,8 +76,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-This NT API for querying process information is used in anti-debug checks — checking whether a debugger is attached to its own process and stopping without acting if one is (Debugger Evasion, T1622). It is also used in discovery that collects information about other processes (Process Discovery, T1057).
+**Attacker view** — This NT API for querying process information is used in anti-debug checks — checking whether a debugger is attached to its own process and stopping without acting if one is (Debugger Evasion, T1622). It is also used in discovery that collects information about other processes (Process Discovery, T1057).
 
-What defenders should watch for — a process repeatedly performing debugger checks, or one that stops and does nothing when run in an analysis environment.
+**Defender view** — A process repeatedly performing debugger checks, or one that stops and does nothing when run in an analysis environment.
 
 Defense — during analysis use tools/settings that bypass anti-debug, and observe the process's behavior over a longer period.

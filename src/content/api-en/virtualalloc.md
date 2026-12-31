@@ -70,8 +70,8 @@ VirtualFree(mem, 0, MEM_RELEASE);
 
 ## Malicious usage
 
-Since it only requests memory inside your own process, it is not very dangerous by itself, but shellcode loaders commonly use it to request executable memory to hold a decrypted payload. It is part of defense evasion / in-memory execution (related to T1620 Reflective Code Loading) — running from memory without putting a file on disk.
+**Attacker view** — Since it only requests memory inside your own process, it is not very dangerous by itself, but shellcode loaders commonly use it to request executable memory to hold a decrypted payload. It is part of defense evasion / in-memory execution (related to T1620 Reflective Code Loading) — running from memory without putting a file on disk.
 
-Requesting RWX (read+write+execute) memory is a suspicious signal, especially in processes that normally should not ask for it, like Office / script hosts. EDRs watch for a private executable region appearing and a thread starting from it, via ETW / kernel callbacks. Sysmon has no direct event for it.
+**Defender view** — Requesting RWX (read+write+execute) memory is a suspicious signal, especially in processes that normally should not ask for it, like Office / script hosts. EDRs watch for a private executable region appearing and a thread starting from it, via ETW / kernel callbacks. Sysmon has no direct event for it.
 
 Defense — alert in the EDR on RWX private memory + a thread starting from it, and keep AMSI / script scanning on.

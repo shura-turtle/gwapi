@@ -68,8 +68,8 @@ if (!h) printf("fail: %lu\n", GetLastError());
 
 ## Malicious usage
 
-**Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** `WinHttpOpen` is the function that starts a WinHTTP session, and because it is designed for services and background processes, malware can connect to C2 even when no user is logged in. Unlike WinINet, proxy settings are not taken automatically from the browser; you set them yourself — so an attacker may also be trying to skip the proxy and go straight out. The User-Agent can be spoofed too.
+**Attacker view** — **Technique — C2 Over Web Protocols (MITRE ATT&CK T1071.001).** `WinHttpOpen` is the function that starts a WinHTTP session, and because it is designed for services and background processes, malware can connect to C2 even when no user is logged in. Unlike WinINet, proxy settings are not taken automatically from the browser; you set them yourself — so an attacker may also be trying to skip the proxy and go straight out. The User-Agent can be spoofed too.
 
-**Defender detection:** Look for connections that skip the proxy and go straight out in Sysmon Event ID 3 (NetworkConnect) and the firewall log. If a binary posing as a service process or system process is producing web traffic, be suspicious.
+**Defender view** — Look for connections that skip the proxy and go straight out in Sysmon Event ID 3 (NetworkConnect) and the firewall log. If a binary posing as a service process or system process is producing web traffic, be suspicious.
 
 Defense — block direct egress at the firewall and only allow traffic through the proxy.

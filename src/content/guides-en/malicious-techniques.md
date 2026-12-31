@@ -28,6 +28,7 @@ description: "Malware uses the same APIs as debuggers and antivirus. Techniques,
 | Process / System Discovery | T1057 / T1082 | CreateToolhelp32Snapshot, EnumProcesses, NtQuerySystemInformation | Sysmon 1; discovery commands piling up |
 | Timestomping | T1070.006 | SetFileInformationByHandle / SetFileAttributesW | Sysmon 2 (FileCreateTime changed) |
 | Section-based Injection | T1055 | NtCreateSection → NtMapViewOfSection (remote) | Sysmon 10; ETW-TI MapView signal |
+| Callback Execution (Enum* APIs) | T1055 | EnumDesktopsW / EnumWindows / EnumFontsW — the API calls the callback pointer | No dedicated Sysmon event; EDR API monitoring, callback pointing into executable memory |
 | Direct NT Syscalls (evading EDR) | T1106 | NtAllocateVirtualMemory, NtWriteVirtualMemory, NtCreateThreadEx | Bypasses user-mode hooks; ETW-TI / kernel callbacks catch it |
 
 ## Key signals for defenders

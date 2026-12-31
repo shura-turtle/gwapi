@@ -80,8 +80,8 @@ if (n) wprintf(L"exe: %s\n", path);
 
 ## Malicious usage
 
-ကိုယ့် exe/DLL ရဲ့ path ကို မေးတဲ့ API ကို malware က ကိုယ် ဘယ်နေရာကနေ run နေလဲ စစ်ဆေးတဲ့ နေရာမှာ သုံးတယ် — temp folder ဒါမှမဟုတ် analysis ပတ်ဝန်းကျင်ရဲ့ path ဖြစ်နေရင် မလုပ်ဘဲ နေတာမျိုး၊ ကိုယ့်ဖိုင်ကို တခြားနေရာ ကူးပြီး persistence ပြင်တာမျိုးပါ (System Information Discovery, T1082 / System Checks, T1497.001)။
+**Attacker view** — ကိုယ့် exe/DLL ရဲ့ path ကို မေးတဲ့ API ကို malware က ကိုယ် ဘယ်နေရာကနေ run နေလဲ စစ်ဆေးတဲ့ နေရာမှာ သုံးတယ် — temp folder ဒါမှမဟုတ် analysis ပတ်ဝန်းကျင်ရဲ့ path ဖြစ်နေရင် မလုပ်ဘဲ နေတာမျိုး၊ ကိုယ့်ဖိုင်ကို တခြားနေရာ ကူးပြီး persistence ပြင်တာမျိုးပါ (System Information Discovery, T1082 / System Checks, T1497.001)။
 
-ကာကွယ်သူကြည့်ရမှာ — temp/AppData ကနေ run နေတဲ့ executable တွေ (Sysmon Event 1 ရဲ့ Image path)၊ path စစ်ပြီးမှ ရပ်သွားတဲ့ process ပုံစံမျိုးပါ။
+**Defender view** — temp/AppData ကနေ run နေတဲ့ executable တွေ (Sysmon Event 1 ရဲ့ Image path)၊ path စစ်ပြီးမှ ရပ်သွားတဲ့ process ပုံစံမျိုးပါ။
 
 Defense — user ရေးလို့ရတဲ့ folder တွေကနေ executable run ခွင့်ကို AppLocker/WDAC နဲ့ ကန့်သတ်ပါ။

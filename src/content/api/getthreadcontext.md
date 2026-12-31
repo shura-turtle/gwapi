@@ -74,8 +74,8 @@ ResumeThread(t);
 
 ## Malicious usage
 
-Thread execution hijacking (T1055.003) မှာ target thread ရဲ့ register တွေ (အထူးသဖြင့် instruction pointer) ကို အရင် ဖတ်ဖို့ သုံးတယ် — ဘယ်နေရာမှာ ရပ်နေလဲ သိမှ SetThreadContext နဲ့ injected code ဆီ လွှဲလို့ရတယ်။ Debugger တွေလည်း ပုံမှန်သုံးတဲ့ API ပဲ။
+**Attacker view** — Thread execution hijacking (T1055.003) မှာ target thread ရဲ့ register တွေ (အထူးသဖြင့် instruction pointer) ကို အရင် ဖတ်ဖို့ သုံးတယ် — ဘယ်နေရာမှာ ရပ်နေလဲ သိမှ SetThreadContext နဲ့ injected code ဆီ လွှဲလို့ရတယ်။ Debugger တွေလည်း ပုံမှန်သုံးတဲ့ API ပဲ။
 
-သံသယက context ဖတ်တာကိုယ်တိုင်မှာ မဟုတ်ဘဲ တွဲဖက်အဆင့်တွေမှာ ရှိတယ် — Sysmon 10 မှာ THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + VM_WRITE တွဲတောင်းတဲ့ access၊ suspend→context change→resume chain။ ETW Threat Intelligence က thread context access ကို မြင်နိုင်တယ်။
+**Defender view** — သံသယက context ဖတ်တာကိုယ်တိုင်မှာ မဟုတ်ဘဲ တွဲဖက်အဆင့်တွေမှာ ရှိတယ် — Sysmon 10 မှာ THREAD_GET_CONTEXT + THREAD_SET_CONTEXT + VM_WRITE တွဲတောင်းတဲ့ access၊ suspend→context change→resume chain။ ETW Threat Intelligence က thread context access ကို မြင်နိုင်တယ်။
 
 Defense — THREAD_SET_CONTEXT ပါတဲ့ cross-process access (Sysmon 10) ကို alert ထားပြီး suspend/context/resume chain ကို တွဲကြည့်ပါ။

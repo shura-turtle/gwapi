@@ -89,8 +89,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-Used for Token Reconnaissance — an attacker first checks with this API which user, which privileges, and what integrity level a token has, then decides which token to steal and whether escalation is possible (related to T1134 Access Token Manipulation and T1033 System Owner/User Discovery). Malware also uses it to check whether it's admin or in a sandbox (often seen together with T1497 Virtualization/Sandbox Evasion).
+**Attacker view** — Used for Token Reconnaissance — an attacker first checks with this API which user, which privileges, and what integrity level a token has, then decides which token to steal and whether escalation is possible (related to T1134 Access Token Manipulation and T1033 System Owner/User Discovery). Malware also uses it to check whether it's admin or in a sandbox (often seen together with T1497 Virtualization/Sandbox Evasion).
 
-How to check — there is no log for this API alone, and normal programs use it a lot too. A process that keeps inspecting other processes' tokens only becomes visible by looking at EDR API telemetry together with Sysmon 10 (ProcessAccess).
+**Defender view** — There is no log for this API alone, and normal programs use it a lot too. A process that keeps inspecting other processes' tokens only becomes visible by looking at EDR API telemetry together with Sysmon 10 (ProcessAccess).
 
 Defense — there's no need to block this API; what matters is restricting admin accounts and turning on LSA Protection so the tokens themselves can't be stolen.

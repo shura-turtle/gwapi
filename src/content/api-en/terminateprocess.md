@@ -82,8 +82,8 @@ if (h) {
 
 ## Malicious usage
 
-Because it forcibly closes another process, attackers use it to shut down antivirus / EDR processes and backup agents (T1489 Service Stop / defense evasion), and ransomware uses it to close database processes so their files unlock.
+**Attacker view** — Because it forcibly closes another process, attackers use it to shut down antivirus / EDR processes and backup agents (T1489 Service Stop / defense evasion), and ransomware uses it to close database processes so their files unlock.
 
-Sysmon has no direct terminate event, but Sysmon 10 shows requests for PROCESS_TERMINATE access — especially when a security product is the target. The EDR itself can also record attempts to close it through tamper protection.
+**Defender view** — Sysmon has no direct terminate event, but Sysmon 10 shows requests for PROCESS_TERMINATE access — especially when a security product is the target. The EDR itself can also record attempts to close it through tamper protection.
 
 Defense — alert on opening security processes with PROCESS_TERMINATE (Sysmon 10) and keep EDR tamper protection on.

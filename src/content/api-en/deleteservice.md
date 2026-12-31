@@ -74,8 +74,8 @@ CloseServiceHandle(hSvc);   /* it only truly disappears once the handle is close
 
 ## Malicious usage
 
-Related to Defense Evasion / Indicator Removal (T1070). In principle, an attacker deletes a service they created with this API once the job is done, erasing the evidence — but the malware may still keep running in memory. It is also sometimes used when trying to stop/delete security services (antivirus/EDR) (T1562.001 Impair Defenses).
+**Attacker view** — Related to Defense Evasion / Indicator Removal (T1070). In principle, an attacker deletes a service they created with this API once the job is done, erasing the evidence — but the malware may still keep running in memory. It is also sometimes used when trying to stop/delete security services (antivirus/EDR) (T1562.001 Impair Defenses).
 
-To investigate — watch for a System 7045 (install) followed shortly by the service disappearing, and Sysmon 12 (Registry key delete) deleting a key under Services. When a security service stops, 7036/7034 events tend to appear.
+**Defender view** — Watch for a System 7045 (install) followed shortly by the service disappearing, and Sysmon 12 (Registry key delete) deleting a key under Services. When a security service stops, 7036/7034 events tend to appear.
 
 Defense — Enable tamper protection on your EDR/antivirus, alert on service deletions/stops, and restrict admin accounts.

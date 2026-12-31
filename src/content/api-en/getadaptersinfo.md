@@ -80,8 +80,8 @@ free(list);
 
 ## Malicious usage
 
-**Technique — System Network Configuration Discovery (MITRE ATT&CK T1016).** Malware collects the machine's IP/MAC/gateway to fingerprint it, check for a VM/sandbox, and learn where it sits in the network.
+**Attacker view** — **Technique — System Network Configuration Discovery (MITRE ATT&CK T1016).** Malware collects the machine's IP/MAC/gateway to fingerprint it, check for a VM/sandbox, and learn where it sits in the network.
 
-**Defender detection:** No dedicated event log. Watch for batches of discovery APIs in your EDR.
+**Defender view** — No dedicated event log. Watch for batches of discovery APIs in your EDR.
 
 Defense — Monitor the discovery stage with EDR behavior rules.

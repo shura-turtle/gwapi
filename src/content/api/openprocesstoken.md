@@ -82,8 +82,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-Token Theft (T1134.001) ရဲ့ ပထမအဆင့်ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက admin/SYSTEM process တစ်ခုရဲ့ token ကို ဒီ API နဲ့ အရင်ဖွင့်ယူပြီးမှ DuplicateToken နဲ့ ကူးပြီး ဟန်ဆောင်တယ်။ Credential access (T1003) မလုပ်ခင် SeDebugPrivilege ဖွင့်ဖို့ ကိုယ့် token ကို ဖွင့်တဲ့အခါမှာလည်း သုံးတယ်။ ဒါကြောင့် ဒီ API ခေါ်မှုက token ခိုးတဲ့ chain ရဲ့ အစဖြစ်တတ်တယ်။
+**Attacker view** — Token Theft (T1134.001) ရဲ့ ပထမအဆင့်ဖြစ်တယ်။ သဘောတရားအရ တိုက်ခိုက်သူက admin/SYSTEM process တစ်ခုရဲ့ token ကို ဒီ API နဲ့ အရင်ဖွင့်ယူပြီးမှ DuplicateToken နဲ့ ကူးပြီး ဟန်ဆောင်တယ်။ Credential access (T1003) မလုပ်ခင် SeDebugPrivilege ဖွင့်ဖို့ ကိုယ့် token ကို ဖွင့်တဲ့အခါမှာလည်း သုံးတယ်။ ဒါကြောင့် ဒီ API ခေါ်မှုက token ခိုးတဲ့ chain ရဲ့ အစဖြစ်တတ်တယ်။
 
-စစ်ဆေးရန် — Sysmon Event ID 10 (ProcessAccess) မှာ တခြား process (အထူးသဖြင့် LSASS, winlogon, services.exe) ကို ဖွင့်တဲ့ process တွေကို ကြည့်ပါ။ Security 4673/4674 (privileged object access) လည်း အထောက်အကူ ဖြစ်တယ်။
+**Defender view** — Sysmon Event ID 10 (ProcessAccess) မှာ တခြား process (အထူးသဖြင့် LSASS, winlogon, services.exe) ကို ဖွင့်တဲ့ process တွေကို ကြည့်ပါ။ Security 4673/4674 (privileged object access) လည်း အထောက်အကူ ဖြစ်တယ်။
 
 Defense — LSA Protection (RunAsPPL) ဖွင့်ပါ၊ admin process တွေကို ကာကွယ်ထားပါ၊ ပုံမှန် user တွေကို SeDebugPrivilege မပေးပါနဲ့။

@@ -97,8 +97,8 @@ CloseHandle(pi.hThread);
 
 ## Malicious usage
 
-Opening a process as a token's user given that token — used to run impersonating someone else with a stolen / duplicated token (T1134.001 Token Impersonation/Theft). A way into a logged-on user's session without knowing their credentials.
+**Attacker view** — Opening a process as a token's user given that token — used to run impersonating someone else with a stolen / duplicated token (T1134.001 Token Impersonation/Theft). A way into a logged-on user's session without knowing their credentials.
 
-Parent and child users differing in Sysmon 1, and a non-service process spawning a child as another user, are suspicious. The earlier token-duplication step can be seen by EDR / ETW and should be correlated with logon events in the Security log.
+**Defender view** — Parent and child users differing in Sysmon 1, and a non-service process spawning a child as another user, are suspicious. The earlier token-duplication step can be seen by EDR / ETW and should be correlated with logon events in the Security log.
 
 Defense — monitor process creation where the user changes (Sysmon 1) and enable token-duplication telemetry in your EDR.

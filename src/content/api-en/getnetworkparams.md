@@ -90,8 +90,8 @@ free(info);
 
 ## Malicious usage
 
-System Network Configuration Discovery (T1016) — host/domain/DNS details reveal whether the machine is in a company domain and which DNS it uses.
+**Attacker view** — System Network Configuration Discovery (T1016) — host/domain/DNS details reveal whether the machine is in a company domain and which DNS it uses.
 
-**Defender detection:** No dedicated event log.
+**Defender view** — No dedicated event log.
 
 Defense — Monitor the discovery chain in your EDR.

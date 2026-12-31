@@ -75,8 +75,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-VirtualAllocEx ရဲ့ NT version — တခြား process ထဲ executable memory တောင်းတာကို hook ရှောင်ပြီး (T1106) လုပ်တဲ့ လမ်းကြောင်း၊ injection chain (T1055.001) ရဲ့ အဆင့်တစ်ခုပဲ။ ကိုယ့် process ထဲ RWX တောင်းတာလည်း shellcode loader တွေက သုံးတယ်။
+**Attacker view** — VirtualAllocEx ရဲ့ NT version — တခြား process ထဲ executable memory တောင်းတာကို hook ရှောင်ပြီး (T1106) လုပ်တဲ့ လမ်းကြောင်း၊ injection chain (T1055.001) ရဲ့ အဆင့်တစ်ခုပဲ။ ကိုယ့် process ထဲ RWX တောင်းတာလည်း shellcode loader တွေက သုံးတယ်။
 
-ETW Threat Intelligence က remote allocation ကို kernel ကနေ မှတ်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Target ထဲမှာ private RWX region ပေါ်လာပြီး thread / APC လိုက်လာရင် chain ရှင်းပြီ။
+**Defender view** — ETW Threat Intelligence က remote allocation ကို kernel ကနေ မှတ်နိုင်ပြီး Sysmon 10 မှာ VM_OPERATION access ပေါ်တယ်။ Target ထဲမှာ private RWX region ပေါ်လာပြီး thread / APC လိုက်လာရင် chain ရှင်းပြီ။
 
 Defense — ETW-TI allocation event နဲ့ Sysmon 10 ကို တွဲကြည့်ပြီး cross-process RWX allocation ကို alert ထားပါ။

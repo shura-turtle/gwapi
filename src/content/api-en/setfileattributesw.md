@@ -65,8 +65,8 @@ SetFileAttributesW(L"C:\\data\\note.txt", FILE_ATTRIBUTE_NORMAL);
 
 ## Malicious usage
 
-An API that changes a file's attributes is used to hide a file from sight by making it hidden/system (Hidden Files and Directories, T1564.001), and also to clear the read-only attribute of a file so it can be encrypted/deleted. Note — timestomping (T1070.006), which edits a file's timestamp to make it look old, is done not with this API but with APIs such as SetFileTime, although both share the same concealment goal and are often used together.
+**Attacker view** — An API that changes a file's attributes is used to hide a file from sight by making it hidden/system (Hidden Files and Directories, T1564.001), and also to clear the read-only attribute of a file so it can be encrypted/deleted. Note — timestomping (T1070.006), which edits a file's timestamp to make it look old, is done not with this API but with APIs such as SetFileTime, although both share the same concealment goal and are often used together.
 
-What defenders should watch — Sysmon Event 2 (FileCreateTime, to catch timestomping) and new executable files appearing with the hidden attribute (Sysmon 11).
+**Defender view** — Sysmon Event 2 (FileCreateTime, to catch timestomping) and new executable files appearing with the hidden attribute (Sysmon 11).
 
 Defense — enable the Explorer setting to show hidden/system files and monitor Sysmon Event 2.

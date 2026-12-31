@@ -74,8 +74,8 @@ CloseHandle(h);
 
 ## Malicious usage
 
-Malware uses mutexes as infection markers — creating a mutex with one fixed name and checking so it only runs once per machine, avoiding infecting itself twice. The mutex name can also be an indicator identifying the malware family (related to Native API, T1106).
+**Attacker view** — Malware uses mutexes as infection markers — creating a mutex with one fixed name and checking so it only runs once per machine, avoiding infecting itself twice. The mutex name can also be an indicator identifying the malware family (related to Native API, T1106).
 
-What defenders should watch — known malware mutex names appearing, and unsigned processes creating mutexes with strange names. Sysmon has no direct event for this, so use EDR telemetry.
+**Defender view** — Known malware mutex names appearing, and unsigned processes creating mutexes with strange names. Sysmon has no direct event for this, so use EDR telemetry.
 
 Defense — put mutex indicators from threat intelligence into EDR detection rules.

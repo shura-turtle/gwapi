@@ -63,8 +63,8 @@ A handle is a value Windows gives you — it is not the object itself. On this p
 
 ## Malicious usage
 
-This NT API, which removes a mapped section from memory, is used in process hollowing — unmapping the target process's original image and loading your own payload into the freed space instead (Process Hollowing, T1055.012). That is why a process name can look normal while what is actually running inside is malware.
+**Attacker view** — This NT API, which removes a mapped section from memory, is used in process hollowing — unmapping the target process's original image and loading your own payload into the freed space instead (Process Hollowing, T1055.012). That is why a process name can look normal while what is actually running inside is malware.
 
-What defenders look for — Sysmon Event 25 (ProcessTampering), a process whose on-disk image differs from its in-memory image, and unusual parent-child relationships.
+**Defender view** — Sysmon Event 25 (ProcessTampering), a process whose on-disk image differs from its in-memory image, and unusual parent-child relationships.
 
 Defense — enable Sysmon 25 and EDR hollow detection.

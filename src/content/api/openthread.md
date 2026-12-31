@@ -64,8 +64,8 @@ if (t) { SuspendThread(t); ResumeThread(t); CloseHandle(t); }
 
 ## Malicious usage
 
-Thread တစ်ခုကို handle ယူတာက APC injection (T1055.004) နဲ့ thread hijacking (T1055.003) ရဲ့ ကြိုတင်အဆင့် — THREAD_SET_CONTEXT / THREAD_SUSPEND_RESUME access နဲ့ ဖွင့်ပြီးမှ queue APC လုပ်တာ၊ context ပြောင်းတာတွေ ဆက်လုပ်တယ်။
+**Attacker view** — Thread တစ်ခုကို handle ယူတာက APC injection (T1055.004) နဲ့ thread hijacking (T1055.003) ရဲ့ ကြိုတင်အဆင့် — THREAD_SET_CONTEXT / THREAD_SUSPEND_RESUME access နဲ့ ဖွင့်ပြီးမှ queue APC လုပ်တာ၊ context ပြောင်းတာတွေ ဆက်လုပ်တယ်။
 
-Sysmon မှာ thread access အတွက် သီးသန့် event မရှိလို့ ကာကွယ်သူတွေက ETW Threat Intelligence နဲ့ EDR ရဲ့ thread-access telemetry ကို ကြည့်တယ်။ GrantedAccess မှာ SET_CONTEXT ပါပြီး source က debugger မဟုတ်တာက သံသယဖြစ်စရာပဲ။
+**Defender view** — Sysmon မှာ thread access အတွက် သီးသန့် event မရှိလို့ ကာကွယ်သူတွေက ETW Threat Intelligence နဲ့ EDR ရဲ့ thread-access telemetry ကို ကြည့်တယ်။ GrantedAccess မှာ SET_CONTEXT ပါပြီး source က debugger မဟုတ်တာက သံသယဖြစ်စရာပဲ။
 
 Defense — ETW-TI thread access event တွေကို collect လုပ်ပြီး SET_CONTEXT access ကို အထူး alert ထားပါ။

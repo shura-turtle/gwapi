@@ -78,8 +78,8 @@ if (!HttpSendRequestW(req, NULL, 0, NULL, 0)) {
 
 ## Malicious usage
 
-**Technique — C2 beacon / exfiltration ပို့ခြင်း (MITRE ATT&CK T1071.001, T1041)။** `HttpSendRequestW` က ပြင်ထားတဲ့ HTTP request ကို တကယ် ပို့တဲ့ အဆင့်ဖြစ်လို့ beacon အချက်ပြနဲ့ ခိုးထားတဲ့ data တွေက ဒီကနေ အပြင်ထွက်သွားတယ်။ HTTPS သုံးရင် လမ်းမှာ ကြည့်လို့ မရဘဲ proxy ကလည်း destination domain ကိုပဲ မြင်ရတယ်။ Malware က အချိန်ခြားပြီး request ပို့၊ server ပြန်စာထဲက အမိန့်ကို ဖတ်တဲ့ စက်ဝန်းကို ဒီ function နဲ့ လည်ပတ်တယ်။
+**Attacker view** — **Technique — C2 beacon / exfiltration ပို့ခြင်း (MITRE ATT&CK T1071.001, T1041)။** `HttpSendRequestW` က ပြင်ထားတဲ့ HTTP request ကို တကယ် ပို့တဲ့ အဆင့်ဖြစ်လို့ beacon အချက်ပြနဲ့ ခိုးထားတဲ့ data တွေက ဒီကနေ အပြင်ထွက်သွားတယ်။ HTTPS သုံးရင် လမ်းမှာ ကြည့်လို့ မရဘဲ proxy ကလည်း destination domain ကိုပဲ မြင်ရတယ်။ Malware က အချိန်ခြားပြီး request ပို့၊ server ပြန်စာထဲက အမိန့်ကို ဖတ်တဲ့ စက်ဝန်းကို ဒီ function နဲ့ လည်ပတ်တယ်။
 
-**Defender detection:** Proxy log မှာ တူညီတဲ့ domain ကို ပုံမှန်အချိန်ခြား (jitter ပါရင်တောင် ပျမ်းမျှမှန်) request တွေ၊ bytes-out ပမာဏ ရုတ်တရက် ကြီးလာတာ။ Sysmon Event ID 22 (DNSQuery) နဲ့ Event ID 3 (NetworkConnect) ကို process နဲ့ တွဲကြည့်ပါ။
+**Defender view** — Proxy log မှာ တူညီတဲ့ domain ကို ပုံမှန်အချိန်ခြား (jitter ပါရင်တောင် ပျမ်းမျှမှန်) request တွေ၊ bytes-out ပမာဏ ရုတ်တရက် ကြီးလာတာ။ Sysmon Event ID 22 (DNSQuery) နဲ့ Event ID 3 (NetworkConnect) ကို process နဲ့ တွဲကြည့်ပါ။
 
 Defense — egress proxy နဲ့ TLS inspection ကို သုံးပြီး beacon pattern နဲ့ upload ပမာဏ ပုံမှန်မဟုတ်တာကို alert ထားပါ။

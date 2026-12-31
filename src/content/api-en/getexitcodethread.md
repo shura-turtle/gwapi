@@ -62,6 +62,6 @@ printf("thread exit: %lu\n", code);
 
 ## Malicious usage
 
-Little direct risk; malware using remote-thread injection checks whether its injected thread finished (T1055).
+**Attacker view** — Little direct risk; malware using remote-thread injection checks whether its injected thread finished (T1055).
 
-Defense — focus monitoring on thread creation in other processes (Sysmon Event 8).
+**Defender view** — Defense — focus monitoring on thread creation in other processes (Sysmon Event 8).

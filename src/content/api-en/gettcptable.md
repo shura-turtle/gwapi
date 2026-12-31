@@ -83,8 +83,8 @@ free(table);
 
 ## Malicious usage
 
-**Technique — Network Connections Discovery (MITRE ATT&CK T1049).** Malware checks open ports and connected machines to see whether security tools are present or a C2 connection stands out — effectively running netstat from inside a program.
+**Attacker view** — **Technique — Network Connections Discovery (MITRE ATT&CK T1049).** Malware checks open ports and connected machines to see whether security tools are present or a C2 connection stands out — effectively running netstat from inside a program.
 
-**Defender detection:** No dedicated event log. Treat it as a discovery step in your EDR.
+**Defender view** — No dedicated event log. Treat it as a discovery step in your EDR.
 
 Defense — Close unneeded listening ports and monitor the discovery chain.

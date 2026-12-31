@@ -82,8 +82,8 @@ free(table);
 
 ## Malicious usage
 
-Network configuration discovery (T1016) ရဲ့ တစ်စိတ်တစ်ပိုင်း — interface အမျိုးအစားနဲ့ traffic ပမာဏကနေ စက်က ဘယ်လို network မှာ ရှိလဲ ခန့်မှန်းလို့ရတယ်။ ကိုယ်တိုင်က အန္တရာယ် နည်းတယ်။
+**Attacker view** — Network configuration discovery (T1016) ရဲ့ တစ်စိတ်တစ်ပိုင်း — interface အမျိုးအစားနဲ့ traffic ပမာဏကနေ စက်က ဘယ်လို network မှာ ရှိလဲ ခန့်မှန်းလို့ရတယ်။ ကိုယ်တိုင်က အန္တရာယ် နည်းတယ်။
 
-**Defender detection:** သီးသန့် event log မရှိဘူး။
+**Defender view** — သီးသန့် event log မရှိဘူး။
 
 Defense — Discovery API အစုလိုက် ခေါ်တာကို EDR မှာ စောင့်ကြည့်ပါ။

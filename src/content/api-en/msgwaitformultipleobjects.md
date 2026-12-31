@@ -68,6 +68,6 @@ if (r == WAIT_OBJECT_0 + 1) { /* message arrived: fetch with PeekMessage */ }
 
 ## Malicious usage
 
-Waiting on a UI thread while receiving messages pairs with keyloggers/message hooks in malware; direct risk is low.
+**Attacker view** — Waiting on a UI thread while receiving messages pairs with keyloggers/message hooks in malware; direct risk is low.
 
-Defense — check for unnecessary global hooks and odd processes waiting on messages.
+**Defender view** — Defense — check for unnecessary global hooks and odd processes waiting on messages.

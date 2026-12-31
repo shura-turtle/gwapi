@@ -70,8 +70,8 @@ SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)myData);
 
 ## Malicious usage
 
-**Technique — eavesdropping via subclassing.** An injected DLL replaces `GWLP_WNDPROC` with its own function and sees every keyboard/message event for that window. Banking trojans watched browser windows this way.
+**Attacker view** — **Technique — eavesdropping via subclassing.** An injected DLL replaces `GWLP_WNDPROC` with its own function and sees every keyboard/message event for that window. Banking trojans watched browser windows this way.
 
-**Defender detection:** An unknown module swapping a WndProc is visible in EDR API telemetry.
+**Defender view** — An unknown module swapping a WndProc is visible in EDR API telemetry.
 
 Defense — Preventing injection is the main defense. Subclassing inside your own app is normal.

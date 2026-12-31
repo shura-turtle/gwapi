@@ -75,8 +75,8 @@ if (s == INVALID_SOCKET) {
 
 ## Malicious usage
 
-**Technique — C2 communication (MITRE ATT&CK T1071) and malware networking using overlapped I/O.** `WSASocketW` is the advanced Winsock version of `socket` and supports overlapped (async) operations. Malware uses it to handle many C2 connections at once, and some also use it to share a socket into another process (socket sharing). Among the flags you can choose are things like a raw socket that captures all packets, so it is useful on the sniffing side too.
+**Attacker view** — **Technique — C2 communication (MITRE ATT&CK T1071) and malware networking using overlapped I/O.** `WSASocketW` is the advanced Winsock version of `socket` and supports overlapped (async) operations. Malware uses it to handle many C2 connections at once, and some also use it to share a socket into another process (socket sharing). Among the flags you can choose are things like a raw socket that captures all packets, so it is useful on the sniffing side too.
 
-**Defender detection:** Connections are visible per process in Sysmon Event ID 3 (NetworkConnect) and WFP Event ID 5156. A process that normally should not use the network opening a connection, or asking for admin rights to use a raw socket, is a signal.
+**Defender view** — Connections are visible per process in Sysmon Event ID 3 (NetworkConnect) and WFP Event ID 5156. A process that normally should not use the network opening a connection, or asking for admin rights to use a raw socket, is a signal.
 
 Defense — run with least privilege and restrict outbound connections per process at the firewall.

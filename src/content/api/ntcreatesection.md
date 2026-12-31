@@ -82,8 +82,8 @@ Handle ဆိုတာ Windows ကပေးတဲ့ handle — ပစ္စည�
 
 ## Malicious usage
 
-CreateFileMappingW ရဲ့ native (NT) ပုံစံဖြစ်လို့ section-based injection မှာ ပိုပြီး အောက်အဆင့်ကနေ တိုက်ရိုက်ခေါ်သုံးလေ့ရှိတယ် (Process Injection, T1055)။ Win32 API ကို စောင့်ကြည့်တဲ့ hook တွေကို ကျော်သွားချင်တဲ့အခါ NT API ကို တိုက်ရိုက်သုံးတဲ့ သဘောပါ (Native API, T1106)။ Section ထဲ payload ထည့်ပြီး တခြား process မှာ map လုပ်တဲ့ chain ရဲ့ အစဖြစ်တယ်။
+**Attacker view** — CreateFileMappingW ရဲ့ native (NT) ပုံစံဖြစ်လို့ section-based injection မှာ ပိုပြီး အောက်အဆင့်ကနေ တိုက်ရိုက်ခေါ်သုံးလေ့ရှိတယ် (Process Injection, T1055)။ Win32 API ကို စောင့်ကြည့်တဲ့ hook တွေကို ကျော်သွားချင်တဲ့အခါ NT API ကို တိုက်ရိုက်သုံးတဲ့ သဘောပါ (Native API, T1106)။ Section ထဲ payload ထည့်ပြီး တခြား process မှာ map လုပ်တဲ့ chain ရဲ့ အစဖြစ်တယ်။
 
-ကာကွယ်သူကြည့်ရမှာ — Sysmon Event 10 (ProcessAccess) နဲ့ 8 (CreateRemoteThread)၊ ntdll ကို တိုက်ရိုက်ခေါ်နေတဲ့ unsigned process တွေပါ။
+**Defender view** — Sysmon Event 10 (ProcessAccess) နဲ့ 8 (CreateRemoteThread)၊ ntdll ကို တိုက်ရိုက်ခေါ်နေတဲ့ unsigned process တွေပါ။
 
 Defense — kernel-level telemetry ရှိတဲ့ EDR သုံးပါ၊ user-mode hook တစ်ခုတည်းနဲ့ မလုံလောက်ပါဘူး။

@@ -88,8 +88,8 @@ FreeLibrary(h);
 
 ## Malicious usage
 
-This is the main API of the technique called Dynamic API Resolution (often seen together with T1106 Native API and T1027 Obfuscated Files or Information). In principle, malware doesn't write the names of the Windows functions it will use directly in the file; it looks them up and calls them with this API only at runtime — so just looking at the file (static analysis) doesn't tell you what it will do. Reflective loading and shellcode loaders also find function addresses this way.
+**Attacker view** — This is the main API of the technique called Dynamic API Resolution (often seen together with T1106 Native API and T1027 Obfuscated Files or Information). In principle, malware doesn't write the names of the Windows functions it will use directly in the file; it looks them up and calls them with this API only at runtime — so just looking at the file (static analysis) doesn't tell you what it will do. Reflective loading and shellcode loaders also find function addresses this way.
 
-How to check — there is no Event that logs this one API, but EDRs can catch a suspicious process resolving many important functions one after another through ETW Microsoft-Windows-Threat-Intelligence and user-mode hooks. Looked at together with Sysmon Event ID 7, you can see which DLLs it is pulling in.
+**Defender view** — There is no Event that logs this one API, but EDRs can catch a suspicious process resolving many important functions one after another through ETW Microsoft-Windows-Threat-Intelligence and user-mode hooks. Looked at together with Sysmon Event ID 7, you can see which DLLs it is pulling in.
 
 Defense — this API itself is not dangerous; normal programs use it too. As a defender, treat files that hide function names and exes with a very small import table as suspicious, and run them in a sandbox to check.

@@ -95,8 +95,8 @@ CloseHandle(hToken);
 
 ## Malicious usage
 
-Privilege Escalation ရဲ့ အဓိက အဆင့်တစ်ခုဖြစ်တယ် — အထူးသဖြင့် SeDebugPrivilege ကို ဖွင့်ဖို့ သုံးတယ် (T1134 Access Token Manipulation၊ T1055 Process Injection နဲ့ တွဲမြင်ရတယ်)။ သဘောတရားအရ admin အဆင့်ရှိတဲ့ တိုက်ခိုက်သူက ဒီ privilege ကို ဖွင့်လိုက်ရင် တခြား user / SYSTEM process တွေကိုပါ ဖွင့်ကြည့်နိုင်သွားပြီး credential ခိုးတာ (ဥပမာ LSASS memory ဖတ်တာ၊ T1003.001) နဲ့ token ခိုးတာတွေ လုပ်နိုင်သွားတယ်။ SeBackupPrivilege ဖွင့်ရင် ဖိုင်ခွင့်ပြုချက် ကျော်ပြီး ဖတ်နိုင်တာမျိုးလည်း ရှိတယ်။
+**Attacker view** — Privilege Escalation ရဲ့ အဓိက အဆင့်တစ်ခုဖြစ်တယ် — အထူးသဖြင့် SeDebugPrivilege ကို ဖွင့်ဖို့ သုံးတယ် (T1134 Access Token Manipulation၊ T1055 Process Injection နဲ့ တွဲမြင်ရတယ်)။ သဘောတရားအရ admin အဆင့်ရှိတဲ့ တိုက်ခိုက်သူက ဒီ privilege ကို ဖွင့်လိုက်ရင် တခြား user / SYSTEM process တွေကိုပါ ဖွင့်ကြည့်နိုင်သွားပြီး credential ခိုးတာ (ဥပမာ LSASS memory ဖတ်တာ၊ T1003.001) နဲ့ token ခိုးတာတွေ လုပ်နိုင်သွားတယ်။ SeBackupPrivilege ဖွင့်ရင် ဖိုင်ခွင့်ပြုချက် ကျော်ပြီး ဖတ်နိုင်တာမျိုးလည်း ရှိတယ်။
 
-စစ်ဆေးရန် — Security Event ID 4672 (Special Logon — အရေးကြီး privilege တွေနဲ့ logon ဝင်တာ)၊ 4673 / 4674 (privileged service/object သုံးတာ) တွေကို ကြည့်ပါ။ Sysmon Event ID 10 (ProcessAccess) မှာ LSASS ကို ဖွင့်တဲ့ process တွေကို စောင့်ကြည့်တာ အထိရောက်ဆုံးပါ။
+**Defender view** — Security Event ID 4672 (Special Logon — အရေးကြီး privilege တွေနဲ့ logon ဝင်တာ)၊ 4673 / 4674 (privileged service/object သုံးတာ) တွေကို ကြည့်ပါ။ Sysmon Event ID 10 (ProcessAccess) မှာ LSASS ကို ဖွင့်တဲ့ process တွေကို စောင့်ကြည့်တာ အထိရောက်ဆုံးပါ။
 
 Defense — admin အကောင့်တွေကို လိုသလောက်ပဲ ပေးပါ၊ LSA Protection (RunAsPPL) ဖွင့်ထားပါ၊ Credential Guard သုံးပါ၊ SeDebugPrivilege ကို ပုံမှန် user တွေဆီက ဖယ်ထားပါ။

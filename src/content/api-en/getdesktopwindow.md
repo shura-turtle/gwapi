@@ -61,8 +61,8 @@ GetWindowRect(desktop, &rc); /* screen size */
 
 ## Malicious usage
 
-**Technique — screen capture / overlay setup.** Spyware takes a DC from the desktop handle and screenshots the screen (BitBlt). Overlay malware measures the desktop to cover it fully with a fake window.
+**Attacker view** — **Technique — screen capture / overlay setup.** Spyware takes a DC from the desktop handle and screenshots the screen (BitBlt). Overlay malware measures the desktop to cover it fully with a fake window.
 
-**Defender detection:** An unknown process repeatedly BitBlt-ing from the desktop DC suggests screen capture.
+**Defender view** — An unknown process repeatedly BitBlt-ing from the desktop DC suggests screen capture.
 
 Defense — Monitor screen-capture behavior with EDR and do not grant screen-recording access to unknown programs.

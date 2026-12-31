@@ -96,8 +96,8 @@ FreeLibrary(h);
 
 ## Malicious usage
 
-DLL Sideloading / DLL Search Order Hijacking (MITRE ATT&CK T1574.002 / T1574.001) မှာ အဓိက သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက တရားဝင် program တစ်ခုရဲ့ ဘေးမှာ နာမည်တူ DLL အတုတစ်ခု ထားလိုက်ရင် program က အစစ်အစား အတုကို ဒီ API နဲ့ load လုပ်မိပြီး တိုက်ခိုက်သူ့ code က တရားဝင် program ရဲ့ နာမည်အောက်မှာ run သွားတယ်။ နောက်တစ်မျိုးက Reflective Loading / Manual Mapping (T1620) — disk ပေါ်မှာ ဖိုင်မရှိဘဲ memory ထဲကပဲ DLL load လုပ်တဲ့ နည်းလမ်းတွေမှာလည်း loader ကို လှည့်စားဖို့ သုံးကြတယ်။
+**Attacker view** — DLL Sideloading / DLL Search Order Hijacking (MITRE ATT&CK T1574.002 / T1574.001) မှာ အဓိက သုံးတယ်။ သဘောတရားအရ တိုက်ခိုက်သူက တရားဝင် program တစ်ခုရဲ့ ဘေးမှာ နာမည်တူ DLL အတုတစ်ခု ထားလိုက်ရင် program က အစစ်အစား အတုကို ဒီ API နဲ့ load လုပ်မိပြီး တိုက်ခိုက်သူ့ code က တရားဝင် program ရဲ့ နာမည်အောက်မှာ run သွားတယ်။ နောက်တစ်မျိုးက Reflective Loading / Manual Mapping (T1620) — disk ပေါ်မှာ ဖိုင်မရှိဘဲ memory ထဲကပဲ DLL load လုပ်တဲ့ နည်းလမ်းတွေမှာလည်း loader ကို လှည့်စားဖို့ သုံးကြတယ်။
 
-စစ်ဆေးရန် — Sysmon Event ID 7 (ImageLoad) မှာ တရားဝင် exe တစ်ခုက ပုံမှန်မဟုတ်တဲ့ folder (Temp, Downloads, user folder) ထဲက DLL load လုပ်တာ၊ လက်မှတ် (signature) မရှိတဲ့ DLL load ဖြစ်တာတွေကို ကြည့်ပါ။ Microsoft-Windows-CodeIntegrity/Operational log နဲ့ ETW Microsoft-Windows-Threat-Intelligence provider ကလည်း သံသယဖြစ်ဖွယ် load တွေကို ဖမ်းပေးနိုင်တယ်။
+**Defender view** — Sysmon Event ID 7 (ImageLoad) မှာ တရားဝင် exe တစ်ခုက ပုံမှန်မဟုတ်တဲ့ folder (Temp, Downloads, user folder) ထဲက DLL load လုပ်တာ၊ လက်မှတ် (signature) မရှိတဲ့ DLL load ဖြစ်တာတွေကို ကြည့်ပါ။ Microsoft-Windows-CodeIntegrity/Operational log နဲ့ ETW Microsoft-Windows-Threat-Intelligence provider ကလည်း သံသယဖြစ်ဖွယ် load တွေကို ဖမ်းပေးနိုင်တယ်။
 
 Defense — DLL ကို နာမည်အတိုနဲ့ မload ဘဲ full path သုံးပါ၊ `LOAD_LIBRARY_SEARCH_SYSTEM32` လို flag နဲ့ ရှာတဲ့နေရာကို ကန့်သတ်ပါ၊ program folder ကို user တွေ ရေးလို့မရအောင် permission ပိတ်ထားပါ။
