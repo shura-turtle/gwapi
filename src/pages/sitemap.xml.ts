@@ -26,14 +26,14 @@ export async function GET({ site }: { site: URL }) {
   const enums = await structureIds(['enums']);
   const enumsEn = await structureIds(['enumsEn']);
   const paths = [...new Set([
-    '/', '/api-list/', '/playground/', '/structures/', '/enums/', '/errors/', '/games/', '/games/missions/', '/daily/', '/guides/conventions-hungarian/', '/guides/conventions-calling/', '/guides/conventions-null-bool/', '/guides/conventions-ownership/', '/guides/conventions-errors/', '/guides/conventions-struct-size/', '/guides/conventions-two-call/', '/guides/conventions-flags/', '/guides/sal-annotations/',
+    '/', '/api-list/', '/playground/', '/structures/', '/enums/', '/errors/', '/games/', '/games/missions/', '/guides/conventions-hungarian/', '/guides/conventions-calling/', '/guides/conventions-null-bool/', '/guides/conventions-ownership/', '/guides/conventions-errors/', '/guides/conventions-struct-size/', '/guides/conventions-two-call/', '/guides/conventions-flags/', '/guides/sal-annotations/',
     '/guides/process-access/', '/guides/what-is-a-handle/', '/guides/glossary/', '/guides/aes-encryption/', '/guides/malicious-techniques/', '/guides/what-is-a-process/', '/guides/what-is-a-thread/', '/guides/what-is-memory/', '/guides/what-is-a-dll/', '/guides/what-is-a-window/', '/guides/what-is-registry/', '/guides/what-is-a-service/', '/guides/what-is-a-token/', '/guides/what-is-a-socket/', '/guides/what-is-a-file/', '/guides/what-is-unicode/', '/guides/what-is-an-error-code/', '/guides/what-is-a-pointer/', '/guides/what-is-stack/', '/guides/what-is-heap/', '/guides/what-is-a-callback/', '/guides/what-is-a-message-queue/', '/guides/what-is-a-mutex/', '/guides/what-is-a-driver/', '/guides/what-is-pe-file/', '/guides/what-is-an-address/',
     ...categories.map((c) => `/category/${c.slug}/`),
     ...apis.map((e) => `/api/${e.id}/`),
     ...values.map((e) => `/api/${e.id}/values/`),
     ...structures.map((id) => `/structures/${id}/`),
     ...enums.map((id) => `/enums/${id}/`),
-    '/en/', '/en/api-list/', '/en/playground/', '/en/structures/', '/en/enums/', '/en/errors/', '/en/games/', '/en/games/missions/', '/en/daily/', '/en/guides/sal-annotations/',
+    '/en/', '/en/api-list/', '/en/playground/', '/en/structures/', '/en/enums/', '/en/errors/', '/en/games/', '/en/games/missions/', '/en/guides/sal-annotations/',
     ...categories.map((c) => `/en/category/${c.slug}/`),
     ...guidesEn.map((e) => `/en/guides/${e.id}/`),
     ...apisEn.map((e) => `/en/api/${e.id}/`),

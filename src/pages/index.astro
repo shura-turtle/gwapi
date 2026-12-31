@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import DailyApiCard from '../components/fun/DailyApiCard.astro';
 import { categories, catalog } from '../data/catalog';
 import { url } from '../lib/url';
 
@@ -15,7 +14,6 @@ const entries = [
   { href: url('/guides/sal-annotations/'), title: 'SAL Annotations', desc: '_In_ · _Out_ · _Reserved_', hot: false },
   { href: url('/guides/malicious-techniques/'), title: 'Malicious Techniques', desc: 'အလွဲသုံးမှု + ကာကွယ်နည်း', hot: true },
   { href: url('/games/'), title: 'Missions', desc: 'Attach PID 4141 · change memory', hot: false },
-  { href: url('/daily/'), title: 'Daily API', desc: 'နေ့တိုင်း API တစ်ခု', hot: false },
   { href: url('/errors/'), title: 'Error Codes', desc: 'ERROR_* / STATUS_* code ရှာရန်', hot: false },
   { href: url('/enums/'), title: 'Enums', desc: 'enum / constant တန်ဖိုးများ', hot: false },
 ];
@@ -46,7 +44,6 @@ const startHere = [
     <p class="start-path"><span class="start-label">Start here</span>
       {startHere.map((s, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">→</span>}<a href={s.href}>{s.label}</a></>))}
     </p>
-    <DailyApiCard lang="my" compact />
   </section>
   {categories.map((cat) => {
     const entries = catalog.filter((e) => e.category === cat.slug);

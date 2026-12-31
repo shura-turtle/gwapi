@@ -4,9 +4,8 @@
 // a fire ring and a brief screen shake; adds `gwapi-dragon` to <html> for
 // 30 s (nav glow intensifies). Dismisses on click/Esc, auto after ~4.5 s.
 // Respects prefers-reduced-motion (static glow, no shake/embers).
-// Records the "Dragon Awakened" achievement. Parent: drop once in Base.
-import type { FunLang } from './fun';
-interface Props { lang?: FunLang }
+// Parent: drop once in Base.
+interface Props { lang?: 'my' | 'en' }
 const { lang = 'my' } = Astro.props;
 const en = lang === 'en';
 ---
@@ -78,13 +77,11 @@ const en = lang === 'en';
 </style>
 
 <script>
-  import { initFun } from './fun-client';
 
   const root = document.querySelector<HTMLElement>('[data-fun-konami]');
   if (root && !root.dataset.init) {
     root.dataset.init = '1';
     const lang = root.dataset.lang === 'en' ? 'en' : 'my';
-    const fun = initFun({ lang });
     const SEQUENCE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
       'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     let pos = 0;
@@ -111,7 +108,6 @@ const en = lang === 'en';
     }
 
     function activate() {
-      fun.recordKonami();
       spawnEmbers();
       root!.hidden = false;
       document.documentElement.classList.add('gwapi-dragon');

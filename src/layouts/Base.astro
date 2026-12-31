@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import { categories, catalog } from '../data/catalog';
 import { url, lurl } from '../lib/url';
 import '../styles/global.css';
-import FunTracker from '../components/fun/FunTracker.astro';
 import KonamiDragon from '../components/fun/KonamiDragon.astro';
 
 interface Props {
@@ -47,7 +46,6 @@ const shortcutRows: [string, string][] = [
   ['g then h', en ? 'Go home' : 'Home သို့'],
   ['g then p', 'Playground'],
   ['g then g', 'Missions'],
-  ['g then d', en ? 'Daily' : 'Daily (နေ့တိုင်း)'],
   ['g then a', 'API List'],
   ['b', en ? 'Bookmark this API' : 'ဒီ API ကို မှတ်ရန်'],
   ['?', en ? 'Shortcuts help' : 'Shortcut အကူအညီ'],
@@ -132,7 +130,6 @@ const shortcutRows: [string, string][] = [
         <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') || current.startsWith('conventions-') || current === 'sal-annotations' }]}>Guides</a>
         <a href={L('/playground/')} class:list={['navbtn', { on: current === 'playground' }]}>Playground</a>
         <a href={L('/games/')} class:list={['navbtn', { on: current === 'games' }]}>Missions</a>
-        <a href={L('/daily/')} class:list={['navbtn', { on: current === 'daily' }]}>Daily</a>
       </nav>
       <div class="langtoggle" role="group" aria-label="Language">
         <a href={enHref} class:list={['langbtn', { on: lang === 'en' }]} hreflang="en">EN</a>
@@ -228,7 +225,6 @@ const shortcutRows: [string, string][] = [
           <a href={L('/enums/')} class:list={['guide', { on: current === 'enums' || current.startsWith('enum-') }]}>Enums</a>
           <a href={L('/errors/')} class:list={['guide', { on: current === 'errors' }]}>Error Codes</a>
           <a href={L('/games/')} class:list={['guide', { on: current === 'games' }]}>Missions</a>
-          <a href={L('/daily/')} class:list={['guide', { on: current === 'daily' }]}>Daily API / Achievements</a>
           <a href={L('/guides/sal-annotations/')} class:list={['guide', { on: current === 'sal-annotations' }]}>What is [in] / [out] / [optional]</a>
           <a href={L('/guides/conventions-hungarian/')} class:list={['guide', { on: current === 'conventions-hungarian' }]}>Conventions: Hungarian Notation</a>
           <a href={L('/guides/conventions-calling/')} class:list={['guide', { on: current === 'conventions-calling' }]}>Conventions: Calling Conventions</a>
@@ -258,7 +254,7 @@ const shortcutRows: [string, string][] = [
       <span>gwapi</span>
       <span>{written.size}/{catalog.length} written</span>
     </footer>
-    <script define:vars={{ indexUrl: L('/search-index.json'), lang, homeHref: L('/'), playgroundHref: L('/playground/'), gamesHref: L('/games/'), dailyHref: L('/daily/'), apiListHref: L('/api-list/'), otherLangHref: en ? myHref : enHref, apiPrefix: L('/api/') }}>
+    <script define:vars={{ indexUrl: L('/search-index.json'), lang, homeHref: L('/'), playgroundHref: L('/playground/'), gamesHref: L('/games/'), apiListHref: L('/api-list/'), otherLangHref: en ? myHref : enHref, apiPrefix: L('/api/') }}>
       // ===== UX round: command palette actions, keyboard shortcuts,
       // favorites, per-API notes, font size, accent picker.
       // All state is localStorage-only; nothing leaves the browser.
@@ -268,7 +264,7 @@ const shortcutRows: [string, string][] = [
       const T = en ? {
         actions: 'Actions', favorites: 'Favorites', random: 'Random API',
         toggleLang: 'Switch to မြန်မာ', font: 'Font size', accent: 'Accent color',
-        playground: 'Go to Playground', games: 'Go to Missions', daily: 'Go to Daily',
+        playground: 'Go to Playground', games: 'Go to Missions',
         home: 'Go home', apiList: 'Go to API List', shortcuts: 'Keyboard shortcuts',
         bookmark: 'Bookmark API', unbookmark: 'Remove bookmark',
         fav: 'Favorite', noResults: 'No results.',
@@ -279,7 +275,7 @@ const shortcutRows: [string, string][] = [
       } : {
         actions: 'Action များ', favorites: 'အကြိုက်ဆုံးများ', random: 'ကျပန်း API',
         toggleLang: 'Switch to English', font: 'စာလုံးအရွယ်', accent: 'အရောင်',
-        playground: 'Playground သို့', games: 'Missions သို့', daily: 'Daily သို့',
+        playground: 'Playground သို့', games: 'Missions သို့',
         home: 'Home သို့', apiList: 'API List သို့', shortcuts: 'Keyboard shortcut များ',
         bookmark: 'ဒီ API မှတ်ရန်', unbookmark: 'မှတ်ထားတာ ထုတ်ရန်',
         fav: 'အကြိုက်ဆုံး', noResults: 'မတွေ့ပါ။',
@@ -434,7 +430,6 @@ const shortcutRows: [string, string][] = [
           { id: 'random', label: '🎲 ' + T.random, meta: '', keys: 'random ကျပန်း shuffle surprise', run: randomApi },
           { id: 'playground', label: '▶ ' + T.playground, meta: 'g p', keys: 'playground စမ်းသပ် try code', href: playgroundHref },
           { id: 'games', label: '🎮 ' + T.games, meta: 'g g', keys: 'missions games game ဂိမ်း attach 4141 play', href: gamesHref },
-          { id: 'daily', label: '📅 ' + T.daily, meta: 'g d', keys: 'daily နေ့တိုင်း today challenge', href: dailyHref },
           { id: 'home', label: '⌂ ' + T.home, meta: 'g h', keys: 'home ပင်မ main', href: homeHref },
           { id: 'apilist', label: '☰ ' + T.apiList, meta: 'g a', keys: 'api list catalog စာရင်း all', href: apiListHref },
           { id: 'lang', label: '🌐 ' + T.toggleLang, meta: '', keys: 'language english myanmar မြန်မာ ဘာသာ toggle', href: otherLangHref },
@@ -541,7 +536,7 @@ const shortcutRows: [string, string][] = [
         const k = e.key.toLowerCase();
         if (Date.now() < gPendingUntil) {
           gPendingUntil = 0;
-          const dest = { h: homeHref, p: playgroundHref, g: gamesHref, d: dailyHref, a: apiListHref }[k];
+          const dest = { h: homeHref, p: playgroundHref, g: gamesHref, a: apiListHref }[k];
           if (dest) { e.preventDefault(); location.href = dest; return; }
         }
         if (e.key === '/') { e.preventDefault(); input.focus(); input.select(); if (!input.value.trim()) showDefaultPalette(); }
@@ -796,7 +791,6 @@ const shortcutRows: [string, string][] = [
         if (!document.hidden) start();
       })();
     </script>
-    <FunTracker lang={lang} totalWritten={written.size} />
     <KonamiDragon lang={lang} />
   </body>
 </html>

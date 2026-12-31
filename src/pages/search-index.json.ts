@@ -319,7 +319,6 @@ export async function GET() {
     } catch { /* collection not defined yet */ }
   }
   items.push({ name: 'Missions', dll: 'gwapi', category: 'gwapi', aliases: ['missions','games','attach 4141'], written: true, href: url('/games/missions/'), search: 'missions attach process 4141 change hp memory game' });
-  items.push({ name: 'Daily API', dll: 'gwapi', category: 'gwapi', aliases: ['daily api'], written: true, href: url('/daily/'), search: 'daily api of the day achievements streak' });
   items.push({ name: 'Error Codes', dll: 'gwapi', category: 'gwapi', aliases: ['error codes'], written: true, href: url('/errors/'), search: 'error codes win32 ntstatus getlasterror ERROR_ STATUS_' });
   items.push({ name: 'Enums', dll: 'gwapi', category: 'gwapi', aliases: ['enums'], written: true, href: url('/enums/'), search: 'enums constants values' });
   try {
