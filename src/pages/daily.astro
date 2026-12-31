@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import DailyApiCard from '../components/fun/DailyApiCard.astro';
+import RandomApiButton from '../components/fun/RandomApiButton.astro';
+import AchievementsPanel from '../components/fun/AchievementsPanel.astro';
+import CategoryProgress from '../components/fun/CategoryProgress.astro';
+import KonamiDragon from '../components/fun/KonamiDragon.astro';
+---
+<Base title="Daily" current="daily"
+  description="gwapi Daily — ဒီနေ့ API, streak, achievements နဲ့ category အလိုက် ကိုယ်ဖတ်ပြီးသား progress။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / daily</div>
+  <h1 class="plain">Daily</h1>
+  <p>
+    နေ့တိုင်း API တစ်ခု — လူတိုင်းအတွက် အတူတူပဲ၊ ကိုယ့်ရဲ့ local date အပေါ် မူတည်ပြီး
+    သူ့အလိုလို ပြောင်းတယ်။ နေ့တိုင်း လာလည်ရင် streak တက်မယ်၊ API page တွေ ဖတ်ရင်
+    achievement တွေ ပွင့်မယ်။ အကုန်လုံး ဒီ browser ထဲမှာပဲ သိမ်းတယ်။
+  </p>
+
+  <DailyApiCard lang="my" />
+
+  <p>
+    <RandomApiButton lang="my" />
+    <a class="fun-daily-link" href={url('/api-list/')}>API List အကုန်ကြည့်မယ် →</a>
+    <a class="fun-daily-link" href={url('/playground/')}>Playground →</a>
+  </p>
+
+  <AchievementsPanel lang="my" />
+  <CategoryProgress lang="my" />
+
+  <p class="fun-daily-hint">
+    Streak ဆိုတာ ဆက်တိုက်ရက် လာလည်တဲ့ အရေအတွက်ပါ — တစ်ရက် ပျက်ရင် ၁ ကနေ ပြန်စတယ်
+    (အကောင်းဆုံး streak ကတော့ မပျောက်ဘူး)။ မနက်ဖြန် API အသစ် တစ်ခု စောင့်နေတယ်။
+    <span class="fun-daily-secret">လျှို့ဝှက်ချက်: keyboard မှာ ↑ ↑ ↓ ↓ ← → ← → B A နှိပ်ကြည့်။</span>
+  </p>
+
+  <KonamiDragon lang="my" />
+</Base>
+
+<style>
+  .fun-daily-link{margin-left:14px;font-size:13px;font-weight:600}
+  .fun-daily-hint{color:var(--muted);font-size:13px;max-width:75ch}
+  .fun-daily-secret{color:var(--faint);font-family:ui-monospace,monospace;font-size:12px}
+</style>

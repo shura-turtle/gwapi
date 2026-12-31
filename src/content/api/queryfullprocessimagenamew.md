@@ -12,7 +12,7 @@ why_use: >-
   PID ကနေ "ဒါ ဘယ် program လဲ၊ ဘယ်ဖိုင်ကလဲ" သိချင်ရင် သုံးတယ်။
   PROCESS_QUERY_LIMITED_INFORMATION လို access အနည်းဆုံးနဲ့လည်း ရလို့
   admin process တွေကိုပါ နာမည်ယူလို့ ရတတ်တယ် — ဒါက သူ့အားသာချက်။
-related: [OpenProcess, GetProcessImageFileNameW, GetModuleFileNameExW]
+related: [OpenProcess, GetProcessImageFileNameW, GetModuleFileNameW]
 pitfalls:
   - "lpdwSize က ဝင်တုန်းက buffer အရွယ်အစား (စာလုံးအရေအတွက်)၊ ထွက်လာတော့ ရေးထည့်လိုက်တဲ့ စာလုံးအရေအတွက် (နောက်ဆုံး null မပါ)။ နှစ်ခါသုံးရတဲ့ parameter ဆိုတာ သတိထား။"
   - "Buffer သေးလွန်းရင် FALSE ပြန်ပြီး GetLastError က ERROR_INSUFFICIENT_BUFFER (122) ဖြစ်တယ်။ Buffer ကြီးကြီး (32768) ပေးထားရင် စိတ်ချရတယ်။"

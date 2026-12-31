@@ -1,0 +1,854 @@
+---
+/* Shared games UI (hub / quiz / typing / memory), MY + EN.
+   Lives under pages/games/ with a "_" prefix so Astro does not route it;
+   the thin wrappers in games/ and en/games/ import it. Data comes from
+   src/data/catalog.ts (names, DLL, category, status) plus the api/apiEn
+   content summaries for quiz descriptions (API name scrubbed out). */
+import { getCollection } from 'astro:content';
+import { catalog, categories } from '../../data/catalog';
+import { lurl } from '../../lib/url';
+
+interface Props { lang?: 'my' | 'en'; mode: 'hub' | 'quiz' | 'typing' | 'memory' }
+const { lang = 'my', mode } = Astro.props;
+const en = lang === 'en';
+const L = (p: string) => lurl(lang, p);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const catTitle = new Map(categories.map((c) => [c.slug, c.title]));
+
+// Quiz needs summaries; typing/memory only need the light catalog rows,
+// the hub needs none — keep each page's inline payload as small as possible.
+let DATA: unknown[] = [];
+if (mode === 'quiz') {
+  const coll = await getCollection(en ? 'apiEn' : 'api');
+  const bySlug = new Map(coll.map((e) => [e.id, e.data]));
+  const scrub = (text: string, name: string) => {
+    let t = text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const variants = [name, name.replace(/[WA]$/, '')].filter((v, i, a) => v.length > 3 && a.indexOf(v) === i);
+    for (const v of variants) {
+      t = t.replace(new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '_____');
+    }
+    return t.length > 340 ? t.slice(0, 337).trimEnd() + '…' : t;
+  };
+  DATA = catalog
+    .filter((e) => bySlug.has(e.slug))
+    .map((e) => ({
+      n: e.name, s: e.slug, d: e.dll, c: e.category,
+      ct: catTitle.get(e.category) ?? e.category, st: e.status,
+      sum: scrub(bySlug.get(e.slug)!.summary, e.name),
+    }))
+    .filter((e) => e.sum.length > 40);
+} else if (mode === 'typing' || mode === 'memory') {
+  DATA = catalog.map((e) => ({
+    n: e.name, s: e.slug, d: e.dll, c: e.category,
+    ct: catTitle.get(e.category) ?? e.category, st: e.status,
+  }));
+}
+
+const tabs = [
+  { mode: 'hub', href: L('/games/'), label: en ? 'All games' : 'ဂိမ်းအားလုံး' },
+  { mode: 'quiz', href: L('/games/quiz/'), label: 'Quiz' },
+  { mode: 'typing', href: L('/games/typing/'), label: en ? 'Typing' : 'Typing (စာရိုက်)' },
+  { mode: 'memory', href: L('/games/memory/'), label: en ? 'Memory match' : 'Memory match (မှတ်ဉာဏ်)' },
+];
+const heads = {
+  hub: {
+    h1: en ? 'API Games — learn by playing' : 'API Games — ကစားရင်း မှတ်မိအောင် လုပ်ပါ',
+    intro: en
+      ? `Three small games built from the gwapi catalog itself — all ${catalog.length} APIs, their DLLs and categories. Guess an API from its description, race to type API names, or flip cards and match each API to its DLL and category. Scores and personal bests are kept in your browser only (localStorage); nothing is sent anywhere, and there is no sound.`
+      : `gwapi catalog ထဲက API ${catalog.length} လုံးကိုပဲ သုံးပြီး ဆောက်ထားတဲ့ ဂိမ်းသေး ၃ ခုပါ။ Description ကြည့်ပြီး API နာမည်မှန်းတာ၊ API နာမည်တွေ အမြန်ရိုက်တာ၊ ကတ်လှန်ပြီး API ကို သူ့ DLL နဲ့ category နဲ့ တွဲတာတွေ လုပ်လို့ရတယ်။ Score နဲ့ best record တွေက ကိုယ့် browser ထဲ (localStorage) မှာပဲ သိမ်းထားပြီး ဘယ်ကိုမှ မပို့ပါဘူး။ အသံလည်း မပါပါဘူး။`,
+  },
+  quiz: {
+    h1: en ? 'Quiz — which API is it?' : 'Quiz — ဘယ် API လဲ မှန်းကြည့်ပါ',
+    intro: en
+      ? 'Ten questions, four choices, 20 seconds each. Some ask you to guess the API from its description, some ask which DLL or category it belongs to, and some ask what it returns when it fails — the traps beginners hit most. Keys 1–4 answer, Enter moves on.'
+      : 'မေးခွန်း ၁၀ ခု၊ အဖြေ ၄ ခုထဲက တစ်ခုရွေး၊ တစ်ပုဒ်ကို ၂၀ စက္ကန့်ရမယ်။ Description ကြည့်ပြီး API မှန်းရတာလည်း ရှိတယ်၊ ဘယ် DLL / category ကလဲ မေးတာလည်း ရှိတယ်၊ ကျရှုံးရင် ဘာပြန်ပေးလဲ ဆိုတဲ့ beginner တွေ အမှားအများဆုံး အချက်တွေလည်း ပါတယ်။ 1–4 key နဲ့ ဖြေ၊ Enter နဲ့ နောက်တစ်ပုဒ်သွားလို့ရတယ်။',
+  },
+  typing: {
+    h1: en ? 'Typing challenge — API names, against the clock' : 'Typing challenge — API နာမည်တွေ အချိန်နဲ့ ပြိုင်ရိုက်ပါ',
+    intro: en
+      ? 'Type each API name exactly as shown — capitals matter for your eyes, but scoring is case-insensitive so a missed Shift does not ruin a run. The word advances by itself when it is complete. Pick 30, 60 or 120 seconds; the timer starts on your first keystroke.'
+      : 'ပြထားတဲ့ API နာမည်ကို အတိအကျ ရိုက်ပါ။ အကြီးအသေး စာလုံးကို မျက်စိနဲ့ မှတ်မိအောင် ပြထားပေမယ့် score ကတော့ အကြီးအသေး မခွဲပါဘူး — Shift လွတ်သွားရုံနဲ့ run ပျက်မသွားဘူး။ နာမည်ပြည့်သွားရင် နောက်တစ်ခုကို သူ့ဘာသာ ကူးသွားမယ်။ ၃၀ / ၆၀ / ၁၂၀ စက္ကန့် ရွေးလို့ရပြီး ပထမဆုံး key နှိပ်မှ အချိန်စမယ်။',
+  },
+  memory: {
+    h1: en ? 'Memory match — flip, remember, pair up' : 'Memory match — လှန်၊ မှတ်၊ တွဲပါ',
+    intro: en
+      ? 'Flip two cards at a time. In Clue match, pair each API name with its DLL + category card; in Name pairs, find the two identical API names. Fewer moves and a faster finish score more. A one-time Peek shows the board briefly — it costs points.'
+      : 'ကတ် ၂ ခုစီ လှန်ပါ။ Clue match မှာ API နာမည်ကတ်ကို သူ့ DLL + category ကတ်နဲ့ တွဲရမယ်၊ Name pairs မှာတော့ နာမည်တူ ကတ် ၂ ခု ရှာရမယ်။ Move နည်းပြီး မြန်မြန်ပြီးလေ score ပိုရလေပဲ။ Peek တစ်ခါ နှိပ်ရင် board ကို ခဏပြပေးမယ် — ဒါပေမယ့် point လျော့မယ်။',
+  },
+}[mode];
+---
+
+<div class="gwg" id="gwg" data-mode={mode}>
+  <canvas class="gwg-confetti" id="gwg-confetti" aria-hidden="true"></canvas>
+  <div class="gwg-kicker">GWAPI GAMES · {en ? 'NO SOUND · SCORES STAY IN YOUR BROWSER' : 'အသံမပါ · SCORE က BROWSER ထဲမှာပဲ သိမ်းတယ်'}</div>
+  <h1 class="plain">{heads.h1}</h1>
+  <p class="gwg-intro">{heads.intro}</p>
+
+  <nav class="gwg-tabs" aria-label={en ? 'Games' : 'ဂိမ်းများ'}>
+    {tabs.map((t) => (
+      <a href={t.href} class:list={['gwg-tab', { on: t.mode === mode }]} aria-current={t.mode === mode ? 'page' : undefined}>{t.label}</a>
+    ))}
+    <span class="gwg-bestchip" id="gwg-bestchip"></span>
+  </nav>
+
+  {mode === 'hub' && (
+    <div class="gwg-cards">
+      <a class="gwg-card" href={L('/games/quiz/')}>
+        <span class="gwg-card-tag">QUIZ · 10 {en ? 'QUESTIONS' : 'ပုဒ်'}</span>
+        <strong>{en ? 'Which API is it?' : 'ဘယ် API လဲ?'}</strong>
+        <span>{en
+          ? 'Guess the API from its description, its DLL, its category — or from what it returns when it fails.'
+          : 'Description၊ DLL၊ category ကြည့်ပြီး မှန်းပါ — ကျရှုံးရင် ဘာပြန်ပေးလဲ ဆိုတာလည်း မေးမယ်။'}</span>
+        <span class="gwg-card-best" data-best="quiz"></span>
+        <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
+      </a>
+      <a class="gwg-card" href={L('/games/typing/')}>
+        <span class="gwg-card-tag">TYPING · 30–120s</span>
+        <strong>{en ? 'API name typing race' : 'API နာမည် အမြန်ရိုက်ပြိုင်ပွဲ'}</strong>
+        <span>{en
+          ? 'CreateRemoteThread, NtQueryInformationProcess… how many API names can you type before time runs out?'
+          : 'CreateRemoteThread, NtQueryInformationProcess… အချိန်မကုန်ခင် API နာမည် ဘယ်နှခု ရိုက်နိုင်မလဲ?'}</span>
+        <span class="gwg-card-best" data-best="typing"></span>
+        <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
+      </a>
+      <a class="gwg-card" href={L('/games/memory/')}>
+        <span class="gwg-card-tag">MEMORY · 6–12 {en ? 'PAIRS' : 'စုံ'}</span>
+        <strong>{en ? 'Memory match' : 'မှတ်ဉာဏ် တွဲဆက်ဂိမ်း'}</strong>
+        <span>{en
+          ? 'Flip the cards and pair every API with its DLL and category — or hunt identical name pairs.'
+          : 'ကတ်လှန်ပြီး API တိုင်းကို သူ့ DLL၊ category နဲ့ တွဲပါ — ဒါမှမဟုတ် နာမည်တူ အစုံတွေ ရှာပါ။'}</span>
+        <span class="gwg-card-best" data-best="memory"></span>
+        <span class="gwg-card-go">{en ? 'Play →' : 'ကစားရန် →'}</span>
+      </a>
+    </div>
+    <section class="gwg-panel">
+      <h2>{en ? 'How scoring works' : 'Score ဘယ်လို တွက်လဲ'}</h2>
+      <ul class="gwg-rules">
+        <li>{en ? 'Quiz: 100 points per correct answer, +10 per streak step, plus up to 50 time bonus.' : 'Quiz: အဖြေမှန်တစ်ပုဒ် ၁၀၀ point၊ ဆက်တိုက်မှန်ရင် streak တစ်ခုကို +၁၀၊ အချိန်ကျန်ရင် bonus ၅၀ အထိ ရမယ်။'}</li>
+        <li>{en ? 'Typing: every correct character scores, finishing a name adds a bonus; speed is shown as CPM and WPM.' : 'Typing: မှန်တဲ့ စာလုံးတိုင်း point ရတယ်၊ နာမည်တစ်ခု ပြီးရင် bonus ထပ်ရမယ်။ အမြန်နှုန်းကို CPM နဲ့ WPM ပြပေးမယ်။'}</li>
+        <li>{en ? 'Memory: pairs score, extra moves and seconds cost points, Peek costs 50.' : 'Memory: အစုံတွဲမိရင် point ရတယ်၊ move ပိုတာနဲ့ အချိန်ကြာတာက point လျော့စေတယ်၊ Peek က ၅၀ လျော့မယ်။'}</li>
+        <li>{en ? 'Win a game and confetti falls — unless your system asks for reduced motion, then it stays still. No sound, ever.' : 'နိုင်ရင် confetti ကျမယ် — system မှာ reduced motion ဖွင့်ထားရင်တော့ ငြိမ်ငြိမ်လေးပဲ ပြမယ်။ အသံကတော့ လုံးဝ မပါဘူး။'}</li>
+      </ul>
+      <button type="button" class="gwg-btn gwg-btn-ghost" id="gwg-reset-best">{en ? 'Reset my best scores' : 'Best score တွေ ရှင်းပစ်ရန်'}</button>
+      <span class="gwg-note" id="gwg-reset-note" aria-live="polite"></span>
+    </section>
+  )}
+
+  {mode === 'quiz' && (
+    <section class="gwg-panel" id="gwg-quiz">
+      <div class="gwg-controls">
+        <label>{en ? 'Category' : 'Category'}
+          <select id="gwg-quiz-cat">
+            <option value="">{en ? 'All categories' : 'Category အားလုံး'}</option>
+            {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
+          </select>
+        </label>
+        <button type="button" class="gwg-btn gwg-btn-main" id="gwg-quiz-start">{en ? 'Start quiz' : 'Quiz စရန်'}</button>
+        <span class="gwg-stat" id="gwg-quiz-stat"></span>
+      </div>
+      <div class="gwg-progress" aria-hidden="true"><span id="gwg-quiz-bar"></span></div>
+      <div class="gwg-timerbar" aria-hidden="true"><span id="gwg-quiz-timer"></span></div>
+      <div id="gwg-quiz-body" aria-live="polite">
+        <p class="gwg-placeholder">{en
+          ? 'Press Start — 10 questions drawn from the whole catalog (or one category, if you pick it).'
+          : 'Start နှိပ်ပါ — catalog တစ်ခုလုံး (ဒါမှမဟုတ် ရွေးထားတဲ့ category) ကနေ မေးခွန်း ၁၀ ပုဒ် ထုတ်ပေးမယ်။'}</p>
+      </div>
+    </section>
+  )}
+
+  {mode === 'typing' && (
+    <section class="gwg-panel" id="gwg-typing">
+      <div class="gwg-controls">
+        <label>{en ? 'Time' : 'အချိန်'}
+          <select id="gwg-type-dur">
+            <option value="30">30s</option>
+            <option value="60" selected>60s</option>
+            <option value="120">120s</option>
+          </select>
+        </label>
+        <label>{en ? 'Category' : 'Category'}
+          <select id="gwg-type-cat">
+            <option value="">{en ? 'All categories' : 'Category အားလုံး'}</option>
+            {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
+          </select>
+        </label>
+        <button type="button" class="gwg-btn gwg-btn-main" id="gwg-type-start">{en ? 'New run' : 'အသစ် စရန်'}</button>
+        <button type="button" class="gwg-btn" id="gwg-type-skip" disabled>{en ? 'Skip' : 'ကျော်ရန်'} →</button>
+        <span class="gwg-stat" id="gwg-type-stat"></span>
+      </div>
+      <div class="gwg-timerbar" aria-hidden="true"><span id="gwg-type-timer"></span></div>
+      <div class="gwg-type-word" id="gwg-type-word" aria-label={en ? 'API name to type' : 'ရိုက်ရမယ့် API နာမည်'}></div>
+      <div class="gwg-type-next" id="gwg-type-next" aria-hidden="true"></div>
+      <input class="gwg-type-input" id="gwg-type-input" type="text" autocomplete="off" autocapitalize="off"
+        autocorrect="off" spellcheck="false" disabled
+        placeholder={en ? 'Press “New run”, then type here…' : '“အသစ် စရန်” နှိပ်ပြီး ဒီမှာ ရိုက်ပါ…'}
+        aria-label={en ? 'Type the API name here' : 'API နာမည်ကို ဒီမှာ ရိုက်ပါ'} />
+      <div id="gwg-type-result" aria-live="polite"></div>
+    </section>
+  )}
+
+  {mode === 'memory' && (
+    <section class="gwg-panel" id="gwg-memory">
+      <div class="gwg-controls">
+        <label>{en ? 'Mode' : 'Mode'}
+          <select id="gwg-mem-mode">
+            <option value="clue">{en ? 'Clue match (API ↔ DLL + category)' : 'Clue match (API ↔ DLL + category)'}</option>
+            <option value="pairs">{en ? 'Name pairs (identical names)' : 'Name pairs (နာမည်တူ အစုံ)'}</option>
+          </select>
+        </label>
+        <label>{en ? 'Pairs' : 'အစုံ အရေအတွက်'}
+          <select id="gwg-mem-pairs">
+            <option value="6">6</option>
+            <option value="8" selected>8</option>
+            <option value="12">12</option>
+          </select>
+        </label>
+        <label>{en ? 'Category' : 'Category'}
+          <select id="gwg-mem-cat">
+            <option value="">{en ? 'All categories' : 'Category အားလုံး'}</option>
+            {categories.map((c) => <option value={c.slug}>{c.title}</option>)}
+          </select>
+        </label>
+        <button type="button" class="gwg-btn gwg-btn-main" id="gwg-mem-start">{en ? 'Deal cards' : 'ကတ် ဝေရန်'}</button>
+        <button type="button" class="gwg-btn" id="gwg-mem-peek" disabled>Peek (−50)</button>
+        <span class="gwg-stat" id="gwg-mem-stat"></span>
+      </div>
+      <div class="gwg-board" id="gwg-mem-board">
+        <p class="gwg-placeholder">{en
+          ? 'Press “Deal cards” — the board is shuffled fresh every game.'
+          : '“ကတ် ဝေရန်” နှိပ်ပါ — ကစားတိုင်း အသစ် မွှေပေးမယ်။'}</p>
+      </div>
+      <div id="gwg-mem-result" aria-live="polite"></div>
+    </section>
+  )}
+
+  <p class="gwg-foot">{en
+    ? 'Every name, DLL and category here comes straight from the gwapi catalog, so a game is also a tour of the docs. After a quiz question, follow the API link and read the full page while the answer is fresh.'
+    : 'ဒီက နာမည်၊ DLL၊ category အားလုံးက gwapi catalog က တိုက်ရိုက်ယူထားတာမို့ ကစားရင်းနဲ့ docs ကိုပါ လှည့်ကြည့်ပြီးသား ဖြစ်သွားမယ်။ Quiz တစ်ပုဒ်ဖြေပြီးရင် API link ကို နှိပ်ပြီး အဖြေမှတ်မိနေတုန်း စာမျက်နှာအပြည့်ကို ဖတ်ကြည့်ပါ။'}</p>
+</div>
+
+<style is:global>
+/* gwapi games — all classes gwg- prefixed; JS-built nodes need global CSS. */
+.gwg { position: relative; }
+.gwg-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.gwg-kicker { color: var(--faint); font-size: 11px; letter-spacing: .14em; font-weight: 700; margin-top: 6px; }
+.gwg-intro { color: var(--muted); max-width: 72ch; }
+.gwg-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 18px; }
+.gwg-tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); color: var(--text); font-weight: 600; font-size: 13px; }
+.gwg-tab:hover { color: #fff; text-decoration: none; border-color: var(--cyan); box-shadow: 0 0 12px rgba(76,195,255,.35); }
+.gwg-tab.on { color: #fff; border-color: var(--red); background: linear-gradient(90deg, rgba(229,72,77,.22), rgba(76,195,255,.16)); }
+.gwg-bestchip { color: var(--gold); font-size: 12.5px; font-weight: 600; }
+.gwg-panel { border: 1px solid var(--line); border-top: 2px solid rgba(76,195,255,.5); background: var(--panel); padding: 16px 18px; margin: 0 0 18px; }
+.gwg-panel h2 { margin-top: 2px; }
+.gwg-rules { color: var(--muted); padding-left: 20px; }
+.gwg-rules li { margin: 4px 0; }
+.gwg-note { color: var(--green); font-size: 12.5px; margin-left: 10px; }
+.gwg-foot { color: var(--muted); max-width: 72ch; font-size: 13px; }
+.gwg-placeholder { color: var(--muted); margin: 18px 0 6px; }
+
+.gwg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.gwg-card { display: flex; flex-direction: column; gap: 7px; border: 1px solid var(--line); border-top: 2px solid rgba(229,72,77,.55); background: var(--panel); padding: 16px; color: var(--muted); transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease; }
+.gwg-card:nth-child(2) { border-top-color: rgba(76,195,255,.6); }
+.gwg-card:nth-child(3) { border-top-color: rgba(224,170,62,.6); }
+.gwg-card:hover { color: var(--muted); text-decoration: none; transform: translateY(-2px); border-color: var(--line2); box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 0 14px rgba(76,195,255,.18); }
+.gwg-card strong { color: #fff; font-size: 16px; }
+.gwg-card-tag { color: var(--faint); font-size: 10.5px; letter-spacing: .13em; font-weight: 700; }
+.gwg-card-best { color: var(--gold); font-size: 12.5px; font-weight: 600; min-height: 1.2em; }
+.gwg-card-go { color: var(--cyan); font-weight: 700; margin-top: auto; }
+.gwg-card:hover .gwg-card-go { color: var(--red-bright); }
+
+.gwg-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+.gwg-controls label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.gwg-controls select { background: var(--panel2); color: var(--text); border: 1px solid var(--line2); padding: 7px 9px; font: inherit; font-size: 13px; max-width: 100%; }
+.gwg-controls select:focus-visible, .gwg-btn:focus-visible, .gwg-tab:focus-visible, .gwg-choice:focus-visible, .gwg-memcard:focus-visible, .gwg-type-input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.gwg-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; transition: transform .12s ease, border-color .2s ease, box-shadow .2s ease; }
+.gwg-btn:hover:not(:disabled) { border-color: var(--cyan); color: #fff; box-shadow: 0 0 12px rgba(76,195,255,.35); transform: translateY(-1px); }
+.gwg-btn:active:not(:disabled) { transform: scale(.96); }
+.gwg-btn:disabled { opacity: .45; cursor: not-allowed; }
+.gwg-btn-main { border-color: var(--red); background: linear-gradient(90deg, rgba(229,72,77,.28), rgba(76,195,255,.18)); color: #fff; }
+.gwg-btn-ghost { font-weight: 600; color: var(--muted); }
+.gwg-stat { color: var(--muted); font-size: 13px; font-weight: 600; }
+.gwg-stat b { color: var(--gold); }
+
+.gwg-progress, .gwg-timerbar { height: 6px; background: var(--panel2); border: 1px solid var(--line); margin: 0 0 8px; overflow: hidden; }
+.gwg-progress span, .gwg-timerbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--cyan)); transition: width .3s ease; }
+.gwg-timerbar span { background: var(--gold); transition: width .1s linear; }
+.gwg-timerbar span.low { background: var(--red-bright); }
+
+.gwg-q-kind { color: var(--faint); font-size: 11px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; margin: 10px 0 4px; }
+.gwg-q-text { font-size: 16.5px; color: #f0f0f5; margin: 4px 0 14px; max-width: 75ch; }
+.gwg-q-text .gwg-api { font-family: ui-monospace, Consolas, monospace; color: var(--cyan); }
+.gwg-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.gwg-choice { text-align: left; padding: 12px 14px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease; }
+.gwg-choice .gwg-key { display: inline-block; min-width: 20px; text-align: center; margin-right: 8px; padding: 0 4px; border: 1px solid var(--line2); border-radius: 4px; color: var(--faint); font-size: 11.5px; font-family: ui-monospace, monospace; }
+.gwg-choice.mono { font-family: ui-monospace, Consolas, monospace; color: var(--cyan-soft); }
+.gwg-choice:hover:not(:disabled) { border-color: var(--cyan); box-shadow: 0 0 12px rgba(76,195,255,.28); transform: translateY(-1px); }
+.gwg-choice:disabled { cursor: default; opacity: .75; }
+.gwg-choice.right { border-color: var(--green); background: rgba(143,214,148,.12); color: #eaffea; opacity: 1; box-shadow: 0 0 14px rgba(143,214,148,.3); }
+.gwg-choice.wrong { border-color: var(--red-bright); background: rgba(229,72,77,.14); color: #ffe9e9; opacity: 1; }
+.gwg-feedback { margin-top: 14px; border: 1px solid var(--line); border-left: 3px solid var(--green); background: var(--panel2); padding: 12px 14px; }
+.gwg-feedback.bad { border-left-color: var(--red-bright); }
+.gwg-feedback p { margin: 4px 0; color: var(--muted); }
+.gwg-feedback .gwg-verdict { font-weight: 800; color: var(--green); font-size: 15px; }
+.gwg-feedback.bad .gwg-verdict { color: var(--red-bright); }
+.gwg-feedback .gwg-nextrow { margin-top: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.gwg-result { text-align: center; padding: 14px 6px 6px; }
+.gwg-result .gwg-big { font-size: 34px; font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(76,195,255,.4); }
+.gwg-result .gwg-grade { color: var(--gold); font-weight: 700; font-size: 16px; }
+.gwg-result p { color: var(--muted); }
+.gwg-newbest { color: var(--gold); font-weight: 800; letter-spacing: .06em; }
+.gwg-review { text-align: left; max-width: 640px; margin: 14px auto; color: var(--muted); font-size: 13px; }
+.gwg-review li { margin: 3px 0; }
+.gwg-review .ok { color: var(--green); } .gwg-review .no { color: var(--red-bright); }
+
+.gwg-type-word { font-family: ui-monospace, Consolas, monospace; font-size: clamp(24px, 5vw, 40px); font-weight: 700; letter-spacing: .01em; min-height: 1.5em; margin: 14px 0 2px; word-break: break-all; color: var(--faint); }
+.gwg-type-word .done { color: var(--green); }
+.gwg-type-word .bad { color: var(--red-bright); text-decoration: underline wavy rgba(229,72,77,.7) 1.5px; }
+.gwg-type-word .cursor { color: #fff; border-bottom: 3px solid var(--cyan); }
+.gwg-type-next { font-family: ui-monospace, monospace; color: var(--faint); font-size: 13px; min-height: 1.4em; margin-bottom: 12px; }
+.gwg-type-next b { color: var(--muted); font-weight: 600; }
+.gwg-type-input { width: 100%; max-width: 560px; background: var(--panel2); border: 1px solid var(--line2); color: #fff; font-family: ui-monospace, Consolas, monospace; font-size: 18px; padding: 12px 14px; }
+.gwg-type-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(76,195,255,.35), 0 0 16px rgba(76,195,255,.18); outline: none; }
+.gwg-type-input:disabled { opacity: .5; }
+.gwg-type-input.shake { animation: gwg-shake .25s ease; }
+@keyframes gwg-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.gwg-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.gwg-board > .gwg-placeholder { grid-column: 1 / -1; }
+.gwg-memcard { position: relative; height: 96px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; font: inherit; }
+.gwg-memcard .gwg-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px; text-align: center; border: 1px solid var(--line2); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .38s ease, border-color .2s ease, box-shadow .2s ease; overflow: hidden; }
+.gwg-memcard .gwg-back { background: linear-gradient(145deg, #17171f, #101016); color: var(--faint); font-size: 22px; }
+.gwg-memcard .gwg-back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--red), transparent 55%, var(--cyan)); opacity: .7; }
+.gwg-memcard:hover:not(:disabled) .gwg-back { border-color: var(--cyan); box-shadow: 0 0 12px rgba(76,195,255,.3); }
+.gwg-memcard .gwg-front { background: var(--panel2); transform: rotateY(180deg); }
+.gwg-memcard.up .gwg-back { transform: rotateY(180deg); }
+.gwg-memcard.up .gwg-front { transform: rotateY(0); }
+.gwg-memcard .gwg-mname { font-family: ui-monospace, Consolas, monospace; color: var(--cyan); font-size: 13.5px; font-weight: 700; word-break: break-all; line-height: 1.3; }
+.gwg-memcard .gwg-mclue { color: var(--gold); font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; word-break: break-all; }
+.gwg-memcard .gwg-mcat { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.gwg-memcard.matched { cursor: default; }
+.gwg-memcard.matched .gwg-front { border-color: var(--green); background: rgba(143,214,148,.10); box-shadow: 0 0 12px rgba(143,214,148,.25); }
+.gwg-memcard.miss .gwg-front { border-color: var(--red-bright); }
+
+@media (max-width: 640px) {
+  .gwg-board { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .gwg-memcard { height: 84px; }
+  .gwg-panel { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gwg-card, .gwg-btn, .gwg-choice, .gwg-memcard .gwg-face, .gwg-progress span, .gwg-timerbar span { transition: none; }
+  .gwg-type-input.shake { animation: none; }
+  .gwg-card:hover, .gwg-btn:hover:not(:disabled), .gwg-choice:hover:not(:disabled) { transform: none; }
+}
+</style>
+
+<script define:vars={{ DATA, LANG: lang, MODE: mode, BASE: base }}>
+(() => {
+  'use strict';
+  const en = LANG === 'en';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuffle = (a) => { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+  const sample = (a, n) => shuffle(a).slice(0, n);
+  const apiHref = (slug) => BASE + (en ? '/en' : '') + '/api/' + slug + '/';
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = en ? {
+    best: 'Best', noBest: 'No best yet — set one!', newBest: '★ NEW BEST ★',
+    score: 'Score', playAgain: 'Play again', readApi: 'Read the API page →',
+  } : {
+    best: 'Best', noBest: 'Best record မရှိသေးဘူး — စချိုးလိုက်ပါ!', newBest: '★ BEST အသစ် ★',
+    score: 'Score', playAgain: 'နောက်တစ်ခါ ကစားရန်', readApi: 'API page ဖတ်ရန် →',
+  };
+
+  /* ---------- best scores (localStorage, this browser only) ---------- */
+  const KEY = 'gwapi-games-best-v1';
+  const loadBest = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const saveBest = (game, record) => {
+    const all = loadBest();
+    const prev = all[game];
+    const isNew = !prev || record.score > prev.score;
+    if (isNew) { all[game] = { ...record, date: new Date().toISOString().slice(0, 10) }; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {} }
+    return isNew;
+  };
+  const bestLine = (game) => {
+    const b = loadBest()[game];
+    if (!b) return T.noBest;
+    let extra = '';
+    if (game === 'quiz' && b.correct != null) extra = ' · ' + b.correct + '/' + b.total;
+    if (game === 'typing' && b.cpm != null) extra = ' · ' + b.cpm + ' CPM · ' + b.words + (en ? ' names' : ' နာမည်');
+    if (game === 'memory' && b.moves != null) extra = ' · ' + b.moves + (en ? ' moves' : ' move') + ' · ' + b.seconds + 's';
+    return '★ ' + T.best + ': ' + b.score + extra;
+  };
+  const chip = $('gwg-bestchip');
+  if (chip && MODE !== 'hub') chip.textContent = bestLine(MODE);
+
+  /* ---------- confetti (canvas, no sound, reduced-motion safe) ---------- */
+  let confettiRunning = false;
+  function confetti() {
+    if (reduced || confettiRunning) return; // still + silent when reduced motion
+    const canvas = $('gwg-confetti'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    const colors = ['#e5484d', '#4cc3ff', '#e0aa3e', '#8fd694', '#f2f2f5'];
+    const parts = Array.from({ length: 150 }, () => ({
+      x: Math.random() * canvas.width, y: -30 * dpr - Math.random() * canvas.height * 0.35,
+      w: (5 + Math.random() * 6) * dpr, h: (8 + Math.random() * 8) * dpr,
+      vy: (2.2 + Math.random() * 3.2) * dpr, vx: (Math.random() - 0.5) * 2.4 * dpr,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.25,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    }));
+    confettiRunning = true;
+    const t0 = performance.now();
+    (function frame(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of parts) {
+        p.x += p.vx + Math.sin((now - t0) / 300 + p.rot) * dpr; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      }
+      if (now - t0 < 2600) requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiRunning = false; }
+    })(t0);
+  }
+
+  /* ---------- hub ---------- */
+  if (MODE === 'hub') {
+    document.querySelectorAll('[data-best]').forEach((el) => { el.textContent = bestLine(el.dataset.best); });
+    const reset = $('gwg-reset-best');
+    if (reset) reset.addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch {}
+      document.querySelectorAll('[data-best]').forEach((el) => { el.textContent = bestLine(el.dataset.best); });
+      $('gwg-reset-note').textContent = en ? 'Cleared. Fresh start!' : 'ရှင်းပြီးပါပြီ။ အစက ပြန်စလို့ရပြီ!';
+    });
+    return;
+  }
+
+  /* ---------- quiz ---------- */
+  if (MODE === 'quiz') {
+    // Hand-written return-value / error traps (choices[0] is correct pre-shuffle).
+    const BANK = [
+      { api: 'CreateFileW', q: { en: 'CreateFileW fails to open the file. What does it return?', my: 'CreateFileW က ဖိုင်ဖွင့်မရဘူး။ ဘာပြန်ပေးလဲ?' },
+        choices: ['INVALID_HANDLE_VALUE', 'NULL', '0', 'INVALID_SOCKET'],
+        why: { en: 'Not NULL — CreateFileW returns INVALID_HANDLE_VALUE ((HANDLE)-1) on failure. The most common beginner trap.', my: 'NULL မဟုတ်ဘူး — ကျရှုံးရင် INVALID_HANDLE_VALUE ((HANDLE)-1) ပြန်ပေးတယ်။ Beginner အမှားအများဆုံး နေရာ။' } },
+      { api: 'FindFirstFileW', q: { en: 'FindFirstFileW finds no matching file. What does it return?', my: 'FindFirstFileW က ကိုက်ညီတဲ့ဖိုင် မတွေ့ဘူး။ ဘာပြန်ပေးလဲ?' },
+        choices: ['INVALID_HANDLE_VALUE', 'NULL', 'ERROR_FILE_NOT_FOUND', 'FALSE'],
+        why: { en: 'INVALID_HANDLE_VALUE, like CreateFileW. The error code itself comes from GetLastError.', my: 'CreateFileW လိုပဲ INVALID_HANDLE_VALUE ပြန်ပေးတယ်။ Error code ကိုတော့ GetLastError ကနေ ယူရတယ်။' } },
+      { api: 'VirtualAlloc', q: { en: 'VirtualAlloc cannot reserve the memory. What does it return?', my: 'VirtualAlloc က memory reserve လုပ်မရဘူး။ ဘာပြန်ပေးလဲ?' },
+        choices: ['NULL', 'INVALID_HANDLE_VALUE', '0 bytes written', 'STATUS_NO_MEMORY'],
+        why: { en: 'NULL on failure; call GetLastError for the reason (e.g. ERROR_NOT_ENOUGH_MEMORY).', my: 'ကျရှုံးရင် NULL ပြန်ပေးတယ်။ အကြောင်းရင်းကို GetLastError နဲ့ ကြည့်ရတယ် (ဥပမာ ERROR_NOT_ENOUGH_MEMORY)။' } },
+      { api: 'GetProcAddress', q: { en: 'GetProcAddress cannot find the exported function. What does it return?', my: 'GetProcAddress က export function ကို မတွေ့ဘူး။ ဘာပြန်ပေးလဲ?' },
+        choices: ['NULL', 'INVALID_HANDLE_VALUE', 'FARPROC(-1)', 'ERROR_PROC_NOT_FOUND'],
+        why: { en: 'NULL. The code ERROR_PROC_NOT_FOUND (127) is what GetLastError reports afterwards.', my: 'NULL ပြန်ပေးတယ်။ ERROR_PROC_NOT_FOUND (127) ဆိုတာက နောက်မှ GetLastError က ပြတဲ့ code ပါ။' } },
+      { api: 'socket', q: { en: 'socket() fails to create a socket. What does it return?', my: 'socket() က socket ဆောက်မရဘူး။ ဘာပြန်ပေးလဲ?' },
+        choices: ['INVALID_SOCKET', 'NULL', 'SOCKET_ERROR', '-1 as a HANDLE'],
+        why: { en: 'INVALID_SOCKET ((SOCKET)~0). Then WSAGetLastError tells you why.', my: 'INVALID_SOCKET ((SOCKET)~0) ပြန်ပေးတယ်။ အကြောင်းရင်းကို WSAGetLastError နဲ့ ကြည့်ရတယ်။' } },
+      { api: 'recv', q: { en: 'recv() returns 0. What happened?', my: 'recv() က 0 ပြန်ပေးလာတယ်။ ဘာဖြစ်တာလဲ?' },
+        choices: [{ en: 'The peer closed the connection gracefully', my: 'တစ်ဖက်က connection ကို ပုံမှန် ပိတ်လိုက်တာ' }, { en: 'An error occurred', my: 'Error ဖြစ်တာ' }, { en: 'No data yet, try again', my: 'Data မရောက်သေးတာ၊ ထပ်ကြိုးစားရမှာ' }, { en: 'The buffer was too small', my: 'Buffer သေးလွန်းတာ' }],
+        why: { en: '0 means an orderly shutdown by the peer. Errors return SOCKET_ERROR (-1) instead.', my: '0 ဆိုတာ တစ်ဖက်က စနစ်တကျ ပိတ်လိုက်တာ။ Error ဆိုရင် SOCKET_ERROR (-1) ပြန်ပေးတယ်။' } },
+      { api: 'WaitForSingleObject', q: { en: 'WaitForSingleObject times out before the object is signaled. What does it return?', my: 'WaitForSingleObject က object signal မဖြစ်ခင် timeout ဖြစ်သွားတယ်။ ဘာပြန်ပေးလဲ?' },
+        choices: ['WAIT_TIMEOUT', 'WAIT_OBJECT_0', 'FALSE', 'ERROR_TIMEOUT'],
+        why: { en: 'WAIT_TIMEOUT (0x102). WAIT_OBJECT_0 means the wait succeeded.', my: 'WAIT_TIMEOUT (0x102) ပြန်ပေးတယ်။ WAIT_OBJECT_0 ဆိုရင်တော့ စောင့်တာ အောင်မြင်တာပါ။' } },
+      { api: 'RegOpenKeyExW', q: { en: 'RegOpenKeyExW succeeds. What does it return?', my: 'RegOpenKeyExW အောင်မြင်တယ်။ ဘာပြန်ပေးလဲ?' },
+        choices: ['ERROR_SUCCESS (0)', 'TRUE', 'A valid HKEY as the return value', 'STATUS_SUCCESS'],
+        why: { en: 'Registry APIs return an LSTATUS directly: ERROR_SUCCESS (0) on success, the error code itself on failure — not GetLastError. The HKEY comes out through a pointer.', my: 'Registry API တွေက LSTATUS ကို တိုက်ရိုက်ပြန်ပေးတယ် — အောင်မြင်ရင် ERROR_SUCCESS (0)၊ ကျရင် error code ကိုယ်တိုင်။ GetLastError မဟုတ်ဘူး။ HKEY က pointer ကနေ ထွက်လာတာ။' } },
+      { api: 'BCryptEncrypt', q: { en: 'BCryptEncrypt succeeds. What kind of value does it return?', my: 'BCryptEncrypt အောင်မြင်တယ်။ ဘယ်လိုတန်ဖိုး ပြန်ပေးလဲ?' },
+        choices: [{ en: 'NTSTATUS — STATUS_SUCCESS (0)', my: 'NTSTATUS — STATUS_SUCCESS (0)' }, { en: 'BOOL TRUE', my: 'BOOL TRUE' }, { en: 'Bytes written', my: 'ရေးလိုက်တဲ့ byte အရေအတွက်' }, { en: 'ERROR_SUCCESS via GetLastError', my: 'GetLastError က ERROR_SUCCESS' }],
+        why: { en: 'BCrypt returns NTSTATUS: 0 (STATUS_SUCCESS) or a negative status code. Check with NT_SUCCESS(status).', my: 'BCrypt က NTSTATUS ပြန်ပေးတယ် — 0 (STATUS_SUCCESS) ဒါမှမဟုတ် အနှုတ် status code။ NT_SUCCESS(status) နဲ့ စစ်ရတယ်။' } },
+      { api: 'NtCreateFile', q: { en: 'How do you check whether NtCreateFile succeeded?', my: 'NtCreateFile အောင်မြင်လား ဘယ်လိုစစ်မလဲ?' },
+        choices: [{ en: 'NT_SUCCESS(status) on the returned NTSTATUS', my: 'ပြန်လာတဲ့ NTSTATUS ကို NT_SUCCESS(status) နဲ့ စစ်တယ်' }, { en: 'Handle != INVALID_HANDLE_VALUE', my: 'Handle != INVALID_HANDLE_VALUE လား စစ်တယ်' }, { en: 'GetLastError() == 0', my: 'GetLastError() == 0 လား စစ်တယ်' }, { en: 'Return value == TRUE', my: 'Return value == TRUE လား စစ်တယ်' }],
+        why: { en: 'NT Native APIs return NTSTATUS; the handle arrives through a pointer. NT_SUCCESS means the status is >= 0.', my: 'NT Native API တွေက NTSTATUS ပြန်ပေးပြီး handle က pointer ကနေ ထွက်လာတာ။ NT_SUCCESS ဆိုတာ status >= 0 ဖြစ်တာပါ။' } },
+      { api: 'GetLastError', q: { en: 'A Win32 call just succeeded. Is GetLastError() guaranteed to be 0?', my: 'Win32 call တစ်ခု အောင်မြင်သွားပြီ။ GetLastError() က 0 ဖြစ်ဖို့ သေချာလား?' },
+        choices: [{ en: 'No — most APIs only set it on failure', my: 'မသေချာဘူး — API အများစုက ကျရှုံးမှပဲ set လုပ်တာ' }, { en: 'Yes, success always clears it', my: 'သေချာတယ်၊ အောင်မြင်ရင် အမြဲ ရှင်းပစ်တယ်' }, { en: 'Yes, but only in kernel32', my: 'သေချာတယ်၊ ဒါပေမယ့် kernel32 မှာပဲ' }, { en: 'It returns the thread id instead', my: 'အဲဒီအစား thread id ပြန်ပေးတာ' }],
+        why: { en: 'Only read GetLastError after a call has actually failed. A stale value from an earlier failure can still be sitting there.', my: 'Call တကယ်ကျရှုံးပြီးမှ GetLastError ကို ဖတ်ပါ။ အရင် ကျရှုံးခဲ့တဲ့ တန်ဖိုးဟောင်း ကျန်နေနိုင်တယ်။' } },
+      { api: 'CreateMutexW', q: { en: 'CreateMutexW returns a valid handle, but the named mutex already existed. How do you know?', my: 'CreateMutexW က handle ပြန်ပေးတယ်၊ ဒါပေမယ့် အဲဒီနာမည်နဲ့ mutex ရှိပြီးသား။ ဘယ်လိုသိမလဲ?' },
+        choices: [{ en: 'GetLastError() == ERROR_ALREADY_EXISTS', my: 'GetLastError() == ERROR_ALREADY_EXISTS ဖြစ်နေမယ်' }, { en: 'The handle is INVALID_HANDLE_VALUE', my: 'Handle က INVALID_HANDLE_VALUE ဖြစ်နေမယ်' }, { en: 'It returns NULL', my: 'NULL ပြန်ပေးမယ်' }, { en: 'You cannot tell', my: 'သိလို့ မရဘူး' }],
+        why: { en: 'You get a handle to the existing mutex, and GetLastError reports ERROR_ALREADY_EXISTS. Single-instance apps rely on this.', my: 'ရှိပြီးသား mutex ရဲ့ handle ကို ရပြီး GetLastError က ERROR_ALREADY_EXISTS ပြမယ်။ Single-instance app တွေက ဒါကိုပဲ သုံးတာ။' } },
+      { api: 'MessageBoxW', q: { en: 'The user clicks OK in a MessageBoxW. What does it return?', my: 'User က MessageBoxW မှာ OK နှိပ်လိုက်တယ်။ ဘာပြန်ပေးလဲ?' },
+        choices: ['IDOK', 'TRUE', 'MB_OK', 'ERROR_SUCCESS'],
+        why: { en: 'The id of the button pressed: IDOK, IDCANCEL, IDYES, IDNO… MB_OK is the style you pass in, not the result.', my: 'နှိပ်လိုက်တဲ့ button ရဲ့ id ပြန်ပေးတာ — IDOK, IDCANCEL, IDYES, IDNO… MB_OK ဆိုတာက ထည့်ပေးရတဲ့ style ပါ၊ result မဟုတ်ဘူး။' } },
+      { api: 'GetAsyncKeyState', q: { en: 'GetAsyncKeyState: which bit says the key is down right now?', my: 'GetAsyncKeyState မှာ key က အခု ဖိထားဆဲလို့ ဘယ် bit က ပြောလဲ?' },
+        choices: [{ en: 'The high-order bit (0x8000)', my: 'အမြင့်ဆုံး bit (0x8000)' }, { en: 'The low-order bit (0x0001)', my: 'အနိမ့်ဆုံး bit (0x0001)' }, { en: 'The return value being TRUE', my: 'Return value TRUE ဖြစ်တာ' }, { en: 'Bit 8 (0x0100)', my: 'Bit 8 (0x0100)' }],
+        why: { en: '0x8000 set = key currently down. The low bit means “pressed since the last call” and is unreliable — do not build on it.', my: '0x8000 set ဖြစ်ရင် key က အခု ဖိထားဆဲ။ အနိမ့် bit က “နောက်ဆုံး call နောက်ပိုင်း နှိပ်ခဲ့တယ်” ဆိုတာဖြစ်ပြီး စိတ်မချရဘူး — အဲဒါကို အားမကိုးပါနဲ့။' } },
+      { api: 'OpenProcess', q: { en: 'OpenProcess is denied access to a protected process. What happens?', my: 'OpenProcess က protected process ကို ဝင်ခွင့်မရဘူး။ ဘာဖြစ်မလဲ?' },
+        choices: [{ en: 'Returns NULL, GetLastError is ERROR_ACCESS_DENIED (5)', my: 'NULL ပြန်ပေးပြီး GetLastError က ERROR_ACCESS_DENIED (5) ဖြစ်မယ်' }, { en: 'Returns INVALID_HANDLE_VALUE', my: 'INVALID_HANDLE_VALUE ပြန်ပေးမယ်' }, { en: 'Returns a handle with no rights', my: 'အခွင့်အရေးမရှိတဲ့ handle ပြန်ပေးမယ်' }, { en: 'Raises an exception', my: 'Exception တက်မယ်' }],
+        why: { en: 'NULL + ERROR_ACCESS_DENIED. Asking for fewer access rights (or SeDebugPrivilege) is the usual fix.', my: 'NULL + ERROR_ACCESS_DENIED ဖြစ်မယ်။ Access right လျှော့တောင်းတာ (ဒါမှမဟုတ် SeDebugPrivilege) က ပုံမှန် အဖြေပါ။' } },
+      { api: 'HeapAlloc', q: { en: 'HeapAlloc runs out of memory. What does it return?', my: 'HeapAlloc က memory ကုန်သွားတယ်။ ဘာပြန်ပေးလဲ?' },
+        choices: [{ en: 'NULL (unless HEAP_GENERATE_EXCEPTIONS)', my: 'NULL (HEAP_GENERATE_EXCEPTIONS မသုံးထားရင်)' }, { en: 'INVALID_HANDLE_VALUE', my: 'INVALID_HANDLE_VALUE' }, { en: 'A zero-size block', my: 'အရွယ်အစား 0 block တစ်ခု' }, { en: 'STATUS_NO_MEMORY', my: 'STATUS_NO_MEMORY' }],
+        why: { en: 'NULL by default. With HEAP_GENERATE_EXCEPTIONS it raises instead — which is why most code checks for NULL.', my: 'ပုံမှန်ဆို NULL ပြန်ပေးတယ်။ HEAP_GENERATE_EXCEPTIONS သုံးရင် exception တက်မယ် — ဒါကြောင့် code အများစုက NULL စစ်တာ။' } },
+      { api: 'WSAStartup', q: { en: 'WSAStartup fails. Where is the error code?', my: 'WSAStartup ကျရှုံးတယ်။ Error code က ဘယ်မှာလဲ?' },
+        choices: [{ en: 'In the return value itself', my: 'Return value ကိုယ်တိုင်ထဲမှာ' }, { en: 'Only in WSAGetLastError', my: 'WSAGetLastError ထဲမှာပဲ' }, { en: 'In GetLastError', my: 'GetLastError ထဲမှာ' }, { en: 'It returns SOCKET_ERROR', my: 'SOCKET_ERROR ပြန်ပေးတာ' }],
+        why: { en: 'WSAStartup returns 0 on success or the Winsock error code directly on failure.', my: 'WSAStartup က အောင်မြင်ရင် 0၊ ကျရှုံးရင် Winsock error code ကို တိုက်ရိုက် ပြန်ပေးတယ်။' } },
+      { api: 'IsDebuggerPresent', q: { en: 'IsDebuggerPresent returns a non-zero value. Meaning?', my: 'IsDebuggerPresent က သုညမဟုတ်တဲ့ တန်ဖိုး ပြန်ပေးတယ်။ အဓိပ္ပာယ်က?' },
+        choices: [{ en: 'A debugger is attached to this process', my: 'ဒီ process ကို debugger ချိတ်ထားတယ်' }, { en: 'The process is being traced by ETW', my: 'Process ကို ETW က စောင့်ကြည့်နေတယ်' }, { en: 'An error occurred', my: 'Error ဖြစ်တာ' }, { en: 'The PEB could not be read', my: 'PEB ဖတ်မရတာ' }],
+        why: { en: 'Non-zero BOOL = debugger attached (it reads the BeingDebugged flag in the PEB).', my: 'သုညမဟုတ်တဲ့ BOOL ဆိုတာ debugger ချိတ်ထားတာ (PEB ထဲက BeingDebugged flag ကို ဖတ်တာ)။' } },
+      { api: 'GetModuleHandleW', q: { en: 'What does GetModuleHandleW(NULL) return?', my: 'GetModuleHandleW(NULL) က ဘာပြန်ပေးလဲ?' },
+        choices: [{ en: 'A handle to your own .exe module', my: 'ကိုယ့် .exe module ရဲ့ handle' }, { en: 'NULL — NULL is invalid', my: 'NULL — NULL က မမှန်ကန်ဘူး' }, { en: 'A handle to kernel32.dll', my: 'kernel32.dll ရဲ့ handle' }, { en: 'The process handle', my: 'Process handle' }],
+        why: { en: 'NULL means “the main executable” — its base address, handy for parsing your own PE headers.', my: 'NULL ဆိုတာ “main executable” ကို ဆိုလိုတာ — သူ့ base address ရတယ်၊ ကိုယ့် PE header ဖတ်ဖို့ အသုံးဝင်တယ်။' } },
+      { api: 'CloseHandle', q: { en: 'CloseHandle fails (for example, the handle was already closed). What does it return?', my: 'CloseHandle ကျရှုံးတယ် (ဥပမာ handle က ပိတ်ပြီးသား)။ ဘာပြန်ပေးလဲ?' },
+        choices: ['FALSE', 'NULL', 'INVALID_HANDLE_VALUE', 'ERROR_INVALID_HANDLE as the return value'],
+        why: { en: 'FALSE, with ERROR_INVALID_HANDLE waiting in GetLastError. Double-closing is a real bug — the handle value may have been reused.', my: 'FALSE ပြန်ပေးပြီး ERROR_INVALID_HANDLE က GetLastError ထဲမှာ ရှိမယ်။ နှစ်ခါပိတ်တာက တကယ့် bug ပါ — handle တန်ဖိုးကို တခြားနေရာ ပြန်သုံးထားနိုင်တယ်။' } },
+      { api: 'bind', q: { en: 'bind() fails because the port is taken. What does it return?', my: 'bind() က port ကို တခြားသူ ယူထားလို့ ကျရှုံးတယ်။ ဘာပြန်ပေးလဲ?' },
+        choices: [{ en: 'SOCKET_ERROR, then WSAGetLastError = WSAEADDRINUSE', my: 'SOCKET_ERROR၊ ပြီးရင် WSAGetLastError = WSAEADDRINUSE' }, { en: 'INVALID_SOCKET', my: 'INVALID_SOCKET' }, { en: 'FALSE', my: 'FALSE' }, { en: 'The port number', my: 'Port နံပါတ်' }],
+        why: { en: 'Most Winsock calls return SOCKET_ERROR (-1) on failure; the detail is in WSAGetLastError.', my: 'Winsock call အများစုက ကျရှုံးရင် SOCKET_ERROR (-1) ပြန်ပေးတယ်။ အသေးစိတ်က WSAGetLastError ထဲမှာ။' } },
+    ];
+    const byName = new Map(DATA.map((e) => [e.n, e]));
+    const body = $('gwg-quiz-body'), stat = $('gwg-quiz-stat'), bar = $('gwg-quiz-bar'), timerBar = $('gwg-quiz-timer');
+    const catSel = $('gwg-quiz-cat');
+    const wantedCat = new URLSearchParams(location.search).get('cat');
+    if (wantedCat && [...catSel.options].some((o) => o.value === wantedCat)) catSel.value = wantedCat;
+    const TOTAL = 10, PER_Q = 20;
+    let qs = [], idx = 0, score = 0, streak = 0, correct = 0, timer = null, deadline = 0, answered = false, review = [];
+
+    const kindLabel = { desc: en ? 'Guess the API' : 'API ကို မှန်းပါ', dll: en ? 'Which DLL?' : 'ဘယ် DLL ကလဲ?', cat: en ? 'Which category?' : 'ဘယ် category ကလဲ?', ret: en ? 'Return value / error trap' : 'Return value / error ထောင်ချောက်' };
+
+    function makeQuestions(cat) {
+      const pool = cat ? DATA.filter((e) => e.c === cat) : DATA;
+      const usable = pool.length >= 8 ? pool : DATA;
+      const bank = BANK.filter((b) => byName.has(b.api) && (!cat || byName.get(b.api).c === cat));
+      const out = [], usedNames = new Set(), usedBank = new Set();
+      const pickEntry = () => {
+        for (let i = 0; i < 40; i++) { const e = usable[Math.floor(Math.random() * usable.length)]; if (!usedNames.has(e.n)) { usedNames.add(e.n); return e; } }
+        return usable[0];
+      };
+      const nameChoices = (e) => {
+        const sameCat = DATA.filter((x) => x.c === e.c && x.n !== e.n);
+        const others = DATA.filter((x) => x.n !== e.n);
+        const picks = sample(sameCat.length >= 3 ? sameCat : others, 3);
+        return shuffle([e.n, ...picks.map((p) => p.n)]);
+      };
+      while (out.length < TOTAL) {
+        const roll = Math.random();
+        if (roll < 0.25 && bank.length && usedBank.size < bank.length) {
+          let b; do { b = bank[Math.floor(Math.random() * bank.length)]; } while (usedBank.has(b.api));
+          usedBank.add(b.api);
+          const entry = byName.get(b.api);
+          const choices = b.choices.map((c) => (typeof c === 'string' ? c : c[LANG]));
+          out.push({ kind: 'ret', entry, text: b.q[LANG], choices: shuffle(choices), answer: choices[0], why: b.why[LANG], mono: typeof b.choices[0] === 'string' });
+        } else if (roll < 0.65) {
+          const e = pickEntry();
+          out.push({ kind: 'desc', entry: e, text: e.sum, choices: nameChoices(e), answer: e.n, mono: true,
+            why: (en ? 'That description is ' : 'အဲဒီ description က ') + e.n + ' (' + e.d + ' · ' + e.ct + ').' });
+        } else if (roll < 0.83) {
+          const e = pickEntry();
+          const dlls = [...new Set(DATA.map((x) => x.d))].filter((d) => d !== e.d);
+          out.push({ kind: 'dll', entry: e, text: (en ? 'Which DLL exports ' : 'ဘယ် DLL က export လုပ်တာလဲ — ') + '<span class="gwg-api">' + esc(e.n) + '</span>?',
+            html: true, choices: shuffle([e.d, ...sample(dlls, 3)]), answer: e.d, mono: true,
+            why: e.n + (en ? ' lives in ' : ' က ') + e.d + (en ? ' (' + e.ct + ').' : ' ထဲမှာ ရှိတယ် (' + e.ct + ')။') });
+        } else {
+          const e = pickEntry();
+          const cats = [...new Set(DATA.map((x) => x.ct))].filter((c) => c !== e.ct);
+          out.push({ kind: 'cat', entry: e, text: (en ? 'Which category does ' : 'ဘယ် category ထဲမှာ ပါလဲ — ') + '<span class="gwg-api">' + esc(e.n) + '</span>' + (en ? ' belong to?' : ' ?'),
+            html: true, choices: shuffle([e.ct, ...sample(cats, 3)]), answer: e.ct, mono: false,
+            why: e.n + ' · ' + e.d + ' · ' + e.ct + '.' });
+        }
+      }
+      return out;
+    }
+
+    function renderStat() {
+      stat.innerHTML = (en ? 'Question' : 'မေးခွန်း') + ' <b>' + Math.min(idx + 1, TOTAL) + '/' + TOTAL + '</b> · ' +
+        T.score + ' <b>' + score + '</b> · ' + (en ? 'Streak' : 'ဆက်တိုက်') + ' <b>' + streak + '</b>';
+      bar.style.width = (idx / TOTAL * 100) + '%';
+    }
+    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+    function startTimer() {
+      stopTimer(); deadline = Date.now() + PER_Q * 1000;
+      timerBar.style.width = '100%'; timerBar.classList.remove('low');
+      timer = setInterval(() => {
+        const left = Math.max(0, deadline - Date.now());
+        timerBar.style.width = (left / (PER_Q * 1000) * 100) + '%';
+        timerBar.classList.toggle('low', left < 5000);
+        if (left <= 0) { stopTimer(); answer(null); }
+      }, 100);
+    }
+    function showQuestion() {
+      answered = false; renderStat();
+      const q = qs[idx];
+      body.innerHTML =
+        '<div class="gwg-q-kind">' + esc(kindLabel[q.kind]) + ' · ' + (idx + 1) + '/' + TOTAL + '</div>' +
+        '<p class="gwg-q-text">' + (q.html ? q.text : esc(q.text)) + '</p>' +
+        '<div class="gwg-choices">' + q.choices.map((c, i) =>
+          '<button type="button" class="gwg-choice' + (q.mono ? ' mono' : '') + '" data-choice="' + esc(c) + '">' +
+          '<span class="gwg-key">' + (i + 1) + '</span>' + esc(c) + '</button>').join('') + '</div>' +
+        '<div id="gwg-quiz-feedback"></div>';
+      body.querySelectorAll('.gwg-choice').forEach((btn) =>
+        btn.addEventListener('click', () => answer(btn.dataset.choice)));
+      const first = body.querySelector('.gwg-choice'); if (first) first.focus({ preventScroll: true });
+      startTimer();
+    }
+    function answer(picked) {
+      if (answered) return; answered = true; stopTimer();
+      const q = qs[idx];
+      const right = picked === q.answer;
+      const timeLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      let gained = 0;
+      if (right) { gained = 100 + streak * 10 + Math.min(50, timeLeft * 3); score += gained; streak++; correct++; }
+      else streak = 0;
+      review.push({ name: q.entry.n, slug: q.entry.s, right });
+      body.querySelectorAll('.gwg-choice').forEach((btn) => {
+        btn.disabled = true;
+        if (btn.dataset.choice === q.answer) btn.classList.add('right');
+        else if (btn.dataset.choice === picked) btn.classList.add('wrong');
+      });
+      const verdict = right
+        ? (en ? 'Correct! +' + gained : 'မှန်တယ်! +' + gained)
+        : picked === null ? (en ? 'Time up! The answer was ' + q.answer : 'အချိန်ကုန်ပြီ! အဖြေမှန်က ' + q.answer)
+        : (en ? 'Not quite — the answer is ' + q.answer : 'မဟုတ်သေးဘူး — အဖြေမှန်က ' + q.answer);
+      $('gwg-quiz-feedback').innerHTML =
+        '<div class="gwg-feedback' + (right ? '' : ' bad') + '"><span class="gwg-verdict">' + esc(verdict) + '</span>' +
+        '<p>' + esc(q.why) + '</p><div class="gwg-nextrow">' +
+        '<button type="button" class="gwg-btn gwg-btn-main" id="gwg-quiz-next">' +
+        (idx + 1 < TOTAL ? (en ? 'Next question →' : 'နောက်တစ်ပုဒ် →') : (en ? 'See result' : 'ရလဒ် ကြည့်ရန်')) + '</button>' +
+        '<a href="' + apiHref(q.entry.s) + '">' + esc(q.entry.n) + ' — ' + T.readApi + '</a></div></div>';
+      renderStat();
+      const next = $('gwg-quiz-next');
+      next.focus({ preventScroll: true });
+      next.addEventListener('click', () => { idx++; idx < TOTAL ? showQuestion() : finish(); });
+    }
+    function finish() {
+      stopTimer(); bar.style.width = '100%'; timerBar.style.width = '0';
+      const isNew = saveBest('quiz', { score, correct, total: TOTAL });
+      if (chip) chip.textContent = bestLine('quiz');
+      const grade = correct === TOTAL ? (en ? 'Perfect — kernel-level memory!' : 'အပြည့်အဝ မှန်တယ် — kernel အဆင့် မှတ်ဉာဏ်ပဲ!')
+        : correct >= 8 ? (en ? 'Excellent — you know your way around the DLLs.' : 'အရမ်းကောင်းတယ် — DLL တွေကို ကျွမ်းနေပြီ။')
+        : correct >= 6 ? (en ? 'Solid. A few more rounds and it sticks.' : 'ကောင်းတယ်။ နောက်ထပ် အနည်းငယ် ကစားရင် မှတ်မိသွားမယ်။')
+        : correct >= 4 ? (en ? 'Warming up — the API pages below will help.' : 'အရှိန်ရလာပြီ — အောက်က API page တွေ ဖတ်ရင် ပိုကောင်းလာမယ်။')
+        : (en ? 'Every expert started somewhere. Read a few, then retry!' : 'ကျွမ်းကျင်သူတိုင်း အစက စခဲ့တာပဲ။ နည်းနည်း ဖတ်ပြီး ပြန်ကြိုးစားပါ!');
+      stat.innerHTML = T.score + ' <b>' + score + '</b>';
+      body.innerHTML = '<div class="gwg-result">' +
+        (isNew ? '<div class="gwg-newbest">' + T.newBest + '</div>' : '') +
+        '<div class="gwg-big">' + correct + '/' + TOTAL + ' · ' + score + '</div>' +
+        '<div class="gwg-grade">' + esc(grade) + '</div>' +
+        '<p>' + esc(bestLine('quiz')) + '</p>' +
+        '<ol class="gwg-review">' + review.map((r) =>
+          '<li><span class="' + (r.right ? 'ok' : 'no') + '">' + (r.right ? '✓' : '✗') + '</span> ' +
+          '<a href="' + apiHref(r.slug) + '">' + esc(r.name) + '</a></li>').join('') + '</ol>' +
+        '<button type="button" class="gwg-btn gwg-btn-main" id="gwg-quiz-again">' + T.playAgain + '</button></div>';
+      $('gwg-quiz-again').addEventListener('click', start);
+      if (correct >= 7) confetti();
+    }
+    function start() {
+      qs = makeQuestions(catSel.value); idx = 0; score = 0; streak = 0; correct = 0; review = [];
+      showQuestion();
+    }
+    $('gwg-quiz-start').addEventListener('click', start);
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (document.activeElement || {}).tagName;
+      if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const btn = body.querySelectorAll('.gwg-choice')[Number(e.key) - 1];
+        if (btn) { e.preventDefault(); answer(btn.dataset.choice); }
+      } else if (answered && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'gwg-quiz-next') {
+        const next = $('gwg-quiz-next'); if (next) { e.preventDefault(); next.click(); }
+      }
+    });
+  }
+
+  /* ---------- typing ---------- */
+  if (MODE === 'typing') {
+    const wordEl = $('gwg-type-word'), nextEl = $('gwg-type-next'), input = $('gwg-type-input');
+    const stat = $('gwg-type-stat'), timerBar = $('gwg-type-timer'), result = $('gwg-type-result');
+    const durSel = $('gwg-type-dur'), catSel = $('gwg-type-cat'), skipBtn = $('gwg-type-skip');
+    const wantedCat = new URLSearchParams(location.search).get('cat');
+    if (wantedCat && [...catSel.options].some((o) => o.value === wantedCat)) catSel.value = wantedCat;
+    let queue = [], current = null, running = false, startedAt = 0, endsAt = 0, tick = null;
+    let score = 0, words = 0, streak = 0, keystrokes = 0, goodKeys = 0, skipped = 0, prevLen = 0;
+
+    const pool = () => {
+      const p = catSel.value ? DATA.filter((e) => e.c === catSel.value) : DATA;
+      return (p.length >= 10 ? p : DATA).filter((e) => e.n.length >= 4);
+    };
+    function refill() { queue = queue.concat(sample(pool(), 40)); }
+    function renderWord() {
+      if (!current) { wordEl.textContent = ''; nextEl.textContent = ''; return; }
+      input.maxLength = current.n.length;
+      const typed = input.value;
+      wordEl.innerHTML = [...current.n].map((ch, i) => {
+        let cls = '';
+        if (i < typed.length) cls = typed[i].toLowerCase() === ch.toLowerCase() ? 'done' : 'bad';
+        else if (i === typed.length) cls = 'cursor';
+        return '<span class="' + cls + '">' + esc(ch) + '</span>';
+      }).join('');
+      nextEl.innerHTML = (en ? 'Next: ' : 'နောက်တစ်ခု: ') + queue.slice(0, 3).map((e) => '<b>' + esc(e.n) + '</b>').join(' · ') +
+        ' &nbsp;·&nbsp; ' + esc(current.d) + ' · ' + esc(current.ct);
+    }
+    function renderStat(leftMs) {
+      const elapsed = running && startedAt ? Math.max(1, (Date.now() - startedAt) / 1000) : 0;
+      const cpm = elapsed ? Math.round(goodKeys / elapsed * 60) : 0;
+      stat.innerHTML = '⏱ <b>' + Math.ceil(Math.max(0, leftMs) / 1000) + 's</b> · ' + T.score + ' <b>' + score + '</b> · ' +
+        (en ? 'Names' : 'နာမည်') + ' <b>' + words + '</b> · CPM <b>' + cpm + '</b> · ' +
+        (en ? 'Streak' : 'ဆက်တိုက်') + ' <b>' + streak + '</b>';
+    }
+    function advance(completed) {
+      if (completed) { words++; streak++; score += current.n.length * 2 + 10 + Math.min(30, streak * 2); }
+      else { skipped++; streak = 0; }
+      if (queue.length < 5) refill();
+      current = queue.shift(); input.value = ''; prevLen = 0; renderWord();
+    }
+    function finish() {
+      running = false; clearInterval(tick); input.disabled = true; skipBtn.disabled = true;
+      timerBar.style.width = '0';
+      const secs = Number(durSel.value);
+      const cpm = Math.round(goodKeys / secs * 60), wpm = Math.round(cpm / 5);
+      const acc = keystrokes ? Math.round(goodKeys / keystrokes * 100) : 100;
+      const isNew = words > 0 && saveBest('typing', { score, cpm, words });
+      if (chip) chip.textContent = bestLine('typing');
+      const grade = words >= 25 ? (en ? 'Blazing — your fingers know kernel32.' : 'အရမ်းမြန်တယ် — လက်ချောင်းတွေက kernel32 ကို သိနေပြီ။')
+        : words >= 15 ? (en ? 'Fast! API names are becoming muscle memory.' : 'မြန်တယ်! API နာမည်တွေ လက်က အလိုလို မှတ်မိလာပြီ။')
+        : words >= 8 ? (en ? 'Good pace. Watch the capitals in the middle.' : 'အရှိန်ကောင်းတယ်။ အလယ်က စာလုံးအကြီးတွေကို သတိထားပါ။')
+        : (en ? 'Warm-up done — one more run?' : 'အပူပေးပြီးပြီ — နောက်တစ်ခေါက် ထပ်လုပ်မလား?');
+      result.innerHTML = '<div class="gwg-result">' +
+        (isNew ? '<div class="gwg-newbest">' + T.newBest + '</div>' : '') +
+        '<div class="gwg-big">' + words + (en ? ' names' : ' နာမည်') + ' · ' + score + '</div>' +
+        '<div class="gwg-grade">' + esc(grade) + '</div>' +
+        '<p>CPM <b>' + cpm + '</b> · WPM <b>' + wpm + '</b> · ' + (en ? 'Accuracy' : 'တိကျမှု') + ' <b>' + acc + '%</b> · ' +
+        (en ? 'Skipped' : 'ကျော်ခဲ့တာ') + ' <b>' + skipped + '</b><br>' + esc(bestLine('typing')) + '</p>' +
+        '<button type="button" class="gwg-btn gwg-btn-main" id="gwg-type-again">' + T.playAgain + '</button></div>';
+      $('gwg-type-again').addEventListener('click', start);
+      renderStat(0);
+      if (words >= 10) confetti();
+    }
+    function start() {
+      clearInterval(tick);
+      queue = []; refill(); current = queue.shift(); prevLen = 0;
+      score = 0; words = 0; streak = 0; keystrokes = 0; goodKeys = 0; skipped = 0;
+      running = true; startedAt = 0; endsAt = 0;
+      result.innerHTML = ''; input.disabled = false; input.value = ''; skipBtn.disabled = false;
+      timerBar.style.width = '100%'; timerBar.classList.remove('low');
+      renderWord(); renderStat(Number(durSel.value) * 1000);
+      input.focus();
+    }
+    input.addEventListener('paste', (e) => e.preventDefault());
+    input.addEventListener('input', () => {
+      if (!running || !current) return;
+      if (!startedAt) {
+        startedAt = Date.now(); endsAt = startedAt + Number(durSel.value) * 1000;
+        tick = setInterval(() => {
+          const left = endsAt - Date.now();
+          timerBar.style.width = Math.max(0, left / (Number(durSel.value) * 1000) * 100) + '%';
+          timerBar.classList.toggle('low', left < 5000);
+          renderStat(left);
+          if (left <= 0) finish();
+        }, 100);
+      }
+      const typed = input.value;
+      const last = typed[typed.length - 1];
+      const grew = typed.length > prevLen; prevLen = typed.length;
+      if (grew && last !== undefined && typed.length <= current.n.length) {
+        keystrokes++;
+        if (last.toLowerCase() === current.n[typed.length - 1].toLowerCase()) { goodKeys++; score += 1; }
+        else if (!reduced) { input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); }
+      }
+      if (typed.toLowerCase() === current.n.toLowerCase()) advance(true);
+      else renderWord();
+      if (running) renderStat(endsAt - Date.now());
+    });
+    skipBtn.addEventListener('click', () => { if (running) { advance(false); input.focus(); } });
+    $('gwg-type-start').addEventListener('click', start);
+  }
+
+  /* ---------- memory match ---------- */
+  if (MODE === 'memory') {
+    const board = $('gwg-mem-board'), stat = $('gwg-mem-stat'), result = $('gwg-mem-result');
+    const modeSel = $('gwg-mem-mode'), pairsSel = $('gwg-mem-pairs'), catSel = $('gwg-mem-cat');
+    const peekBtn = $('gwg-mem-peek');
+    const wantedCat = new URLSearchParams(location.search).get('cat');
+    if (wantedCat && [...catSel.options].some((o) => o.value === wantedCat)) catSel.value = wantedCat;
+    let open = [], matched = 0, pairs = 0, moves = 0, lock = false, startedAt = 0, tick = null, peekUsed = false, playing = false;
+
+    const elapsed = () => (startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0);
+    function renderStat() {
+      stat.innerHTML = (en ? 'Pairs' : 'အစုံ') + ' <b>' + matched + '/' + pairs + '</b> · ' +
+        (en ? 'Moves' : 'Move') + ' <b>' + moves + '</b> · ⏱ <b>' + elapsed() + 's</b>';
+    }
+    function deal() {
+      clearInterval(tick);
+      pairs = Number(pairsSel.value); matched = 0; moves = 0; open = []; lock = false;
+      startedAt = 0; peekUsed = false; playing = true; result.innerHTML = '';
+      const clue = modeSel.value === 'clue';
+      let poolData = catSel.value ? DATA.filter((e) => e.c === catSel.value) : DATA;
+      // Clue cards show DLL + category, so chosen APIs need unique combos,
+      // otherwise two identical clue cards would be ambiguous.
+      const choose = (src) => {
+        const picked = [], seen = new Set();
+        for (const e of shuffle(src)) {
+          const combo = e.d + '|' + e.c;
+          if (clue && seen.has(combo)) continue;
+          seen.add(combo); picked.push(e);
+          if (picked.length === pairs) break;
+        }
+        return picked;
+      };
+      let picked = choose(poolData);
+      if (picked.length < pairs) picked = choose(DATA);
+      pairs = picked.length;
+      const cards = [];
+      picked.forEach((e, i) => {
+        cards.push({ pair: i, kind: 'name', entry: e });
+        cards.push(clue ? { pair: i, kind: 'clue', entry: e } : { pair: i, kind: 'name', entry: e });
+      });
+      board.innerHTML = shuffle(cards).map((c, i) => {
+        const front = c.kind === 'name'
+          ? '<span class="gwg-mname">' + esc(c.entry.n) + '</span><span class="gwg-mcat">' + (en ? 'API name' : 'API နာမည်') + '</span>'
+          : '<span class="gwg-mclue">' + esc(c.entry.d) + '</span><span class="gwg-mcat">' + esc(c.entry.ct) + '</span>';
+        return '<button type="button" class="gwg-memcard" data-pair="' + c.pair + '" data-idx="' + i + '" ' +
+          'aria-label="' + (en ? 'Face-down card ' : 'မှောက်ထားတဲ့ ကတ် ') + (i + 1) + '">' +
+          '<span class="gwg-face gwg-back" aria-hidden="true">?</span>' +
+          '<span class="gwg-face gwg-front">' + front + '</span></button>';
+      }).join('');
+      board.querySelectorAll('.gwg-memcard').forEach((card) => card.addEventListener('click', () => flip(card)));
+      peekBtn.disabled = false;
+      renderStat();
+    }
+    function flip(card) {
+      if (!playing || lock || card.classList.contains('up') || card.classList.contains('matched')) return;
+      if (!startedAt) { startedAt = Date.now(); tick = setInterval(renderStat, 500); }
+      card.classList.add('up');
+      open.push(card);
+      if (open.length < 2) return;
+      moves++; renderStat();
+      const [a, b] = open; open = [];
+      if (a.dataset.pair === b.dataset.pair) {
+        a.classList.add('matched'); b.classList.add('matched');
+        a.disabled = true; b.disabled = true;
+        matched++; renderStat();
+        if (matched === pairs) finish();
+      } else {
+        lock = true; a.classList.add('miss'); b.classList.add('miss');
+        setTimeout(() => {
+          a.classList.remove('up', 'miss'); b.classList.remove('up', 'miss'); lock = false;
+        }, reduced ? 500 : 850);
+      }
+    }
+    function finish() {
+      playing = false; clearInterval(tick); peekBtn.disabled = true;
+      const secs = elapsed();
+      const score = Math.max(100, pairs * 150 - Math.max(0, moves - pairs) * 10 - secs - (peekUsed ? 50 : 0));
+      const isNew = saveBest('memory', { score, moves, seconds: secs });
+      if (chip) chip.textContent = bestLine('memory');
+      const perfect = moves === pairs;
+      result.innerHTML = '<div class="gwg-result">' +
+        (isNew ? '<div class="gwg-newbest">' + T.newBest + '</div>' : '') +
+        '<div class="gwg-big">' + score + '</div>' +
+        '<div class="gwg-grade">' + esc(perfect
+          ? (en ? 'Flawless — every flip a match!' : 'အပြစ်ကင်းတယ် — လှန်တိုင်း တွဲမိတယ်!')
+          : (en ? 'Board cleared!' : 'Board ရှင်းသွားပြီ!')) + '</div>' +
+        '<p>' + pairs + (en ? ' pairs' : ' စုံ') + ' · ' + moves + (en ? ' moves' : ' move') + ' · ' + secs + 's' +
+        (peekUsed ? ' · Peek −50' : '') + '<br>' + esc(bestLine('memory')) + '</p>' +
+        '<button type="button" class="gwg-btn gwg-btn-main" id="gwg-mem-again">' + T.playAgain + '</button></div>';
+      $('gwg-mem-again').addEventListener('click', deal);
+      confetti();
+    }
+    peekBtn.addEventListener('click', () => {
+      if (!playing || peekUsed || lock) return;
+      peekUsed = true; peekBtn.disabled = true; lock = true;
+      const down = [...board.querySelectorAll('.gwg-memcard:not(.up):not(.matched)')];
+      down.forEach((c) => c.classList.add('up'));
+      setTimeout(() => { down.forEach((c) => c.classList.remove('up')); lock = false; }, reduced ? 2500 : 1500);
+    });
+    $('gwg-mem-start').addEventListener('click', deal);
+  }
+})();
+</script>

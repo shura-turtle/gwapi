@@ -13,7 +13,7 @@ why_use: >-
   Thread ကို တခြား user အဖြစ် ခဏ run စေချင်တဲ့အခါ (ImpersonateLoggedOnUser /
   SetThreadToken) သုံးဖို့ token ပွားယူတာ။ Primary token လိုချင်ရင်တော့
   DuplicateTokenEx သုံးရတယ် — ဒီ API က impersonation token ပဲ ထုတ်ပေးတယ်။
-related: [DuplicateTokenEx, ImpersonateLoggedOnUser, SetThreadToken]
+related: [DuplicateTokenEx, ImpersonateLoggedOnUser, OpenThreadToken]
 pitfalls:
   - "ဒီ API က impersonation token ပဲ ထုတ်တယ်။ CreateProcessAsUserW အတွက် primary token လိုရင် DuplicateTokenEx သုံး။"
   - "မူလ token handle မှာ TOKEN_DUPLICATE access ပါရမယ်။"

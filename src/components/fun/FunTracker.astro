@@ -1,0 +1,19 @@
+---
+// Invisible tracker — parent drops this ONCE in Base.astro (before </body>)
+// so visits/streak/API-reads count on every page, and the quiz hooks
+// (window.gwapiFun / gwapi:quiz-win event / mirror keys) exist site-wide.
+// Renders nothing. Safe to include alongside any other fun component:
+// initFun() is a singleton and visit counting is once per tab session.
+import type { FunLang } from './fun';
+interface Props { lang?: FunLang; totalWritten?: number }
+const { lang = 'my', totalWritten } = Astro.props;
+---
+<span hidden data-fun-tracker data-lang={lang} data-fun-total={totalWritten}></span>
+<script>
+  import { initFun } from './fun-client';
+  const el = document.querySelector<HTMLElement>('[data-fun-tracker]');
+  initFun({
+    lang: el?.dataset.lang === 'en' ? 'en' : 'my',
+    totalWritten: el?.dataset.funTotal ? parseInt(el.dataset.funTotal, 10) : undefined,
+  });
+</script>

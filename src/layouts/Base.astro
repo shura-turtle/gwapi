@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import { categories, catalog } from '../data/catalog';
 import { url, lurl } from '../lib/url';
 import '../styles/global.css';
+import FunTracker from '../components/fun/FunTracker.astro';
+import KonamiDragon from '../components/fun/KonamiDragon.astro';
 
 interface Props {
   title: string;
@@ -26,6 +28,33 @@ const byCategory = categories.map((cat) => ({
 }));
 const fullTitle = title === 'gwapi' ? 'gwapi' : `${title} — gwapi`;
 const currentCat = catalog.find((e) => e.slug === current)?.category;
+
+// UX round labels (MY/EN)
+const en = lang === 'en';
+const t = {
+  searchPh: en ? 'Search API…  ( / )' : 'API ရှာရန်…  ( / )',
+  settings: en ? 'Display settings' : 'ပြသမှု ဆက်တင်',
+  fontSize: en ? 'Font size' : 'စာလုံးအရွယ်အစား',
+  accent: en ? 'Accent color' : 'အရောင် (Accent)',
+  shortcuts: en ? 'Keyboard shortcuts' : 'Keyboard shortcut များ',
+  close: en ? 'Close' : 'ပိတ်ရန်',
+  favorites: en ? 'Favorites' : 'အကြိုက်ဆုံးများ',
+  favHint: en ? 'Star an API page (or press b) to save it here. Stored in this browser only.'
+              : 'API page မှာ ★ နှိပ်ပါ (ဒါမှမဟုတ် b) — ဒီ browser ထဲမှာပဲ သိမ်းထားတယ်။',
+};
+const shortcutRows: [string, string][] = [
+  ['/', en ? 'Focus search' : 'Search ကို focus လုပ်ရန်'],
+  ['Ctrl / Cmd + K', en ? 'Command palette (search + actions)' : 'Command palette (ရှာရန် + action များ)'],
+  ['g then h', en ? 'Go home' : 'Home သို့'],
+  ['g then p', 'Playground'],
+  ['g then g', 'Games'],
+  ['g then d', en ? 'Daily' : 'Daily (နေ့တိုင်း)'],
+  ['g then a', 'API List'],
+  ['b', en ? 'Bookmark / unbookmark this API' : 'ဒီ API ကို အကြိုက်ဆုံးထဲ ထည့်/ထုတ်'],
+  ['?', en ? 'This shortcuts help' : 'Shortcut အကူအညီ (ဒီ box)'],
+  ['Esc', en ? 'Close palette / panel / help' : 'Palette / panel / help ပိတ်ရန်'],
+  ['↑ ↓ Enter', en ? 'Move + open in palette' : 'Palette ထဲမှာ ရွေး + ဖွင့်'],
+];
 ---
 
 <!DOCTYPE html>
@@ -44,6 +73,14 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
     <meta property="og:image" content={new URL(url('/logo.png'), Astro.site)} />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#0b0b0f" />
+    <script is:inline>
+      // Apply saved font size / accent before first paint (no flash).
+      try {
+        var f = localStorage.getItem('gwapi:font'), a = localStorage.getItem('gwapi:accent');
+        if (f) document.documentElement.dataset.font = f;
+        if (a) document.documentElement.dataset.accent = a;
+      } catch (e) {}
+    </script>
     <link rel="alternate" hreflang="my" href={new URL(myHref, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(enHref, Astro.site)} />
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
@@ -86,7 +123,7 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
       <a class="brand" href={L('/')}>gwapi</a>
       <div class="searchwrap">
         <input class="search" id="q" type="search" autocomplete="off"
-          placeholder="" aria-label="Search API" />
+          placeholder={t.searchPh} aria-label="Search API" />
         <div class="results" id="results" role="listbox" aria-label="Search results"></div>
       </div>
       <nav>
@@ -95,14 +132,60 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         <a href={L('/api-list/')} class:list={['navbtn', { on: current === 'api-list' }]}>API List</a>
         <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') || current.startsWith('conventions-') || current === 'sal-annotations' }]}>Guides</a>
         <a href={L('/playground/')} class:list={['navbtn', { on: current === 'playground' }]}>Playground</a>
+        <a href={L('/games/')} class:list={['navbtn', { on: current === 'games' }]}>Games</a>
+        <a href={L('/daily/')} class:list={['navbtn', { on: current === 'daily' }]}>Daily</a>
       </nav>
       <div class="langtoggle" role="group" aria-label="Language">
         <a href={enHref} class:list={['langbtn', { on: lang === 'en' }]} hreflang="en">EN</a>
         <a href={myHref} class:list={['langbtn', { on: lang !== 'en' }]} hreflang="my">မြန်မာ</a>
       </div>
+      <button class="ux-settings-btn" id="ux-settings-btn" type="button"
+        aria-haspopup="dialog" aria-expanded="false" aria-controls="ux-settings"
+        title={t.settings} aria-label={t.settings}>Aa</button>
     </header>
+    <div class="ux-panel" id="ux-settings" role="dialog" aria-label={t.settings} hidden>
+      <div class="ux-group">
+        <h4>{t.fontSize}</h4>
+        <div class="ux-seg" role="group" aria-label={t.fontSize}>
+          <button type="button" data-font-set="s" aria-pressed="false">S</button>
+          <button type="button" data-font-set="m" aria-pressed="true">M</button>
+          <button type="button" data-font-set="l" aria-pressed="false">L</button>
+        </div>
+      </div>
+      <div class="ux-group">
+        <h4>{t.accent}</h4>
+        <div class="ux-accents" role="group" aria-label={t.accent}>
+          {([['red', '#e5484d', 'Red'], ['cyan', '#4cc3ff', 'Cyan'], ['gold', '#e0aa3e', 'Gold'], ['purple', '#9b6bff', 'Purple'], ['green', '#57c46a', 'Green']] as const).map(([name, color, label]) => (
+            <button type="button" data-accent-set={name} aria-pressed={name === 'red' ? 'true' : 'false'}>
+              <span class="dot" style={`background:${color};color:${color}`}></span>{label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="ux-group">
+        <button class="ux-wide-btn" id="ux-open-help" type="button">? &nbsp;{t.shortcuts}</button>
+        <p class="ux-hint">{t.favHint}</p>
+      </div>
+    </div>
+    <div class="ux-modal" id="ux-help" role="dialog" aria-modal="true" aria-label={t.shortcuts} hidden>
+      <div class="ux-modal-card">
+        <h3>{t.shortcuts}</h3>
+        <table class="ux-keys">
+          <tbody>
+            {shortcutRows.map(([keys, label]) => (
+              <tr><td>{keys.split(' ').map((k) => (k === 'then' || k === '+' || (k === '/' && keys.includes('+')) ? <span>{k} </span> : <><kbd>{k}</kbd>{' '}</>))}</td><td>{label}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <button class="ux-close" id="ux-help-close" type="button">{t.close} (Esc)</button>
+      </div>
+    </div>
     <div class="wrap">
       <aside class="side" id="sidebar" aria-label="API List">
+        <details id="ux-favs" open hidden>
+          <summary>★ {t.favorites} (<span id="ux-favs-count">0</span>)</summary>
+          <div id="ux-favs-list"></div>
+        </details>
         {byCategory.map(({ cat, entries, done }) => (
           <details open={cat.slug === currentCat}>
             <summary>{cat.title} ({done}/{entries.length})</summary>
@@ -143,6 +226,10 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
           <a href={L('/guides/aes-encryption/')} class:list={['guide', { on: current === 'aes-encryption' }]}>AES Encryption</a>
           <a href={L('/playground/')} class:list={['guide', { on: current === 'playground' }]}>Playground</a>
           <a href={L('/structures/')} class:list={['guide', { on: current === 'structures' || current.startsWith('structure-') }]}>Structures</a>
+          <a href={L('/enums/')} class:list={['guide', { on: current === 'enums' || current.startsWith('enum-') }]}>Enums</a>
+          <a href={L('/errors/')} class:list={['guide', { on: current === 'errors' }]}>Error Codes</a>
+          <a href={L('/games/')} class:list={['guide', { on: current === 'games' }]}>Games</a>
+          <a href={L('/daily/')} class:list={['guide', { on: current === 'daily' }]}>Daily API / Achievements</a>
           <a href={L('/guides/sal-annotations/')} class:list={['guide', { on: current === 'sal-annotations' }]}>What is [in] / [out] / [optional]</a>
           <a href={L('/guides/conventions-hungarian/')} class:list={['guide', { on: current === 'conventions-hungarian' }]}>Conventions: Hungarian Notation</a>
           <a href={L('/guides/conventions-calling/')} class:list={['guide', { on: current === 'conventions-calling' }]}>Conventions: Calling Conventions</a>
@@ -173,36 +260,242 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
       <span>gwapi</span>
       <span>{written.size}/{catalog.length} written</span>
     </footer>
-    <script define:vars={{ indexUrl: L('/search-index.json') }}>
+    <script define:vars={{ indexUrl: L('/search-index.json'), lang, homeHref: L('/'), playgroundHref: L('/playground/'), gamesHref: L('/games/'), dailyHref: L('/daily/'), apiListHref: L('/api-list/'), otherLangHref: en ? myHref : enHref, apiPrefix: L('/api/') }}>
+      // ===== UX round: command palette actions, keyboard shortcuts,
+      // favorites, per-API notes, font size, accent picker.
+      // All state is localStorage-only; nothing leaves the browser.
       const input = document.getElementById('q');
       const box = document.getElementById('results');
-      let index = null, sel = -1;
+      const en = lang === 'en';
+      const T = en ? {
+        actions: 'Actions', favorites: 'Favorites', random: 'Random API',
+        toggleLang: 'Switch to မြန်မာ', font: 'Font size', accent: 'Accent color',
+        playground: 'Go to Playground', games: 'Go to Games', daily: 'Go to Daily',
+        home: 'Go home', apiList: 'Go to API List', shortcuts: 'Keyboard shortcuts',
+        bookmark: 'Bookmark this API', unbookmark: 'Remove bookmark',
+        fav: 'Favorite', noResults: 'No results — try an API name, DLL, or Burmese word',
+        notWritten: 'Not written yet', cycle: 'click to cycle',
+        notesTitle: 'My notes', notesHint: 'Saved in this browser only — not sent anywhere.',
+        notesPh: 'Write your own note for this API…', saved: 'Saved ✓', clearNote: 'Clear note',
+        remove: 'Remove',
+      } : {
+        actions: 'Action များ', favorites: 'အကြိုက်ဆုံးများ', random: 'ကျပန်း API (Random)',
+        toggleLang: 'Switch to English', font: 'စာလုံးအရွယ်အစား (Font size)', accent: 'အရောင် (Accent)',
+        playground: 'Playground သို့', games: 'Games သို့', daily: 'Daily သို့',
+        home: 'Home သို့', apiList: 'API List သို့', shortcuts: 'Keyboard shortcut များ',
+        bookmark: 'ဒီ API ကို အကြိုက်ဆုံးထဲ ထည့်ရန်', unbookmark: 'အကြိုက်ဆုံးထဲက ထုတ်ရန်',
+        fav: 'အကြိုက်ဆုံး', noResults: 'မတွေ့ပါ — API နာမည်၊ DLL၊ ဒါမှမဟုတ် မြန်မာစကားလုံး စမ်းကြည့်ပါ',
+        notWritten: 'မရေးရသေးပါ', cycle: 'နှိပ်ပြီး ပြောင်းရန်',
+        notesTitle: 'ကိုယ်ပိုင်မှတ်စု', notesHint: 'ဒီ browser ထဲမှာပဲ သိမ်းထားတယ် — ဘယ်ကိုမှ မပို့ပါ။',
+        notesPh: 'ဒီ API အတွက် ကိုယ့်မှတ်စု ရေးပါ…', saved: 'သိမ်းပြီးပြီ ✓', clearNote: 'မှတ်စု ဖျက်ရန်',
+        remove: 'ထုတ်ရန်',
+      };
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+        getRaw(k, d) { try { return localStorage.getItem(k) || d; } catch { return d; } },
+        setRaw(k, v) { try { localStorage.setItem(k, v); } catch {} },
+      };
+
+      // ---- current API page? (detail page only, not /values/) ----
+      const apiMatch = location.pathname.match(/\/(?:en\/)?api\/([^/]+)\/?$/);
+      const apiSlug = apiMatch ? decodeURIComponent(apiMatch[1]) : null;
+      const apiName = document.title.replace(/ — gwapi$/, '');
+
+      // ---- font size + accent ----
+      const FONTS = ['s', 'm', 'l'], ACCENTS = ['red', 'cyan', 'gold', 'purple', 'green'];
+      const curFont = () => FONTS.includes(document.documentElement.dataset.font) ? document.documentElement.dataset.font : 'm';
+      const curAccent = () => ACCENTS.includes(document.documentElement.dataset.accent) ? document.documentElement.dataset.accent : 'red';
+      function syncSettings() {
+        document.querySelectorAll('[data-font-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fontSet === curFont())));
+        document.querySelectorAll('[data-accent-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.accentSet === curAccent())));
+      }
+      function setFont(v) { document.documentElement.dataset.font = v; store.setRaw('gwapi:font', v); syncSettings(); }
+      function setAccent(v) { document.documentElement.dataset.accent = v; store.setRaw('gwapi:accent', v); syncSettings(); }
+      const cycleFont = () => setFont(FONTS[(FONTS.indexOf(curFont()) + 1) % FONTS.length]);
+      const cycleAccent = () => setAccent(ACCENTS[(ACCENTS.indexOf(curAccent()) + 1) % ACCENTS.length]);
+      document.querySelectorAll('[data-font-set]').forEach((b) => b.addEventListener('click', () => setFont(b.dataset.fontSet)));
+      document.querySelectorAll('[data-accent-set]').forEach((b) => b.addEventListener('click', () => setAccent(b.dataset.accentSet)));
+      syncSettings();
+
+      // ---- settings panel + help modal ----
+      const panel = document.getElementById('ux-settings');
+      const panelBtn = document.getElementById('ux-settings-btn');
+      const help = document.getElementById('ux-help');
+      let lastFocus = null;
+      function togglePanel(force) {
+        const open = force != null ? force : panel.hidden;
+        panel.hidden = !open;
+        panelBtn.setAttribute('aria-expanded', String(open));
+      }
+      function openHelp() {
+        lastFocus = document.activeElement;
+        help.hidden = false; togglePanel(false);
+        document.getElementById('ux-help-close').focus();
+      }
+      function closeHelp() { help.hidden = true; if (lastFocus) lastFocus.focus(); }
+      panelBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePanel(); });
+      document.getElementById('ux-open-help').addEventListener('click', openHelp);
+      document.getElementById('ux-help-close').addEventListener('click', closeHelp);
+      help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
+      document.addEventListener('click', (e) => {
+        if (!panel.hidden && !e.target.closest('#ux-settings, #ux-settings-btn')) togglePanel(false);
+        if (!e.target.closest('.searchwrap')) box.classList.remove('open');
+      });
+
+      // ---- favorites (bookmarks) ----
+      const getFavs = () => store.get('gwapi:favorites', []);
+      const isFav = (slug) => getFavs().some((f) => f.slug === slug);
+      let starBtn = null;
+      function renderSidebarFavs() {
+        const favs = getFavs();
+        const wrap = document.getElementById('ux-favs');
+        document.getElementById('ux-favs-count').textContent = String(favs.length);
+        document.getElementById('ux-favs-list').innerHTML = favs.map((f) =>
+          `<div class="ux-fav-row"><a href="${apiPrefix}${encodeURIComponent(f.slug)}/" class="${f.slug === apiSlug ? 'on' : ''}">★ ${esc(f.name)}</a>` +
+          `<button type="button" data-unfav="${esc(f.slug)}" aria-label="${T.remove} ${esc(f.name)}" title="${T.remove}">×</button></div>`).join('');
+        wrap.hidden = favs.length === 0;
+      }
+      function syncStar() {
+        if (!starBtn || !apiSlug) return;
+        const on = isFav(apiSlug);
+        starBtn.setAttribute('aria-pressed', String(on));
+        starBtn.innerHTML = `<span class="star">${on ? '★' : '☆'}</span> ${on ? T.unbookmark : T.bookmark}`;
+      }
+      function toggleFav(slug, name) {
+        let favs = getFavs();
+        favs = isFav(slug) ? favs.filter((f) => f.slug !== slug)
+                           : [{ slug, name, ts: Date.now() }, ...favs];
+        store.set('gwapi:favorites', favs);
+        renderSidebarFavs(); syncStar();
+      }
+      document.getElementById('ux-favs-list').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-unfav]');
+        if (b) toggleFav(b.dataset.unfav, '');
+      });
+      renderSidebarFavs();
+
+      // ---- star button + notes, injected on API detail pages ----
+      if (apiSlug) {
+        const main = document.getElementById('main');
+        const h1 = main && main.querySelector('h1');
+        if (h1) {
+          starBtn = document.createElement('button');
+          starBtn.type = 'button'; starBtn.className = 'ux-star';
+          starBtn.addEventListener('click', () => toggleFav(apiSlug, apiName));
+          h1.after(starBtn); syncStar();
+        }
+        if (main) {
+          const notes = store.get('gwapi:notes', {});
+          const sec = document.createElement('section');
+          sec.className = 'ux-notes';
+          sec.innerHTML = `<h2>${esc(T.notesTitle)}</h2><p class="ux-hint">${esc(T.notesHint)}</p>` +
+            `<textarea aria-label="${esc(T.notesTitle)}" placeholder="${esc(T.notesPh)}"></textarea>` +
+            `<div class="ux-notes-bar"><span class="ux-saved" aria-live="polite"></span>` +
+            `<button type="button" class="ux-clear-note">${esc(T.clearNote)}</button></div>`;
+          const prevNext = main.querySelector('.prevnext');
+          if (prevNext) prevNext.before(sec); else main.appendChild(sec);
+          const ta = sec.querySelector('textarea');
+          const savedEl = sec.querySelector('.ux-saved');
+          ta.value = notes[apiSlug] || '';
+          let timer = 0;
+          ta.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              const all = store.get('gwapi:notes', {});
+              if (ta.value.trim()) all[apiSlug] = ta.value; else delete all[apiSlug];
+              store.set('gwapi:notes', all);
+              savedEl.textContent = T.saved;
+              setTimeout(() => { savedEl.textContent = ''; }, 1800);
+            }, 400);
+          });
+          sec.querySelector('.ux-clear-note').addEventListener('click', () => {
+            ta.value = ''; ta.dispatchEvent(new Event('input')); ta.focus();
+          });
+        }
+      }
+
+      // ---- command palette: search results + actions ----
+      let index = null, sel = -1, rows = [];
       async function load() {
         if (!index) index = await (await fetch(indexUrl)).json();
         return index;
       }
-      function render(items) {
-        sel = items.length ? 0 : -1;
-        box.innerHTML = items.length
-          ? items.map((it, i) =>
-              `<a href="${it.href}" class="${i === sel ? 'sel' : ''}"><span class="rname">${it.name}</span> ` +
-              `<span class="rmeta">${it.dll} · ${it.category}${it.written ? '' : ' · Not written yet'}</span></a>`).join('')
-          : '<div class="none">No results — try an API name, DLL, or Burmese word</div>';
+      async function randomApi() {
+        const data = (await load()).filter((it) => it.written && it.href.includes('/api/'));
+        if (!data.length) return;
+        let pick = data[Math.floor(Math.random() * data.length)];
+        if (data.length > 1 && apiSlug && pick.href.includes('/api/' + apiSlug + '/'))
+          pick = data[(data.indexOf(pick) + 1) % data.length];
+        location.href = pick.href;
+      }
+      // Each action: id, label, meta, search keys (EN+MY), run() or href.
+      function allActions() {
+        const list = [
+          { id: 'random', label: '🎲 ' + T.random, meta: '', keys: 'random ကျပန်း shuffle surprise', run: randomApi },
+          { id: 'playground', label: '▶ ' + T.playground, meta: 'g p', keys: 'playground စမ်းသပ် try code', href: playgroundHref },
+          { id: 'games', label: '🎮 ' + T.games, meta: 'g g', keys: 'games game ဂိမ်း quiz play', href: gamesHref },
+          { id: 'daily', label: '📅 ' + T.daily, meta: 'g d', keys: 'daily နေ့တိုင်း today challenge', href: dailyHref },
+          { id: 'home', label: '⌂ ' + T.home, meta: 'g h', keys: 'home ပင်မ main', href: homeHref },
+          { id: 'apilist', label: '☰ ' + T.apiList, meta: 'g a', keys: 'api list catalog စာရင်း all', href: apiListHref },
+          { id: 'lang', label: '🌐 ' + T.toggleLang, meta: '', keys: 'language english myanmar မြန်မာ ဘာသာ toggle', href: otherLangHref },
+          { id: 'font', label: 'Aa ' + T.font + ': ' + curFont().toUpperCase(), meta: T.cycle, keys: 'font size စာလုံး အရွယ် bigger smaller text', run: () => { cycleFont(); refreshPalette(); } },
+          { id: 'accent', label: '🎨 ' + T.accent + ': ' + curAccent(), meta: T.cycle, keys: 'accent color theme အရောင် red cyan gold purple green', run: () => { cycleAccent(); refreshPalette(); } },
+          { id: 'settings', label: '⚙ ' + (en ? 'Display settings' : 'ပြသမှု ဆက်တင်'), meta: '', keys: 'settings display ဆက်တင် preferences', run: () => { box.classList.remove('open'); togglePanel(true); } },
+          { id: 'shortcuts', label: '? ' + T.shortcuts, meta: '?', keys: 'keyboard shortcuts help အကူအညီ keys', run: openHelp },
+        ];
+        if (apiSlug) list.unshift({
+          id: 'bookmark', label: (isFav(apiSlug) ? '★ ' : '☆ ') + (isFav(apiSlug) ? T.unbookmark : T.bookmark),
+          meta: 'b', keys: 'bookmark favorite star အကြိုက်ဆုံး save',
+          run: () => { toggleFav(apiSlug, apiName); refreshPalette(); },
+        });
+        return list;
+      }
+      function renderPalette(actionRows, itemRows, favRows) {
+        rows = [...actionRows, ...(favRows || []), ...itemRows];
+        sel = rows.length ? 0 : -1;
+        const rowHtml = (r, i) =>
+          `<a href="${esc(r.href || '#')}" ${r.action ? `data-action="${r.action}"` : ''} class="${r.action ? 'action ' : ''}${i === sel ? 'sel' : ''}">` +
+          `<span class="rname">${esc(r.label)}</span> <span class="rmeta">${esc(r.meta || '')}</span></a>`;
+        let html = '', i = 0;
+        if (actionRows.length) html += `<div class="rhead">${esc(T.actions)}</div>` + actionRows.map((r) => rowHtml(r, i++)).join('');
+        if (favRows && favRows.length) html += `<div class="rhead">★ ${esc(T.favorites)}</div>` + favRows.map((r) => rowHtml(r, i++)).join('');
+        html += itemRows.map((r) => rowHtml(r, i++)).join('');
+        box.innerHTML = rows.length ? html : `<div class="none">${esc(T.noResults)}</div>`;
         box.classList.add('open');
       }
+      const actionRow = (a) => ({ action: a.id, label: a.label, meta: a.meta, href: a.href });
+      function showDefaultPalette() {
+        const favRows = getFavs().map((f) => ({ label: '★ ' + f.name, meta: T.fav, href: apiPrefix + encodeURIComponent(f.slug) + '/' }));
+        renderPalette(allActions().map(actionRow), [], favRows);
+      }
+      function refreshPalette() { if (box.classList.contains('open')) input.dispatchEvent(new Event('input')); }
+      function runAction(id) {
+        const a = allActions().find((x) => x.id === id);
+        if (!a) return;
+        if (a.href) location.href = a.href; else a.run();
+      }
+      box.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-action]');
+        if (a) { e.preventDefault(); runAction(a.dataset.action); }
+      });
+      input.addEventListener('focus', () => { if (!input.value.trim()) showDefaultPalette(); });
       input.addEventListener('input', async () => {
         const q = input.value.trim().toLowerCase();
-        if (!q) { box.classList.remove('open'); return; }
-        const data = await load();
+        if (!q) { showDefaultPalette(); return; }
         const terms = q.split(/\s+/);
-        const hits = data
+        const actionRows = allActions()
+          .filter((a) => terms.every((t) => (a.label + ' ' + a.keys).toLowerCase().includes(t)))
+          .map(actionRow);
+        const data = await load();
+        const itemRows = data
           .map((it) => {
-            const hay = it.search;
             let score = 0;
             for (const t of terms) {
-              if (it.name.toLowerCase() === t || (it.aliases||[]).some(a=>a.toLowerCase()===t)) score += 100;
+              if (it.name.toLowerCase() === t || (it.aliases || []).some((x) => x.toLowerCase() === t)) score += 100;
               else if (it.name.toLowerCase().startsWith(t)) score += 50;
-              else if (hay.includes(t)) score += 10;
+              else if (it.search.includes(t)) score += 10;
               else return null;
             }
             return { it, score: score + (it.written ? 5 : 0) };
@@ -210,24 +503,53 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
           .filter(Boolean)
           .sort((a, b) => b.score - a.score)
           .slice(0, 12)
-          .map((x) => x.it);
-        render(hits);
+          .map(({ it }) => ({ label: it.name, href: it.href,
+            meta: `${it.dll} · ${it.category}${it.written ? '' : ' · ' + T.notWritten}` }));
+        renderPalette(actionRows, itemRows, []);
       });
       input.addEventListener('keydown', (e) => {
         const links = [...box.querySelectorAll('a')];
-        if (e.key === 'Enter' && links.length) location.href = links[Math.max(sel, 0)].href;
+        if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          const a = links[Math.max(sel, 0)];
+          if (a.dataset.action) runAction(a.dataset.action); else location.href = a.href;
+        }
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           sel = Math.min(Math.max(sel + (e.key === 'ArrowDown' ? 1 : -1), 0), links.length - 1);
           links.forEach((a, i) => a.classList.toggle('sel', i === sel));
+          if (links[sel]) links[sel].scrollIntoView({ block: 'nearest' });
         }
         if (e.key === 'Escape') box.classList.remove('open');
       });
+
+      // ---- global keyboard shortcuts ----
+      let gPendingUntil = 0;
+      const typing = (e) => e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
       document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select(); }
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.searchwrap')) box.classList.remove('open');
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault(); input.focus(); input.select();
+          if (!input.value.trim()) showDefaultPalette();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (!help.hidden) closeHelp();
+          else if (!panel.hidden) togglePanel(false);
+          else if (box.classList.contains('open')) box.classList.remove('open');
+          else document.body.classList.remove('nav-open');
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey || typing(e)) return;
+        const k = e.key.toLowerCase();
+        if (Date.now() < gPendingUntil) {
+          gPendingUntil = 0;
+          const dest = { h: homeHref, p: playgroundHref, g: gamesHref, d: dailyHref, a: apiListHref }[k];
+          if (dest) { e.preventDefault(); location.href = dest; return; }
+        }
+        if (e.key === '/') { e.preventDefault(); input.focus(); input.select(); if (!input.value.trim()) showDefaultPalette(); }
+        else if (e.key === '?') { e.preventDefault(); openHelp(); }
+        else if (k === 'g') { gPendingUntil = Date.now() + 900; }
+        else if (k === 'b' && apiSlug) { toggleFav(apiSlug, apiName); }
       });
       // mobile sidebar drawer
       const tog = document.getElementById('navtoggle');
@@ -476,5 +798,7 @@ const currentCat = catalog.find((e) => e.slug === current)?.category;
         if (!document.hidden) start();
       })();
     </script>
+    <FunTracker lang={lang} totalWritten={written.size} />
+    <KonamiDragon lang={lang} />
   </body>
 </html>

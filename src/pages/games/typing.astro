@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Games from './_Games.astro';
+import { url } from '../../lib/url';
+---
+<Base title="Typing Challenge" current="games"
+  description="gwapi Typing Challenge — CreateRemoteThread၊ NtQueryInformationProcess လို Windows API နာမည်တွေကို အချိန်နဲ့ ပြိုင်ရိုက်ပါ။ CPM၊ WPM၊ တိကျမှု ပြပေးမယ်။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / <a href={url('/games/')}>games</a> / typing</div>
+  <Games lang="my" mode="typing" />
+</Base>

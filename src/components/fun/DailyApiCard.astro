@@ -1,0 +1,270 @@
+---
+// API of the Day card. Deterministic per LOCAL date (see fun.ts dailyIndex).
+// The server renders the build-date pick as a no-JS fallback; the client
+// recomputes for the visitor's local date and, only if it differs (or on
+// shuffle), fetches that API page's <meta name="description"> — which the
+// API template already sets to the plain-text summary — for the summary.
+// Pool is embedded as compact tuples (no summaries) to stay lean:
+//   full:    [slug, name, dll, categorySlug, status]
+//   compact: [slug, name]            (homepage strip variant)
+import { getCollection } from 'astro:content';
+import { catalog, categoryBySlug } from '../../data/catalog';
+import { lurl } from '../../lib/url';
+import { dateKey, pickDaily, type FunLang } from './fun';
+import ShareCardButton from './ShareCardButton.astro';
+
+interface Props { lang?: FunLang; compact?: boolean }
+const { lang = 'my', compact = false } = Astro.props;
+const en = lang === 'en';
+
+const written = new Map(
+  (await getCollection(en ? 'apiEn' : 'api')).map((e) => [e.id, e]),
+);
+const pool = catalog
+  .filter((e) => written.has(e.slug))
+  .sort((a, b) => (a.slug < b.slug ? -1 : 1))
+  .map((e) => ({
+    slug: e.slug, name: e.name, dll: e.dll, category: e.category,
+    status: e.status,
+    summary: (written.get(e.slug)?.data.summary ?? '').replace(/<[^>]+>/g, ''),
+  }));
+const today = pickDaily(pool, dateKey());
+const catTitle = today ? categoryBySlug.get(today.category)?.title ?? today.category : '';
+const statusLabel = (s: string) =>
+  s === 'undocumented' ? 'UNDOCUMENTED' : s === 'semidocumented' ? 'Semi-documented' : 'Documented';
+const tuples = compact
+  ? pool.map((e) => [e.slug, e.name])
+  : pool.map((e) => [e.slug, e.name, e.dll, e.category, e.status]);
+const catTitles = Object.fromEntries(
+  [...categoryBySlug.values()].map((c) => [c.slug, c.title]),
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const t = en
+  ? { kicker: 'API OF THE DAY', read: 'Read this API', shuffle: 'Shuffle', back: "Back to today's",
+      daily: 'Daily page', yesterday: 'Yesterday', tomorrow: 'Tomorrow', streak: 'day streak',
+      loading: 'Loading summary…' }
+  : { kicker: 'API OF THE DAY · ဒီနေ့ API', read: 'ဒီ API ကို ဖတ်မယ်', shuffle: 'အခြားတစ်ခု လှန်မယ်',
+      back: 'ဒီနေ့ API ပြန်ပြပါ', daily: 'Daily page', yesterday: 'မနေ့က', tomorrow: 'မနက်ဖြန်',
+      streak: 'ရက် ဆက်တိုက်', loading: 'Summary ယူနေတယ်…' };
+---
+{today && (
+  <section
+    class:list={['fun-daily', { compact }]}
+    data-fun-daily
+    data-lang={lang}
+    data-compact={compact ? '1' : ''}
+    data-base={base}
+    data-build-date={dateKey()}
+    data-build-slug={today.slug}
+    data-fun-total={pool.length}
+    aria-label={t.kicker}
+  >
+    <script type="application/json" data-fun-pool set:html={JSON.stringify(tuples)} />
+    {!compact && <script type="application/json" data-fun-cats set:html={JSON.stringify(catTitles)} />}
+    <div class="fun-daily-head">
+      <span class="fun-kicker">{t.kicker}</span>
+      <span class="fun-date" data-fun-date>{dateKey()}</span>
+      <span class="fun-streak" data-fun-streak hidden></span>
+    </div>
+    <div class="fun-daily-main">
+      <a class="fun-name" data-fun-name href={lurl(lang, `/api/${today.slug}/`)}>{today.name}</a>
+      {!compact && (
+        <span class="fun-badges">
+          <span class="badge" data-fun-dll>{today.dll}</span>
+          <a class="badge fun-cat" data-fun-cat href={lurl(lang, `/category/${today.category}/`)}>{catTitle}</a>
+          <span class:list={['badge', { undoc: today.status === 'undocumented' }]} data-fun-status>
+            {statusLabel(today.status)}
+          </span>
+        </span>
+      )}
+    </div>
+    {!compact && <p class="fun-summary" data-fun-summary>{today.summary}</p>}
+    <div class="fun-actions">
+      <a class="fun-btn fun-btn-main" data-fun-read href={lurl(lang, `/api/${today.slug}/`)}>{t.read} →</a>
+      {!compact && <button type="button" class="fun-btn" data-fun-shuffle>⚄ {t.shuffle}</button>}
+      {!compact && <button type="button" class="fun-btn" data-fun-back hidden>{t.back}</button>}
+      {!compact && <ShareCardButton lang={lang} followDaily />}
+      {compact && <a class="fun-btn" href={lurl(lang, '/daily/')}>{t.daily} →</a>}
+    </div>
+    {!compact && (
+      <p class="fun-neighbours">
+        <span>{t.yesterday}: <a data-fun-yesterday href={lurl(lang, '/daily/')}>…</a></span>
+        <span aria-hidden="true">·</span>
+        <span>{t.tomorrow}: <span class="fun-spoiler" data-fun-tomorrow title={en ? 'Hover to peek' : 'ကြည့်ချင် hover လုပ်'}>…</span></span>
+      </p>
+    )}
+  </section>
+)}
+
+<style>
+  .fun-daily{border:1px solid var(--line,#26262f);border-left:3px solid var(--gold,#e0aa3e);
+    background:linear-gradient(100deg,rgba(224,170,62,.10),rgba(76,195,255,.06) 65%,transparent);
+    padding:14px 16px;margin:10px 0}
+  .fun-daily.compact{padding:10px 14px}
+  .fun-daily-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fun-kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:var(--gold,#e0aa3e)}
+  .fun-date{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted,#9696a3)}
+  .fun-streak{margin-left:auto;font-size:12px;color:var(--gold,#e0aa3e);border:1px solid rgba(224,170,62,.5);
+    border-radius:999px;padding:2px 10px;background:rgba(224,170,62,.08)}
+  .fun-daily-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+  .fun-name{font-family:ui-monospace,monospace;font-size:22px;font-weight:700;color:var(--cyan,#4cc3ff);
+    text-shadow:0 0 14px rgba(76,195,255,.35)}
+  .compact .fun-name{font-size:18px}
+  .fun-name:hover{color:var(--red-bright,#ff6b6f)}
+  .fun-badges{display:inline-flex;flex-wrap:wrap;gap:2px;align-items:center}
+  .fun-cat:hover{text-decoration:none;color:var(--red-bright,#ff6b6f)}
+  .fun-summary{margin:8px 0 4px;max-width:75ch;color:var(--text,#d8d8e0)}
+  .fun-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .fun-btn{cursor:pointer;display:inline-block;border:1px solid var(--line2,#32323e);background:var(--panel,#121218);
+    color:var(--text,#d8d8e0);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;
+    transition:border-color .18s,box-shadow .18s,transform .18s}
+  .fun-btn:hover{border-color:var(--cyan,#4cc3ff);color:#fff;text-decoration:none;transform:translateY(-1px);
+    box-shadow:0 0 12px rgba(76,195,255,.25)}
+  .fun-btn-main{border-color:rgba(229,72,77,.6);background:linear-gradient(90deg,rgba(229,72,77,.25),rgba(76,195,255,.16));color:#fff}
+  .fun-neighbours{margin:10px 0 0;font-size:12.5px;color:var(--muted,#9696a3);display:flex;gap:8px;flex-wrap:wrap}
+  .fun-spoiler{filter:blur(5px);transition:filter .25s;cursor:help;font-family:ui-monospace,monospace;color:var(--cyan-soft,#8fcbe8)}
+  .fun-spoiler:hover,.fun-spoiler:focus{filter:none}
+  @media (prefers-reduced-motion:reduce){.fun-btn,.fun-spoiler{transition:none}}
+</style>
+
+<script>
+  import { initFun, onFunState } from './fun-client';
+  import { dateKey, dailyIndex, shiftDateKey } from './fun';
+
+  type Tuple = [string, string, string?, string?, string?];
+  const summaryCache = new Map<string, string>();
+
+  document.querySelectorAll<HTMLElement>('[data-fun-daily]').forEach((root) => {
+    if (root.dataset.init) return;
+    root.dataset.init = '1';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'my';
+    const compact = root.dataset.compact === '1';
+    const base = root.dataset.base || '';
+    const prefix = base + (lang === 'en' ? '/en' : '');
+    const pool: Tuple[] = JSON.parse(root.querySelector('[data-fun-pool]')!.textContent || '[]');
+    const cats: Record<string, string> = compact
+      ? {}
+      : JSON.parse(root.querySelector('[data-fun-cats]')?.textContent || '{}');
+    if (!pool.length) return;
+    const fun = initFun({ lang, totalWritten: pool.length });
+
+    const nameEl = root.querySelector<HTMLAnchorElement>('[data-fun-name]')!;
+    const readEl = root.querySelector<HTMLAnchorElement>('[data-fun-read]')!;
+    const dateEl = root.querySelector<HTMLElement>('[data-fun-date]')!;
+    const streakEl = root.querySelector<HTMLElement>('[data-fun-streak]')!;
+    const summaryEl = root.querySelector<HTMLElement>('[data-fun-summary]');
+    const shuffleBtn = root.querySelector<HTMLButtonElement>('[data-fun-shuffle]');
+    const backBtn = root.querySelector<HTMLButtonElement>('[data-fun-back]');
+
+    const todayKey = dateKey();
+    const todayIdx = dailyIndex(pool.length, todayKey);
+    let currentIdx = todayIdx;
+    // Server-rendered summary belongs to the build-date slug; cache it so
+    // shuffling away and back never refetches or shows a stale summary.
+    if (summaryEl && root.dataset.buildSlug) {
+      summaryCache.set(root.dataset.buildSlug, summaryEl.textContent || '');
+    }
+
+    dateEl.textContent = new Intl.DateTimeFormat('en-GB', {
+      weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+    }).format(new Date());
+    onFunState((s) => {
+      if (s.streak.current > 0) {
+        streakEl.hidden = false;
+        streakEl.textContent = lang === 'en'
+          ? `▲ ${s.streak.current}-day streak`
+          : `▲ ${s.streak.current} ရက် ဆက်တိုက်`;
+      }
+    });
+
+    async function fetchSummary(slug: string): Promise<string> {
+      if (summaryCache.has(slug)) return summaryCache.get(slug)!;
+      try {
+        const res = await fetch(`${prefix}/api/${slug}/`, { credentials: 'same-origin' });
+        if (!res.ok) throw new Error(String(res.status));
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const text = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+        summaryCache.set(slug, text);
+        return text;
+      } catch {
+        return ''; // offline / file:// — card still links correctly
+      }
+    }
+
+    async function show(idx: number, isDaily: boolean) {
+      currentIdx = idx;
+      const [slug, name, dll, cat, status] = pool[idx];
+      const href = `${prefix}/api/${slug}/`;
+      nameEl.textContent = name;
+      nameEl.href = href;
+      readEl.href = href;
+      let summary = '';
+      if (!compact) {
+        const dllEl = root.querySelector<HTMLElement>('[data-fun-dll]')!;
+        const catEl = root.querySelector<HTMLAnchorElement>('[data-fun-cat]')!;
+        const statusEl = root.querySelector<HTMLElement>('[data-fun-status]')!;
+        dllEl.textContent = dll || '';
+        catEl.textContent = cats[cat || ''] || cat || '';
+        catEl.href = `${prefix}/category/${cat}/`;
+        statusEl.textContent = status === 'undocumented' ? 'UNDOCUMENTED'
+          : status === 'semidocumented' ? 'Semi-documented' : 'Documented';
+        statusEl.classList.toggle('undoc', status === 'undocumented');
+      }
+      const announce = (sum: string) => window.dispatchEvent(new CustomEvent('gwapi:daily', {
+        detail: {
+          slug, name, dll: dll || '', category: cats[cat || ''] || cat || '',
+          status: status || '', summary: sum, date: todayKey,
+          url: new URL(href, location.origin).href, lang,
+        },
+      }));
+      if (isDaily) fun.recordDailySeen(todayKey, slug);
+      announce(summaryCache.get(slug) || ''); // share button is never stale
+      if (!compact && summaryEl) {
+        if (summaryCache.has(slug)) {
+          summary = summaryCache.get(slug)!;
+          summaryEl.textContent = summary;
+        } else {
+          summaryEl.textContent = lang === 'en' ? 'Loading summary…' : 'Summary ယူနေတယ်…';
+          summary = await fetchSummary(slug);
+          if (currentIdx !== idx) return; // user shuffled again meanwhile
+          summaryEl.textContent = summary;
+          announce(summary);
+        }
+      } else if (compact && !summaryCache.has(slug)) {
+        // No summary shown in compact mode, but a neighbouring
+        // ShareCardButton(followDaily) still wants one.
+        summary = await fetchSummary(slug);
+        if (currentIdx === idx && summary) announce(summary);
+      }
+    }
+
+    shuffleBtn?.addEventListener('click', () => {
+      let next = currentIdx;
+      while (pool.length > 1 && next === currentIdx) {
+        next = Math.floor(Math.random() * pool.length);
+      }
+      if (backBtn) backBtn.hidden = false;
+      fun.recordRandom();
+      void show(next, false);
+    });
+    backBtn?.addEventListener('click', () => {
+      backBtn.hidden = true;
+      void show(todayIdx, true);
+    });
+
+    // Yesterday / tomorrow neighbours (full card only).
+    const yEl = root.querySelector<HTMLAnchorElement>('[data-fun-yesterday]');
+    const tEl = root.querySelector<HTMLElement>('[data-fun-tomorrow]');
+    if (yEl) {
+      const y = pool[dailyIndex(pool.length, shiftDateKey(todayKey, -1))];
+      yEl.textContent = y[1];
+      yEl.href = `${prefix}/api/${y[0]}/`;
+    }
+    if (tEl) {
+      tEl.textContent = pool[dailyIndex(pool.length, shiftDateKey(todayKey, 1))][1];
+      tEl.tabIndex = 0;
+    }
+
+    void show(todayIdx, true);
+  });
+</script>

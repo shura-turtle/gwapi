@@ -11,7 +11,7 @@ summary: >-
 why_use: >-
   Used when you want to know where in memory a module starts and ends.
   Common in debuggers, memory scanners, and dump tools.
-related: [EnumProcessModules, GetModuleFileNameExW, OpenProcess]
+related: [EnumProcessModules, GetModuleBaseNameW, OpenProcess]
 pitfalls:
   - "cb must be exactly sizeof(MODULEINFO). Give the wrong value and it returns FALSE."
   - "You can't get information for a module loaded with LOAD_LIBRARY_AS_DATAFILE."

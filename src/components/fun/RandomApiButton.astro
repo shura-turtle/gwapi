@@ -1,0 +1,61 @@
+---
+// "Random API" — navigates straight to a random WRITTEN API page in the
+// current language (never the page you're already on). Embeds only the
+// slug list (~7 KB raw) so it can sit in the header/homepage cheaply.
+// For an in-place shuffle preview instead, DailyApiCard has its own
+// shuffle button. Each click counts toward the Dice Roller achievement.
+import { getCollection } from 'astro:content';
+import { catalog } from '../../data/catalog';
+import type { FunLang } from './fun';
+
+interface Props { lang?: FunLang; label?: string; class?: string }
+const { lang = 'my', label, class: cls = '' } = Astro.props;
+const en = lang === 'en';
+const written = new Set((await getCollection(en ? 'apiEn' : 'api')).map((e) => e.id));
+const slugs = catalog.filter((e) => written.has(e.slug)).map((e) => e.slug);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const text = label ?? (en ? 'Random API' : 'Random API · ကံစမ်းမယ်');
+---
+<button
+  type="button"
+  class:list={['fun-random', cls]}
+  data-fun-random
+  data-lang={lang}
+  data-base={base}
+  data-slugs={slugs.join(',')}
+  data-fun-total={slugs.length}
+  title={en ? 'Open a random API page' : 'ကျပန်း API page တစ်ခု ဖွင့်မယ်'}
+>⚄ {text}</button>
+
+<style>
+  .fun-random{cursor:pointer;border:1px solid var(--line2,#32323e);background:var(--panel,#121218);
+    color:var(--text,#d8d8e0);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;
+    transition:border-color .18s,box-shadow .18s,transform .18s}
+  .fun-random:hover{border-color:var(--cyan,#4cc3ff);color:#fff;transform:translateY(-1px);
+    box-shadow:0 0 12px rgba(76,195,255,.25)}
+  .fun-random:active{transform:scale(.96)}
+  @media (prefers-reduced-motion:reduce){.fun-random{transition:none}}
+</style>
+
+<script>
+  import { initFun } from './fun-client';
+
+  document.querySelectorAll<HTMLButtonElement>('[data-fun-random]').forEach((btn) => {
+    if (btn.dataset.init) return;
+    btn.dataset.init = '1';
+    const lang = btn.dataset.lang === 'en' ? 'en' : 'my';
+    const slugs = (btn.dataset.slugs || '').split(',').filter(Boolean);
+    const fun = initFun({ lang, totalWritten: slugs.length });
+    btn.addEventListener('click', () => {
+      if (!slugs.length) return;
+      const here = location.pathname.match(/\/api\/([a-z0-9_-]+)\/?$/i)?.[1]?.toLowerCase();
+      let slug = slugs[Math.floor(Math.random() * slugs.length)];
+      for (let i = 0; i < 8 && slug === here; i++) {
+        slug = slugs[Math.floor(Math.random() * slugs.length)];
+      }
+      fun.recordRandom();
+      const prefix = (btn.dataset.base || '') + (lang === 'en' ? '/en' : '');
+      location.assign(`${prefix}/api/${slug}/`);
+    });
+  });
+</script>

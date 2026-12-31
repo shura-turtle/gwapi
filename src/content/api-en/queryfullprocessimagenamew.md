@@ -12,7 +12,7 @@ why_use: >-
   Used when you want to know from a PID "which program is this, which file is it from".
   Because it works even with minimal access such as PROCESS_QUERY_LIMITED_INFORMATION,
   you can often get the name even of admin processes — that is its advantage.
-related: [OpenProcess, GetProcessImageFileNameW, GetModuleFileNameExW]
+related: [OpenProcess, GetProcessImageFileNameW, GetModuleFileNameW]
 pitfalls:
   - "lpdwSize is the buffer size on the way in (number of characters), and on the way out the number of characters written (excluding the final null). Remember it is a parameter used both ways."
   - "If the buffer is too small it returns FALSE and GetLastError is ERROR_INSUFFICIENT_BUFFER (122). Giving a large buffer (32768) is safe."

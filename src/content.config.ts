@@ -60,4 +60,14 @@ const structuresEn = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/structures-en' }),
   schema: structures.schema,
 });
-export const collections = { api, values, apiEn, valuesEn, guidesEn, structures, structuresEn };
+// One Markdown file per enum/constant set in src/content/enums/<slug>.md
+// Same frontmatter shape as structures; body holds value tables.
+const enums = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/enums' }),
+  schema: structures.schema,
+});
+const enumsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/enums-en' }),
+  schema: structures.schema,
+});
+export const collections = { api, values, apiEn, valuesEn, guidesEn, structures, structuresEn, enums, enumsEn };

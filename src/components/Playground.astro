@@ -13,6 +13,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       : 'API signature ကို ဖတ်ရင် ပုံစံကိုပဲ သိရတယ်။ ကိုယ်တိုင် run ကြည့်၊ ဖျက်ကြည့်၊ handle ပေါ်လာတာ၊ buffer ပြည့်လာတာ၊ GetLastError က 5 ဖြစ်သွားတာကို မြင်ရမှ အပြုအမူကို နားလည်တယ်။ Scenario တစ်ခုရွေး၊ parameter တွေပြောင်း၊ တစ်ဆင့်ချင်း သွားပြီး တမင် ကျရှုံးအောင်လည်း လုပ်ကြည့်ပါ။ ဒီမှာ စက်အစစ်ကို ဘာမှမထိဘူး — handle၊ byte၊ error အားလုံး browser ထဲက simulation ပဲ။'}</p>
   </div>
 
+  <div class="pg-mode" role="tablist" aria-label="Playground mode">
+    <button type="button" class="pg-mode-btn on" id="pg-mode-scenario">▶ {en ? 'Scenarios' : 'Scenario များ'}</button>
+    <button type="button" class="pg-mode-btn" id="pg-mode-challenge">★ {en ? 'Challenge mode' : 'Challenge mode (အမှတ်ယူ)'}</button>
+    <span class="pg-mode-score" id="pg-mode-score"></span>
+  </div>
+
+  <div id="pg-challenge" hidden></div>
+
+  <div id="pg-scenario-wrap">
   <div class="pg-tabs" role="tablist" id="pg-tabs"></div>
 
   <div class="pg-try" id="pg-try"></div>
@@ -51,7 +60,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="pg-panel-head"><span>{en ? 'Fake console' : 'Console (အတု)'}</span><span>C:\gwapi\playground.exe</span></div>
     <pre class="pg-console" id="pg-console"></pre>
   </section>
+  </div>
 
+
+  <section class="pg-panel pg-wasm" id="pg-wasm">
+    <div class="pg-panel-head"><span>⚡ WebAssembly — {en ? 'real execution' : 'အစစ် run တာ'}</span><span>winapi_shim.wasm · 2.4 KB</span></div>
+    <p class="pg-wasm-desc">{en
+      ? 'This one is not a simulation script: a small C WinAPI shim compiled to WebAssembly (clang --target=wasm32). OpenProcess / VirtualAllocEx / WriteProcessMemory / ReadProcessMemory / CreateRemoteThread really execute inside wasm linear memory — the hex dump below is the actual memory. Lazy-loaded only when you press the button.'
+      : 'ဒါက simulation script မဟုတ်ဘူး — C နဲ့ရေးထားတဲ့ WinAPI shim အသေးလေးကို WebAssembly compile လုပ်ထားတာ (clang --target=wasm32)။ OpenProcess / VirtualAllocEx / WriteProcessMemory / ReadProcessMemory / CreateRemoteThread တွေက wasm linear memory ထဲမှာ တကယ် execute ဖြစ်တယ် — အောက်က hex dump က memory အစစ်ပဲ။ Button နှိပ်မှပဲ load ဖြစ်တယ်။'}</p>
+    <div class="pg-controls">
+      <button type="button" class="pg-btn pg-btn-main" id="pg-wasm-run">⚡ {en ? 'Load WASM & run injection chain' : 'WASM load လုပ်ပြီး injection chain run'}</button>
+      <button type="button" class="pg-btn" id="pg-wasm-bad">{en ? 'Try PID 4 (System)' : 'PID 4 (System) စမ်းကြည့်'}</button>
+    </div>
+    <pre class="pg-console" id="pg-wasm-log">{en ? '(wasm not loaded yet)' : '(wasm မ load ရသေးဘူး)'}</pre>
+    <pre class="pg-console pg-wasm-hex" id="pg-wasm-hex" hidden></pre>
+  </section>
   <p class="pg-foot">{en
     ? 'Tip: use ← / → arrow keys to step. Every failure path here is a real one — the same error codes you would get on Windows. When a scenario clicks, open its API pages (top right of the code panel) and read the details with the behaviour already in your head.'
     : 'အကြံပြုချက်: ← / → arrow key တွေနဲ့ တစ်ဆင့်ချင်း သွားလို့ရတယ်။ ဒီက ကျရှုံးမှုတိုင်းက Windows အစစ်မှာ ရမယ့် error code အတိုင်းပဲ။ Scenario တစ်ခု နားလည်သွားရင် code panel ညာဘက်အပေါ်က API page တွေကို ဖွင့်ဖတ် — အပြုအမူကို ခေါင်းထဲမှာ မြင်ပြီးသားမို့ ပိုမှတ်မိလိမ့်မယ်။'}</p>
@@ -69,12 +92,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .pg-tab:hover { border-color:var(--pg-cyan); transform:translateY(-1px); }
   .pg-tab.on { color:#fff; border-color:var(--pg-red); background:linear-gradient(90deg, rgba(229,72,77,.28), rgba(76,195,255,.18)); box-shadow:0 0 12px rgba(229,72,77,.30); }
   .pg-tab.on small { color:#cfe9ff; }
+
+  .pg-wasm { margin-top:14px; border-left:3px solid var(--pg-gold); }
+  .pg-wasm-desc { padding:10px 14px 0; margin:0; font-size:13px; max-width:80ch; }
+  .pg-wasm .pg-controls { padding:10px 14px 0; }
+  .pg-wasm-hex { color:var(--pg-green); }
   .pg-try { border:1px dashed rgba(224,170,62,.55); background:rgba(224,170,62,.07); padding:9px 13px; margin-bottom:12px; font-size:13px; }
   .pg-try b { color:var(--pg-gold); }
   .pg-params { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:end; border:1px solid var(--line); background:var(--panel); padding:12px 14px; margin-bottom:12px; }
   .pg-field { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
   .pg-field input[type="text"], .pg-field input[type="number"], .pg-field select { background:#0d0d13; border:1px solid var(--line2); color:var(--text); padding:6px 8px; font:inherit; font-size:13px; min-width:110px; }
   .pg-field input:focus, .pg-field select:focus { outline:none; border-color:var(--pg-cyan); box-shadow:0 0 0 1px rgba(76,195,255,.35); }
+
+  .pg-field input[type="number"] { font-family:ui-monospace,Consolas,monospace; text-align:center; -moz-appearance:textfield; appearance:textfield; }
+  .pg-field input[type="number"]::-webkit-outer-spin-button, .pg-field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  .pg-stepper { display:inline-flex; align-items:stretch; border:1px solid var(--line2); background:#0d0d13; border-radius:6px; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+  .pg-stepper:focus-within { border-color:var(--pg-cyan); box-shadow:0 0 0 1px rgba(76,195,255,.35), 0 0 14px rgba(76,195,255,.22); }
+  .pg-stepper input[type="number"] { border:0 !important; background:transparent; min-width:74px; width:84px; padding:6px 2px; outline:none; box-shadow:none !important; }
+  .pg-step-btn { cursor:pointer; border:0; background:var(--panel2); color:var(--pg-cyan); font:inherit; font-size:15px; font-weight:700; width:30px; line-height:1; transition:all .12s; }
+  .pg-step-btn:hover { background:rgba(76,195,255,.16); color:#fff; }
+  .pg-step-btn:active { transform:scale(.9); background:rgba(229,72,77,.3); }
   .pg-checks { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
   .pg-check { display:inline-flex; gap:6px; align-items:center; font-family:ui-monospace,monospace; font-size:12px; color:var(--text); cursor:pointer; }
   .pg-check input { accent-color:var(--pg-red); width:15px; height:15px; cursor:pointer; }
@@ -141,6 +178,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .pg-console { margin:0; border:none; background:#07070b; color:#a9d69a; padding:13px 15px; min-height:96px; max-height:260px; overflow:auto; font-size:13px; line-height:1.6; white-space:pre-wrap; word-break:break-all; }
   .pg-console .pg-c-err { color:#ff8589; } .pg-console .pg-c-dim { color:#6d6d7a; } .pg-console .pg-c-in { color:#8fe3ff; }
   .pg-foot { color:var(--muted); font-size:13px; margin-top:14px; max-width:80ch; }
+  .pg-mode { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 4px; }
+  .pg-mode-btn { cursor:pointer; border:1px solid var(--line2); background:var(--panel); color:var(--muted); border-radius:6px; padding:8px 16px; font:inherit; font-size:13px; font-weight:700; transition:all .15s ease; }
+  .pg-mode-btn:hover { border-color:var(--pg-gold); color:#fff; transform:translateY(-1px); }
+  .pg-mode-btn.on { color:#fff; border-color:var(--pg-gold); background:linear-gradient(90deg, rgba(224,170,62,.28), rgba(229,72,77,.18)); box-shadow:0 0 12px rgba(224,170,62,.25); }
+  .pg-mode-score { font-family:ui-monospace,monospace; font-size:12.5px; color:var(--pg-gold); }
+  .pg-chal { border:1px solid rgba(224,170,62,.55); background:linear-gradient(120deg, rgba(224,170,62,.09), rgba(76,195,255,.06) 70%, transparent); padding:16px 18px; margin:12px 0; animation:pg-pop .4s ease both; }
+  .pg-chal-head { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:center; font-family:ui-monospace,monospace; font-size:12.5px; color:var(--muted); }
+  .pg-chal-head b { color:var(--pg-gold); font-size:14px; }
+  .pg-chal-bar { height:9px; background:#1c1c26; border:1px solid var(--line2); overflow:hidden; margin:10px 0 14px; }
+  .pg-chal-bar > div { height:100%; background:linear-gradient(90deg, var(--pg-gold), var(--pg-green)); transition:width .5s ease; }
+  .pg-chal h2 { margin:4px 0 8px; font-size:19px; }
+  .pg-chal-code { background:#0a0a10; border:1px solid var(--line); padding:11px 14px; overflow-x:auto; font-size:13px; line-height:1.6; white-space:pre; margin:10px 0; }
+  .pg-chal-opts { display:grid; gap:8px; margin:12px 0; }
+  .pg-chal-opt { text-align:left; cursor:pointer; border:1px solid var(--line2); background:var(--panel); color:var(--text); padding:11px 14px; font:inherit; font-size:13.5px; border-radius:6px; transition:all .15s ease; }
+  .pg-chal-opt:hover:not(:disabled) { border-color:var(--pg-cyan); transform:translateX(3px); }
+  .pg-chal-opt:disabled { cursor:default; opacity:.75; }
+  .pg-chal-opt.right { border-color:var(--pg-green); background:rgba(143,214,148,.13); color:#fff; opacity:1; }
+  .pg-chal-opt.wrong { border-color:var(--pg-red); background:rgba(229,72,77,.13); text-decoration:line-through; }
+  .pg-chal-opt code, .pg-chal code { font-family:ui-monospace,monospace; color:var(--pg-cyan); }
+  .pg-chal-fb { border-left:3px solid var(--pg-cyan); background:rgba(76,195,255,.07); padding:10px 13px; font-size:13.5px; margin:10px 0; animation:pg-pop .35s ease both; }
+  .pg-chal-fb.bad { border-left-color:var(--pg-red); background:rgba(229,72,77,.08); }
+  .pg-chal-fb.good { border-left-color:var(--pg-green); background:rgba(143,214,148,.09); }
+  .pg-chal-hint { border:1px dashed rgba(224,170,62,.6); background:rgba(224,170,62,.07); padding:9px 13px; font-size:13.5px; margin:10px 0; animation:pg-pop .35s ease both; }
+  .pg-chal-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .pg-chal-win { text-align:center; padding:18px 10px 8px; animation:pg-pop .5s ease both; }
+  .pg-chal-win .pg-win-score { font-family:ui-monospace,monospace; font-size:42px; font-weight:800; color:var(--pg-gold); text-shadow:0 0 22px rgba(224,170,62,.45); }
   @keyframes pg-pop { from { opacity:0; transform:translateY(5px) scale(.985); } to { opacity:1; transform:none; } }
   @keyframes pg-fill { from { width:0; } to { width:var(--w); } }
   @media (prefers-reduced-motion: reduce) { .pg * { animation:none !important; transition:none !important; } }
@@ -202,6 +265,33 @@ const PARAMS = {
     { id:'valueName', type:'text', label:['Value name', 'Value name'], def:'SystemRoot' },
     { id:'value', type:'text', label:['Stored value (REG_SZ)', 'Stored value (REG_SZ)'], def:'C:\\Windows' },
     { id:'bufSize', type:'number', label:['First buffer size (bytes)', 'First buffer size (bytes)'], def:4 },
+  ],
+  createproc: [
+    { id:'exe', type:'text', label:['Program (lpApplicationName)', 'Program (lpApplicationName)'], def:'C:\\Windows\\System32\\notepad.exe' },
+    { id:'args', type:'text', label:['Arguments', 'Arguments'], def:'notes.txt' },
+    { id:'suspended', type:'check', label:['CREATE_SUSPENDED', 'CREATE_SUSPENDED'], def:true },
+  ],
+  persist: [
+    { id:'hive', type:'select', label:['Hive', 'Hive'], def:'HKCU', options:['HKCU','HKLM'] },
+    { id:'valueName', type:'text', label:['Value name', 'Value name'], def:'GwapiDemo' },
+    { id:'path', type:'text', label:['Program path (REG_SZ)', 'Program path (REG_SZ)'], def:'C:\\gwapi\\demo.exe' },
+    { id:'admin', type:'check', label:['Running as admin', 'Running as admin'], def:false },
+  ],
+  token: [
+    { id:'target', type:'select', label:['Token owner', 'Token owner'], def:'SYSTEM (services.exe)',
+      options:['SYSTEM (services.exe)','Other user','Own process'] },
+    { id:'seDebug', type:'check', label:['SeDebugPrivilege enabled', 'SeDebugPrivilege enabled'], def:false },
+    { id:'dupRight', type:'check', label:['TOKEN_DUPLICATE requested', 'TOKEN_DUPLICATE requested'], def:true },
+  ],
+  pipe: [
+    { id:'name', type:'text', label:['Pipe name', 'Pipe name'], def:'gwapi-demo' },
+    { id:'client', type:'check', label:['Client connects', 'Client connects'], def:true },
+    { id:'msg', type:'text', label:['Message over the pipe', 'Message over the pipe'], def:'hello pipe' },
+  ],
+  mutex: [
+    { id:'name', type:'text', label:['Mutex name', 'Mutex name'], def:'gwapi-singleton' },
+    { id:'scope', type:'select', label:['Scope', 'Scope'], def:'Local', options:['Local','Global'] },
+    { id:'already', type:'check', label:['Another copy already running', 'Another copy already running'], def:false },
   ],
 };
 const VALUES = {};
@@ -570,6 +660,354 @@ function buildRegistry(v) {
   return { code, steps, intro, tryIt, links:['regopenkeyexw','regqueryvalueexw','regclosekey'] };
 }
 
+function buildCreateProc(v) {
+  const exe = String(v.exe || '').trim(), args = String(v.args || '').trim();
+  const flags = v.suspended ? 'CREATE_SUSPENDED' : '0';
+  const code = [
+    'STARTUPINFOW si = { sizeof(si) };',
+    'PROCESS_INFORMATION pi = { 0 };',
+    'BOOL ok = CreateProcessW(',
+    '    L"' + exe.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '",',
+    '    L"\\"' + exe.split('\\').pop().replace(/"/g, '\\"') + '\\"' + (args ? ' ' + args.replace(/"/g, '\\"') : '') + '",  // command line',
+    '    NULL, NULL, FALSE, ' + flags + ',',
+    '    NULL, NULL, &si, &pi);',
+    '// pi.hProcess, pi.hThread, pi.dwProcessId',
+    ...(v.suspended ? ['ResumeThread(pi.hThread);  // let it run'] : ['// thread already running']),
+    'CloseHandle(pi.hThread);',
+    'CloseHandle(pi.hProcess);  // child keeps running!',
+  ];
+  const intro = T('Program အသစ်တစ်ခု စတာက handle နှစ်ခု ပြန်ရတဲ့ ကိစ္စပဲ: process handle နဲ့ သူ့ရဲ့ ပထမ thread handle။ CREATE_SUSPENDED ဖွင့်ထားရင် process က ပေါ်လာပေမဲ့ thread က မရွေ့သေးဘူး — ResumeThread ခေါ်မှ စတယ်။ Debugger တွေက ဒီလိုပဲ စတယ်။',
+    'Starting a program hands you two handles: the process and its first thread. With CREATE_SUSPENDED the process exists but its thread is frozen — nothing runs until ResumeThread. That is exactly how debuggers start a target.');
+  const tryIt = T('CREATE_SUSPENDED ကို ဖြုတ်ပြီး run ကြည့် — အဆင့်တစ်ဆင့် ပျောက်သွားမယ်။ Program path ကို အလွတ်ထားရင် ဘာဖြစ်လဲ?',
+    'Untick CREATE_SUSPENDED and run — one step disappears. Then empty the program path: what happens?');
+  const links = ['createprocessw', 'resumethread', 'closehandle'];
+  if (!exe) return { code, intro, tryIt, links, steps:[
+    S({ line:2, title:'CreateProcessW(...)', ret:'ok = FALSE', err:errBad(2,'ERROR_FILE_NOT_FOUND'),
+      vars:[['ok','FALSE',true],['pi.hProcess','NULL',true]],
+      console:['<err>CreateProcessW failed, GetLastError = 2 (ERROR_FILE_NOT_FOUND)</err>'],
+      explain:T('Program path အလွတ်ဖြစ်နေလို့ ဘာကို run ရမှန်း မသိဘူး။ Path မှားရင်လည်း error 2 ပဲ ရတယ်။ Command line ထဲက ပထမစကားလုံးက program နာမည်ဖြစ်ပြီး space ပါရင် quote လုပ်ရတယ် — မဟုတ်ရင် Windows က မှားတဲ့ exe ကို ရှာမိတတ်တယ်။',
+        'An empty program path gives Windows nothing to run; a wrong path fails the same way, error 2. The first word of the command line is the program name, and paths with spaces must be quoted or Windows may find the wrong exe.') }),
+  ]};
+  const child = exe.split('\\').pop() || exe;
+  const pRow = ['0x1C0', 'Process: ' + child + ' (PID 5212)', 'PROCESS_ALL_ACCESS', 'open'];
+  const tRow = ['0x1C4', 'Thread: ' + child + ' main (TID 5216)', 'THREAD_ALL_ACCESS', 'open'];
+  const steps = [
+    S({ line:0, title:'STARTUPINFOW / PROCESS_INFORMATION', ret:'—', err:errOk(),
+      vars:[['si.cb', String(104), true],['pi','{ 0 }',true]],
+      console:['<dim>si.cb = sizeof(si), pi zeroed</dim>'],
+      explain:T('အရင် struct နှစ်ခု ပြင်ရတယ်။ si.cb မှာ struct အရွယ်ကို ထည့်ပေးရတာ Windows ရဲ့ version စစ်တဲ့ နည်းပဲ — မေ့ရင် CreateProcessW ကျရှုံးတတ်တယ်။ pi ကို သုညထားတာက အထွက်တန်ဖိုးတွေ အမှိုက်မဖြစ်အောင်ပဲ။',
+        'First prepare two structs. si.cb carries the struct size — Windows\u2019 way of version-checking; forget it and CreateProcessW may fail. Zeroing pi keeps the output values clean.') }),
+    S({ line:2, title:'CreateProcessW(' + flags + ')', ret:'ok = TRUE', err:errOk(), handles:[pRow, tRow],
+      vars:[['ok','TRUE',true],['pi.dwProcessId','5212',true],['pi.dwThreadId','5216',true],
+        ['thread state', v.suspended ? 'SUSPENDED (count 1)' : 'RUNNING', true]],
+      console:['<dim>si.cb = sizeof(si), pi zeroed</dim>',
+        'created ' + child + '  PID=5212  TID=5216' + (v.suspended ? '  [suspended]' : '  [running]')],
+      defender:'<b>DEFENDER SEES — Sysmon Event 1 (ProcessCreate)</b><br>ParentImage → Image = ' + esc(exe) + ', CommandLine, ParentProcessId. ' +
+        (v.suspended
+          ? T('CREATE_SUSPENDED နဲ့ စပြီး ချက်ချင်း memory ရေးတာက process hollowing ရဲ့ ပုံစံပဲ။ Debugger မဟုတ်တဲ့ program က suspended စရင် သတိထားရတယ်။',
+              'Starting suspended and then writing memory is the process-hollowing shape. A non-debugger creating suspended children deserves a look.')
+          : T('Parent-child ဆက်နွယ်မှုက defender အတွက် အဖိုးတန်ဆုံးပဲ: ဘယ် program က ဘယ်သူ့ကို မွေးလိုက်လဲ။ Word က cmd မွေးရင် သံသယပဲ။',
+              'The parent-child link is gold for defenders: who spawned whom. Word spawning cmd is suspicious; Explorer spawning notepad is not.')),
+      explain: v.suspended
+        ? T('Process ပေါ်လာပြီ၊ ဒါပေမဲ့ main thread က ရပ်ထားဆဲ — entry point ကို မရောက်သေးဘူး။ ဒီကြားထဲမှာ parent က child ရဲ့ memory ကို စစ်/ပြင်လို့ ရတယ်။ Handle နှစ်ခုလုံး ကိုယ့်ဆီမှာ ရှိတယ်။',
+            'The process exists, but its main thread is frozen before the entry point. In this window the parent can inspect or modify the child\u2019s memory. You hold both handles.')
+        : T('Process ပေါ်လာပြီး thread က တန်းပြီး run နေပြီ။ Suspended မဟုတ်ရင် child က ကိုယ့်ထက် အရင် အလုပ်စသွားနိုင်တယ် — ထိန်းချုပ်ချင်ရင် CREATE_SUSPENDED သုံး။',
+            'The process is up and its thread is already running. Without suspended, the child may act before you do — use CREATE_SUSPENDED when you need control first.') }),
+  ];
+  if (v.suspended) steps.push(S({ line:8, title:'ResumeThread(pi.hThread)', ret:'previous suspend count = 1', err:errOk(), handles:[pRow, tRow],
+    vars:[['thread state','RUNNING',true],['suspend count','1 → 0',true]],
+    console:steps[1].console.concat(['ResumeThread → was 1, now running']),
+    explain:T('ResumeThread က suspend count ကို လျှော့ချပြီး အရင်တန်ဖိုး (1) ကို ပြန်ပေးတယ်။ Count က 0 ရောက်မှ thread တကယ် ရွေ့တယ် — နှစ်ခါ suspend လုပ်ထားရင် နှစ်ခါ resume လုပ်ရတယ်။ အခု ' + child + ' စပြီး run ပြီ။',
+      'ResumeThread decrements the suspend count and returns the previous value (1). The thread only moves when the count hits 0 — suspend twice, resume twice. Now ' + child + ' is running.') }));
+  steps.push(S({ line:code.length - 2, title:'CloseHandle × 2', ret:'TRUE, TRUE', err:errOk(),
+    handles:[['0x1C0', pRow[1], pRow[2], 'closed'], ['0x1C4', tRow[1], tRow[2], 'closed']],
+    vars:[['pi.hProcess','closed',true],['child PID 5212','still running',true]],
+    console:steps[steps.length-1].console.concat(['CloseHandle(hThread), CloseHandle(hProcess) — child unaffected']),
+    explain:T('Handle နှစ်ခုလုံး ပိတ်လိုက်ပေမဲ့ child က ဆက် run နေတုန်းပဲ — လက်မှတ် ပြန်အပ်တာပဲ၊ သတ်တာ မဟုတ်ဘူး။ မပိတ်ဘဲ ထားရင် child သေသွားရင်တောင် process object က ကိုယ့် handle ကြောင့် ကျန်နေမယ်။ စောင့်ချင်ရင် WaitForSingleObject(pi.hProcess) ကို ပိတ်ခင် ခေါ်ရတယ်။',
+      'Both handles closed, yet the child keeps running — you returned your tickets, you did not kill it. Leave them open and the process object lingers after the child exits. To wait for it, call WaitForSingleObject(pi.hProcess) before closing.') }));
+  return { code, steps, intro, tryIt, links };
+}
+
+function buildPersist(v) {
+  const hive = v.hive === 'HKLM' ? 'HKEY_LOCAL_MACHINE' : 'HKEY_CURRENT_USER';
+  const name = String(v.valueName || 'GwapiDemo'), path = String(v.path || '');
+  const code = [
+    'HKEY hKey;',
+    'RegCreateKeyExW(' + hive + ',',
+    '    L"Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run",',
+    '    0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL);',
+    'RegSetValueExW(hKey, L"' + name.replace(/"/g, '\\"') + '", 0, REG_SZ,',
+    '    (const BYTE*)L"' + path.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '",',
+    '    (DWORD)((wcslen(path) + 1) * sizeof(WCHAR)));',
+    'RegCloseKey(hKey);',
+    '// next logon: Explorer reads Run and launches it',
+  ];
+  const intro = T('Registry Run key က persistence ရဲ့ အရိုးရှင်းဆုံး ပုံစံပဲ: logon တိုင်း Explorer က ဒီ key ထဲက program တွေကို run ပေးတယ်။ HKCU ဆိုရင် admin မလိုဘူး၊ HKLM ဆိုရင် user အားလုံးအတွက် ဖြစ်ပေမဲ့ admin လိုတယ်။ Defender မျက်စိနဲ့ ကြည့်ကြမယ်။',
+    'The registry Run key is the simplest persistence there is: at every logon, Explorer launches whatever is listed there. HKCU needs no admin; HKLM covers all users but demands admin. Watch it through a defender\u2019s eyes.');
+  const tryIt = T('HKLM ကို ရွေးပြီး admin ကို ဖြုတ်ထားကြည့် — ဘယ်အဆင့်မှာ ကျရှုံးလဲ? ပြီးရင် admin တပ်ပြီး ပြန် run ကြည့်။',
+    'Pick HKLM with admin unticked — which step fails? Then tick admin and run again.');
+  const links = ['regcreatekeyexw', 'regsetvalueexw', 'regclosekey'];
+  if (v.hive === 'HKLM' && !v.admin) return { code, intro, tryIt, links, steps:[
+    S({ line:1, title:'RegCreateKeyExW(HKLM\\...\\Run)', ret:'ERROR_ACCESS_DENIED (5)', err:errBad(5,'ERROR_ACCESS_DENIED','return value'),
+      vars:[['hKey','(not opened)',true]],
+      console:['<err>r = 5 (ERROR_ACCESS_DENIED) — HKLM needs admin</err>'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 12/13: nothing (blocked)</b><br>' +
+        T('ကျရှုံးသွားတဲ့ ကြိုးစားမှုက event မထွက်ဘူး။ ဒါကြောင့် HKCU Run key ကို စောင့်ကြည့်ဖို့ ပိုအရေးကြီးတယ် — admin မလိုဘဲ ရေးလို့ရတယ်။',
+          'A blocked attempt leaves no registry event. That is why watching the HKCU Run key matters more — anyone can write it, no admin needed.'),
+      explain:T('HKLM က စက်တစ်ခုလုံးအတွက် ဖြစ်လို့ admin အခွင့်လိုတယ်။ Admin မဟုတ်ရင် error 5 နဲ့ ကျရှုံးတယ်။ Registry API တွေက error ကို return value အဖြစ် တိုက်ရိုက် ပြန်ပေးတာ မှတ်မိလား? HKCU ပြောင်းကြည့်ပါ — ကိုယ့် user အတွက်ပဲ ဖြစ်ပေမဲ့ အခွင့်မလိုဘူး။',
+        'HKLM is machine-wide, so it needs admin; without it you get error 5. Remember registry APIs return the error directly. Switch to HKCU — it only affects your user, but needs no privilege.') }),
+  ]};
+  const hRow = ['0x9C', 'Registry key (' + v.hive + '\\...\\Run)', 'KEY_SET_VALUE', 'open'];
+  return { code, intro, tryIt, links, steps:[
+    S({ line:1, title:'RegCreateKeyExW(' + v.hive + '\\...\\Run)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
+      vars:[['hKey','0x9C',true]],
+      console:['hKey = 0x9C  (' + v.hive + ' Run key)'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 12 (RegistryEvent: create/open key)</b><br>TargetObject = ' + v.hive + '\\Software\\Microsoft\\Windows\\CurrentVersion\\Run<br>' +
+        T('Key က ရှိနှင့်ပြီးသားမို့ Event 12 က အမြဲ မထွက်ဘူး။ အရေးကြီးတာက နောက်အဆင့် value ရေးတာပဲ။',
+          'The key usually already exists, so Event 12 may not fire. The value write in the next step is the one that matters.'),
+      explain:T('Run key ကို ဖွင့်ပြီးပြီ (မရှိရင် ဖန်တီးပေးတယ် — RegCreateKeyExW ရဲ့ အလုပ်)။ KEY_SET_VALUE ဆိုတာ ရေးခွင့်ပဲ တောင်းတာ — လိုသလောက်ပဲ တောင်းတဲ့ အကျင့်ကောင်းပဲ။',
+        'The Run key is open (created if missing — that is RegCreateKeyExW\u2019s job). KEY_SET_VALUE asks only for write access: ask for what you need, no more.') }),
+    S({ line:4, title:'RegSetValueExW(REG_SZ)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'), handles:[hRow],
+      vars:[['value name', name, true],['data', '"' + path + '"', true],['type','REG_SZ',true]],
+      mem:[{ label:'value data (UTF-16)', addr:'registry', bytes:bytesOf(path, 20), total:Math.max(20, path.length), text:name + ' = "' + path + '"' }],
+      console:['hKey = 0x9C  (' + v.hive + ' Run key)', 'set ' + name + ' = "' + path + '"'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 13 (RegistryEvent: value set)</b><br>TargetObject = ' + v.hive + '\\...\\Run\\' + esc(name) + '<br>Details = ' + esc(path) + '<br>' +
+        T('ဒါက classic persistence alert ပဲ။ Run key ထဲ အသစ်ဝင်လာတဲ့ value တိုင်းကို စစ်သင့်တယ် — အထူးသဖြင့် Temp/AppData ထဲက path တွေ၊ random နာမည်တွေဆိုရင်။',
+          'This is the classic persistence alert. Every new Run-key value deserves a check — especially paths in Temp/AppData or random-looking names.'),
+      explain:T('Value ရေးပြီးပြီ။ Size မှာ null terminator အတွက် +1 ပါတာ သတိထား — (length + 1) * 2 bytes။ ဒါမေ့ရင် ဖတ်တဲ့ဘက်မှာ စာသား ပြတ်သွားတတ်တယ်။ အခု logon တိုင်း ဒီ program run မယ်။',
+        'Value written. Note the size includes the null terminator: (length + 1) * 2 bytes. Forget it and readers get a truncated string. From now on this program runs at every logon.') }),
+    S({ line:7, title:'RegCloseKey(hKey)', ret:'ERROR_SUCCESS (0)', err:errOk('return value'),
+      handles:[['0x9C', hRow[1], hRow[2], 'closed']],
+      vars:[['hKey','0x9C (closed)',true]],
+      console:['hKey = 0x9C  (' + v.hive + ' Run key)', 'set ' + name + ' = "' + path + '"', 'RegCloseKey(0x9C) = 0'],
+      explain:T('Key ပိတ်ပြီးပြီ။ ရေးထားတဲ့ value က registry ထဲမှာ ကျန်နေတယ် — handle ပိတ်တာက ရေးထားတာကို မဖျက်ဘူး။ ဖယ်ချင်ရင် RegDeleteValueW နဲ့ value ကို ဖျက်ရတယ်။',
+        'Key closed. The value stays in the registry — closing the handle does not undo the write. Removing it takes RegDeleteValueW.') }),
+    S({ line:8, title:T('နောက် logon', 'next logon'), ret:T('Explorer က run ပေးတယ်', 'Explorer launches it'), err:errOk(),
+      vars:[['parent','explorer.exe',true],['launched', path.split('\\').pop() || path, true]],
+      console:['hKey = 0x9C  (' + v.hive + ' Run key)', 'set ' + name + ' = "' + path + '"', 'RegCloseKey(0x9C) = 0',
+        '<dim>— user logs on again —</dim>', 'explorer.exe → ' + path],
+      defender:'<b>DEFENDER SEES — Sysmon Event 1 (ProcessCreate)</b><br>ParentImage = explorer.exe, Image = ' + esc(path) + '<br>' +
+        T('Logon မှာ explorer က မွေးတဲ့ program တွေကို Run key စာရင်းနဲ့ တိုက်စစ်ရင် persistence ကို ဖမ်းမိတယ်။ Autoruns tool က ဒီအလုပ်ကို လုပ်ပေးတယ်။',
+          'Cross-checking explorer-spawned programs at logon against the Run key catches this persistence. The Autoruns tool does exactly that inventory.'),
+      explain:T('ဒါက persistence ရဲ့ အနှစ်သာရပဲ: code က တစ်ခါပဲ run ပြီး registry ထဲမှာ မှတ်ချက်ထားခဲ့တယ်၊ နောက်ပိုင်း Windows ကိုယ်တိုင်က logon တိုင်း ပြန် run ပေးတယ်။ Legit program တွေလည်း ဒီလိုပဲ လုပ်တယ် (chat app တွေ) — ဒါကြောင့် defender က "ဘယ်သူ၊ ဘယ် path" ကို ကြည့်ရတယ်။',
+        'That is persistence in one picture: code runs once, leaves a note in the registry, and Windows itself re-runs it at every logon. Legit apps do this too (chat clients), so defenders judge who and which path.') }),
+  ]};
+}
+
+function buildToken(v) {
+  const own = v.target === 'Own process', system = v.target.startsWith('SYSTEM');
+  const access = v.dupRight ? 'TOKEN_DUPLICATE | TOKEN_QUERY' : 'TOKEN_QUERY';
+  const code = [
+    '// EDUCATIONAL / DEFENSIVE VIEW ONLY',
+    'HANDLE hProc = OpenProcess(PROCESS_QUERY_INFORMATION,',
+    '    FALSE, ' + (own ? 'GetCurrentProcessId()' : system ? 'pidOfServices' : 'pidOfOtherUser') + ');',
+    'HANDLE hTok;',
+    'OpenProcessToken(hProc, ' + access + ', &hTok);',
+    'HANDLE hDup;',
+    'DuplicateTokenEx(hTok, MAXIMUM_ALLOWED, NULL,',
+    '    SecurityImpersonation, TokenImpersonation, &hDup);',
+    'ImpersonateLoggedOnUser(hDup);   // thread now acts as them',
+    '// ... whoami would show the other identity ...',
+    'RevertToSelf();                  // back to yourself',
+  ];
+  const intro = T('Token ဆိုတာ process/thread ရဲ့ မှတ်ပုံတင်ကတ်ပဲ — ဘယ်သူလဲ၊ ဘာ privilege ရှိလဲ ဆိုတာ အဲဒီထဲမှာ ပါတယ်။ တခြားသူရဲ့ token ကို duplicate လုပ်ပြီး impersonate လုပ်ရင် thread က အဲဒီလူအဖြစ် အလုပ်လုပ်တယ်။ ဒါကို defender မျက်စိနဲ့၊ သင်ယူဖို့အတွက်ပဲ ကြည့်ကြမယ်။',
+    'A token is a process/thread\u2019s ID card: who you are and which privileges you hold. Duplicate someone else\u2019s token and impersonate it, and your thread acts as them. Educational, defender\u2019s-eye view only.');
+  const tryIt = T('SYSTEM ကို ရွေးပြီး SeDebugPrivilege ဖြုတ်ထားကြည့်။ ပြီးရင် TOKEN_DUPLICATE ကို ဖြုတ်ကြည့် — ကျရှုံးတဲ့ နေရာ ရွေ့သွားမယ်။',
+    'Pick SYSTEM with SeDebugPrivilege off. Then untick TOKEN_DUPLICATE — watch the failure move to a different line.');
+  const links = ['openprocesstoken', 'duplicatetokenex', 'impersonateloggedonuser'];
+  const who = own ? T('ကိုယ့်ကိုယ်ကို', 'yourself') : system ? 'NT AUTHORITY\\SYSTEM' : 'OTHER-PC\\alice';
+  if (system && !v.seDebug) return { code, intro, tryIt, links, steps:[
+    S({ line:1, title:'OpenProcess(services.exe)', ret:'hProc = NULL', err:errBad(5,'ERROR_ACCESS_DENIED'),
+      vars:[['hProc','NULL',true],['SeDebugPrivilege','disabled',true]],
+      console:['<err>OpenProcess failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 10 (ProcessAccess)</b><br>TargetImage = services.exe, GrantedAccess = 0 (denied). ' +
+        T('SYSTEM process တွေကို ဖွင့်ဖို့ ကြိုးစားတာကိုက စောင့်ကြည့်သင့်တယ် — အောင်မြင်သည်ဖြစ်စေ၊ မအောင်မြင်သည်ဖြစ်စေ။',
+          'Attempts to open SYSTEM processes are worth watching whether they succeed or not.'),
+      explain:T('SYSTEM အဖြစ် run နေတဲ့ process ကို ပုံမှန် user က ဖွင့်လို့ မရဘူး။ Admin ဖြစ်ပြီး SeDebugPrivilege ကို enable လုပ်ထားမှ ရတယ် — privilege ရှိရုံနဲ့ မလုံလောက်ဘူး၊ AdjustTokenPrivileges နဲ့ ဖွင့်ပေးရသေးတယ်။ SeDebugPrivilege ကို tick တပ်ပြီး ပြန် run ကြည့်။',
+        'A normal user cannot open a SYSTEM process. You need admin plus SeDebugPrivilege actually enabled — holding a privilege is not enough, AdjustTokenPrivileges must switch it on. Tick it and run again.') }),
+  ]};
+  const pRow = ['0x1A4', 'Process (' + v.target + ')', 'PROCESS_QUERY_INFORMATION', 'open'];
+  const tRow = ['0x1D0', 'Token: ' + who, access, 'open'];
+  const steps = [
+    S({ line:3, title:'OpenProcessToken(...)', ret:'TRUE', err:errOk(), handles:[pRow, tRow],
+      vars:[['hTok','0x1D0',true],['token user', who, true]],
+      console:['hTok = 0x1D0  (token of ' + who + ')'],
+      explain:T('Process ရဲ့ token handle ရပြီ။ Token ထဲမှာ user SID၊ group တွေ၊ privilege တွေ ပါတယ်။ တောင်းထားတဲ့ access က ' + access + ' — နောက်အဆင့်မှာ duplicate လုပ်ဖို့ TOKEN_DUPLICATE လိုမယ်။',
+        'You hold a handle to the process token — it carries the user SID, groups and privileges. You asked for ' + access + '; duplicating it next will need TOKEN_DUPLICATE.') }),
+  ];
+  if (!v.dupRight) {
+    steps.push(S({ line:6, title:'DuplicateTokenEx(...)', ret:'FALSE', err:errBad(5,'ERROR_ACCESS_DENIED'), handles:[pRow, tRow],
+      vars:[['hDup','(none)',true]],
+      console:['hTok = 0x1D0  (token of ' + who + ')', '<err>DuplicateTokenEx failed, GetLastError = 5 (ERROR_ACCESS_DENIED)</err>'],
+      explain:T('Handle ရထားပေမဲ့ TOKEN_DUPLICATE အခွင့် မပါလို့ duplicate လုပ်လို့ မရဘူး — OpenProcess scenario က သင်ခန်းစာနဲ့ အတူတူပဲ: handle ≠ အကုန်လုပ်ခွင့်။ TOKEN_DUPLICATE ကို tick တပ်ပြီး ပြန် run ကြည့်။',
+        'You have the handle but not TOKEN_DUPLICATE, so duplication is refused — the same lesson as OpenProcess: a handle is not blanket permission. Tick TOKEN_DUPLICATE and run again.') }));
+    return { code, steps, intro, tryIt, links };
+  }
+  const dRow = ['0x1D4', 'Duplicated token: ' + who, 'TokenImpersonation', 'open'];
+  steps.push(S({ line:6, title:'DuplicateTokenEx(...)', ret:'TRUE', err:errOk(), handles:[pRow, tRow, dRow],
+    vars:[['hDup','0x1D4',true],['type','TokenImpersonation',true]],
+    console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)'],
+    defender:'<b>DEFENDER SEES — token telemetry / ETW</b><br>' +
+      T('တခြား user/SYSTEM ရဲ့ token ကို duplicate လုပ်တာက token theft ရဲ့ အလယ်အဆင့်ပဲ။ ပုံမှန် program တွေက ကိုယ့် token ကိုပဲ duplicate လုပ်တတ်တယ်။',
+        'Duplicating another user\u2019s or SYSTEM\u2019s token is the middle of token theft. Normal programs only duplicate their own token.'),
+    explain:T('Primary token ကို impersonation token အဖြစ် ကူးလိုက်ပြီ။ Primary token က process တစ်ခု စဖို့၊ impersonation token က thread တစ်ခုက တခြားလူအဖြစ် ခဏ အလုပ်လုပ်ဖို့။ SecurityImpersonation level က ဘယ်လောက် အတုယူခွင့်ရှိလဲ သတ်မှတ်တယ်။',
+      'The primary token is copied into an impersonation token. Primary tokens start processes; impersonation tokens let a thread act as someone else for a while. The impersonation level caps how far that goes.') }));
+  steps.push(S({ line:8, title:'ImpersonateLoggedOnUser(hDup)', ret:'TRUE', err:errOk(), handles:[pRow, tRow, dRow],
+    vars:[['thread identity', who, true],['process identity', T('ကိုယ့်ကိုယ်ကို (မပြောင်း)', 'yourself (unchanged)'), true]],
+    console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)',
+      'whoami → ' + who + '   (this thread only)'],
+    defender:'<b>DEFENDER SEES — Security Event 4624 (logon type 9) / 4672</b><br>' +
+      T('Thread က ' + who + ' အဖြစ် ပြောင်းသွားပြီ။ ဒီအချိန်မှာ ဖွင့်တဲ့ ဖိုင်/network connection တွေက အဲဒီ identity နဲ့ သွားမယ်။ Impersonation က thread အဆင့်ပဲ — process တစ်ခုလုံး မဟုတ်ဘူး။',
+        'The thread now acts as ' + who + '. Files and network connections opened now carry that identity. Impersonation is per-thread, not per-process.'),
+    explain:T('အခု ဒီ thread က ' + who + ' အဖြစ် အလုပ်လုပ်နေပြီ။ File ဖွင့်ရင် Windows က ဒီ token နဲ့ စစ်မယ်။ ဒါကြောင့် token ကို ကာကွယ်ရတာ — token ရရင် အဲဒီလူ ဖြစ်သွားတာပဲ။',
+      'This thread now acts as ' + who + '; Windows checks this token when it opens files. That is why tokens are guarded — hold the token, become the person.') }));
+  steps.push(S({ line:10, title:'RevertToSelf()', ret:'TRUE', err:errOk(), handles:[pRow, tRow, dRow],
+    vars:[['thread identity', T('ကိုယ့်ကိုယ်ကို ပြန်ဖြစ်', 'back to yourself'), true]],
+    console:['hTok = 0x1D0  (token of ' + who + ')', 'hDup = 0x1D4  (impersonation token)',
+      'whoami → ' + who + '   (this thread only)', 'RevertToSelf → whoami is you again'],
+    explain:T('RevertToSelf က impersonation ကို ဖြုတ်ပြီး ကိုယ့် identity ပြန်ပေးတယ်။ ဒါမေ့ရင် thread က တခြားလူအဖြစ် ဆက်ရှိနေပြီး နောက်အလုပ်တွေပါ အဲဒီ အခွင့်နဲ့ သွားမယ် — bug လည်း ဖြစ်နိုင်တယ်၊ လုံခြုံရေး ပြဿနာလည်း ဖြစ်နိုင်တယ်။ Handle တွေကိုလည်း CloseHandle နဲ့ ပိတ်ဖို့ လိုသေးတယ်။',
+      'RevertToSelf drops the impersonation and restores your identity. Forget it and the thread keeps acting as them — a bug and a security problem in one. The handles still need CloseHandle too.') }));
+  return { code, steps, intro, tryIt, links };
+}
+
+function buildPipe(v) {
+  const raw = String(v.name || 'gwapi-demo').replace(/[\\/\s]+/g, '-').replace(/^-+|-+$/g, '') || 'gwapi-demo';
+  const full = '\\\\.\\pipe\\' + raw, msg = String(v.msg || 'hello pipe');
+  const code = [
+    '// SERVER process',
+    'HANDLE hPipe = CreateNamedPipeW(L"' + full.replace(/\\/g, '\\\\') + '",',
+    '    PIPE_ACCESS_DUPLEX, PIPE_TYPE_MESSAGE | PIPE_WAIT,',
+    '    1, 4096, 4096, 0, NULL);',
+    'ConnectNamedPipe(hPipe, NULL);  // blocks until client',
+    'char buf[256]; DWORD got;',
+    'ReadFile(hPipe, buf, sizeof(buf), &got, NULL);',
+    'WriteFile(hPipe, L"ack", 8, &got, NULL);',
+    'DisconnectNamedPipe(hPipe); CloseHandle(hPipe);',
+    '// CLIENT: CreateFileW(L"' + full.replace(/\\/g, '\\\\') + '", ...)',
+  ];
+  const intro = T('Named pipe က process နှစ်ခု စကားပြောတဲ့ လမ်းကြောင်းပဲ — ဖိုင်လိုပဲ handle နဲ့ ဖတ်ရေး လုပ်ရတယ်။ Server က pipe ဖန်တီးပြီး client လာချိတ်တာကို စောင့်တယ်။ PsExec လို tool တွေက ဒီနည်းနဲ့ အလုပ်လုပ်လို့ defender တွေ စောင့်ကြည့်တယ်။',
+    'A named pipe is a channel between two processes, read and written through a handle like a file. The server creates the pipe and waits for a client. Tools like PsExec work this way, so defenders watch pipes closely.');
+  const tryIt = T('"Client connects" ကို ဖြုတ်ပြီး run ကြည့် — server က ဘယ်နေရာမှာ ရပ်နေလဲ? Pipe နာမည်ကို PSEXESVC လို့ ပြောင်းကြည့်ရင် defender note ဘာပြောလဲ?',
+    'Untick "Client connects" — where does the server stop? Rename the pipe to PSEXESVC and read the defender note.');
+  const links = ['createnamedpipew', 'connectnamedpipe', 'disconnectnamedpipe'];
+  const sRow = ['0x2A0', 'Named pipe: ' + full, 'PIPE_ACCESS_DUPLEX', 'open'];
+  const psexec = /psexec/i.test(raw);
+  const steps = [
+    S({ line:1, title:'CreateNamedPipeW(...)', ret:'hPipe = 0x2A0', err:errOk(), handles:[sRow],
+      vars:[['hPipe','0x2A0',true],['instances','1',true]],
+      console:['hPipe = 0x2A0  (' + full + ')'],
+      defender:'<b>DEFENDER SEES — Sysmon Event 17 (PipeCreated)</b><br>PipeName = \\' + esc(raw) + '<br>' +
+        (psexec
+          ? T('PSEXESVC က PsExec ရဲ့ နာမည်ကျော် pipe ပဲ — remote service အဖြစ် command run တဲ့ လက္ခဏာ။ ဒီနာမည်ကို မြင်ရင် lateral movement ကို စစ်ရတယ်။',
+              'PSEXESVC is PsExec\u2019s famous pipe — remote command execution as a service. Seeing this name means checking for lateral movement.')
+          : T('Pipe နာမည်တွေက IoC ဖြစ်တတ်တယ်: malware/tool တွေက ပုံသေ နာမည်တွေ သုံးတတ်လို့ နာမည်ကိုယ်တိုင်က သဲလွန်စ ဖြစ်တယ်။',
+              'Pipe names are classic IoCs: malware and tools reuse fixed names, so the name itself is a clue.')),
+      explain:T('Pipe ဖန်တီးပြီးပြီ။ PIPE_ACCESS_DUPLEX က နှစ်ဖက်လုံး ဖတ်ရေးရတယ်၊ PIPE_TYPE_MESSAGE က message တစ်ခုချင်းစီ ခွဲပို့တယ်။ နာမည်က \\\\.\\pipe\\ နဲ့ စရတယ် — ဒါက pipe namespace ပဲ၊ တကယ့် folder မဟုတ်ဘူး။',
+        'The pipe exists. PIPE_ACCESS_DUPLEX means both sides can read and write; PIPE_TYPE_MESSAGE preserves message boundaries. Names live under \\\\.\\pipe\\ — a namespace, not a real folder.') }),
+  ];
+  if (!v.client) {
+    steps.push(S({ line:4, title:'ConnectNamedPipe(...)', ret:T('စောင့်နေတယ်… (blocking)', 'waiting… (blocking)'), err:errOk(), handles:[sRow],
+      vars:[['server state','WAITING for client',true]],
+      console:['hPipe = 0x2A0  (' + full + ')', '<dim>ConnectNamedPipe blocking — no client yet…</dim>'],
+      explain:T('Client မလာသေးလို့ server က ဒီနေရာမှာ ရပ်စောင့်နေတယ် — MessageBoxW လိုပဲ blocking ဖြစ်တယ်။ တကယ့် code မှာ overlapped I/O ဒါမှမဟုတ် သီးခြား thread သုံးပြီး မရပ်အောင် လုပ်တတ်တယ်။ "Client connects" ကို tick တပ်ပြီး ပြန် run ကြည့်။',
+        'No client yet, so the server blocks here — just like MessageBoxW. Real code uses overlapped I/O or a separate thread to avoid freezing. Tick "Client connects" and run again.') }));
+    return { code, steps, intro, tryIt, links };
+  }
+  const cRow = ['0x2A8', 'Pipe client end (other process)', 'GENERIC_READ | WRITE', 'open'];
+  steps.push(S({ line:4, title:'ConnectNamedPipe(...)', ret:'TRUE', err:errOk(), handles:[sRow, cRow],
+    vars:[['client','connected',true]],
+    console:['hPipe = 0x2A0  (' + full + ')', 'client connected via CreateFileW'],
+    defender:'<b>DEFENDER SEES — Sysmon Event 18 (PipeConnected)</b><br>PipeName = \\' + esc(raw) + ', client Image → server Image.<br>' +
+      T('ဘယ် process က ဘယ် pipe ကို ချိတ်လဲ ဆိုတာက process နှစ်ခုကြား ဆက်နွယ်မှုကို ပြတယ်။ PsExec ပုံစံမှာ service က pipe ဖန်တီးပြီး remote က ချိတ်တယ်။',
+        'Which process connected to which pipe reveals the relationship between two processes. In the PsExec pattern a service creates the pipe and the remote side connects.'),
+    explain:T('Client က CreateFileW နဲ့ pipe ကို ဖိုင်ဖွင့်သလို ဖွင့်ပြီး ချိတ်လိုက်ပြီ။ သတိထား: client ဘက်က CreateNamedPipeW မသုံးဘူး — ရှိပြီးသား pipe ကို CreateFileW နဲ့ပဲ ဖွင့်တယ်။ အခု နှစ်ဖက်လုံး စကားပြောလို့ ရပြီ။',
+      'The client opened the pipe with CreateFileW, like a file. Note the client never calls CreateNamedPipeW — it opens the existing pipe. Now both ends can talk.') }));
+  steps.push(S({ line:6, title:'ReadFile / WriteFile', ret:'got = ' + msg.length, err:errOk(), handles:[sRow, cRow],
+    vars:[['buf','"' + msg + '"',true],['reply','"ack"',true]],
+    mem:[{ label:'buf[256] — from client', addr:'stack', bytes:bytesOf(msg, 24), total:24, text:'"' + msg + '"' }],
+    console:['hPipe = 0x2A0  (' + full + ')', 'client connected via CreateFileW',
+      '<in>< ' + msg + '</in>', '> ack'],
+    explain:T('ဒေတာ အသွားအပြန် လုပ်ပြီးပြီ — ReadFile/WriteFile ကိုပဲ သုံးတာ၊ ဖိုင်နဲ့ အတူတူပဲ။ ဒါက Windows ရဲ့ လှတဲ့ အချက်ပဲ: handle ရရင် ဖတ်ရေးပုံစံက နေရာတိုင်းမှာ ဆင်တယ်။',
+      'Data flowed both ways using plain ReadFile/WriteFile — same as files. That uniformity is Windows at its best: once you have a handle, I/O looks the same everywhere.') }));
+  steps.push(S({ line:8, title:'DisconnectNamedPipe + CloseHandle', ret:'TRUE', err:errOk(),
+    handles:[['0x2A0', sRow[1], sRow[2], 'closed'], ['0x2A8', cRow[1], cRow[2], 'closed']],
+    vars:[['hPipe','closed',true]],
+    console:['hPipe = 0x2A0  (' + full + ')', 'client connected via CreateFileW',
+      '<in>< ' + msg + '</in>', '> ack', 'disconnected, handles closed'],
+    explain:T('ချိတ်ဆက်မှု ဖြတ်ပြီး handle ပိတ်လိုက်ပြီ။ Server က နောက် client အတွက် ConnectNamedPipe ကို ပြန်ခေါ်လို့ ရတယ် — pipe instance ကို ပြန်သုံးလို့ ရတယ်။',
+      'Disconnected and closed. The server could call ConnectNamedPipe again for the next client — the pipe instance is reusable.') }));
+  return { code, steps, intro, tryIt, links };
+}
+
+function buildMutex(v) {
+  const name = String(v.name || 'gwapi-singleton').replace(/[\\\s]+/g, '-');
+  const full = v.scope + '\\' + name;
+  const code = [
+    'HANDLE hMutex = CreateMutexW(NULL, FALSE,',
+    '    L"' + full.replace(/\\/g, '\\\\') + '");',
+    'if (GetLastError() == ERROR_ALREADY_EXISTS) {',
+    '    // another copy is already running',
+    '    MessageBoxW(NULL, L"Already running!", L"gwapi", MB_OK);',
+    '    CloseHandle(hMutex);',
+    '    return 0;',
+    '}',
+    '// first instance: keep hMutex open while running',
+    '// ... app runs ...',
+    'CloseHandle(hMutex);',
+  ];
+  const intro = T('Program တစ်ခု တစ်ခါပဲ run စေချင်ရင် named mutex သုံးတယ်။ လှည့်ကွက်က: mutex ရှိနှင့်ပြီးသားဆိုရင်တောင် CreateMutexW က အောင်မြင်ပြီး handle ပြန်ပေးတယ် — GetLastError() == 183 (ERROR_ALREADY_EXISTS) ကိုပဲ စစ်ရတယ်။ ဒါကို မစစ်မိတာက bug အဖြစ်ဆုံးပဲ။',
+    'A named mutex enforces "only one copy running". The twist: even if the mutex already exists, CreateMutexW succeeds and returns a handle — you must check GetLastError() == 183 (ERROR_ALREADY_EXISTS). Forgetting that check is the classic bug.');
+  const tryIt = T('"Another copy already running" ကို tick တပ်ပြီး run ကြည့်။ Scope ကို Global ပြောင်းရင် ဘာကွဲလဲ စဉ်းစားကြည့် — terminal session တွေ ကျော်ပြီး မြင်ရမယ်။',
+    'Tick "Another copy already running" and run. Then think about Global scope — it is visible across terminal sessions.');
+  const links = ['createmutexw', 'getlasterror', 'closehandle'];
+  const mRow = ['0x2B0', 'Mutex: ' + full, 'MUTEX_ALL_ACCESS', 'open'];
+  const scopeNote = v.scope === 'Global'
+    ? T('Global\\ ဆိုတာ session အားလုံးက မြင်ရတယ် — တခြား user session က copy ကိုပါ တားနိုင်တယ်၊ ဒါပေမဲ့ privilege လိုတတ်တယ်။',
+        'Global\\ is visible across all sessions — it can block copies in other users\u2019 sessions too, but may need privilege.')
+    : T('Local\\ က ကိုယ့် session ထဲမှာပဲ မြင်ရတယ် — ပုံမှန် app တွေအတွက် ဒါပဲ လုံလောက်တယ်။',
+        'Local\\ is visible only in your session — enough for normal apps.');
+  if (v.already) return { code, intro, tryIt, links, steps:[
+    S({ line:0, title:'CreateMutexW(...)', ret:'hMutex = 0x2B0 (valid!)', err:errBad(183,'ERROR_ALREADY_EXISTS'), handles:[mRow],
+      vars:[['hMutex','0x2B0',true],['GetLastError','183',true]],
+      console:['hMutex = 0x2B0', '<err>GetLastError = 183 (ERROR_ALREADY_EXISTS)</err>'],
+      defender:'<b>DEFENDER NOTE — mutex names as IoCs</b><br>' +
+        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။ Handle enumeration နဲ့ process တစ်ခုရဲ့ mutex တွေကို ကြည့်လို့ရတယ်။',
+          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists. Handle enumeration can list a process\u2019s mutexes.'),
+      explain:T('သတိထား: handle က အကောင်းပဲ၊ NULL မဟုတ်ဘူး။ CreateMutexW က ရှိနှင့်ပြီးသား mutex ကို ဖွင့်ပေးလိုက်တာ။ "ငါ ပထမဆုံးလား" ဆိုတာကို GetLastError() 183 ဟုတ်မဟုတ်ကပဲ ပြောပြတယ် — ချက်ချင်း စစ်ရတယ်၊ နောက် API ခေါ်ရင် တန်ဖိုး ပျက်မယ်။ ' + scopeNote,
+        'Notice: the handle is valid, not NULL. CreateMutexW opened the existing mutex. Only GetLastError() == 183 tells you "you are not first" — check it immediately, before another call overwrites it. ' + scopeNote) }),
+    S({ line:4, title:'MessageBoxW + exit', ret:'return 0', err:errBad(183,'ERROR_ALREADY_EXISTS'),
+      handles:[['0x2B0', mRow[1], mRow[2], 'closed']],
+      vars:[['this copy','exiting',true],['first copy','still running',true]],
+      visual:{ type:'msgbox', title:'gwapi', text:T('Program က run နေပြီးသားပါ။', 'Already running!'), icon:'i', buttons:['OK'], picked:null },
+      console:['hMutex = 0x2B0', '<err>GetLastError = 183 (ERROR_ALREADY_EXISTS)</err>',
+        '"Already running!" — second copy exits'],
+      explain:T('ဒုတိယ copy က user ကို အသိပေးပြီး ထွက်သွားတယ်။ Handle ပိတ်လိုက်ပေမဲ့ mutex က ပထမ copy ဆီမှာ ဆက်ရှိနေတယ် — နောက်ဆုံး handle ပိတ်မှ mutex ပျောက်တယ်။',
+        'The second copy tells the user and exits. Closing its handle does not destroy the mutex — the first copy still holds it. The object dies only when the last handle closes.') }),
+  ]};
+  return { code, intro, tryIt, links, steps:[
+    S({ line:0, title:'CreateMutexW(...)', ret:'hMutex = 0x2B0', err:errOk(), handles:[mRow],
+      vars:[['hMutex','0x2B0',true],['GetLastError','0 — we are first!',true]],
+      console:['hMutex = 0x2B0  (created new — first instance)'],
+      defender:'<b>DEFENDER NOTE — mutex names as IoCs</b><br>' +
+        T('Malware တွေလည်း single-instance အတွက် mutex သုံးတယ်၊ နာမည်က ပုံသေဖြစ်နေတတ်လို့ IoC စာရင်းမှာ ပါတယ်။ Handle enumeration နဲ့ process တစ်ခုရဲ့ mutex တွေကို ကြည့်လို့ရတယ်။',
+          'Malware uses mutexes for single-instance too, and fixed names end up on IoC lists. Handle enumeration can list a process\u2019s mutexes.'),
+      explain:T('Mutex အသစ် ဖန်တီးလိုက်ရပြီး GetLastError က 0 — ငါတို့ ပထမဆုံးပဲ။ ' + scopeNote + ' အခု ဒီ handle ကို app run နေသရွေ့ ဖွင့်ထားရမယ်။',
+        'A brand-new mutex and GetLastError is 0 — we are first. ' + scopeNote + ' Now keep this handle open for as long as the app runs.') }),
+    S({ line:8, title:T('app run နေတယ်', 'app running'), ret:'—', err:errOk(), handles:[mRow],
+      vars:[['hMutex','0x2B0 (held open)',true]],
+      console:['hMutex = 0x2B0  (created new — first instance)', '<dim>app running… second launch would see 183</dim>'],
+      explain:T('App run နေတုန်း mutex handle ကို ကိုင်ထားတယ်။ ဒီကြားထဲ နောက် copy တစ်ခု စရင် သူက ERROR_ALREADY_EXISTS ရပြီး ထွက်သွားမယ် — "Another copy already running" ကို tick တပ်ပြီး အဲဒီဘက်ကို ကြည့်ပါ။',
+        'While the app runs it holds the mutex handle. A second launch in the meantime gets ERROR_ALREADY_EXISTS and exits — tick "Another copy already running" to see that side.') }),
+    S({ line:10, title:'CloseHandle(hMutex)', ret:'TRUE', err:errOk(),
+      handles:[['0x2B0', mRow[1], mRow[2], 'closed']],
+      vars:[['hMutex','closed',true]],
+      console:['hMutex = 0x2B0  (created new — first instance)', '<dim>app running… second launch would see 183</dim>',
+        'app exits, mutex released'],
+      explain:T('App ပိတ်တော့ handle ပိတ်ပြီး mutex ပျောက်သွားတယ် — နောက်တစ်ခါ စရင် ပထမဆုံး ပြန်ဖြစ်မယ်။ Crash ဖြစ်ရင်တောင် Windows က handle တွေ အကုန် ပိတ်ပေးလို့ mutex က ကျန်မနေဘူး။',
+        'On exit the handle closes and the mutex vanishes — the next launch is first again. Even on a crash Windows closes all handles, so the mutex never gets stuck.') }),
+  ]};
+}
+
 const SCENARIOS = [
   { id:'process', tab:T('Process ဖတ်ခြင်း','Read a process'), sub:'OpenProcess', build:buildProcess },
   { id:'file', tab:T('ဖိုင်ဖတ်ခြင်း','Read a file'), sub:'CreateFileW', build:buildFile },
@@ -577,6 +1015,11 @@ const SCENARIOS = [
   { id:'socket', tab:'Socket', sub:'WSAStartup…', build:buildSocket },
   { id:'msgbox', tab:'MessageBoxW', sub:'MB_OKCANCEL', build:buildMsgBox },
   { id:'registry', tab:T('Registry ဖတ်ခြင်း','Read the registry'), sub:'RegQueryValueExW', build:buildRegistry },
+  { id:'createproc', tab:T('Process စခြင်း','Start a process'), sub:'CreateProcessW', build:buildCreateProc },
+  { id:'persist', tab:T('Persistence (Run key)','Persistence (Run key)'), sub:'RegSetValueExW', build:buildPersist },
+  { id:'token', tab:T('Token / impersonation','Token / impersonation'), sub:'DuplicateTokenEx', build:buildToken },
+  { id:'pipe', tab:T('Named pipe','Named pipe'), sub:'CreateNamedPipeW', build:buildPipe },
+  { id:'mutex', tab:T('Mutex (single-instance)','Mutex (single-instance)'), sub:'CreateMutexW', build:buildMutex },
 ];
 
 /* ---------- engine ---------- */
@@ -603,9 +1046,24 @@ function renderParams() {
     if (f.type === 'select')
       return '<label class="pg-field"><span>' + esc(label) + '</span><select data-p="' + f.id + '">' +
         f.options.map((o) => '<option' + (o === v[f.id] ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label>';
+    if (f.type === 'number') {
+      const st = f.id === 'size' ? 256 : f.id === 'bufSize' ? 4 : 1;
+      return '<div class="pg-field"><span>' + esc(label) + '</span><span class="pg-stepper">' +
+        '<button type="button" class="pg-step-btn" data-step="-' + st + '" data-for="' + f.id + '" aria-label="decrease">−</button>' +
+        '<input type="number" data-p="' + f.id + '" value="' + esc(v[f.id]) + '" step="' + st + '">' +
+        '<button type="button" class="pg-step-btn" data-step="' + st + '" data-for="' + f.id + '" aria-label="increase">+</button></span></div>';
+    }
     return '<label class="pg-field"><span>' + esc(label) + '</span><input type="' + f.type + '" data-p="' + f.id +
       '" value="' + esc(v[f.id]) + '"></label>';
   }).join('');
+  $('pg-params').querySelectorAll('.pg-step-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const inp = $('pg-params').querySelector('input[data-p="' + b.dataset.for + '"]');
+      if (!inp) return;
+      inp.value = String((parseInt(inp.value, 10) || 0) + parseInt(b.dataset.step, 10));
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
   $('pg-params').querySelectorAll('[data-p]').forEach((el) => {
     el.addEventListener('input', () => {
       VALUES[cur][el.dataset.p] = el.type === 'checkbox' ? el.checked : el.value;
@@ -688,6 +1146,7 @@ function render() {
   }
   $('pg-visual').innerHTML = visual;
   $('pg-visual').querySelectorAll('[data-mb]').forEach((b) => b.addEventListener('click', () => {
+    if (cur !== 'msgbox') return;
     VALUES.msgbox.click = b.dataset.mb;
     renderParams(); rebuild(true); step = 1; render();
   }));
@@ -714,8 +1173,261 @@ $('pg-tabs').addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+  if (!$('pg-challenge').hidden) return;
   if (e.key === 'ArrowRight') $('pg-next').click();
   if (e.key === 'ArrowLeft') $('pg-back').click();
 });
+/* ---------- challenge mode ---------- */
+const CHALLENGES = [
+  { title:['Memory ဖတ်လို့ မရဘူး — ပြင်ပါ', 'The memory read fails — fix it'],
+    prompt:['Handle ရတယ်၊ ဒါပေမဲ့ ReadProcessMemory က FALSE ပြန်ပြီး GetLastError = 5 ဖြစ်နေတယ်။ ဘာပြင်ရမလဲ?',
+      'You get a handle, but ReadProcessMemory returns FALSE with GetLastError = 5. What is the fix?'],
+    code:'HANDLE h = OpenProcess(PROCESS_QUERY_INFORMATION,\n    FALSE, 4242);        // h = 0x1A4, looks fine!\nReadProcessMemory(h, addr, buf, 16, &got);  // FALSE, err 5',
+    options:[
+      ['OpenProcess မှာ PROCESS_VM_READ ထပ်တောင်းပါ', 'Ask for PROCESS_VM_READ in OpenProcess'],
+      ['Admin အဖြစ် run ပါ၊ ဒါဆို အကုန်ရမယ်', 'Run as admin — then everything works'],
+      ['buf ကို ပိုကြီးအောင် လုပ်ပါ', 'Make buf bigger'],
+      ['CloseHandle ခေါ်ပြီး ပြန်ဖွင့်ပါ', 'CloseHandle and reopen the same way']],
+    answer:0,
+    hint:['Handle က လက်မှတ်ပဲ။ လက်မှတ်ပေါ်မှာ ဘာလုပ်ခွင့်ပါလဲ ဆိုတာ mask က ဆုံးဖြတ်တယ်။',
+      'A handle is a ticket. The access mask decides what the ticket allows.'],
+    explain:['မှန်တယ်။ Handle ရတာ ≠ ဖတ်ခွင့်ရတာ။ ReadProcessMemory အတွက် PROCESS_VM_READ (0x0010) လိုတယ်။ Admin ဖြစ်ရုံနဲ့ mask မှာ မပါတဲ့ အခွင့်ကို မရဘူး။',
+      'Correct. A handle is not permission: ReadProcessMemory needs PROCESS_VM_READ (0x0010) in the mask. Admin alone does not add rights you never asked for.'] },
+  { title:['Mutex ရှိနှင့်ပြီးသား — ဘာပြန်ရလဲ?', 'The mutex already exists — what comes back?'],
+    prompt:['Program ကို ဒုတိယအကြိမ် စလိုက်တယ်။ CreateMutexW က ဘာပြန်ပေးမလဲ?',
+      'You launch a second copy of the program. What does CreateMutexW return?'],
+    code:'HANDLE h = CreateMutexW(NULL, FALSE,\n    L"Local\\\\gwapi-singleton");\n// first copy is already running',
+    options:[
+      ['NULL, GetLastError = 183', 'NULL, GetLastError = 183'],
+      ['အကောင်း handle, GetLastError = 183 (ERROR_ALREADY_EXISTS)', 'A valid handle, GetLastError = 183 (ERROR_ALREADY_EXISTS)'],
+      ['INVALID_HANDLE_VALUE, GetLastError = 2', 'INVALID_HANDLE_VALUE, GetLastError = 2'],
+      ['အကောင်း handle, GetLastError = 0', 'A valid handle, GetLastError = 0']],
+    answer:1,
+    hint:['CreateMutexW က ရှိနှင့်ပြီးသား mutex ကို ဖွင့်ပေးတယ်။ "ပထမဆုံးလား" ကို ဘယ်က သိရလဲ?',
+      'CreateMutexW opens the existing mutex. Where does "am I first?" get answered?'],
+    explain:['မှန်တယ်။ ဒါက လှည့်ကွက်ပဲ: handle က အကောင်း၊ ဒါပေမဲ့ GetLastError = 183 က "မင်း ပထမဆုံး မဟုတ်ဘူး" လို့ ပြောတယ်။ ချက်ချင်း စစ်ရတယ်။',
+      'Correct — that is the twist: the handle is valid, but GetLastError = 183 says "you are not first". Check it immediately.'] },
+  { title:['Buffer သေးလွန်းတယ် — ERROR_MORE_DATA', 'Buffer too small — ERROR_MORE_DATA'],
+    prompt:['RegQueryValueExW က 234 ပြန်လာတယ်။ cb က 4 ကနေ 22 ဖြစ်သွားတယ်။ နောက်ဘာလုပ်ရမလဲ?',
+      'RegQueryValueExW returned 234 and cb changed from 4 to 22. What next?'],
+    code:'WCHAR buf[2]; DWORD cb = 4;\nLONG r = RegQueryValueExW(hKey, L"SystemRoot",\n    NULL, NULL, (LPBYTE)buf, &cb);  // r = 234, cb = 22',
+    options:[
+      ['GetLastError() ကို စစ်ပါ', 'Check GetLastError()'],
+      ['22 bytes buffer အသစ်ယူပြီး ပြန်ခေါ်ပါ', 'Allocate a 22-byte buffer and call again'],
+      ['Value က ပျက်နေပြီ၊ လက်လျှော့ပါ', 'The value is corrupt — give up'],
+      ['cb ကို 4 ပြန်ထားပြီး ထပ်ခေါ်ပါ', 'Reset cb to 4 and call again']],
+    answer:1,
+    hint:['cb က [in,out] ပဲ။ ထွက်လာတဲ့ တန်ဖိုးက ဘာကို ပြောတာလဲ?',
+      'cb is [in,out]. What is the outgoing value telling you?'],
+    explain:['မှန်တယ်။ ERROR_MORE_DATA က ကျရှုံးတာ မဟုတ်ဘူး — "22 bytes လိုတယ်" လို့ ပြောတာ။ အရွယ်မှန်နဲ့ ပြန်ခေါ်ရုံပဲ။ Registry API က error ကို return value နဲ့ ပေးတယ်၊ GetLastError မဟုတ်ဘူး။',
+      'Correct. ERROR_MORE_DATA is not really a failure — it says "I need 22 bytes". Resize and retry. Registry APIs return errors directly, not via GetLastError.'] },
+  { title:['Suspended process က ဘာလို့ မရွေ့တာလဲ?', 'Why is the suspended process not moving?'],
+    prompt:['CreateProcessW အောင်မြင်တယ်၊ PID လည်း ရတယ်၊ ဒါပေမဲ့ program က ဘာမှ မလုပ်ဘူး။ ဘာကျန်နေလဲ?',
+      'CreateProcessW succeeded and you have a PID, but the program does nothing. What is missing?'],
+    code:'CreateProcessW(L"notepad.exe", NULL, NULL, NULL,\n    FALSE, CREATE_SUSPENDED, NULL, NULL, &si, &pi);\n// pi.dwProcessId = 5212 ... but no window appears',
+    options:[
+      ['WaitForSingleObject ခေါ်ရမယ်', 'Call WaitForSingleObject'],
+      ['ResumeThread(pi.hThread) ခေါ်ရမယ်', 'Call ResumeThread(pi.hThread)'],
+      ['CloseHandle(pi.hProcess) ခေါ်မှ စမယ်', 'It starts when you CloseHandle(pi.hProcess)'],
+      ['Admin လိုတယ်', 'It needs admin']],
+    answer:1,
+    hint:['CREATE_SUSPENDED က thread ကို ရပ်ထားတယ်။ ဘယ်သူက ပြန်လွှတ်ပေးလဲ?',
+      'CREATE_SUSPENDED freezes the thread. Who unfreezes it?'],
+    explain:['မှန်တယ်။ Main thread က suspend count 1 နဲ့ ရပ်နေတယ်။ ResumeThread(pi.hThread) ခေါ်မှ entry point ကို ရောက်မယ်။ Debugger တွေက ဒီကြားထဲမှာ breakpoint ထည့်တယ်။',
+      'Correct. The main thread sits at suspend count 1. ResumeThread(pi.hThread) lets it reach the entry point — debuggers plant breakpoints in this window.'] },
+  { title:['Defender: PsExec ပုံစံကို ဖမ်းပါ', 'Defender: spot the PsExec pattern'],
+    prompt:['Sysmon log မှာ ဒါတွေ တွေ့တယ်။ ဘာဖြစ်နေတာလဲ? (အဖြစ်နိုင်ဆုံး)',
+      'You see this in Sysmon. What is most likely happening?'],
+    code:'Event 17 PipeCreated    PipeName = \\PSEXESVC\nEvent 18 PipeConnected  Image = services-hosted exe\nEvent 1  ProcessCreate  Parent = services.exe\n                        Image = cmd.exe',
+    options:[
+      ['Windows Update run နေတာ', 'Windows Update is running'],
+      ['PsExec ပုံစံ remote command execution (lateral movement ဖြစ်နိုင်)', 'PsExec-style remote command execution (possible lateral movement)'],
+      ['Named pipe scenario ကို လေ့ကျင့်နေတာ', 'Someone practising the named-pipe scenario'],
+      ['Antivirus scan', 'An antivirus scan']],
+    answer:1,
+    hint:['PSEXESVC ဆိုတဲ့ နာမည်က ဘယ် tool ရဲ့ လက်မှတ်လဲ?',
+      'Which tool\u2019s signature is the name PSEXESVC?'],
+    explain:['မှန်တယ်။ PSEXESVC pipe + service က မွေးတဲ့ cmd က PsExec ရဲ့ ပုံစံပဲ။ Legit admin tool လည်း ဖြစ်နိုင်ပေမဲ့ စစ်ဆေးသင့်တဲ့ lateral movement လက္ခဏာပဲ။',
+      'Correct. The PSEXESVC pipe plus a service-spawned cmd is the PsExec shape. It can be legit admin work, but it is a lateral-movement signal worth checking.'] },
+  { title:['Token duplicate လုပ်လို့ မရဘူး', 'The token will not duplicate'],
+    prompt:['OpenProcessToken အောင်မြင်တယ်၊ DuplicateTokenEx က error 5 နဲ့ ကျရှုံးတယ်။ အဖြစ်နိုင်ဆုံး အကြောင်းရင်းက?',
+      'OpenProcessToken worked, DuplicateTokenEx fails with error 5. Most likely cause?'],
+    code:'OpenProcessToken(hProc, TOKEN_QUERY, &hTok);  // ok\nDuplicateTokenEx(hTok, MAXIMUM_ALLOWED, NULL,\n    SecurityImpersonation, TokenImpersonation, &hDup);\n// FALSE, GetLastError = 5',
+    options:[
+      ['TOKEN_DUPLICATE အခွင့် မတောင်းထားဘူး', 'TOKEN_DUPLICATE was never requested'],
+      ['Token က သက်တမ်းကုန်သွားပြီ', 'The token expired'],
+      ['hProc ကို အရင် ပိတ်ရမယ်', 'hProc must be closed first'],
+      ['MAXIMUM_ALLOWED က မသုံးရဘူး', 'MAXIMUM_ALLOWED is not allowed']],
+    answer:0,
+    hint:['ပထမ challenge ရဲ့ သင်ခန်းစာပဲ: handle ရတိုင်း အကုန်လုပ်ခွင့် မပါဘူး။',
+      'Same lesson as challenge one: a handle does not carry every right.'],
+    explain:['မှန်တယ်။ TOKEN_QUERY ပဲ တောင်းထားလို့ duplicate လုပ်ခွင့် မရှိဘူး။ OpenProcessToken မှာ TOKEN_DUPLICATE | TOKEN_QUERY တောင်းရမယ်။',
+      'Correct. You only asked for TOKEN_QUERY, so duplication is refused. OpenProcessToken needs TOKEN_DUPLICATE | TOKEN_QUERY.'] },
+  { title:['Run key ရေးလို့ မရဘူး', 'The Run key write is refused'],
+    prompt:['Admin မဟုတ်တဲ့ user က HKLM Run key ကို ရေးဖို့ ကြိုးစားတယ်။ ဘာဖြစ်မလဲ၊ ဘယ်လို ပြင်မလဲ?',
+      'A non-admin user tries to write the HKLM Run key. What happens, and what is the fix?'],
+    code:'RegCreateKeyExW(HKEY_LOCAL_MACHINE,\n    L"Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run",\n    0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL);',
+    options:[
+      ['အောင်မြင်မယ် — Run key က လူတိုင်း ရေးလို့ရတယ်', 'It succeeds — anyone can write the Run key'],
+      ['Error 5 ကျမယ် — HKCU သုံးပါ (ကိုယ့် user အတွက်) ဒါမှမဟုတ် admin လိုတယ်', 'Error 5 — use HKCU (own user) or get admin'],
+      ['Error 2 ကျမယ် — key မရှိဘူး', 'Error 2 — the key does not exist'],
+      ['ERROR_MORE_DATA ကျမယ်', 'ERROR_MORE_DATA']],
+    answer:1,
+    hint:['HKLM က စက်တစ်ခုလုံးအတွက်။ HKCU က ကိုယ့်အတွက်ပဲ။ ဘယ်ဟာက အခွင့်လိုလဲ?',
+      'HKLM is machine-wide, HKCU is just you. Which one needs privilege?'],
+    explain:['မှန်တယ်။ HKLM က admin လိုလို့ error 5 ကျတယ်။ ကိုယ့် logon အတွက်ပဲ ဆိုရင် HKCU Run key က အခွင့်မလိုဘဲ ရတယ် — defender တွေက ဒါကြောင့် HKCU ကို စောင့်ကြည့်ရတာ (Sysmon 13)။',
+      'Correct. HKLM needs admin, so error 5. For your own logon, the HKCU Run key works without privilege — which is why defenders watch HKCU (Sysmon 13).'] },
+  { title:['Socket ကို ဘယ်လို ပိတ်မလဲ?', 'How do you close a socket?'],
+    prompt:['TCP connection ပြီးသွားပြီ။ s ကို မှန်မှန်ကန်ကန် ပိတ်တဲ့ နည်းက?',
+      'The TCP connection is done. What is the correct way to close s?'],
+    code:'SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);\nconnect(s, ...); send(s, ...); recv(s, ...);\n// now close it properly',
+    options:[
+      ['CloseHandle(s)', 'CloseHandle(s)'],
+      ['closesocket(s), ပြီးရင် WSACleanup()', 'closesocket(s), then WSACleanup()'],
+      ['RegCloseKey(s)', 'RegCloseKey(s)'],
+      ['ဘာမှ မလုပ်နဲ့ — Windows က ပိတ်ပေးမယ်', 'Nothing — Windows closes it for you']],
+    answer:1,
+    hint:['Socket က handle နဲ့ ဆင်ပေမဲ့ handle မဟုတ်ဘူး။ WSAStartup နဲ့ အတွဲက ဘာလဲ?',
+      'A socket looks like a handle but is not one. What pairs with WSAStartup?'],
+    explain:['မှန်တယ်။ Socket က closesocket, Winsock က WSACleanup — WSAStartup နဲ့ အတွဲလိုက်။ Handle အမျိုးအစားတိုင်းမှာ သူ့အပိတ် ရှိတယ်: CloseHandle / closesocket / RegCloseKey။',
+      'Correct. closesocket for the socket, WSACleanup for Winsock — the pair to WSAStartup. Every handle type has its own closer: CloseHandle / closesocket / RegCloseKey.'] },
+];
+let chalIdx = 0, chalScore = 0, chalSolved = 0, chalWrong = new Set(), chalHint = false, chalDone = false, chalFb = null;
+const chalMax = CHALLENGES.length * 100;
+function chalAward() { return Math.max(20, 100 - (chalHint ? 25 : 0) - chalWrong.size * 10); }
+function renderChallenge() {
+  const box = $('pg-challenge');
+  $('pg-mode-score').textContent = chalSolved || chalDone
+    ? '★ ' + chalScore + ' / ' + chalMax : '';
+  if (chalDone) {
+    const pct = Math.round(100 * chalScore / chalMax);
+    const grade = pct >= 90 ? T('Defender အဆင့် — chain တွေကို မြင်တတ်ပြီ', 'Defender grade — you see the chains')
+      : pct >= 70 ? T('ကောင်းတယ် — အခြေခံ ခိုင်ပြီ', 'Solid — the basics are yours')
+      : pct >= 50 ? T('မဆိုးဘူး — scenario တွေ ပြန် run ကြည့်ပါ', 'Not bad — replay the scenarios')
+      : T('Scenario တွေကနေ ပြန်စပြီး ထပ်ကြိုးစားပါ', 'Start from the scenarios and try again');
+    box.innerHTML = '<div class="pg-chal"><div class="pg-chal-win">' +
+      '<div class="pg-kicker">' + T('CHALLENGE ပြီးပြီ', 'CHALLENGE COMPLETE') + '</div>' +
+      '<div class="pg-win-score">' + chalScore + ' / ' + chalMax + '</div>' +
+      '<p><b>' + esc(grade) + '</b> (' + pct + '%)</p>' +
+      '<div class="pg-chal-actions" style="justify-content:center">' +
+      '<button type="button" class="pg-btn pg-btn-main" id="pg-chal-again">↺ ' + T('ထပ်ဆော့မယ်', 'Play again') + '</button>' +
+      '<button type="button" class="pg-btn" id="pg-chal-back">' + T('Scenario တွေဆီ ပြန်သွား', 'Back to scenarios') + '</button>' +
+      '</div></div></div>';
+    $('pg-chal-again').addEventListener('click', () => {
+      chalIdx = 0; chalScore = 0; chalSolved = 0; chalWrong = new Set(); chalHint = false; chalDone = false; chalFb = null;
+      renderChallenge();
+    });
+    $('pg-chal-back').addEventListener('click', () => setMode(false));
+    return;
+  }
+  const c = CHALLENGES[chalIdx];
+  const solvedThis = chalFb && chalFb.good;
+  box.innerHTML = '<div class="pg-chal">' +
+    '<div class="pg-chal-head"><span>' + T('Challenge ', 'Challenge ') + (chalIdx + 1) + ' / ' + CHALLENGES.length +
+    '</span><span>★ <b>' + chalScore + '</b> / ' + chalMax + '</span>' +
+    '<span>' + T('ဒီအခု တန်ဖိုး: ', 'This one is worth: ') + '<b>' + chalAward() + '</b> ' + T('မှတ်', 'pts') + '</span></div>' +
+    '<div class="pg-chal-bar"><div style="width:' + Math.round(100 * chalSolved / CHALLENGES.length) + '%"></div></div>' +
+    '<h2>' + esc(T(c.title[0], c.title[1])) + '</h2><p>' + esc(T(c.prompt[0], c.prompt[1])) + '</p>' +
+    '<pre class="pg-chal-code">' + esc(c.code) + '</pre>' +
+    '<div class="pg-chal-opts">' + c.options.map((o, i) => {
+      const cls = solvedThis && i === c.answer ? ' right' : chalWrong.has(i) ? ' wrong' : '';
+      return '<button type="button" class="pg-chal-opt' + cls + '" data-opt="' + i + '"' +
+        (solvedThis || chalWrong.has(i) ? ' disabled' : '') + '>' + 'ABCD'[i] + '. ' + esc(T(o[0], o[1])) + '</button>';
+    }).join('') + '</div>' +
+    (chalHint && !solvedThis ? '<div class="pg-chal-hint"><b>' + T('အရိပ်အမြွက်:', 'Hint:') + '</b> ' + esc(T(c.hint[0], c.hint[1])) + '</div>' : '') +
+    (chalFb ? '<div class="pg-chal-fb ' + (chalFb.good ? 'good' : 'bad') + '">' + esc(chalFb.text) + '</div>' : '') +
+    '<div class="pg-chal-actions">' +
+    (!solvedThis && !chalHint ? '<button type="button" class="pg-btn" id="pg-chal-hint">? ' + T('အရိပ်အမြွက် (−25 မှတ်)', 'Hint (−25 pts)') + '</button>' : '') +
+    (solvedThis ? '<button type="button" class="pg-btn pg-btn-main" id="pg-chal-next">' +
+      (chalIdx === CHALLENGES.length - 1 ? '★ ' + T('ရလဒ် ကြည့်မယ်', 'See my score') : T('နောက် challenge', 'Next challenge') + ' →') + '</button>' : '') +
+    '<button type="button" class="pg-btn" id="pg-chal-restart">↺ ' + T('အစက ပြန်စ', 'Restart') + '</button>' +
+    '</div></div>';
+  box.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.opt);
+    if (i === c.answer) {
+      const pts = chalAward(); chalScore += pts; chalSolved++;
+      chalFb = { good:true, text:'+' + pts + ' ' + T('မှတ်။ ', 'pts. ') + T(c.explain[0], c.explain[1]) };
+    } else {
+      chalWrong.add(i);
+      chalFb = { good:false, text:T('မဟုတ်သေးဘူး (−10 မှတ်)။ ထပ်စဉ်းစားကြည့်ပါ — ဒါမှမဟုတ် အရိပ်အမြွက် ယူပါ။',
+        'Not quite (−10 pts). Think again — or take the hint.') };
+    }
+    renderChallenge();
+  }));
+  const hintBtn = $('pg-chal-hint');
+  if (hintBtn) hintBtn.addEventListener('click', () => { chalHint = true; renderChallenge(); });
+  const nextBtn = $('pg-chal-next');
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    if (chalIdx === CHALLENGES.length - 1) { chalDone = true; }
+    else { chalIdx++; chalWrong = new Set(); chalHint = false; chalFb = null; }
+    renderChallenge();
+  });
+  $('pg-chal-restart').addEventListener('click', () => {
+    chalIdx = 0; chalScore = 0; chalSolved = 0; chalWrong = new Set(); chalHint = false; chalDone = false; chalFb = null;
+    renderChallenge();
+  });
+}
+function setMode(challenge) {
+  $('pg-mode-scenario').classList.toggle('on', !challenge);
+  $('pg-mode-challenge').classList.toggle('on', challenge);
+  $('pg-challenge').hidden = !challenge;
+  $('pg-scenario-wrap').hidden = challenge;
+  if (challenge) renderChallenge();
+}
+$('pg-mode-scenario').addEventListener('click', () => setMode(false));
+$('pg-mode-challenge').addEventListener('click', () => setMode(true));
+
 renderTabs(); renderParams(); rebuild(false);
+
+(function(){
+  var logEl=document.getElementById('pg-wasm-log'), hexEl=document.getElementById('pg-wasm-hex');
+  if(!logEl) return;
+  var inst=null;
+  function log(s){ logEl.textContent += s + '\n'; }
+  function hexdump(mem, off, n, baseVa){
+    var out='';
+    for(var i=0;i<n;i+=16){
+      var row=mem.slice(off+i, off+Math.min(i+16,n));
+      var hex=Array.from(row).map(function(b){return b.toString(16).padStart(2,'0')}).join(' ');
+      var asc=Array.from(row).map(function(b){return b>=32&&b<127?String.fromCharCode(b):'.'}).join('');
+      out += '0x'+(baseVa+i).toString(16).padStart(8,'0')+'  '+hex.padEnd(47)+'  '+asc+'\n';
+    }
+    return out;
+  }
+  async function load(){
+    if(inst) return inst;
+    var url = base + '/winapi_shim.wasm';
+    var res = await fetch(url);
+    var buf = await res.arrayBuffer();
+    var r = await WebAssembly.instantiate(buf, {});
+    inst = r.instance; return inst;
+  }
+  async function run(pid){
+    logEl.textContent='';
+    try{
+      var t0=performance.now();
+      var ins=await load(); var e=ins.exports;
+      log('wasm loaded ('+(performance.now()-t0).toFixed(1)+' ms) exports: '+Object.keys(e).join(', '));
+      var mem=new Uint8Array(e.memory.buffer);
+      var h=e.OpenProcess(0x1F0FFF,0,pid);
+      log('OpenProcess(PROCESS_ALL_ACCESS, FALSE, '+pid+') = 0x'+h.toString(16)+'  GetLastError='+e.GetLastError());
+      if(!h){ hexEl.hidden=true; return; }
+      var buf=e.scratch(), rd=buf+4096;
+      var ok=e.ReadProcessMemory(h,0,buf,96,rd);
+      log('ReadProcessMemory(h, 0x0, buf, 96) = '+ok+'  bytes='+new DataView(e.memory.buffer).getUint32(rd,true));
+      hexEl.hidden=false; hexEl.textContent=hexdump(new Uint8Array(e.memory.buffer),buf,96,0);
+      var va=e.VirtualAllocEx(h,0,4096,0x3000,0x40);
+      log('VirtualAllocEx(h, NULL, 4096, MEM_COMMIT|MEM_RESERVE, PAGE_EXECUTE_READWRITE) = 0x'+va.toString(16));
+      var payload=new TextEncoder().encode('gwapi-wasm-payload!');
+      new Uint8Array(e.memory.buffer).set(payload,buf);
+      log('WriteProcessMemory(h, 0x'+va.toString(16)+', "gwapi-wasm-payload!", '+payload.length+') = '+e.WriteProcessMemory(h,va,buf,payload.length,rd));
+      log('ReadProcessMemory back = '+e.ReadProcessMemory(h,va,buf,payload.length,rd)+'  "'+new TextDecoder().decode(new Uint8Array(e.memory.buffer).slice(buf,buf+payload.length))+'"');
+      var th=e.CreateRemoteThread(h,va,0);
+      log('CreateRemoteThread(h, 0x'+va.toString(16)+', NULL) = 0x'+th.toString(16));
+      log('CloseHandle(thread)='+e.CloseHandle(th)+'  CloseHandle(process)='+e.CloseHandle(h));
+    }catch(err){ log('ERROR: '+err.message); }
+  }
+  document.getElementById('pg-wasm-run').addEventListener('click',function(){run(4242)});
+  document.getElementById('pg-wasm-bad').addEventListener('click',function(){run(4)});
+})();
 </script>

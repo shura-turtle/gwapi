@@ -1,0 +1,149 @@
+---
+// Konami-code easter egg: ↑ ↑ ↓ ↓ ← → ← → B A (typing "dragon" also works).
+// Pure-CSS dragon-fire overlay: layered flame gradients, rising embers,
+// a fire ring and a brief screen shake; adds `gwapi-dragon` to <html> for
+// 30 s (nav glow intensifies). Dismisses on click/Esc, auto after ~4.5 s.
+// Respects prefers-reduced-motion (static glow, no shake/embers).
+// Records the "Dragon Awakened" achievement. Parent: drop once in Base.
+import type { FunLang } from './fun';
+interface Props { lang?: FunLang }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+---
+<div
+  class="gwapi-konami" data-fun-konami data-lang={lang} hidden
+  role="dialog" aria-modal="false"
+  aria-label={en ? 'Dragon mode activated' : 'နဂါး mode ဖွင့်ပြီ'}
+>
+  <div class="gwapi-konami-flames" aria-hidden="true"></div>
+  <div class="gwapi-konami-embers" aria-hidden="true"></div>
+  <div class="gwapi-konami-core">
+    <div class="gwapi-konami-ring" aria-hidden="true"><span>龍</span></div>
+    <p class="gwapi-konami-title">{en ? 'DRAGON MODE' : 'နဂါး MODE'}</p>
+    <p class="gwapi-konami-sub">
+      {en ? 'The dragon approves of your reading streak.' : 'နဂါးက မင်းရဲ့ စာဖတ်အားကို သဘောကျတယ်။'}
+    </p>
+    <p class="gwapi-konami-hint">{en ? 'click or press Esc to dismiss' : 'ပိတ်ရန် နှိပ်ပါ (သို့) Esc'}</p>
+  </div>
+</div>
+
+<style is:global>
+  .gwapi-konami{position:fixed;inset:0;z-index:10000;overflow:hidden;cursor:pointer;
+    background:radial-gradient(ellipse at 50% 115%,rgba(229,72,77,.55),rgba(120,20,20,.35) 42%,rgba(5,5,8,.88) 78%)}
+  .gwapi-konami[hidden]{display:none}
+  .gwapi-konami-flames{position:absolute;left:-10%;right:-10%;bottom:-6%;height:62%;
+    background:
+      radial-gradient(ellipse 22% 70% at 18% 100%,rgba(255,190,60,.85),rgba(229,72,77,.55) 55%,transparent 72%),
+      radial-gradient(ellipse 26% 88% at 42% 100%,rgba(255,140,40,.9),rgba(229,72,77,.6) 55%,transparent 74%),
+      radial-gradient(ellipse 20% 64% at 63% 100%,rgba(255,210,90,.85),rgba(255,107,111,.55) 55%,transparent 72%),
+      radial-gradient(ellipse 28% 92% at 84% 100%,rgba(255,120,40,.9),rgba(160,25,30,.6) 58%,transparent 76%);
+    filter:blur(14px) saturate(1.25);mix-blend-mode:screen;
+    animation:gwapi-konami-flicker .55s ease-in-out infinite alternate}
+  @keyframes gwapi-konami-flicker{
+    from{transform:scaleY(.94) translateY(1.5%);opacity:.88}
+    to{transform:scaleY(1.05) translateY(-1%);opacity:1}}
+  .gwapi-konami-embers{position:absolute;inset:0;pointer-events:none}
+  .gwapi-konami-ember{position:absolute;bottom:-12px;border-radius:50%;
+    background:radial-gradient(circle,#ffe9a8,#ff8c28 60%,transparent 72%);
+    animation:gwapi-konami-rise linear forwards}
+  @keyframes gwapi-konami-rise{
+    from{transform:translate(0,0) scale(1);opacity:1}
+    to{transform:translate(var(--drift,30px),-105vh) scale(.25);opacity:0}}
+  .gwapi-konami-core{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+  .gwapi-konami-ring{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:3px solid rgba(255,170,60,.9);
+    box-shadow:0 0 44px rgba(255,120,40,.75),inset 0 0 34px rgba(229,72,77,.65),0 0 90px rgba(76,195,255,.25);
+    background:radial-gradient(circle,rgba(60,10,10,.55),rgba(5,5,8,.25) 70%);
+    animation:gwapi-konami-pulse 1.1s ease-in-out infinite alternate}
+  .gwapi-konami-ring span{font-size:64px;color:#ffd98a;text-shadow:0 0 22px rgba(255,140,40,.95),0 0 46px rgba(229,72,77,.8)}
+  @keyframes gwapi-konami-pulse{from{transform:scale(.97)}to{transform:scale(1.045)}}
+  .gwapi-konami-title{margin:22px 0 4px;font-family:ui-monospace,monospace;font-size:clamp(30px,7vw,54px);
+    font-weight:800;letter-spacing:.16em;color:#fff;
+    text-shadow:0 0 18px rgba(255,140,40,.9),0 0 44px rgba(229,72,77,.85),0 0 80px rgba(76,195,255,.4)}
+  .gwapi-konami-sub{margin:0;color:#ffe2c4;font-size:16px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+  .gwapi-konami-hint{margin-top:16px;color:rgba(255,255,255,.62);font-size:12px;font-family:ui-monospace,monospace}
+  html.gwapi-konami-shake body{animation:gwapi-konami-shake .5s ease}
+  @keyframes gwapi-konami-shake{
+    0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}
+    60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+  /* Dragon mode lingering effect (30 s): hotter nav + brand glow. */
+  html.gwapi-dragon .navbtn{border-color:rgba(255,140,40,.65);
+    box-shadow:0 0 14px rgba(255,120,40,.4),0 0 6px rgba(229,72,77,.35)}
+  html.gwapi-dragon .brand{text-shadow:0 0 12px rgba(255,140,40,.85),0 0 24px rgba(229,72,77,.6)}
+  @media (prefers-reduced-motion:reduce){
+    .gwapi-konami-flames,.gwapi-konami-ring{animation:none}
+    .gwapi-konami-ember{display:none}
+    html.gwapi-konami-shake body{animation:none}}
+</style>
+
+<script>
+  import { initFun } from './fun-client';
+
+  const root = document.querySelector<HTMLElement>('[data-fun-konami]');
+  if (root && !root.dataset.init) {
+    root.dataset.init = '1';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'my';
+    const fun = initFun({ lang });
+    const SEQUENCE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let pos = 0;
+    let typed = '';
+    let hideTimer = 0;
+    let dragonTimer = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function spawnEmbers() {
+      const box = root!.querySelector('.gwapi-konami-embers')!;
+      box.innerHTML = '';
+      if (reduced) return;
+      for (let i = 0; i < 42; i++) {
+        const e = document.createElement('span');
+        e.className = 'gwapi-konami-ember';
+        const size = 3 + Math.random() * 7;
+        e.style.width = e.style.height = `${size}px`;
+        e.style.left = `${Math.random() * 100}%`;
+        e.style.setProperty('--drift', `${(Math.random() - .5) * 180}px`);
+        e.style.animationDuration = `${2.2 + Math.random() * 2.6}s`;
+        e.style.animationDelay = `${Math.random() * 1.4}s`;
+        box.appendChild(e);
+      }
+    }
+
+    function activate() {
+      fun.recordKonami();
+      spawnEmbers();
+      root!.hidden = false;
+      document.documentElement.classList.add('gwapi-dragon');
+      if (!reduced) {
+        document.documentElement.classList.add('gwapi-konami-shake');
+        setTimeout(() => document.documentElement.classList.remove('gwapi-konami-shake'), 550);
+      }
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(dismiss, 4500);
+      window.clearTimeout(dragonTimer);
+      dragonTimer = window.setTimeout(
+        () => document.documentElement.classList.remove('gwapi-dragon'), 30000);
+    }
+    function dismiss() {
+      root!.hidden = true;
+      window.clearTimeout(hideTimer);
+    }
+    root.addEventListener('click', dismiss);
+
+    window.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
+        || target.tagName === 'SELECT' || target.isContentEditable);
+      if (e.key === 'Escape' && !root.hidden) { dismiss(); return; }
+      if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      pos = key === SEQUENCE[pos] ? pos + 1 : (key === SEQUENCE[0] ? 1 : 0);
+      if (pos === SEQUENCE.length) { pos = 0; activate(); return; }
+      if (/^[a-z]$/.test(key)) {
+        typed = (typed + key).slice(-6);
+        if (typed === 'dragon') { typed = ''; activate(); }
+      }
+    });
+  }
+</script>

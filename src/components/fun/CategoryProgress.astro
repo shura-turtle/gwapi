@@ -1,0 +1,87 @@
+---
+// One progress ring per category: APIs YOU have read (localStorage state,
+// filled client-side) out of the written APIs in that category.
+// Reads recorded before this lane existed (gwapi-recent backfill) have no
+// category, so they count toward totals/achievements but not a ring until
+// the page is visited again — the API-page breadcrumb supplies the cat.
+import { getCollection } from 'astro:content';
+import { categories, catalog } from '../../data/catalog';
+import { lurl } from '../../lib/url';
+import type { FunLang } from './fun';
+import ProgressRing from './ProgressRing.astro';
+
+interface Props { lang?: FunLang }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+const written = new Set((await getCollection(en ? 'apiEn' : 'api')).map((e) => e.id));
+const rows = categories.map((cat) => ({
+  cat,
+  total: catalog.filter((e) => e.category === cat.slug && written.has(e.slug)).length,
+})).filter((r) => r.total > 0);
+const totalWritten = rows.reduce((n, r) => n + r.total, 0);
+---
+<section class="fun-cats" data-fun-cats data-lang={lang} data-fun-total={totalWritten}
+  aria-label={en ? 'Reading progress by category' : 'Category အလိုက် ဖတ်ပြီးသား အခြေအနေ'}>
+  <div class="fun-cats-head">
+    <h2>{en ? 'Your progress by category' : 'Category အလိုက် ကိုယ်ဖတ်ပြီးသား'}</h2>
+    <span class="fun-cats-total" data-fun-cats-total>0/{totalWritten}</span>
+  </div>
+  <div class="fun-cats-grid">
+    {rows.map(({ cat, total }) => (
+      <ProgressRing
+        total={total} label={cat.title} sublabel={cat.dll} cat={cat.slug}
+        href={lurl(lang, `/category/${cat.slug}/`)}
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  .fun-cats{margin:18px 0}
+  .fun-cats-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .fun-cats-head h2{margin:0}
+  .fun-cats-total{font-family:ui-monospace,monospace;color:var(--gold,#e0aa3e);font-size:14px}
+  .fun-cats-grid{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:8px;
+    border:1px solid var(--line,#26262f);background:var(--panel,#121218);padding:10px 8px}
+</style>
+
+<script>
+  import { initFun, onFunState } from './fun-client';
+
+  document.querySelectorAll<HTMLElement>('[data-fun-cats]').forEach((root) => {
+    if (root.dataset.init) return;
+    root.dataset.init = '1';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'my';
+    const total = parseInt(root.dataset.funTotal || '0', 10);
+    initFun({ lang, totalWritten: total });
+    const totalEl = root.querySelector<HTMLElement>('[data-fun-cats-total]');
+    const rings = [...root.querySelectorAll<HTMLElement>('[data-fun-ring]')];
+    const C = 2 * Math.PI * 40;
+    onFunState((s) => {
+      const byCat = new Map<string, number>();
+      for (const mark of Object.values(s.read)) {
+        if (mark.cat) byCat.set(mark.cat, (byCat.get(mark.cat) || 0) + 1);
+      }
+      for (const ring of rings) {
+        const catTotal = parseInt(ring.dataset.total || '0', 10);
+        const value = Math.min(catTotal, byCat.get(ring.dataset.cat || '') || 0);
+        const pct = catTotal > 0 ? value / catTotal : 0;
+        const arc = ring.querySelector<SVGCircleElement>('[data-fun-ring-arc]');
+        if (arc) arc.style.strokeDashoffset = String(C * (1 - pct));
+        const pctEl = ring.querySelector('[data-fun-ring-pct]');
+        if (pctEl) pctEl.textContent = `${Math.round(pct * 100)}%`;
+        const countEl = ring.querySelector('[data-fun-ring-count]');
+        if (countEl) countEl.textContent = `${value}/${catTotal}`;
+        ring.classList.toggle('complete', catTotal > 0 && value >= catTotal);
+        const label = ring.querySelector('.fun-ring-label')?.textContent || '';
+        ring.setAttribute('aria-label', `${label}: ${value}/${catTotal}`);
+      }
+      if (totalEl) {
+        const read = Object.keys(s.read).length;
+        totalEl.textContent = lang === 'en'
+          ? `${read}/${total} APIs read`
+          : `API ${read}/${total} ဖတ်ပြီး`;
+      }
+    });
+  });
+</script>

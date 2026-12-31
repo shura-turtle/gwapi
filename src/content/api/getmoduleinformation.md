@@ -11,7 +11,7 @@ summary: >-
 why_use: >-
   Module တစ်ခု memory ထဲ ဘယ်နေရာကနေ ဘယ်နေရာအထိ ရှိလဲ သိချင်ရင် သုံးတယ်။
   Debugger၊ memory scanner၊ dump tool တွေမှာ အသုံးများတယ်။
-related: [EnumProcessModules, GetModuleFileNameExW, OpenProcess]
+related: [EnumProcessModules, GetModuleBaseNameW, OpenProcess]
 pitfalls:
   - "cb မှာ sizeof(MODULEINFO) အတိအကျ ပေးရတယ်။ မှားပေးရင် FALSE ပြန်တယ်။"
   - "LOAD_LIBRARY_AS_DATAFILE နဲ့ load လုပ်ထားတဲ့ module အတွက် အချက်အလက် မရဘူး။"

@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lurl } from '../../lib/url';
+import { win32Errors, ntstatusCodes } from '../../data/errors';
+
+const hex = (n: number) => '0x' + n.toString(16).toUpperCase().padStart(8, '0');
+const hay = (...parts: (string | number)[]) => parts.join(' ').toLowerCase();
+---
+
+<Base title="Error Codes" current="errors" lang="en"
+  description="Win32 error codes and NTSTATUS codes — searchable list with code, hex, name and meaning.">
+  <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / errors</div>
+  <h1 class="plain">Error Codes</h1>
+  <p>
+    The codes an API hands back when it fails. Win32 APIs report a number you
+    read with <code>GetLastError()</code> (for example <code>5</code> =
+    <code>ERROR_ACCESS_DENIED</code>), while the native <code>Nt*</code> /
+    <code>Zw*</code> APIs return an <code>NTSTATUS</code> value directly (for
+    example <code>0xC0000022</code> = <code>STATUS_ACCESS_DENIED</code>).
+    Search the common codes below by number, hex, name or meaning.
+  </p>
+  <p class="err-note">
+    Note: a value shaped like <code>0x8007xxxx</code> (for example
+    <code>0x80070005</code>) is an HRESULT, and the low <code>xxxx</code> is
+    the Win32 error number (<code>0x80070005</code> → <code>5</code>). In an
+    NTSTATUS the top nibble is the severity — <code>0x0…</code> success,
+    <code>0x4…</code> information, <code>0x8…</code> warning, <code>0xC…</code>
+    error. For the full error-handling story, read
+    <a href={lurl('en', '/guides/conventions-errors/')}>Conventions: Error Handling</a>.
+  </p>
+
+  <div class="err-controls">
+    <input id="err-q" class="err-search" type="search" autocomplete="off"
+      placeholder="Search — e.g. 5, 0xC0000022, access denied, buffer…"
+      aria-label="Search error codes" />
+    <div class="err-tabs" role="tablist" aria-label="Error code type">
+      <button type="button" role="tab" data-tab="all" aria-selected="true" class="on">All ({win32Errors.length + ntstatusCodes.length})</button>
+      <button type="button" role="tab" data-tab="win32" aria-selected="false">Win32 ({win32Errors.length})</button>
+      <button type="button" role="tab" data-tab="nt" aria-selected="false">NTSTATUS ({ntstatusCodes.length})</button>
+    </div>
+    <span id="err-count" class="err-count" aria-live="polite"></span>
+  </div>
+
+  <section data-section="win32">
+    <h2>Win32 Error Codes <span class="err-sub">GetLastError() · winerror.h</span></h2>
+    <div class="err-wrap">
+      <table class="err-table">
+        <thead>
+          <tr><th>Code</th><th>Hex</th><th>Name</th><th>Meaning</th><th><span class="err-sr">Copy</span></th></tr>
+        </thead>
+        <tbody>
+          {win32Errors.map((e) => (
+            <tr id={`win32-${e.code}`}
+              data-search={hay(e.code, hex(e.code), '0x' + e.code.toString(16), e.name, e.en, e.my)}>
+              <td class="err-code">{e.code}</td>
+              <td class="err-hex">{hex(e.code)}</td>
+              <td class="err-name"><code>{e.name}</code></td>
+              <td class="plain">{e.en}</td>
+              <td class="err-copy-cell">
+                <button type="button" class="err-copy" data-copy={`${e.name} (${e.code} / ${hex(e.code)})`}
+                  title="Copy this code">Copy</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section data-section="nt">
+    <h2>NTSTATUS Codes <span class="err-sub">Nt* / Zw* · ntstatus.h</span></h2>
+    <div class="err-wrap">
+      <table class="err-table">
+        <thead>
+          <tr><th>Hex</th><th>Name</th><th>Meaning</th><th><span class="err-sr">Copy</span></th></tr>
+        </thead>
+        <tbody>
+          {ntstatusCodes.map((e) => (
+            <tr id={`nt-${e.code.slice(2).toLowerCase()}`}
+              data-search={hay(e.code, e.code.slice(2), e.name, e.en, e.my)}>
+              <td class="err-hex">{e.code}</td>
+              <td class="err-name"><code>{e.name}</code></td>
+              <td class="plain">{e.en}</td>
+              <td class="err-copy-cell">
+                <button type="button" class="err-copy" data-copy={`${e.name} (${e.code})`}
+                  title="Copy this code">Copy</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p id="err-none" class="err-none" hidden>
+    No matching code. Try a number, a hex value (for example
+    <code>0xC0000022</code>), or part of a name.
+  </p>
+</Base>
+
+<style>
+  .err-note { color: var(--muted); font-size: 13px; max-width: 80ch; }
+  .err-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 6px; }
+  .err-search {
+    flex: 1 1 280px; min-width: 0; padding: 9px 12px; font-size: 14px;
+    color: var(--text); background: var(--panel); border: 1px solid var(--line2);
+    border-radius: 8px; outline: none;
+  }
+  .err-search:focus { border-color: var(--cyan); }
+  .err-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .err-tabs button, .err-copy {
+    padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    color: var(--muted); background: var(--panel); border: 1px solid var(--line2);
+    border-radius: 8px;
+  }
+  .err-tabs button:hover, .err-copy:hover { color: var(--text); border-color: var(--cyan); }
+  .err-tabs button.on { color: var(--cyan); border-color: var(--cyan); background: rgba(76,195,255,.08); }
+  .err-count { color: var(--faint); font-size: 12px; }
+  .err-sub { color: var(--faint); font-size: 12px; font-weight: 400; margin-left: 6px; }
+  .err-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .err-table { display: table; width: 100%; border-collapse: collapse; font-size: 13px; }
+  .err-table th, .err-table td {
+    text-align: left; vertical-align: top; padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .err-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .err-code, .err-hex { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; color: var(--cyan-soft); }
+  .err-name { white-space: nowrap; }
+  .err-copy-cell { width: 1%; }
+  .err-copy { padding: 3px 9px; font-size: 11px; }
+  .err-none { color: var(--muted); margin-top: 18px; }
+  .err-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  section[data-section] { margin-top: 22px; }
+  @media (max-width: 640px) {
+    .err-name { white-space: normal; word-break: break-all; }
+  }
+</style>
+
+<script>
+  const q = document.getElementById('err-q') as HTMLInputElement;
+  const count = document.getElementById('err-count') as HTMLElement;
+  const none = document.getElementById('err-none') as HTMLElement;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  let tab = 'all';
+
+  const norm = (s: string) => s.toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+
+  function apply() {
+    const needle = norm(q.value);
+    let visible = 0;
+    for (const section of sections) {
+      const inTab = tab === 'all' || tab === section.dataset.section;
+      let sectionVisible = 0;
+      for (const row of section.querySelectorAll<HTMLElement>('tbody tr')) {
+        const hit = inTab && (!needle || norm(row.dataset.search ?? '').includes(needle));
+        row.hidden = !hit;
+        if (hit) sectionVisible++;
+      }
+      section.hidden = sectionVisible === 0;
+      visible += sectionVisible;
+    }
+    none.hidden = visible !== 0;
+    count.textContent = needle || tab !== 'all' ? visible + ' shown' : '';
+  }
+
+  q.addEventListener('input', apply);
+  for (const btn of tabs) {
+    btn.addEventListener('click', () => {
+      tab = btn.dataset.tab ?? 'all';
+      for (const b of tabs) {
+        b.classList.toggle('on', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      }
+      apply();
+    });
+  }
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.err-copy')) {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const old = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    });
+  }
+
+  apply();
+</script>

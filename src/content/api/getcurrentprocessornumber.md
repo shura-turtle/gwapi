@@ -11,7 +11,7 @@ summary: >-
 why_use: >-
   Thread တွေ CPU တစ်လုံးကနေ တစ်လုံး ရွေ့နေလား စစ်ချင်ရင်၊ per-CPU data
   ခွဲထားတဲ့ program တွေမှာ "ကိုယ် ဘယ် CPU ပေါ်ရောက်နေလဲ" သိချင်ရင် သုံးတယ်။
-related: [GetCurrentProcessorNumberEx, GetSystemInfo, SetThreadAffinityMask]
+related: [NtGetCurrentProcessorNumber, GetSystemInfo, GetNativeSystemInfo]
 pitfalls:
   - "Logical processor 64 လုံးထက်များတဲ့ စက်မှာ ဒီ API က processor group ထဲက နံပါတ်ပဲ ပြန်တယ် — group နံပါတ် မပါဘူး။ Group ပါ သိချင်ရင် GetCurrentProcessorNumberEx သုံးရတယ်။"
   - "အဖြေက ခေါ်လိုက်တဲ့ အခိုက်အတန့်အတွက်ပဲ မှန်တယ်။ နောက်တစ်ကြိမ် run ရင် thread က တခြား CPU ပေါ် ရောက်နေနိုင်တယ်။"

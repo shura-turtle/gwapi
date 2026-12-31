@@ -13,7 +13,7 @@ why_use: >-
   Admin လား မဟုတ်လား စစ်တာ, သတ်မှတ် group ဝင်မှပဲ feature ဖွင့်ပေးတာ
   စတာတွေမှာ သုံးတယ်။ IsUserAnAdmin ထက် ပိုတိကျတယ် — ကိုယ်လိုတဲ့
   group ကို ကိုယ်တိုင် ရွေးစစ်လို့ရတယ်။
-related: [GetTokenInformation, CreateWellKnownSid, IsTokenRestricted]
+related: [GetTokenInformation, LookupAccountSidW, IsTokenRestricted]
 pitfalls:
   - "UAC လျှော့ထားတဲ့ admin token မှာ Administrators SID က deny-only ဖြစ်နေလို့ ဒီ API က FALSE ပြန်တယ်။ ဒါ bug မဟုတ်ဘူး — elevation မလုပ်ရသေးရင် admin အခွင့် တကယ်မရှိသေးလို့။"
   - "TokenHandle ကို NULL ပေးရင် လက်ရှိ thread ရဲ့ impersonation token (မရှိရင် process token) ကို စစ်တယ်။"

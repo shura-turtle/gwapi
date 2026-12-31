@@ -1,0 +1,222 @@
+---
+// Share-card generator: draws a 1200×630 PNG on a canvas (API name,
+// summary, dll/category/status, date, gwapi branding, reader stats) and
+// downloads it. No server, no external fonts/images — canvas uses the
+// page's already-loaded Myanmar font stack.
+//
+// Usage:
+//   <ShareCardButton lang="my" followDaily />            (inside/next to DailyApiCard)
+//   <ShareCardButton lang="en" name="CreateFileW" summary="…" dll="kernel32.dll"
+//                    category="File & I/O" status="documented" url="https://…" />
+// followDaily listens for the `gwapi:daily` event DailyApiCard dispatches
+// (and re-dispatches on shuffle), so the card always matches what's shown.
+import type { FunLang } from './fun';
+
+interface Props {
+  lang?: FunLang;
+  followDaily?: boolean;
+  name?: string; summary?: string; dll?: string;
+  category?: string; status?: string; url?: string; slug?: string;
+  label?: string;
+}
+const {
+  lang = 'my', followDaily = false, name = '', summary = '', dll = '',
+  category = '', status = '', url = '', slug = '', label,
+} = Astro.props;
+const en = lang === 'en';
+const text = label ?? (en ? 'Share card PNG' : 'Share card ထုတ်မယ်');
+---
+<span
+  class="fun-share"
+  data-fun-share
+  data-lang={lang}
+  data-follow-daily={followDaily ? '1' : ''}
+  data-name={name} data-summary={summary} data-dll={dll}
+  data-category={category} data-status={status} data-url={url} data-slug={slug}
+>
+  <button type="button" class="fun-share-btn" data-fun-share-btn>➤ {text}</button>
+  <a class="fun-share-preview" data-fun-share-preview hidden download>
+    <img alt={en ? 'Generated share card preview — click to download again' : 'Share card preview — download ထပ်လုပ်ရန် နှိပ်ပါ'} />
+  </a>
+</span>
+
+<style>
+  .fun-share{display:inline-flex;flex-direction:column;gap:8px}
+  .fun-share-btn{cursor:pointer;border:1px solid var(--line2,#32323e);background:var(--panel,#121218);
+    color:var(--text,#d8d8e0);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;
+    transition:border-color .18s,box-shadow .18s,transform .18s}
+  .fun-share-btn:hover{border-color:var(--gold,#e0aa3e);color:#fff;transform:translateY(-1px);
+    box-shadow:0 0 12px rgba(224,170,62,.28)}
+  .fun-share-btn[disabled]{opacity:.55;cursor:wait;transform:none}
+  .fun-share-preview{display:block;max-width:min(480px,100%)}
+  .fun-share-preview img{width:100%;height:auto;display:block;border:1px solid var(--line2,#32323e)}
+  @media (prefers-reduced-motion:reduce){.fun-share-btn{transition:none}}
+</style>
+
+<script>
+  import { initFun } from './fun-client';
+  import { dateKey } from './fun';
+
+  interface CardData {
+    slug: string; name: string; summary: string; dll: string;
+    category: string; status: string; url: string; date: string;
+  }
+
+  function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
+    const words = text.replace(/\s+/g, ' ').trim().split(' ');
+    const lines: string[] = [];
+    let line = '';
+    for (const word of words) {
+      const trial = line ? `${line} ${word}` : word;
+      if (ctx.measureText(trial).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+        if (lines.length === maxLines) break;
+      } else line = trial;
+    }
+    if (lines.length < maxLines && line) lines.push(line);
+    if (lines.length === maxLines) {
+      // Ellipsise if we dropped words.
+      const joined = lines.join(' ');
+      if (joined.length < text.replace(/\s+/g, ' ').trim().length) {
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/…?$/, '…');
+      }
+    }
+    return lines;
+  }
+
+  async function drawCard(d: CardData, lang: string, stats: string): Promise<HTMLCanvasElement> {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d')!;
+    try { await document.fonts.ready; } catch { /* draw with fallback */ }
+    const myFont = '"Noto Sans Myanmar", Padauk, system-ui, sans-serif';
+    const mono = 'ui-monospace, Consolas, monospace';
+
+    // Background + dual-energy frame (site palette, original geometry).
+    ctx.fillStyle = '#0b0b0f'; ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W - 120, 40, 40, W - 120, 40, 560);
+    glow.addColorStop(0, 'rgba(76,195,255,.20)'); glow.addColorStop(1, 'rgba(76,195,255,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    const glow2 = ctx.createRadialGradient(60, H - 30, 30, 60, H - 30, 520);
+    glow2.addColorStop(0, 'rgba(229,72,77,.20)'); glow2.addColorStop(1, 'rgba(229,72,77,0)');
+    ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+    const frame = ctx.createLinearGradient(0, 0, W, H);
+    frame.addColorStop(0, '#e5484d'); frame.addColorStop(.5, '#e0aa3e'); frame.addColorStop(1, '#4cc3ff');
+    ctx.strokeStyle = frame; ctx.lineWidth = 6; ctx.strokeRect(14, 14, W - 28, H - 28);
+    // Talisman ticks down the right edge (echoes the sidebar motif).
+    for (let y = 44, i = 0; y < H - 44; y += 26, i++) {
+      ctx.fillStyle = i % 3 === 2 ? '#4cc3ff' : '#e5484d';
+      ctx.globalAlpha = .65;
+      ctx.fillRect(W - 44, y, 5, i % 3 === 2 ? 8 : 16);
+    }
+    ctx.globalAlpha = 1;
+
+    const x = 72;
+    ctx.fillStyle = '#e0aa3e';
+    ctx.font = `600 25px ${mono}`;
+    ctx.fillText(lang === 'en' ? 'GWAPI · API OF THE DAY' : 'GWAPI · API OF THE DAY · ဒီနေ့ API', x, 96);
+    ctx.fillStyle = '#9696a3';
+    ctx.font = `24px ${mono}`;
+    ctx.fillText(d.date, x, 134);
+
+    // API name, shrunk to fit.
+    let size = 92;
+    ctx.font = `700 ${size}px ${mono}`;
+    while (ctx.measureText(d.name).width > W - x - 90 && size > 34) {
+      size -= 6; ctx.font = `700 ${size}px ${mono}`;
+    }
+    ctx.shadowColor = 'rgba(76,195,255,.55)'; ctx.shadowBlur = 26;
+    ctx.fillStyle = '#4cc3ff';
+    ctx.fillText(d.name, x, 238);
+    ctx.shadowBlur = 0;
+
+    // Chips: dll · category · status
+    const chips = [d.dll, d.category, d.status === 'undocumented' ? 'UNDOCUMENTED' : d.status]
+      .filter(Boolean);
+    let cx = x;
+    ctx.font = `600 24px ${mono}`;
+    for (const chip of chips) {
+      const w = ctx.measureText(chip).width + 30;
+      ctx.strokeStyle = chip === 'UNDOCUMENTED' ? 'rgba(224,170,62,.8)' : 'rgba(76,195,255,.55)';
+      ctx.fillStyle = chip === 'UNDOCUMENTED' ? 'rgba(224,170,62,.12)' : 'rgba(76,195,255,.10)';
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(cx, 272, w, 42, 21);
+      else ctx.rect(cx, 272, w, 42); // older Safari
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = chip === 'UNDOCUMENTED' ? '#e0aa3e' : '#8fcbe8';
+      ctx.fillText(chip, cx + 15, 301);
+      cx += w + 14;
+    }
+
+    // Summary (Myanmar-aware wrapping, max 4 lines).
+    ctx.fillStyle = '#d8d8e0';
+    ctx.font = `33px ${myFont}`;
+    const lines = wrap(ctx, d.summary || '', W - x - 110, 4);
+    lines.forEach((line, i) => ctx.fillText(line, x, 382 + i * 50));
+
+    // Footer: stats + URL.
+    ctx.fillStyle = '#e0aa3e';
+    ctx.font = `600 25px ${myFont}`;
+    if (stats) ctx.fillText(stats, x, H - 92);
+    ctx.fillStyle = '#9696a3';
+    ctx.font = `23px ${mono}`;
+    ctx.fillText(d.url.replace(/^https?:\/\//, ''), x, H - 52);
+    ctx.fillStyle = '#f2f2f5';
+    ctx.font = `700 30px ${mono}`;
+    const brand = 'gwapi';
+    ctx.fillText(brand, W - 72 - ctx.measureText(brand).width, H - 52);
+    return canvas;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-fun-share]').forEach((root) => {
+    if (root.dataset.init) return;
+    root.dataset.init = '1';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'my';
+    const fun = initFun({ lang });
+    const btn = root.querySelector<HTMLButtonElement>('[data-fun-share-btn]')!;
+    const preview = root.querySelector<HTMLAnchorElement>('[data-fun-share-preview]')!;
+    const img = preview.querySelector('img')!;
+    let data: CardData = {
+      slug: root.dataset.slug || '', name: root.dataset.name || '',
+      summary: root.dataset.summary || '', dll: root.dataset.dll || '',
+      category: root.dataset.category || '', status: root.dataset.status || '',
+      url: root.dataset.url || location.href, date: dateKey(),
+    };
+    if (root.dataset.followDaily) {
+      window.addEventListener('gwapi:daily', (e) => {
+        const d = (e as CustomEvent).detail || {};
+        if (d.name) data = { ...data, ...d };
+      });
+    }
+    let objectUrl = '';
+    btn.addEventListener('click', async () => {
+      if (!data.name) return;
+      btn.disabled = true;
+      try {
+        const s = fun.getState();
+        const read = Object.keys(s.read).length;
+        const stats = lang === 'en'
+          ? `${s.streak.current}-day streak · ${read} APIs read`
+          : `${s.streak.current} ရက် ဆက်တိုက် · API ${read} ခု ဖတ်ပြီး`;
+        const canvas = await drawCard(data, lang, stats);
+        const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
+        if (!blob) return;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(blob);
+        const filename = `gwapi-${data.slug || data.name.toLowerCase()}-${data.date}.png`;
+        preview.href = objectUrl;
+        preview.download = filename;
+        img.src = objectUrl;
+        preview.hidden = false;
+        const a = document.createElement('a');
+        a.href = objectUrl; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        fun.recordShare();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

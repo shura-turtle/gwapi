@@ -12,7 +12,7 @@ why_use: >-
   Used to check whether someone is an admin, or to enable a feature only for
   members of a specific group. More precise than IsUserAnAdmin — you choose
   exactly which group to check.
-related: [GetTokenInformation, CreateWellKnownSid, IsTokenRestricted]
+related: [GetTokenInformation, LookupAccountSidW, IsTokenRestricted]
 pitfalls:
   - "In a UAC-filtered admin token, the Administrators SID is deny-only, so this API returns FALSE. That is not a bug — before elevation, the admin rights really are not there yet."
   - "Passing NULL for TokenHandle checks the current thread's impersonation token (or the process token if there is none)."

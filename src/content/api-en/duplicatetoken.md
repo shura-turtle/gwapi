@@ -14,7 +14,7 @@ why_use: >-
   another user (ImpersonateLoggedOnUser / SetThreadToken). If you want
   a primary token, you have to use DuplicateTokenEx — this API only
   produces an impersonation token.
-related: [DuplicateTokenEx, ImpersonateLoggedOnUser, SetThreadToken]
+related: [DuplicateTokenEx, ImpersonateLoggedOnUser, OpenThreadToken]
 pitfalls:
   - "This API only produces an impersonation token. If you need a primary token for CreateProcessAsUserW, use DuplicateTokenEx."
   - "The original token handle must include TOKEN_DUPLICATE access."

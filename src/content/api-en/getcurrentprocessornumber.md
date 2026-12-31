@@ -11,7 +11,7 @@ summary: >-
 why_use: >-
   Used to check whether threads are moving from one CPU to another, or in programs
   with per-CPU data, to know "which CPU am I on right now".
-related: [GetCurrentProcessorNumberEx, GetSystemInfo, SetThreadAffinityMask]
+related: [NtGetCurrentProcessorNumber, GetSystemInfo, GetNativeSystemInfo]
 pitfalls:
   - "On a machine with more than 64 logical processors, this API only returns the number within the processor group — without the group number. If you need the group too, use GetCurrentProcessorNumberEx."
   - "The answer is only correct for the moment of the call. On the next run, the thread may be on a different CPU."

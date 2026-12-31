@@ -12,7 +12,7 @@ why_use: >-
   The old PSAPI way. For new code QueryFullProcessImageNameW is better
   (it works with the least access and gives the C:\ form directly). This API
   turns up in old code, so it's worth knowing how to read it.
-related: [QueryFullProcessImageNameW, OpenProcess, GetModuleFileNameExW]
+related: [QueryFullProcessImageNameW, OpenProcess, GetModuleFileNameW]
 pitfalls:
   - "The returned path has no drive letter (C:). If you want the C:\\ form, you have to swap \\Device\\HarddiskVolumeN for a drive letter with QueryDosDeviceW — it's a hassle."
   - "The handle needs PROCESS_QUERY_INFORMATION. PROCESS_QUERY_LIMITED_INFORMATION alone won't do (where it differs from QueryFullProcessImageNameW)."

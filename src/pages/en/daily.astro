@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lurl } from '../../lib/url';
+import DailyApiCard from '../../components/fun/DailyApiCard.astro';
+import RandomApiButton from '../../components/fun/RandomApiButton.astro';
+import AchievementsPanel from '../../components/fun/AchievementsPanel.astro';
+import CategoryProgress from '../../components/fun/CategoryProgress.astro';
+import KonamiDragon from '../../components/fun/KonamiDragon.astro';
+---
+<Base title="Daily" current="daily" lang="en"
+  description="gwapi Daily — API of the day, reading streak, achievements and per-category progress.">
+  <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / daily</div>
+  <h1 class="plain">Daily</h1>
+  <p>
+    One API a day — the same for everyone, rolling over at your local
+    midnight. Come back daily to grow your streak, read API pages to unlock
+    achievements. Everything is stored only in this browser.
+  </p>
+
+  <DailyApiCard lang="en" />
+
+  <p>
+    <RandomApiButton lang="en" />
+    <a class="fun-daily-link" href={lurl('en', '/api-list/')}>Browse the full API List →</a>
+    <a class="fun-daily-link" href={lurl('en', '/playground/')}>Playground →</a>
+  </p>
+
+  <AchievementsPanel lang="en" />
+  <CategoryProgress lang="en" />
+
+  <p class="fun-daily-hint">
+    Your streak counts consecutive visit days — miss a day and it restarts
+    at 1 (your best streak is kept). A new API is waiting tomorrow.
+    <span class="fun-daily-secret">Secret: try ↑ ↑ ↓ ↓ ← → ← → B A on your keyboard.</span>
+  </p>
+
+  <KonamiDragon lang="en" />
+</Base>
+
+<style>
+  .fun-daily-link{margin-left:14px;font-size:13px;font-weight:600}
+  .fun-daily-hint{color:var(--muted);font-size:13px;max-width:75ch}
+  .fun-daily-secret{color:var(--faint);font-family:ui-monospace,monospace;font-size:12px}
+</style>

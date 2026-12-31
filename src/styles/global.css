@@ -511,3 +511,147 @@ td:has(> .sal){white-space:nowrap}
 /* SAL legend (parent merge) */
 .sal-legend { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0 2px; font-size:12.5px; }
 .sal-legend a { margin-left:4px; }
+
+/* ================= UX round: shortcuts / palette / favorites /
+   notes / font size / accent picker (Base.astro JS) =================
+   Accent picker remaps --red/--red-bright (the theme's energy accent:
+   hover, borders, glows) so the whole site re-tints from one place;
+   cyan stays as the constant second accent. Default = red (above). */
+:root { --font-scale: 1; --accent: var(--red); --accent-bright: var(--red-bright); }
+html[data-accent="cyan"]   { --red:#2ea8e0; --red-bright:#8fe3ff; }
+html[data-accent="gold"]   { --red:#c9932b; --red-bright:#f2c14e; }
+html[data-accent="purple"] { --red:#8b5cf6; --red-bright:#c0a3ff; }
+html[data-accent="green"]  { --red:#3fae5a; --red-bright:#8fd694; }
+/* hard-coded red glows follow the accent too */
+::selection { background: color-mix(in srgb, var(--red) 38%, transparent); }
+a:hover { text-shadow: 0 0 8px color-mix(in srgb, var(--red) 45%, transparent); }
+.brand { text-shadow: 0 0 10px color-mix(in srgb, var(--red) 45%, transparent), 0 0 18px rgba(76,195,255,.25); }
+
+/* Font size S/M/L: scales reading content in <main> only (chrome,
+   sidebar, header stay put). Descendant px sizes re-expressed in em
+   relative to main's scaled size; 14px base = previous body size. */
+html[data-font="s"] { --font-scale: .92; }
+html[data-font="l"] { --font-scale: 1.14; }
+main { font-size: calc(14px * var(--font-scale)); }
+main h1 { font-size: 1.64em; } main h2 { font-size: 1.14em; } main h3 { font-size: 1em; }
+main code, main pre, main table { font-size: .93em; }
+main .meta, main .crumb { font-size: .9em; }
+main .badge { font-size: .79em; }
+
+/* header settings (Aa) button + panel */
+.ux-settings-btn {
+  background: rgba(18,18,24,.85); border: 1px solid var(--line2); color: var(--text);
+  border-radius: 999px; font-size: 13px; font-weight: 600; padding: 5px 11px;
+  cursor: pointer; margin-left: 8px; white-space: nowrap;
+}
+.ux-settings-btn:hover { color:#fff; border-color: var(--cyan); box-shadow: 0 0 10px rgba(76,195,255,.35); }
+.ux-panel {
+  position: fixed; top: 60px; right: 12px; z-index: 60; width: min(300px, 92vw);
+  background: var(--panel); border: 1px solid var(--line2); padding: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.55);
+}
+.ux-panel[hidden], .ux-modal[hidden] { display: none; }
+.ux-panel h4 { margin: 0 0 6px; color:#fff; font-size: 13px; }
+.ux-panel .ux-group { margin-bottom: 14px; }
+.ux-panel .ux-group:last-child { margin-bottom: 0; }
+.ux-seg { display: flex; gap: 6px; }
+.ux-seg button, .ux-wide-btn {
+  flex: 1; background: var(--panel2); border: 1px solid var(--line2); color: var(--muted);
+  padding: 7px 0; font-size: 13px; cursor: pointer; border-radius: 6px;
+}
+.ux-seg button[aria-pressed="true"] { color:#fff; border-color: var(--red); background: color-mix(in srgb, var(--red) 18%, transparent); }
+.ux-wide-btn { width: 100%; }
+.ux-wide-btn:hover, .ux-seg button:hover { color:#fff; border-color: var(--cyan); }
+.ux-accents { display: flex; gap: 8px; flex-wrap: wrap; }
+.ux-accents button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: 1px solid transparent; color: var(--muted);
+  font-size: 11px; padding: 5px 4px; cursor: pointer; border-radius: 6px; min-width: 46px;
+}
+.ux-accents .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line2); }
+.ux-accents button[aria-pressed="true"] { color:#fff; border-color: var(--line2); background: var(--panel2); }
+.ux-accents button[aria-pressed="true"] .dot { border-color:#fff; box-shadow: 0 0 8px currentColor; }
+.ux-hint { color: var(--faint); font-size: 12px; margin: 8px 0 0; }
+
+/* shortcuts help modal */
+.ux-modal {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  background: rgba(4,4,8,.72); padding: 16px;
+}
+.ux-modal-card {
+  background: var(--panel); border: 1px solid var(--line2); width: min(460px, 94vw);
+  max-height: 86vh; overflow: auto; padding: 18px 20px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6);
+}
+.ux-modal-card h3 { margin: 0 0 12px; color:#fff; font-size: 15px; }
+.ux-keys { width: 100%; border-collapse: collapse; font-size: 13px; display: table; }
+.ux-keys td { border: 0; border-bottom: 1px solid #1e1e26; padding: 6px 4px; color: var(--text); }
+.ux-keys td:first-child { font-family: inherit; white-space: nowrap; width: 118px; }
+kbd {
+  font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--cyan);
+  background: var(--panel2); border: 1px solid var(--line2); border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 6px; white-space: nowrap;
+}
+.ux-close {
+  margin-top: 14px; background: var(--panel2); border: 1px solid var(--line2);
+  color: var(--text); padding: 7px 18px; cursor: pointer; border-radius: 6px; font-size: 13px;
+}
+.ux-close:hover { color:#fff; border-color: var(--red); }
+
+/* command palette action rows (inside existing .results) */
+.results a.action { box-shadow: inset 2px 0 0 var(--gold); }
+.results a.action .rname { font-family: inherit; color: var(--gold); }
+.results a.action:hover .rname, .results a.action.sel .rname { color: var(--red-bright); }
+.results .rhead {
+  padding: 6px 10px 3px; color: var(--faint); font-size: 11px;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+
+/* star / favorite button on API pages + sidebar favorites */
+.ux-star {
+  display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px;
+  background: var(--panel2); border: 1px solid var(--line2); color: var(--muted);
+  font-size: 12.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+}
+.ux-star .star { font-size: 15px; line-height: 1; }
+.ux-star:hover { color: var(--gold); border-color: rgba(224,170,62,.6); }
+.ux-star[aria-pressed="true"] { color: var(--gold); border-color: rgba(224,170,62,.7); background: rgba(224,170,62,.10); }
+.ux-fav-row { display: flex; align-items: center; }
+.ux-fav-row a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-fav-row button {
+  background: none; border: 0; color: var(--faint); cursor: pointer;
+  font-size: 14px; padding: 2px 7px; line-height: 1;
+}
+.ux-fav-row button:hover { color: var(--red-bright); }
+
+/* per-API notes */
+.ux-notes { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 14px; }
+.ux-notes h2 { border-bottom: 0; margin-top: 0; }
+.ux-notes textarea {
+  width: 100%; box-sizing: border-box; min-height: 92px; resize: vertical;
+  background: var(--panel); border: 1px solid var(--line2); color: var(--text);
+  font: inherit; font-size: .95em; padding: 10px 12px; outline: none;
+}
+.ux-notes textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(76,195,255,.3); }
+.ux-notes .ux-notes-bar { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.ux-notes .ux-saved { color: var(--faint); font-size: 12px; }
+.ux-notes .ux-clear-note {
+  margin-left: auto; background: none; border: 1px solid var(--line2); color: var(--muted);
+  font-size: 12px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+}
+.ux-notes .ux-clear-note:hover { color: var(--red-bright); border-color: var(--red); }
+
+@media (max-width: 720px) {
+  .ux-settings-btn { padding: 8px 10px; margin-left: 4px; }
+  .ux-panel { top: 58px; right: 8px; }
+  .ux-star { padding: 8px 14px; }
+  .ux-fav-row button { padding: 8px 10px; }
+  .ux-notes textarea { font-size: 16px; /* stops iOS focus zoom */ }
+}
+@media (max-width: 560px) { .brand { display: none; } /* keep search usable */ }
+@media print { .ux-panel, .ux-modal, .ux-star, .ux-notes, .ux-settings-btn { display: none !important; } }
+
+/* number inputs: no native spinners, monospace, focus glow */
+input[type="number"] { -moz-appearance:textfield; appearance:textfield; font-family:ui-monospace,Consolas,monospace; }
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+input[type="number"]:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 1px rgba(76,195,255,.35), 0 0 14px rgba(76,195,255,.22); }

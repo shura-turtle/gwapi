@@ -12,7 +12,7 @@ why_use: >-
   အဟောင်း PSAPI နည်းလမ်း။ အသစ်ရေးရင် QueryFullProcessImageNameW က ပိုကောင်းတယ်
   (access အနည်းဆုံးနဲ့ ရပြီး C:\ ပုံစံလည်း တိုက်ရိုက်ရတယ်)။ ဒီ API ကို
   အဟောင်း code တွေမှာ တွေ့ရတတ်လို့ ဖတ်တတ်အောင် သိထားသင့်တယ်။
-related: [QueryFullProcessImageNameW, OpenProcess, GetModuleFileNameExW]
+related: [QueryFullProcessImageNameW, OpenProcess, GetModuleFileNameW]
 pitfalls:
   - "ပြန်လာတဲ့ လမ်းကြောင်းမှာ drive စာလုံး (C:) မပါဘူး။ C:\\ ပုံစံ လိုချင်ရင် QueryDosDeviceW နဲ့ \\Device\\HarddiskVolumeN ကို drive စာလုံးနဲ့ လဲရတယ် — အလုပ်ရှုပ်တယ်။"
   - "Handle မှာ PROCESS_QUERY_INFORMATION လိုတယ်။ PROCESS_QUERY_LIMITED_INFORMATION တစ်ခုတည်းနဲ့ မရဘူး (QueryFullProcessImageNameW နဲ့ ကွာတဲ့နေရာ)။"
