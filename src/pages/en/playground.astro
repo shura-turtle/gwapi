@@ -1,10 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PlaygroundIDE from '../../components/PlaygroundIDE.astro';
 import Playground from '../../components/Playground.astro';
 import { lurl } from '../../lib/url';
 ---
 <Base title="Playground" current="playground" lang="en"
-  description="WinAPI Playground — Easy/Intermediate/Advanced lessons where you write the code yourself, a dynamic semantic checker, real WASM execution, scenarios and challenge mode.">
+  description="WinAPI Playground — examples on the left, a big free-code editor on the right, real WASM execution, and a Run in your Windows option.">
   <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / playground</div>
-  <Playground lang="en" />
+  <PlaygroundIDE lang="en" />
+  <details class="pg-more">
+    <summary>Lessons + checker / Scenarios / Challenge mode</summary>
+    <Playground lang="en" />
+  </details>
 </Base>
+<style>.pg-more{margin-top:10px}.pg-more>summary{cursor:pointer;font-weight:700;padding:10px 0}</style>

@@ -1,10 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import PlaygroundIDE from '../components/PlaygroundIDE.astro';
 import Playground from '../components/Playground.astro';
 import { url } from '../lib/url';
 ---
 <Base title="Playground" current="playground"
-  description="WinAPI Playground — Easy/Intermediate/Advanced lessons မှာ ကိုယ်တိုင် code ရေးပြီး dynamic checker နဲ့ စစ်၊ WASM နဲ့ run၊ scenario တွေနဲ့ challenge mode လည်း ပါတယ်။">
+  description="WinAPI Playground — example ဘယ်ဘက်၊ ကိုယ်တိုင် code ရေးတဲ့ editor ညာဘက်၊ WASM နဲ့ run၊ Run in your Windows option လည်း ပါတယ်။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / playground</div>
-  <Playground lang="my" />
+  <PlaygroundIDE lang="my" />
+  <details class="pg-more">
+    <summary>Lessons + checker / Scenarios / Challenge mode</summary>
+    <Playground lang="my" />
+  </details>
 </Base>
+<style>.pg-more{margin-top:10px}.pg-more>summary{cursor:pointer;font-weight:700;padding:10px 0}</style>
