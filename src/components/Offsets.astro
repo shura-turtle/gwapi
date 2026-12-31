@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { offStructs, offVersions } from '../data/offsets';
+import { offStructs, offBuilds } from '../data/offsets';
 
 interface Props { lang?: 'my' | 'en' }
 const { lang = 'my' } = Astro.props;
 const en = lang === 'en';
 const data = JSON.stringify(offStructs);
+const builds = JSON.stringify(offBuilds);
 const groups = [...new Set(offStructs.map((s) => s.group))];
 ---
 <Base title="Offsets" current="offsets" lang={lang}
@@ -26,7 +27,13 @@ const groups = [...new Set(offStructs.map((s) => s.group))];
       <button type="button" data-arch="x86">x86</button>
     </div>
     <select id="off-ver" aria-label="Windows version">
-      {offVersions.map((v) => <option value={v.id}>{v.label}</option>)}
+      {['Windows 10','Windows 11'].map((os) => (
+        <optgroup label={os}>
+          {offBuilds.filter((b) => b.os === os).map((b) => (
+            <option value={b.id} selected={b.id === 'win11-24h2'}>{b.version} ({b.codename}) — {b.build} · {b.date}</option>
+          ))}
+        </optgroup>
+      ))}
     </select>
   </div>
 
@@ -46,8 +53,9 @@ const groups = [...new Set(offStructs.map((s) => s.group))];
 
   <p class="off-src">{en ? 'Sources: WDK headers (I/O structs), public PDB-derived references. Own layout, own words.' : 'Source: WDK header (I/O struct), public PDB reference များ။'}</p>
 
-  <script define:vars={{ data, en }}>
+  <script define:vars={{ data, builds, en }}>
     const structs = JSON.parse(data);
+    const buildList = JSON.parse(builds);
     const main = document.getElementById('off-main');
     const list = document.getElementById('off-list');
     const q = document.getElementById('off-q');
@@ -60,8 +68,8 @@ const groups = [...new Set(offStructs.map((s) => s.group))];
 
     function render() {
       // x86 only has Win10 data; lock the version picker there.
-      ver.disabled = arch === 'x86';
-      const key = arch + ':' + (arch === 'x86' ? 'win10-22h2' : ver.value);
+      const selBuild = buildList.find((b) => b.id === ver.value) || buildList[0];
+      const key = arch + ':' + (arch === 'x86' ? 'win10-22h2' : selBuild.layout);
       const s = structs.find((x) => x.slug === slug);
       list.querySelectorAll('a').forEach((a) => {
         const st = structs.find((x) => x.slug === a.dataset.slug);
@@ -89,7 +97,12 @@ const groups = [...new Set(offStructs.map((s) => s.group))];
       ).join('');
       main.innerHTML =
         '<h2>' + esc(s.name) + ' <span class="off-meta">' + arch + ' · ' +
-        (arch === 'x86' ? 'Windows 10' : ver.options[ver.selectedIndex].text) + '</span></h2>' +
+        esc(selBuild.os + ' ' + selBuild.version + ' (' + selBuild.codename + ')') + '</span></h2>' +
+        '<p class="off-build">build: ' + esc(selBuild.build) + ' · date: ' + esc(selBuild.date) +
+        (selBuild.layout !== selBuild.id
+          ? (en ? ' · nearest verified layout (' + selBuild.layout + ') — exact offsets can differ, verify with dt'
+                : ' · အနီးဆုံး verified layout (' + selBuild.layout + ') — dt နဲ့ စစ်ပါ')
+          : '') + '</p>' +
         '<p class="off-desc">' + esc(en ? s.en : s.my) + '</p>' +
         '<table class="off-table"><thead><tr><th>Offset</th><th>Type</th><th>Field</th><th>' +
         (en ? 'Meaning' : 'အဓိပ္ပာယ်') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
@@ -159,6 +172,7 @@ const groups = [...new Set(offStructs.map((s) => s.group))];
     .off-main h2 { margin-top: 2px; }
     .off-meta { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 8px; }
     .off-desc { color: var(--muted); font-size: 13px; }
+    .off-build { color: #57c46a; font-family: ui-monospace, monospace; font-size: 12px; margin: 2px 0 8px; }
     .off-table { display: table; width: 100%; }
     .off-table th { text-align: left; color: var(--muted); font-weight: normal; font-size: 12px; }
     .off-table td, .off-table th { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }

@@ -16,11 +16,34 @@ export interface OffStruct {
   variants: Record<string, OffField[]>;
 }
 
-export const offVersions = [
-  { id: 'win10-22h2', label: 'Windows 10 22H2 (19045)' },
-  { id: 'win11-23h2', label: 'Windows 11 23H2 (22631)' },
-  { id: 'win11-24h2', label: 'Windows 11 24H2 (26100)' },
-] as const;
+// Every feature release. `layout` = nearest verified offset layout;
+// older builds share it approximately — exact offsets can differ, verify with dt.
+export interface OffBuild { id:string; os:string; version:string; codename:string; build:string; date:string; layout:string }
+const B=(os:string,version:string,codename:string,build:string,date:string,layout:string):OffBuild=>({id:(os==='Windows 10'?'win10-':'win11-')+version.toLowerCase(),os,version,codename,build,date,layout});
+export const offBuilds: OffBuild[] = [
+  B('Windows 10','1507','Threshold','10.0.10240','2015-07-29','win10-22h2'),
+  B('Windows 10','1511','Threshold 2','10.0.10586','2015-11-10','win10-22h2'),
+  B('Windows 10','1607','Redstone','10.0.14393','2016-08-02','win10-22h2'),
+  B('Windows 10','1703','Redstone 2','10.0.15063','2017-04-05','win10-22h2'),
+  B('Windows 10','1709','Redstone 3','10.0.16299','2017-10-17','win10-22h2'),
+  B('Windows 10','1803','Redstone 4','10.0.17134','2018-04-30','win10-22h2'),
+  B('Windows 10','1809','Redstone 5','10.0.17763','2018-11-13','win10-22h2'),
+  B('Windows 10','1903','19H1','10.0.18362','2019-05-21','win10-22h2'),
+  B('Windows 10','1909','19H2','10.0.18363','2019-11-12','win10-22h2'),
+  B('Windows 10','2004','Vibranium','10.0.19041','2020-05-27','win10-22h2'),
+  B('Windows 10','20H2','Vibranium R2','10.0.19042','2020-10-20','win10-22h2'),
+  B('Windows 10','21H1','Vibranium R3','10.0.19043','2021-05-18','win10-22h2'),
+  B('Windows 10','21H2','Vibranium R4','10.0.19044','2021-11-16','win10-22h2'),
+  B('Windows 10','22H2','Vibranium R5','10.0.19045','2022-10-18','win10-22h2'),
+  B('Windows 11','21H2','Sun Valley','10.0.22000','2021-10-05','win10-22h2'),
+  B('Windows 11','22H2','Sun Valley 2','10.0.22621','2022-09-20','win11-23h2'),
+  B('Windows 11','23H2','Sun Valley 3','10.0.22631','2023-10-31','win11-23h2'),
+  B('Windows 11','24H2','Hudson Valley','10.0.26100','2024-10-01','win11-24h2'),
+  B('Windows 11','25H2','Germanium','10.0.26200','2025-09-30','win11-24h2'),
+  B('Windows 11','26H1','Bromine','10.0.28000','2026-02-10','win11-24h2'),
+  B('Windows 11','26H2','Germanium','10.0.26300','2026-09-29','win11-24h2'),
+];
+export const offVersions = offBuilds;
 
 const F = (rows: OffField[]) => rows;
 
@@ -85,7 +108,22 @@ const peb64 = F([
   ['0x020', '_RTL_USER_PROCESS_PARAMETERS*', 'ProcessParameters', 'Cmdline, path, environment', 'Command line / path'],
   ['0x028', 'PVOID', 'SubSystemData', 'Subsystem data', 'Subsystem data'],
   ['0x030', 'PVOID', 'ProcessHeap', 'Default process heap', 'Default heap'],
+  ['0x038', 'PVOID', 'FastPebLock', 'PEB lock', 'PEB lock'],
+  ['0x048', 'PVOID', 'IFEOKey', 'Image File Execution Options key', 'IFEO key'],
+  ['0x058', 'PVOID', 'KernelCallbackTable', 'User32 callback table', 'Callback table'],
+  ['0x068', 'PVOID', 'ApiSetMap', 'API set schema map', 'API set map'],
+  ['0x078', 'PVOID', 'TlsBitmap', 'TLS slot bitmap', 'TLS bitmap'],
+  ['0x0b8', 'ULONG', 'NumberOfProcessors', 'CPU count', 'CPU အရေအတွက်'],
   ['0x0bc', 'ULONG', 'NtGlobalFlag', 'Debug heap flags', 'Debug flag များ'],
+  ['0x0e8', 'ULONG', 'NumberOfHeaps', 'Heap count', 'Heap အရေအတွက်'],
+  ['0x0f0', 'PVOID*', 'ProcessHeaps', 'Heap list', 'Heap စာရင်း'],
+  ['0x110', 'PVOID', 'LoaderLock', 'Loader lock (LdrpLoadComplete)', 'Loader lock'],
+  ['0x118', 'ULONG', 'OSMajorVersion', 'OS major version', 'OS major'],
+  ['0x11c', 'ULONG', 'OSMinorVersion', 'OS minor version', 'OS minor'],
+  ['0x120', 'USHORT', 'OSBuildNumber', 'OS build number', 'OS build'],
+  ['0x128', 'ULONG', 'ImageSubsystem', 'Subsystem (2=GUI, 3=CUI)', 'Subsystem'],
+  ['0x1f8', 'ULONG', 'SessionId', 'Session id', 'Session id'],
+  ['0x220', 'UNICODE_STRING', 'CSDVersion', 'Service pack string', 'Service pack'],
 ]);
 const peb32 = F([
   ['0x000', 'BOOLEAN', 'InheritedAddressSpace', 'Inherited address space', 'အမွေရတဲ့ address space'],
@@ -106,6 +144,10 @@ const teb64 = F([
   ['0x050', 'PVOID', 'ActiveRpcHandle', 'Active RPC handle', 'RPC handle'],
   ['0x058', 'PVOID', 'ThreadLocalStoragePointer', 'TLS pointer', 'TLS pointer'],
   ['0x060', '_PEB*', 'ProcessEnvironmentBlock', 'PEB (gs:[0x60])', 'PEB'],
+  ['0x068', 'ULONG', 'LastErrorValue', 'GetLastError value', 'LastError တန်ဖိုး'],
+  ['0x06c', 'ULONG', 'CountOfOwnedCriticalSections', 'Owned critical sections', 'Critical section အရေအတွက်'],
+  ['0x078', 'PVOID', 'Win32ThreadInfo', 'Win32 thread info', 'Win32 thread info'],
+  ['0x0b8', 'ULONG', 'CurrentLocale', 'Thread locale', 'Locale'],
 ]);
 const teb32 = F([
   ['0x000', '_NT_TIB', 'NtTib', 'SEH chain + stack base/limit', 'SEH / stack'],
