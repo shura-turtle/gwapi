@@ -9,7 +9,7 @@ const writtenCount = catalog.filter((e) => written.has(e.slug)).length;
 const undocCount = catalog.filter((e) => e.status === 'undocumented').length;
 const guideCount = (await getCollection('guidesEn')).length;
 const entries = [
-  { href: lurl('en', '/playground/'), title: 'Playground', desc: 'Try API code', hot: false },
+  { href: lurl('en', '/playground/'), title: 'API Usage', desc: 'Try API code', hot: false },
   { href: lurl('en', '/structures/'), title: 'Structures', desc: 'Struct fields explained', hot: false },
   { href: lurl('en', '/guides/sal-annotations/'), title: 'SAL Annotations', desc: '_In_ · _Out_ · _Reserved_', hot: false },
   { href: lurl('en', '/guides/malicious-techniques/'), title: 'Malicious Techniques', desc: 'Abuse + defense', hot: true },

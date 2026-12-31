@@ -266,13 +266,13 @@ export async function GET() {
   });
   // Playground / Structures / SAL (parallel lanes; linked ahead of landing).
   items.push({
-    name: 'Playground',
-    dll: 'playground',
-    category: 'Playground',
-    aliases: ['playground', 'try', 'run', 'lessons', 'lesson', 'checker', 'wasm', 'easy', 'advanced'],
+    name: 'API Usage',
+    dll: 'usage',
+    category: 'API Usage',
+    aliases: ['api usage', 'usage', 'playground', 'try', 'run', 'lessons', 'lesson', 'checker', 'wasm', 'easy', 'advanced'],
     written: true,
     href: url('/playground/'),
-    search: 'playground lessons lesson checker wasm easy intermediate advanced write code declare handle openprocess try run browser example စမ်းရေး သင်ခန်းစာ',
+    search: 'api usage playground lessons lesson checker wasm easy intermediate advanced write code declare handle openprocess try run browser example စမ်းရေး သင်ခန်းစာ',
   });
   items.push({
     name: 'Structures',

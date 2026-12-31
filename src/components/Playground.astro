@@ -7,10 +7,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <div class="pg" id="pg">
   <div class="pg-hero">
-    <h1 class="plain">Playground</h1>
+    <h1 class="plain">API Usage</h1>
   </div>
 
-  <div class="pg-mode" role="tablist" aria-label="Playground mode">
+  <div class="pg-mode" role="tablist" aria-label="API Usage mode">
     <button type="button" class="pg-mode-btn" id="pg-mode-lessons">✎ {en ? 'Lessons' : 'Lessons (ကိုယ်တိုင်ရေး)'}</button>
     <button type="button" class="pg-mode-btn on" id="pg-mode-scenario">▶ {en ? 'Scenarios' : 'Scenario များ'}</button>
     <button type="button" class="pg-mode-btn" id="pg-mode-challenge">★ {en ? 'Challenge mode' : 'Challenge mode (အမှတ်ယူ)'}</button>
@@ -56,7 +56,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
 
   <section class="pg-panel pg-console-panel">
-    <div class="pg-panel-head"><span>{en ? 'Fake console' : 'Console (အတု)'}</span><span>C:\gwapi\playground.exe</span></div>
+    <div class="pg-panel-head"><span>{en ? 'Fake console' : 'Console (အတု)'}</span><span>C:\gwapi\api-usage.exe</span></div>
     <pre class="pg-console" id="pg-console"></pre>
   </section>
   </div>

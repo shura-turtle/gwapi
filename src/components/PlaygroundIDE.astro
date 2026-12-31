@@ -9,7 +9,7 @@ const T = (my, e) => (en ? e : my);
 ---
 <section class="ide" id="gwapi-ide" data-lang={lang}>
   <div class="ide-head">
-    <h1>Playground</h1>
+    <h1>API Usage</h1>
     <p>{T('Example ရွေး၊ code ရေး၊ Run နှိပ်။',
           'Pick an example, write code, press Run.')}</p>
   </div>
@@ -369,7 +369,7 @@ const T = (my, e) => (en ? e : my);
           ret = SIM[fn](args, vars);
           if (fn !== 'printf') log('• ' + fn + ' → ' + ret, 'dim');
         } else {
-          log('? ' + fn + ' — ' + T('ဒီ playground မှာ မသိသေးဘူး','not known here yet'), 'err');
+          log('? ' + fn + ' — ' + T('ဒီမှာ မသိသေးဘူး','not known here yet'), 'err');
           ret = 0;
         }
         if (assignVar && typeof ret === 'number') vars[assignVar] = ret;
@@ -398,7 +398,7 @@ const T = (my, e) => (en ? e : my);
     a.href = URL.createObjectURL(new Blob([text], {type:'text/plain'}));
     a.download = name; a.click(); URL.revokeObjectURL(a.href);
   }
-  var BAT = '@echo off\r\nrem gwapi playground — build + run main.c on your Windows\r\n' +
+  var BAT = '@echo off\r\nrem gwapi api usage — build + run main.c on your Windows\r\n' +
     'where cl >nul 2>nul && (cl /nologo main.c /Fe:main.exe && main.exe & pause & exit /b)\r\n' +
     'where gcc >nul 2>nul && (gcc main.c -o main.exe -lws2_32 && main.exe & pause & exit /b)\r\n' +
     'echo No compiler found. Install Visual Studio Build Tools or MinGW-w64, then run again.\r\npause\r\n';
