@@ -553,6 +553,15 @@ const shortcutRows: [string, string][] = [
       document.getElementById('sidebar').addEventListener('click', (e) => {
         if (e.target.closest('a')) document.body.classList.remove('nav-open');
       });
+      // click header chip (wincrypt.h etc.) to copy it
+      document.querySelectorAll('.meta-file').forEach((b) => {
+        b.addEventListener('click', async () => {
+          const old = b.textContent;
+          try { await navigator.clipboard.writeText(b.getAttribute('data-copy-file')); b.textContent = old + ' \u2713'; }
+          catch { b.textContent = old; }
+          setTimeout(() => (b.textContent = old), 1200);
+        });
+      });
       // copy button on code blocks
       document.querySelectorAll('pre').forEach((pre) => {
         const b = document.createElement('button');

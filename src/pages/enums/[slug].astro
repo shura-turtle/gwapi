@@ -28,7 +28,7 @@ const codeify = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
     <a href={url('/')}>gwapi</a> / <a href={url('/enums/')}>Enums</a> / {d.name}
   </div>
   <h1>{d.name}<span class="badge">enum</span></h1>
-  <div class="meta">Header: {d.header} · Updated: {d.last_updated}</div>
+  <div class="meta">Header: <button type="button" class="meta-file" data-copy-file={d.header} title="Copy">{d.header}</button> <span>· Updated: {d.last_updated}</span></div>
 
   <p><span set:html={codeify(d.summary)} /></p>
 

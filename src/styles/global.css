@@ -145,10 +145,19 @@ h3 { font-size: 14px; color: #f4f4f8; margin: 20px 0 6px; }
   font-family: ui-monospace, monospace; text-shadow: none;
 }
 h1 .badge:first-of-type { /* DLL badge */
-  border-color: var(--line2); color: var(--muted); background: var(--panel2);
+  border-color: rgba(224,170,62,.65); color: var(--gold); background: rgba(224,170,62,.12);
+  font-size: 12.5px; font-weight: 700; padding: 2px 9px;
 }
 .badge.undoc { border-color: rgba(224,170,62,.6); color: var(--gold); background: rgba(224,170,62,.09); }
-.meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.meta-file {
+  font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; font-weight: 700;
+  color: #7dd3fc; background: rgba(76,195,255,.14);
+  border: 1px solid rgba(76,195,255,.55); border-radius: 4px;
+  padding: 1px 8px; cursor: pointer; line-height: 1.5;
+}
+.meta-file:hover { color: #bae6fd; border-color: var(--cyan); background: rgba(76,195,255,.22); }
+.meta-file:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .meta a { color: var(--cyan-soft); }
 .meta a:hover { color: var(--red-bright); }
 
