@@ -130,6 +130,7 @@ const shortcutRows: [string, string][] = [
         <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') || current.startsWith('conventions-') || current === 'sal-annotations' }]}>Guides</a>
         <a href={L('/playground/')} class:list={['navbtn', { on: current === 'playground' }]}>API Usage</a>
         <a href={L('/games/')} class:list={['navbtn', { on: current === 'games' }]}>Missions</a>
+        <a href={L('/offsets/')} class:list={['navbtn', { on: current === 'offsets' }]}>Offsets</a>
       </nav>
       <div class="langtoggle" role="group" aria-label="Language">
         <a href={enHref} class:list={['langbtn', { on: lang === 'en' }]} hreflang="en">EN</a>
@@ -224,6 +225,7 @@ const shortcutRows: [string, string][] = [
           <a href={L('/structures/')} class:list={['guide', { on: current === 'structures' || current.startsWith('structure-') }]}>Structures</a>
           <a href={L('/enums/')} class:list={['guide', { on: current === 'enums' || current.startsWith('enum-') }]}>Enums</a>
           <a href={L('/errors/')} class:list={['guide', { on: current === 'errors' }]}>Error Codes</a>
+          <a href={L('/offsets/')} class:list={['guide', { on: current === 'offsets' }]}>Offsets</a>
           <a href={L('/games/')} class:list={['guide', { on: current === 'games' }]}>Missions</a>
           <a href={L('/guides/sal-annotations/')} class:list={['guide', { on: current === 'sal-annotations' }]}>What is [in] / [out] / [optional]</a>
           <a href={L('/guides/conventions-hungarian/')} class:list={['guide', { on: current === 'conventions-hungarian' }]}>Conventions: Hungarian Notation</a>

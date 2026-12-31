@@ -30,7 +30,16 @@ export async function GET() {
       search,
     };
   });
-  items.push({
+    items.push({
+    name: 'Offsets',
+    dll: 'kernel',
+    category: 'Kernel',
+    aliases: ['eprocess', 'ethread', 'peb', 'teb', 'kpcr'],
+    written: true,
+    href: lurl('en','/offsets/'),
+    search: 'offsets kernel structure eprocess ethread kthread kprocess peb teb object_header driver_object device_object irp mdl handle_table kpcr kprcb system module vergilius',
+  });
+items.push({
     name: 'Process Access guide',
     dll: 'guide',
     category: 'Guides',

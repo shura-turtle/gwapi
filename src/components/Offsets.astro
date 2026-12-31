@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import { offStructs, offVersions } from '../data/offsets';
+
+interface Props { lang?: 'my' | 'en' }
+const { lang = 'my' } = Astro.props;
+const en = lang === 'en';
+const data = JSON.stringify(offStructs);
+const groups = [...new Set(offStructs.map((s) => s.group))];
+---
+<Base title="Offsets" current="offsets" lang={lang}
+  description={en ? 'Kernel structure offsets — EPROCESS, ETHREAD, PEB, TEB, IRP and more.' : 'Kernel structure offset များ — EPROCESS, ETHREAD, PEB, TEB, IRP။'}>
+  <div class="crumb">gwapi / offsets</div>
+  <div class="off-head">
+    <span class="fireball" aria-hidden="true"></span>
+    <h1 class="plain">Offsets</h1>
+  </div>
+  <p class="off-note">{en
+    ? 'Core fields only. Offsets move between builds — confirm with dt in WinDbg on your exact build.'
+    : 'အဓိက field ပဲ။ Build ပြောင်းရင် offset ပြောင်းတယ် — WinDbg dt နဲ့ စစ်ပါ။'}</p>
+
+  <div class="off-controls">
+    <input id="off-q" type="search" placeholder={en ? 'Search struct / field…' : 'Struct / field ရှာရန်…'} aria-label="Search" />
+    <div class="off-seg" role="group" aria-label="Architecture">
+      <button type="button" data-arch="x64" class="on">x64</button>
+      <button type="button" data-arch="x86">x86</button>
+    </div>
+    <select id="off-ver" aria-label="Windows version">
+      {offVersions.map((v) => <option value={v.id}>{v.label}</option>)}
+    </select>
+  </div>
+
+  <div class="off-layout">
+    <nav class="off-list" id="off-list" aria-label="Structures">
+      {groups.map((g) => (
+        <>
+          <div class="off-group">{g}</div>
+          {offStructs.filter((s) => s.group === g).map((s) => (
+            <a href={`#${s.slug}`} data-slug={s.slug}>{s.name}</a>
+          ))}
+        </>
+      ))}
+    </nav>
+    <div class="off-main" id="off-main"></div>
+  </div>
+
+  <p class="off-src">{en ? 'Sources: WDK headers (I/O structs), public PDB-derived references. Own layout, own words.' : 'Source: WDK header (I/O struct), public PDB reference များ။'}</p>
+
+  <script define:vars={{ data, en }}>
+    const structs = JSON.parse(data);
+    const main = document.getElementById('off-main');
+    const list = document.getElementById('off-list');
+    const q = document.getElementById('off-q');
+    const ver = document.getElementById('off-ver');
+    let arch = 'x64';
+    let slug = location.hash.replace('#', '') || 'eprocess';
+    if (!structs.some((s) => s.slug === slug)) slug = 'eprocess';
+
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+    function render() {
+      // x86 only has Win10 data; lock the version picker there.
+      ver.disabled = arch === 'x86';
+      const key = arch + ':' + (arch === 'x86' ? 'win10-22h2' : ver.value);
+      const s = structs.find((x) => x.slug === slug);
+      list.querySelectorAll('a').forEach((a) => {
+        const st = structs.find((x) => x.slug === a.dataset.slug);
+        const has = Boolean(st.variants[key]);
+        const term = q.value.trim().toLowerCase();
+        const hit = !term || st.name.toLowerCase().includes(term) ||
+          Object.values(st.variants).flat().some((f) => f[2].toLowerCase().includes(term));
+        a.hidden = !has || !hit;
+        a.classList.toggle('on', a.dataset.slug === slug);
+      });
+      list.querySelectorAll('.off-group').forEach((g) => {
+        let n = g.nextElementSibling, any = false;
+        while (n && !n.classList.contains('off-group')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+        g.hidden = !any;
+      });
+      const fields = s.variants[key];
+      if (!fields) {
+        main.innerHTML = '<h2>' + esc(s.name) + '</h2><p>' +
+          (en ? 'No ' + arch + ' data yet for this struct.' : arch + ' data မရှိသေးဘူး။') + '</p>';
+        return;
+      }
+      const rows = fields.map((f) =>
+        '<tr><td class="off-hex">' + esc(f[0]) + '</td><td class="off-type">' + esc(f[1]) +
+        '</td><td class="off-name">' + esc(f[2]) + '</td><td>' + esc(en ? f[3] : f[4]) + '</td></tr>'
+      ).join('');
+      main.innerHTML =
+        '<h2>' + esc(s.name) + ' <span class="off-meta">' + arch + ' · ' +
+        (arch === 'x86' ? 'Windows 10' : ver.options[ver.selectedIndex].text) + '</span></h2>' +
+        '<p class="off-desc">' + esc(en ? s.en : s.my) + '</p>' +
+        '<table class="off-table"><thead><tr><th>Offset</th><th>Type</th><th>Field</th><th>' +
+        (en ? 'Meaning' : 'အဓိပ္ပာယ်') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<button type="button" class="off-copy" id="off-copy">' + (en ? 'Copy as C struct' : 'C struct copy') + '</button>';
+      document.getElementById('off-copy').addEventListener('click', (e) => {
+        const body = fields.map((f) => '    ' + f[1] + ' ' + f[2] + '; // ' + f[0]).join('\n');
+        navigator.clipboard.writeText('struct ' + s.name + ' {\n' + body + '\n};').then(() => {
+          e.target.textContent = en ? 'Copied ✓' : 'Copy ပြီးပြီ ✓';
+          setTimeout(render, 1200);
+        });
+      });
+    }
+    list.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-slug]');
+      if (!a) return;
+      slug = a.dataset.slug;
+      render();
+    });
+    document.querySelectorAll('[data-arch]').forEach((b) => b.addEventListener('click', () => {
+      arch = b.dataset.arch;
+      document.querySelectorAll('[data-arch]').forEach((x) => x.classList.toggle('on', x === b));
+      render();
+    }));
+    ver.addEventListener('change', render);
+    q.addEventListener('input', render);
+    addEventListener('hashchange', () => {
+      const h = location.hash.replace('#', '');
+      if (structs.some((s) => s.slug === h)) { slug = h; render(); }
+    });
+    render();
+  </script>
+
+  <style is:global>
+    .off-head { display: flex; align-items: center; gap: 14px; }
+    .fireball {
+      width: 26px; height: 26px; border-radius: 50%; flex: none;
+      background: radial-gradient(circle at 35% 35%, #fff 0 8%, #4cc3ff 28%, #e5484d 62%, transparent 72%);
+      box-shadow: 0 0 18px rgba(229,72,77,.55), 0 0 34px rgba(76,195,255,.35);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .fireball { animation: off-breathe 3.6s ease-in-out infinite; }
+      @keyframes off-breathe { 50% { transform: scale(1.12); } }
+    }
+    .off-note, .off-src { color: var(--muted); font-size: 13px; }
+    .off-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
+    .off-controls input, .off-controls select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line2);
+      border-radius: 6px; padding: 7px 10px; font: inherit; font-size: 13px;
+    }
+    .off-controls input { min-width: 220px; }
+    .off-controls select:disabled { opacity: .45; }
+    .off-seg { display: flex; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; }
+    .off-seg button {
+      background: var(--panel); color: var(--muted); border: 0; padding: 7px 14px;
+      font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .off-seg button.on { color: #fff; background: linear-gradient(90deg, rgba(229,72,77,.35), rgba(76,195,255,.35)); }
+    .off-layout { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; }
+    .off-list { display: flex; flex-direction: column; position: sticky; top: 12px; }
+    .off-group { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 4px; }
+    .off-list a {
+      color: var(--text); text-decoration: none; font-family: ui-monospace, monospace;
+      font-size: 13px; padding: 4px 8px; border-left: 2px solid transparent;
+    }
+    .off-list a:hover { color: #4cc3ff; }
+    .off-list a.on { color: #fff; border-left-color: #e5484d; background: var(--panel); }
+    .off-main h2 { margin-top: 2px; }
+    .off-meta { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 8px; }
+    .off-desc { color: var(--muted); font-size: 13px; }
+    .off-table { display: table; width: 100%; }
+    .off-table th { text-align: left; color: var(--muted); font-weight: normal; font-size: 12px; }
+    .off-table td, .off-table th { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+    .off-hex { color: #57c46a; font-family: ui-monospace, monospace; white-space: nowrap; }
+    .off-type { color: #4cc3ff; font-family: ui-monospace, monospace; font-size: 12px; }
+    .off-name { color: #e0aa3e; font-family: ui-monospace, monospace; }
+    .off-copy {
+      background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
+      font-size: 12px; text-decoration: underline dotted; padding: 4px 0;
+    }
+    .off-copy:hover { color: #4cc3ff; }
+    @media (max-width: 720px) {
+      .off-layout { grid-template-columns: 1fr; }
+      .off-list { position: static; flex-direction: row; flex-wrap: wrap; }
+      .off-group { width: 100%; }
+      .off-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</Base>
