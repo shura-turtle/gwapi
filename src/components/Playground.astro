@@ -7,11 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <div class="pg" id="pg">
   <div class="pg-hero">
-    <div class="pg-kicker">WINAPI PLAYGROUND · {en ? 'SIMULATOR — NO REAL WINDOWS' : 'SIMULATOR — WINDOWS အစစ် မဟုတ်ပါ'}</div>
-    <h1 class="plain">{en ? 'Learn by pressing buttons, not just reading' : 'ဖတ်ရုံမဟုတ်ဘဲ ကိုယ်တိုင်နှိပ်ပြီး သင်ယူပါ'}</h1>
-    <p>{en
-      ? 'Reading a signature tells you the shape of an API. Running it — breaking it, watching the handle appear, the buffer fill, GetLastError flip to 5 — tells you how it behaves. Pick a scenario, change the parameters, step through it, and deliberately make it fail. Nothing here touches a real machine: every handle, byte and error is simulated in your browser.'
-      : 'API signature ကို ဖတ်ရင် ပုံစံကိုပဲ သိရတယ်။ ကိုယ်တိုင် run ကြည့်၊ ဖျက်ကြည့်၊ handle ပေါ်လာတာ၊ buffer ပြည့်လာတာ၊ GetLastError က 5 ဖြစ်သွားတာကို မြင်ရမှ အပြုအမူကို နားလည်တယ်။ Scenario တစ်ခုရွေး၊ parameter တွေပြောင်း၊ တစ်ဆင့်ချင်း သွားပြီး တမင် ကျရှုံးအောင်လည်း လုပ်ကြည့်ပါ။ ဒီမှာ စက်အစစ်ကို ဘာမှမထိဘူး — handle၊ byte၊ error အားလုံး browser ထဲက simulation ပဲ။'}</p>
+    <h1 class="plain">Playground</h1>
   </div>
 
   <div class="pg-mode" role="tablist" aria-label="Playground mode">
@@ -69,8 +65,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="pg-panel pg-wasm" id="pg-wasm">
     <div class="pg-panel-head"><span>⚡ WebAssembly — {en ? 'real execution' : 'အစစ် run တာ'}</span><span>winapi_shim.wasm · 2.4 KB</span></div>
     <p class="pg-wasm-desc">{en
-      ? 'This one is not a simulation script: a small C WinAPI shim compiled to WebAssembly (clang --target=wasm32). OpenProcess / VirtualAllocEx / WriteProcessMemory / ReadProcessMemory / CreateRemoteThread really execute inside wasm linear memory — the hex dump below is the actual memory. Lazy-loaded only when you press the button.'
-      : 'ဒါက simulation script မဟုတ်ဘူး — C နဲ့ရေးထားတဲ့ WinAPI shim အသေးလေးကို WebAssembly compile လုပ်ထားတာ (clang --target=wasm32)။ OpenProcess / VirtualAllocEx / WriteProcessMemory / ReadProcessMemory / CreateRemoteThread တွေက wasm linear memory ထဲမှာ တကယ် execute ဖြစ်တယ် — အောက်က hex dump က memory အစစ်ပဲ။ Button နှိပ်မှပဲ load ဖြစ်တယ်။'}</p>
+      ? 'C WinAPI shim compiled to WebAssembly. Process APIs really execute in wasm memory — the hex dump is actual memory.'
+      : 'C WinAPI shim ကို WebAssembly compile ထားတာ။ Process API တွေ wasm memory ထဲ တကယ် run တယ် — hex dump က memory အစစ်။'}</p>
     <div class="pg-controls">
       <button type="button" class="pg-btn pg-btn-main" id="pg-wasm-run">⚡ {en ? 'Load WASM & run injection chain' : 'WASM load လုပ်ပြီး injection chain run'}</button>
       <button type="button" class="pg-btn" id="pg-wasm-bad">{en ? 'Try PID 4 (System)' : 'PID 4 (System) စမ်းကြည့်'}</button>
@@ -79,8 +75,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <pre class="pg-console pg-wasm-hex" id="pg-wasm-hex" hidden></pre>
   </section>
   <p class="pg-foot">{en
-    ? 'Tip: use ← / → arrow keys to step. Every failure path here is a real one — the same error codes you would get on Windows. When a scenario clicks, open its API pages (top right of the code panel) and read the details with the behaviour already in your head.'
-    : 'အကြံပြုချက်: ← / → arrow key တွေနဲ့ တစ်ဆင့်ချင်း သွားလို့ရတယ်။ ဒီက ကျရှုံးမှုတိုင်းက Windows အစစ်မှာ ရမယ့် error code အတိုင်းပဲ။ Scenario တစ်ခု နားလည်သွားရင် code panel ညာဘက်အပေါ်က API page တွေကို ဖွင့်ဖတ် — အပြုအမူကို ခေါင်းထဲမှာ မြင်ပြီးသားမို့ ပိုမှတ်မိလိမ့်မယ်။'}</p>
+    ? 'Tip: ← / → arrow keys step through.'
+    : 'Tip: ← / → arrow key နဲ့ တစ်ဆင့်ချင်း သွား။'}</p>
 </div>
 
 <style is:global>

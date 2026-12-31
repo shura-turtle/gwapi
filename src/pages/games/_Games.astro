@@ -52,28 +52,20 @@ const tabs = [
 ];
 const heads = {
   hub: {
-    h1: en ? 'API Games — learn by playing' : 'API Games — ကစားရင်း မှတ်မိအောင် လုပ်ပါ',
-    intro: en
-      ? `Three small games built from the gwapi catalog itself — all ${catalog.length} APIs, their DLLs and categories. Guess an API from its description, race to type API names, or flip cards and match each API to its DLL and category. Scores and personal bests are kept in your browser only (localStorage); nothing is sent anywhere, and there is no sound.`
-      : `gwapi catalog ထဲက API ${catalog.length} လုံးကိုပဲ သုံးပြီး ဆောက်ထားတဲ့ ဂိမ်းသေး ၃ ခုပါ။ Description ကြည့်ပြီး API နာမည်မှန်းတာ၊ API နာမည်တွေ အမြန်ရိုက်တာ၊ ကတ်လှန်ပြီး API ကို သူ့ DLL နဲ့ category နဲ့ တွဲတာတွေ လုပ်လို့ရတယ်။ Score နဲ့ best record တွေက ကိုယ့် browser ထဲ (localStorage) မှာပဲ သိမ်းထားပြီး ဘယ်ကိုမှ မပို့ပါဘူး။ အသံလည်း မပါပါဘူး။`,
+    h1: en ? 'Games' : 'Games',
+    intro: en ? '' : '',
   },
   quiz: {
-    h1: en ? 'Quiz — which API is it?' : 'Quiz — ဘယ် API လဲ မှန်းကြည့်ပါ',
-    intro: en
-      ? 'Ten questions, four choices, 20 seconds each. Some ask you to guess the API from its description, some ask which DLL or category it belongs to, and some ask what it returns when it fails — the traps beginners hit most. Keys 1–4 answer, Enter moves on.'
-      : 'မေးခွန်း ၁၀ ခု၊ အဖြေ ၄ ခုထဲက တစ်ခုရွေး၊ တစ်ပုဒ်ကို ၂၀ စက္ကန့်ရမယ်။ Description ကြည့်ပြီး API မှန်းရတာလည်း ရှိတယ်၊ ဘယ် DLL / category ကလဲ မေးတာလည်း ရှိတယ်၊ ကျရှုံးရင် ဘာပြန်ပေးလဲ ဆိုတဲ့ beginner တွေ အမှားအများဆုံး အချက်တွေလည်း ပါတယ်။ 1–4 key နဲ့ ဖြေ၊ Enter နဲ့ နောက်တစ်ပုဒ်သွားလို့ရတယ်။',
+    h1: en ? 'Quiz' : 'Quiz',
+    intro: en ? '' : '',
   },
   typing: {
-    h1: en ? 'Typing challenge — API names, against the clock' : 'Typing challenge — API နာမည်တွေ အချိန်နဲ့ ပြိုင်ရိုက်ပါ',
-    intro: en
-      ? 'Type each API name exactly as shown — capitals matter for your eyes, but scoring is case-insensitive so a missed Shift does not ruin a run. The word advances by itself when it is complete. Pick 30, 60 or 120 seconds; the timer starts on your first keystroke.'
-      : 'ပြထားတဲ့ API နာမည်ကို အတိအကျ ရိုက်ပါ။ အကြီးအသေး စာလုံးကို မျက်စိနဲ့ မှတ်မိအောင် ပြထားပေမယ့် score ကတော့ အကြီးအသေး မခွဲပါဘူး — Shift လွတ်သွားရုံနဲ့ run ပျက်မသွားဘူး။ နာမည်ပြည့်သွားရင် နောက်တစ်ခုကို သူ့ဘာသာ ကူးသွားမယ်။ ၃၀ / ၆၀ / ၁၂၀ စက္ကန့် ရွေးလို့ရပြီး ပထမဆုံး key နှိပ်မှ အချိန်စမယ်။',
+    h1: en ? 'Typing' : 'Typing',
+    intro: en ? '' : '',
   },
   memory: {
-    h1: en ? 'Memory match — flip, remember, pair up' : 'Memory match — လှန်၊ မှတ်၊ တွဲပါ',
-    intro: en
-      ? 'Flip two cards at a time. In Clue match, pair each API name with its DLL + category card; in Name pairs, find the two identical API names. Fewer moves and a faster finish score more. A one-time Peek shows the board briefly — it costs points.'
-      : 'ကတ် ၂ ခုစီ လှန်ပါ။ Clue match မှာ API နာမည်ကတ်ကို သူ့ DLL + category ကတ်နဲ့ တွဲရမယ်၊ Name pairs မှာတော့ နာမည်တူ ကတ် ၂ ခု ရှာရမယ်။ Move နည်းပြီး မြန်မြန်ပြီးလေ score ပိုရလေပဲ။ Peek တစ်ခါ နှိပ်ရင် board ကို ခဏပြပေးမယ် — ဒါပေမယ့် point လျော့မယ်။',
+    h1: en ? 'Memory match' : 'Memory match',
+    intro: en ? '' : '',
   },
 }[mode];
 ---
@@ -82,7 +74,6 @@ const heads = {
   <canvas class="gwg-confetti" id="gwg-confetti" aria-hidden="true"></canvas>
   <div class="gwg-kicker">GWAPI GAMES · {en ? 'NO SOUND · SCORES STAY IN YOUR BROWSER' : 'အသံမပါ · SCORE က BROWSER ထဲမှာပဲ သိမ်းတယ်'}</div>
   <h1 class="plain">{heads.h1}</h1>
-  <p class="gwg-intro">{heads.intro}</p>
 
   <nav class="gwg-tabs" aria-label={en ? 'Games' : 'ဂိမ်းများ'}>
     {tabs.map((t) => (

@@ -10,8 +10,8 @@ const T = (my, e) => (en ? e : my);
 <section class="ide" id="gwapi-ide" data-lang={lang}>
   <div class="ide-head">
     <h1>Playground</h1>
-    <p>{T('ဘယ်ဘက်က example ရွေး၊ ညာဘက်မှာ ကိုယ်တိုင် လွတ်လွတ်လပ်လပ် code ရေး၊ Run နှိပ်။ WASM shim က process API တွေကို တကယ် execute လုပ်တယ်၊ ကျန်တာ simulate လုပ်တယ်။',
-          'Pick an example on the left, write any code you want on the right, press Run. Process APIs really execute in the WASM shim; the rest are simulated.')}</p>
+    <p>{T('Example ရွေး၊ code ရေး၊ Run နှိပ်။',
+          'Pick an example, write code, press Run.')}</p>
   </div>
   <div class="ide-grid">
     <aside class="ide-left">
@@ -32,16 +32,16 @@ const T = (my, e) => (en ? e : my);
       </div>
       <div class="ide-win-panel" id="ide-win-panel" hidden>
         <strong>{T('Browser က Windows code ကို တိုက်ရိုက် run လို့ မရဘူး — ဘာလို့လဲ?', 'Why can\'t the browser run Windows code directly?')}</strong>
-        <p>{T('Browser sandbox က လုံခြုံရေးအတွက် native .exe / WinAPI ကို တိုက်ရိုက် ခေါ်ခွင့် မပေးဘူး။ Website တစ်ခုက မင်း Windows မှာ ကြိုက်တဲ့ code run လို့ရရင် malware တွေ အကုန် run ကုန်မှာပေါ့။ ဒါကြောင့် တကယ် Windows မှာ run ချင်ရင် code ကို download ချပြီး ကိုယ့်စက်မှာ compile လုပ်ရတယ် — အောက်က နည်းတွေ သုံး။',
-              'The browser sandbox blocks native .exe / WinAPI calls for security — if any website could run arbitrary code on your Windows, so could every malware page. To really run on Windows, download the code and compile it on your own machine:')}</p>
+        <p>{T('Browser က native code run ခွင့် မပေးဘူး။ Download ချပြီး ကိုယ့်စက်မှာ compile လုပ်။',
+              'Browsers block native code. Download and compile it on your machine:')}</p>
         <div class="ide-win-btns">
           <button id="ide-dl-c" class="ide-btn primary">⬇ main.c</button>
           <button id="ide-dl-bat" class="ide-btn">⬇ build.bat</button>
           <button id="ide-copy-ps" class="ide-btn">{T('PowerShell command ကူး', 'Copy PowerShell command')}</button>
         </div>
         <pre class="ide-ps" id="ide-ps"></pre>
-        <p class="ide-note">{T('build.bat က Visual Studio cl.exe ရှိရင် အဲ့တာသုံး၊ မရှိရင် MinGW gcc သုံးပြီး compile + run လုပ်ပေးမယ်။ Prebuilt .exe မပေးဘူး — unsigned .exe ကို SmartScreen/AV က block လုပ်တတ်ပြီး၊ ကိုယ်တိုင် compile တာ ပိုလုံခြုံတယ်။',
-              'build.bat compiles + runs with cl.exe (Visual Studio) if present, else MinGW gcc. No prebuilt .exe — unsigned exes get blocked by SmartScreen/AV, and compiling yourself is safer.')}</p>
+        <p class="ide-note">{T('build.bat: cl.exe ရှိရင် သုံး၊ မရှိရင် MinGW gcc။',
+              'build.bat uses cl.exe if present, else MinGW gcc.')}</p>
       </div>
       <div class="ide-editor">
         <div class="ide-lines" id="ide-lines">1</div>
