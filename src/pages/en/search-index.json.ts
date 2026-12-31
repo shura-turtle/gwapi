@@ -318,11 +318,7 @@ export async function GET() {
       break;
     } catch { /* collection not defined yet */ }
   }
-  items.push({ name: 'Games', dll: 'gwapi', category: 'gwapi', aliases: ['games'], written: true, href: lurl('en','/games/'), search: 'games quiz memory typing play ဆော့' });
-  items.push({ name: 'Missions', dll: 'gwapi', category: 'gwapi', aliases: ['missions','attach 4141'], written: true, href: lurl('en','/games/missions/'), search: 'missions attach process 4141 change hp memory game' });
-  items.push({ name: 'Quiz', dll: 'gwapi', category: 'gwapi', aliases: ['quiz'], written: true, href: lurl('en','/games/quiz/'), search: 'quiz guess api' });
-  items.push({ name: 'Memory Game', dll: 'gwapi', category: 'gwapi', aliases: ['memory game'], written: true, href: lurl('en','/games/memory/'), search: 'memory match game' });
-  items.push({ name: 'Typing Challenge', dll: 'gwapi', category: 'gwapi', aliases: ['typing challenge'], written: true, href: lurl('en','/games/typing/'), search: 'typing challenge speed' });
+  items.push({ name: 'Missions', dll: 'gwapi', category: 'gwapi', aliases: ['missions','games','attach 4141'], written: true, href: lurl('en','/games/missions/'), search: 'missions attach process 4141 change hp memory game' });
   items.push({ name: 'Daily API', dll: 'gwapi', category: 'gwapi', aliases: ['daily api'], written: true, href: lurl('en','/daily/'), search: 'daily api of the day achievements streak' });
   items.push({ name: 'Error Codes', dll: 'gwapi', category: 'gwapi', aliases: ['error codes'], written: true, href: lurl('en','/errors/'), search: 'error codes win32 ntstatus getlasterror ERROR_ STATUS_' });
   items.push({ name: 'Enums', dll: 'gwapi', category: 'gwapi', aliases: ['enums'], written: true, href: lurl('en','/enums/'), search: 'enums constants values' });

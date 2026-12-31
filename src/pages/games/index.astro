@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Games from './_Games.astro';
+import Missions from '../../components/Missions.astro';
 import { url } from '../../lib/url';
 ---
-<Base title="Games" current="games"
-  description="gwapi Games — Quiz၊ typing၊ memory match။">
-  <div class="crumb"><a href={url('/')}>gwapi</a> / <a href={url('/games/')}>games</a></div>
-  <Games lang="my" mode="hub" />
+<Base title="Missions" current="games"
+  description="gwapi Missions — game.exe PID 4141 ကို attach လုပ်၊ memory နံပါတ်ပြောင်း။">
+  <div class="crumb"><a href={url('/')}>gwapi</a> / missions</div>
+  <Missions lang="my" />
 </Base>

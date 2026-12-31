@@ -1,10 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Games from '../../games/_Games.astro';
+import Missions from '../../../components/Missions.astro';
 import { lurl } from '../../../lib/url';
 ---
-<Base title="Games" current="games" lang="en"
-  description="gwapi Games — quiz, typing, memory match.">
-  <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / <a href={lurl('en', '/games/')}>games</a></div>
-  <Games lang="en" mode="hub" />
+<Base title="Missions" current="games" lang="en"
+  description="gwapi Missions — attach to game.exe PID 4141, change the numbers in memory.">
+  <div class="crumb"><a href={lurl('en', '/')}>gwapi</a> / missions</div>
+  <Missions lang="en" />
 </Base>

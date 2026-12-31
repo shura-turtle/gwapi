@@ -14,12 +14,12 @@ const written = new Set((await getCollection(en ? 'apiEn' : 'api')).map((e) => e
 const totalWritten = catalog.filter((e) => written.has(e.slug)).length;
 const t = en
   ? { title: 'Achievements', streak: 'day streak', best: 'best', read: 'APIs read',
-      quiz: 'quiz wins', days: 'visit days', reset: 'Reset progress',
+ days: 'visit days', reset: 'Reset progress',
       confirm: 'Reset all progress?',
       note: 'Browser only.',
       of: 'of' }
   : { title: 'Achievements', streak: 'ရက် ဆက်တိုက်', best: 'အကောင်းဆုံး',
-      read: 'API ဖတ်ပြီး', quiz: 'quiz အနိုင်ရ', days: 'လာလည်တဲ့နေ့',
+      read: 'API ဖတ်ပြီး', days: 'လာလည်တဲ့နေ့',
       reset: 'Progress ဖျက်',
       confirm: 'Progress အကုန် ဖျက်မလား?',
       note: 'Browser ထဲမှာပဲ သိမ်း။',
@@ -34,7 +34,6 @@ const t = en
   <div class="chip-row">
     <span class="stat-chip gold">▲ <b data-fun-stat-streak>0</b> {t.streak} ({t.best} <b data-fun-stat-best>0</b>)</span>
     <span class="stat-chip"><b data-fun-stat-read>0</b>/{totalWritten} {t.read}</span>
-    <span class="stat-chip"><b data-fun-stat-quiz>0</b> {t.quiz}</span>
     <span class="stat-chip"><b data-fun-stat-days>0</b> {t.days}</span>
   </div>
   <div class="fun-ach-grid">
@@ -105,7 +104,6 @@ const t = en
       set('[data-fun-stat-streak]', s.streak.current);
       set('[data-fun-stat-best]', s.streak.best);
       set('[data-fun-stat-read]', m.readCount);
-      set('[data-fun-stat-quiz]', m.quizWins);
       set('[data-fun-stat-days]', m.visitDays);
       let unlocked = 0;
       for (const a of ACHIEVEMENTS) {

@@ -46,7 +46,7 @@ const shortcutRows: [string, string][] = [
   ['Ctrl / Cmd + K', en ? 'Command palette' : 'Command palette'],
   ['g then h', en ? 'Go home' : 'Home သို့'],
   ['g then p', 'Playground'],
-  ['g then g', 'Games'],
+  ['g then g', 'Missions'],
   ['g then d', en ? 'Daily' : 'Daily (နေ့တိုင်း)'],
   ['g then a', 'API List'],
   ['b', en ? 'Bookmark this API' : 'ဒီ API ကို မှတ်ရန်'],
@@ -131,7 +131,7 @@ const shortcutRows: [string, string][] = [
         <a href={L('/api-list/')} class:list={['navbtn', { on: current === 'api-list' }]}>API List</a>
         <a href={L('/guides/process-access/')} class:list={['navbtn', { on: ['process-access','glossary','malicious-techniques','aes-encryption'].includes(current) || current.startsWith('what-is') || current.startsWith('conventions-') || current === 'sal-annotations' }]}>Guides</a>
         <a href={L('/playground/')} class:list={['navbtn', { on: current === 'playground' }]}>Playground</a>
-        <a href={L('/games/')} class:list={['navbtn', { on: current === 'games' }]}>Games</a>
+        <a href={L('/games/')} class:list={['navbtn', { on: current === 'games' }]}>Missions</a>
         <a href={L('/daily/')} class:list={['navbtn', { on: current === 'daily' }]}>Daily</a>
       </nav>
       <div class="langtoggle" role="group" aria-label="Language">
@@ -227,7 +227,7 @@ const shortcutRows: [string, string][] = [
           <a href={L('/structures/')} class:list={['guide', { on: current === 'structures' || current.startsWith('structure-') }]}>Structures</a>
           <a href={L('/enums/')} class:list={['guide', { on: current === 'enums' || current.startsWith('enum-') }]}>Enums</a>
           <a href={L('/errors/')} class:list={['guide', { on: current === 'errors' }]}>Error Codes</a>
-          <a href={L('/games/')} class:list={['guide', { on: current === 'games' }]}>Games</a>
+          <a href={L('/games/')} class:list={['guide', { on: current === 'games' }]}>Missions</a>
           <a href={L('/daily/')} class:list={['guide', { on: current === 'daily' }]}>Daily API / Achievements</a>
           <a href={L('/guides/sal-annotations/')} class:list={['guide', { on: current === 'sal-annotations' }]}>What is [in] / [out] / [optional]</a>
           <a href={L('/guides/conventions-hungarian/')} class:list={['guide', { on: current === 'conventions-hungarian' }]}>Conventions: Hungarian Notation</a>
@@ -268,7 +268,7 @@ const shortcutRows: [string, string][] = [
       const T = en ? {
         actions: 'Actions', favorites: 'Favorites', random: 'Random API',
         toggleLang: 'Switch to မြန်မာ', font: 'Font size', accent: 'Accent color',
-        playground: 'Go to Playground', games: 'Go to Games', daily: 'Go to Daily',
+        playground: 'Go to Playground', games: 'Go to Missions', daily: 'Go to Daily',
         home: 'Go home', apiList: 'Go to API List', shortcuts: 'Keyboard shortcuts',
         bookmark: 'Bookmark API', unbookmark: 'Remove bookmark',
         fav: 'Favorite', noResults: 'No results.',
@@ -279,7 +279,7 @@ const shortcutRows: [string, string][] = [
       } : {
         actions: 'Action များ', favorites: 'အကြိုက်ဆုံးများ', random: 'ကျပန်း API',
         toggleLang: 'Switch to English', font: 'စာလုံးအရွယ်', accent: 'အရောင်',
-        playground: 'Playground သို့', games: 'Games သို့', daily: 'Daily သို့',
+        playground: 'Playground သို့', games: 'Missions သို့', daily: 'Daily သို့',
         home: 'Home သို့', apiList: 'API List သို့', shortcuts: 'Keyboard shortcut များ',
         bookmark: 'ဒီ API မှတ်ရန်', unbookmark: 'မှတ်ထားတာ ထုတ်ရန်',
         fav: 'အကြိုက်ဆုံး', noResults: 'မတွေ့ပါ။',
@@ -433,7 +433,7 @@ const shortcutRows: [string, string][] = [
         const list = [
           { id: 'random', label: '🎲 ' + T.random, meta: '', keys: 'random ကျပန်း shuffle surprise', run: randomApi },
           { id: 'playground', label: '▶ ' + T.playground, meta: 'g p', keys: 'playground စမ်းသပ် try code', href: playgroundHref },
-          { id: 'games', label: '🎮 ' + T.games, meta: 'g g', keys: 'games game ဂိမ်း quiz play', href: gamesHref },
+          { id: 'games', label: '🎮 ' + T.games, meta: 'g g', keys: 'missions games game ဂိမ်း attach 4141 play', href: gamesHref },
           { id: 'daily', label: '📅 ' + T.daily, meta: 'g d', keys: 'daily နေ့တိုင်း today challenge', href: dailyHref },
           { id: 'home', label: '⌂ ' + T.home, meta: 'g h', keys: 'home ပင်မ main', href: homeHref },
           { id: 'apilist', label: '☰ ' + T.apiList, meta: 'g a', keys: 'api list catalog စာရင်း all', href: apiListHref },
