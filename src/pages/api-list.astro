@@ -62,9 +62,9 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
     </select>
     <select id="ux-level" class="ux-select" aria-label="အဆင့်">
       <option value="">အဆင့် အားလုံး</option>
-      <option value="beginner">● {levelLabel.beginner}</option>
-      <option value="intermediate">● {levelLabel.intermediate}</option>
-      <option value="advanced">● {levelLabel.advanced}</option>
+      <option value="beginner">{levelLabel.beginner}</option>
+      <option value="intermediate">{levelLabel.intermediate}</option>
+      <option value="advanced">{levelLabel.advanced}</option>
     </select>
     <select id="ux-page" class="ux-select" aria-label="Page">
       <option value="">ရေးပြီး + မရေးရသေး</option>
@@ -93,7 +93,7 @@ const dlls = [...new Set(catalog.map((e) => e.dll))].sort();
                   ? <a href={url(`/api/${e.slug}/`)}>{e.name}</a>
                   : <span class="status-todo">{e.name}</span>}</td>
                 <td>{e.dll}</td>
-                <td class="plain"><span class:list={['badge', 'ux-level', 'ux-level-' + level]} style="margin:0">● {levelLabel[level]}</span></td>
+                <td class="plain"><span class:list={['badge', 'ux-level', 'ux-level-' + level]} style="margin:0">{levelLabel[level]}</span></td>
                 <td class="plain">{e.status === 'undocumented'
                   ? <span class="badge undoc" style="margin:0">UNDOCUMENTED</span>
                   : e.status}</td>

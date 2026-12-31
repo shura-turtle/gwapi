@@ -136,27 +136,23 @@ h3 { font-size: 14px; color: #f4f4f8; margin: 20px 0 6px; }
 .crumb a { color: var(--muted); }
 .crumb a:hover { color: var(--red-bright); }
 
-/* Badges: DLL = muted gray, documented/status = cyan tint,
-   undocumented = amber tint — three distinct colors. */
+/* Badges: plain small mono text, subtle color only — no boxes/pills.
+   DLL = gold, status = cyan-soft, undocumented = gold. */
 .badge {
-  display: inline-block; border: 1px solid rgba(76,195,255,.45); color: var(--cyan);
-  background: rgba(76,195,255,.08);
-  font-size: 11px; padding: 1px 7px; margin-left: 8px; vertical-align: middle;
-  font-family: ui-monospace, monospace; text-shadow: none;
+  display: inline; border: 0; background: none; color: var(--cyan-soft);
+  font-size: 11px; font-weight: 400; padding: 0; margin-left: 10px; vertical-align: middle;
+  font-family: ui-monospace, Consolas, monospace; text-shadow: none; letter-spacing: 0;
 }
-h1 .badge:first-of-type { /* DLL badge */
-  border-color: rgba(224,170,62,.65); color: var(--gold); background: rgba(224,170,62,.12);
-  font-size: 12.5px; font-weight: 700; padding: 2px 9px;
-}
-.badge.undoc { border-color: rgba(224,170,62,.6); color: var(--gold); background: rgba(224,170,62,.09); }
-.meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+h1 .badge:first-of-type { color: var(--gold); }
+.badge.undoc { color: var(--gold); }
+.meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .meta-file {
-  font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; font-weight: 700;
-  color: #7dd3fc; background: rgba(76,195,255,.14);
-  border: 1px solid rgba(76,195,255,.55); border-radius: 4px;
-  padding: 1px 8px; cursor: pointer; line-height: 1.5;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 400;
+  color: #7dd3fc; background: none; border: 0; border-radius: 0;
+  padding: 0; margin: 0; cursor: pointer; line-height: inherit;
+  text-decoration: underline dotted rgba(125,211,252,.45); text-underline-offset: 3px;
 }
-.meta-file:hover { color: #bae6fd; border-color: var(--cyan); background: rgba(76,195,255,.22); }
+.meta-file:hover { color: #bae6fd; text-decoration-color: var(--cyan); }
 .meta-file:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .meta a { color: var(--cyan-soft); }
 .meta a:hover { color: var(--red-bright); }
@@ -461,20 +457,20 @@ main img, main video { max-width: 100%; height: auto; }
 
 /* --- UX lane: difficulty badges, used-by tags, related chain,
    api-list filters + recently viewed (beginner findability) --- */
-.badge.ux-level-beginner { border-color: rgba(143,214,148,.55); color: var(--green); background: rgba(143,214,148,.09); }
-.badge.ux-level-intermediate { border-color: rgba(224,170,62,.55); color: var(--gold); background: rgba(224,170,62,.09); }
-.badge.ux-level-advanced { border-color: rgba(229,72,77,.6); color: var(--red-bright); background: rgba(229,72,77,.10); }
-.ux-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 4px; }
+.badge.ux-level-beginner { color: var(--green); }
+.badge.ux-level-intermediate { color: var(--gold); }
+.badge.ux-level-advanced { color: var(--red-bright); }
+.ux-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: -4px 0 4px; }
 .ux-copy, .ux-clear {
-  background: var(--panel2); border: 1px solid var(--line2); color: var(--muted);
-  font-size: 11.5px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  background: none; border: 0; color: var(--muted);
+  font: inherit; font-size: 11.5px; padding: 0; cursor: pointer;
+  text-decoration: underline dotted rgba(150,150,163,.5); text-underline-offset: 3px;
 }
-.ux-copy:hover, .ux-clear:hover { color: var(--cyan); border-color: rgba(76,195,255,.55); }
-.ux-usedby { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 6px; }
-.ux-usedby-label { color: var(--muted); font-size: 12px; }
+.ux-copy:hover, .ux-clear:hover { color: var(--cyan); }
+.ux-usedby { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: 2px; }
+.ux-usedby-label { color: var(--muted); font-size: 11.5px; }
 .ux-tag {
-  font-size: 11px; color: var(--cyan-soft); border: 1px solid rgba(76,195,255,.35);
-  background: rgba(76,195,255,.07); padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+  font-size: 11px; color: var(--cyan-soft); white-space: nowrap;
 }
 .ux-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 4px; }
 .ux-chip {
@@ -544,8 +540,8 @@ html[data-font="l"] { --font-scale: 1.14; }
 main { font-size: calc(14px * var(--font-scale)); }
 main h1 { font-size: 1.64em; } main h2 { font-size: 1.14em; } main h3 { font-size: 1em; }
 main code, main pre, main table { font-size: .93em; }
-main .meta, main .crumb { font-size: .9em; }
-main .badge { font-size: .79em; }
+main .meta, main .crumb { font-size: .86em; }
+main .badge { font-size: 11px; }
 
 /* header settings (Aa) button + panel */
 .ux-settings-btn {
@@ -618,13 +614,13 @@ kbd {
 
 /* star / favorite button on API pages + sidebar favorites */
 .ux-star {
-  display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 10px;
-  background: var(--panel2); border: 1px solid var(--line2); color: var(--muted);
-  font-size: 12.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; margin: 0 0 8px;
+  background: none; border: 0; color: var(--muted);
+  font: inherit; font-size: 11.5px; padding: 0; cursor: pointer;
 }
-.ux-star .star { font-size: 15px; line-height: 1; }
-.ux-star:hover { color: var(--gold); border-color: rgba(224,170,62,.6); }
-.ux-star[aria-pressed="true"] { color: var(--gold); border-color: rgba(224,170,62,.7); background: rgba(224,170,62,.10); }
+.ux-star .star { font-size: 12px; line-height: 1; }
+.ux-star:hover { color: var(--gold); }
+.ux-star[aria-pressed="true"] { color: var(--gold); }
 .ux-fav-row { display: flex; align-items: center; }
 .ux-fav-row a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ux-fav-row button {
@@ -653,7 +649,7 @@ kbd {
 @media (max-width: 720px) {
   .ux-settings-btn { padding: 8px 10px; margin-left: 4px; }
   .ux-panel { top: 58px; right: 8px; }
-  .ux-star { padding: 8px 14px; }
+  .ux-star { padding: 6px 0; }
   .ux-fav-row button { padding: 8px 10px; }
   .ux-notes textarea { font-size: 16px; /* stops iOS focus zoom */ }
 }

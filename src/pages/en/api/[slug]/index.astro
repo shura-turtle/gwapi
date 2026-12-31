@@ -100,7 +100,7 @@ function relatedLabel(name: string): string {
     <a href={lurl('en','/')}>gwapi</a> / {cat && <a href={lurl('en',`/category/${cat.slug}/`)}>{cat.title}</a>} / {d.name}
   </div>
   <h1>
-    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Level (heuristic)">● {levelLabel}</span>
+    {d.name}<span class="badge">{d.dll}</span><span class:list={['badge', { undoc: d.status === 'undocumented' }]}>{statusLabel}</span><span class:list={['badge', 'ux-level', 'ux-level-' + level]} title="Level (heuristic)">{levelLabel}</span>
   </h1>
   <div class="meta">Header: <button type="button" class="meta-file" data-copy-file={d.header} title="Copy">{d.header}</button> <span>· {d.min_windows} · Updated: {d.last_updated}</span></div>
   <div class="ux-actions" data-ux-slug={entry.id} data-ux-name={d.name}>
