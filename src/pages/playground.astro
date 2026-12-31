@@ -1,16 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PlaygroundIDE from '../components/PlaygroundIDE.astro';
-import Playground from '../components/Playground.astro';
 import { url } from '../lib/url';
 ---
 <Base title="API Usage" current="playground"
   description="API Usage — example ရွေး၊ code ရေး၊ WASM နဲ့ Run။">
   <div class="crumb"><a href={url('/')}>gwapi</a> / api usage</div>
   <PlaygroundIDE lang="my" />
-  <details class="pg-more">
-    <summary>Lessons + checker / Scenarios / Challenge mode</summary>
-    <Playground lang="my" />
-  </details>
 </Base>
-<style>.pg-more{margin-top:10px}.pg-more>summary{cursor:pointer;font-weight:700;padding:10px 0}</style>

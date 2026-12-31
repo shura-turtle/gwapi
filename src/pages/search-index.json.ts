@@ -269,10 +269,10 @@ export async function GET() {
     name: 'API Usage',
     dll: 'usage',
     category: 'API Usage',
-    aliases: ['api usage', 'usage', 'playground', 'try', 'run', 'lessons', 'lesson', 'checker', 'wasm', 'easy', 'advanced'],
+    aliases: ['api usage', 'usage', 'playground', 'try', 'run', 'wasm', 'easy', 'advanced'],
     written: true,
     href: url('/playground/'),
-    search: 'api usage playground lessons lesson checker wasm easy intermediate advanced write code declare handle openprocess try run browser example စမ်းရေး သင်ခန်းစာ',
+    search: 'api usage playground wasm easy intermediate advanced write code declare handle openprocess try run browser example စမ်းရေး',
   });
   items.push({
     name: 'Structures',
