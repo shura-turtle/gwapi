@@ -774,6 +774,74 @@ const shortcutRows: [string, string][] = [
         if (!document.hidden) start();
       })();
     </script>
+    <script>
+      // Random margin floaters (style 1): fireballs, hex values, API names
+      // drifting/fading inside .side-decor only (empty margins beyond the
+      // 1720px layout, shown >=1840px). Never over text, capped count,
+      // paused when tab hidden, off with reduced motion.
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const zones = [...document.querySelectorAll('.side-decor')];
+        if (!zones.length) return;
+        const HEX = ['0x440','0x448','0x4b8','0x550','0x5a8','0x87a','0x1d0','0x248','0x188','0x98','0x70','0xC0000005','0x1FFFFF','0x1000','0x40','0x5','0x2e0','0x338','0x508','0x220','0x180','0xDEADBEEF','0x4141','0x9999'];
+        const API = ['OpenProcess','NtCreateFile','ReadProcessMemory','VirtualAllocEx','CreateRemoteThread','EnumDesktopsW','BCryptEncrypt','NtQueryInformationProcess','CreateFileW','RegOpenKeyExW','WSAStartup','LoadLibraryW','GetProcAddress','CloseHandle','MessageBoxW','NtAllocateVirtualMemory','WriteProcessMemory','VirtualProtectEx','CreateThread','WaitForSingleObject','DuplicateHandle','EnumWindows','NtOpenProcess','RtlAdjustPrivilege'];
+        const DLL = ['ntdll.dll','kernel32.dll','user32.dll','advapi32.dll','ws2_32.dll','bcrypt.dll','gdi32.dll','winhttp.dll'];
+        const STRUCT = ['_EPROCESS','_ETHREAD','_PEB','_TEB','_KTHREAD','_IRP','_MDL','_TOKEN','_KPCR','HANDLE','DWORD','PVOID','NTSTATUS'];
+        const CODE = ['PID 4141','HP 999','[in]','[out]','ERROR 5','gs:[0x188]','Token +0x4b8','STATUS_SUCCESS','PROCESS_ALL_ACCESS','PAGE_EXECUTE_READWRITE'];
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        let timer = 0;
+        function spawn() {
+          if (document.hidden || innerWidth < 1840) return;
+          const zone = pick(zones);
+          if (zone.querySelectorAll('.floater').length >= 15) return;
+          const el = document.createElement('span');
+          const kind = Math.random();
+          if (kind < 0.26) {
+            el.className = 'floater ball' + (Math.random() < 0.4 ? ' cool' : '');
+            el.style.setProperty('--bs', rnd(9, 26).toFixed(0) + 'px');
+          } else if (kind < 0.44) {
+            el.className = 'floater txt hex'; el.textContent = pick(HEX);
+          } else if (kind < 0.62) {
+            el.className = 'floater txt api'; el.textContent = pick(API);
+          } else if (kind < 0.70) {
+            el.className = 'floater txt dll'; el.textContent = pick(DLL);
+          } else if (kind < 0.78) {
+            el.className = 'floater txt struct'; el.textContent = pick(STRUCT);
+          } else if (kind < 0.85) {
+            el.className = 'floater txt code'; el.textContent = pick(CODE);
+          } else if (kind < 0.91) {
+            el.className = 'floater ring' + (Math.random() < 0.5 ? ' hot' : '');
+            el.style.setProperty('--bs', rnd(14, 34).toFixed(0) + 'px');
+          } else if (kind < 0.96) {
+            el.className = 'floater streak' + (Math.random() < 0.5 ? ' cool' : '');
+            el.style.setProperty('--bs', rnd(26, 54).toFixed(0) + 'px');
+          } else {
+            el.className = 'floater spark' + (Math.random() < 0.5 ? ' cool' : '');
+          }
+          el.style.left = rnd(3, 64) + '%';
+          el.style.top = rnd(4, 90) + '%';
+          el.style.setProperty('--fd', rnd(4.5, 9.5).toFixed(2) + 's');
+          el.style.setProperty('--dx', rnd(-26, 26).toFixed(0) + 'px');
+          el.style.setProperty('--rot', rnd(-14, 14).toFixed(0) + 'deg');
+          el.addEventListener('animationend', () => el.remove());
+          zone.appendChild(el);
+        }
+        function loop() {
+          spawn();
+          if (Math.random() < 0.45) spawn(); // occasional burst, denser feel
+          if (Math.random() < 0.18) spawn();
+          timer = setTimeout(loop, rnd(320, 950));
+        }
+        // Seed both margins so it feels alive immediately on load.
+        for (let i = 0; i < 10; i++) setTimeout(spawn, i * 140);
+        document.addEventListener('visibilitychange', () => {
+          clearTimeout(timer);
+          if (!document.hidden) loop();
+        });
+        if (!document.hidden) loop();
+      })();
+    </script>
     <KonamiDragon lang={lang} />
   </body>
 </html>
