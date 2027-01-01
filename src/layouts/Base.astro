@@ -555,7 +555,9 @@ const shortcutRows: [string, string][] = [
       // code here is our own): ~42 body segments, head follows a vertical
       // sine path inside one empty side margin, every following segment is
       // pulled to a fixed distance behind the previous one, tapering to the
-      // tail. One dragon per margin, opposite phases. They never follow
+      // tail. One dragon per margin, each with its own random path
+      // (phase, amplitude, speed, wander, direction flips — re-rolled
+      // every load, never mirrored). They never follow
       // the pointer and never cross the content: the canvas itself is
       // masked in CSS so anything reaching the inner margin edge fades
       // out, as if diving behind the page, and reappears in empty space.
@@ -585,14 +587,49 @@ const shortcutRows: [string, string][] = [
         // Shrink the dragon when the margin is narrow.
         const scaleFor = () => Math.min(1, Math.max(0.34, margin() / 250));
 
-        function makeDragon(side, phase, dir) {
+        const rand = (a, b) => a + Math.random() * (b - a);
+        const randSign = () => (Math.random() < 0.5 ? -1 : 1);
+        // Smooth approach that is frame-rate independent.
+        const ease = (cur, target, rate, dt) =>
+          cur + (target - cur) * (1 - Math.exp(-rate * dt));
+
+        // Every field is rolled independently per dragon and per page
+        // load, so the two paths never mirror each other. Targets are
+        // re-rolled on timers in step() and eased toward, so amplitude,
+        // centre and speed keep wandering instead of looping one sine.
+        function makeDragon(side) {
+          const now = performance.now();
+          const dirX = randSign(), dirY = randSign();
           return {
-            side, phase, dir,
+            side,
+            // Independent phases for horizontal, vertical and the
+            // secondary wander harmonic.
+            tX: rand(0, Math.PI * 2),
+            tY: rand(0, Math.PI * 2),
+            tW: rand(0, Math.PI * 2),
+            speedX: rand(0.35, 0.85), targetSpeedX: rand(0.35, 0.85),
+            speedY: rand(0.16, 0.38), targetSpeedY: rand(0.16, 0.38),
+            speedW: rand(0.5, 1.15),
+            // Direction eases through zero on a flip: the dragon slows,
+            // turns, and swims back the other way.
+            dirX, targetDirX: dirX,
+            dirY, targetDirY: dirY,
+            ampX: rand(0.45, 0.85), targetAmpX: rand(0.45, 0.85),
+            ampY: rand(0.55, 0.92), targetAmpY: rand(0.55, 0.92),
+            harmX: rand(0.12, 0.32), targetHarmX: rand(0.12, 0.32),
+            harmY: rand(0.08, 0.24), targetHarmY: rand(0.08, 0.24),
+            offX: rand(-0.22, 0.22), targetOffX: rand(-0.22, 0.22),
+            offY: rand(-0.12, 0.12), targetOffY: rand(-0.12, 0.12),
+            flapPhase: rand(0, Math.PI * 2),
+            flickPhase: rand(0, Math.PI * 2),
+            nextFlipX: now + rand(5000, 13000),
+            nextFlipY: now + rand(6000, 15000),
+            nextWander: now + rand(3500, 8000),
             segs: Array.from({ length: SEGMENTS }, () => ({ x: 0, y: 0, a: Math.PI / 2 })),
             placed: false,
           };
         }
-        const dragons = [makeDragon('left', 0, 1), makeDragon('right', Math.PI, -1)];
+        const dragons = [makeDragon('left'), makeDragon('right')];
 
         const radius = (i) => {
           const t = i / (SEGMENTS - 1);
@@ -602,13 +639,60 @@ const shortcutRows: [string, string][] = [
         function step(d, now, dt) {
           const m = margin(), s = scaleFor();
           const cx = d.side === 'left' ? m / 2 : W - m / 2;
-          d.phase += dt * 0.32 * d.dir; // slow vertical swim, ~20s per cycle
-          const ampY = Math.max(60, H / 2 - 110);
-          const ampX = Math.max(0, m / 2 - 62 * s);
+
+          // Random direction changes, on each dragon's own schedule.
+          if (now >= d.nextFlipY) {
+            d.targetDirY = Math.random() < 0.75 ? -d.targetDirY : randSign();
+            d.nextFlipY = now + rand(7000, 16000);
+          }
+          if (now >= d.nextFlipX) {
+            d.targetDirX = Math.random() < 0.75 ? -d.targetDirX : randSign();
+            d.nextFlipX = now + rand(6000, 14000);
+          }
+          // Re-roll the wander targets; easing below turns them into a
+          // slow drift of amplitude, centre and speed.
+          if (now >= d.nextWander) {
+            d.targetAmpX = rand(0.4, 0.88);
+            d.targetAmpY = rand(0.5, 0.95);
+            d.targetHarmX = rand(0.1, 0.34);
+            d.targetHarmY = rand(0.06, 0.26);
+            d.targetOffX = rand(-0.24, 0.24);
+            d.targetOffY = rand(-0.14, 0.14);
+            d.targetSpeedX = rand(0.3, 0.9);
+            d.targetSpeedY = rand(0.14, 0.42);
+            d.nextWander = now + rand(4000, 9000);
+          }
+          d.dirX = ease(d.dirX, d.targetDirX, 0.45, dt);
+          d.dirY = ease(d.dirY, d.targetDirY, 0.45, dt);
+          d.ampX = ease(d.ampX, d.targetAmpX, 0.25, dt);
+          d.ampY = ease(d.ampY, d.targetAmpY, 0.25, dt);
+          d.harmX = ease(d.harmX, d.targetHarmX, 0.25, dt);
+          d.harmY = ease(d.harmY, d.targetHarmY, 0.25, dt);
+          d.offX = ease(d.offX, d.targetOffX, 0.25, dt);
+          d.offY = ease(d.offY, d.targetOffY, 0.25, dt);
+          d.speedX = ease(d.speedX, d.targetSpeedX, 0.2, dt);
+          d.speedY = ease(d.speedY, d.targetSpeedY, 0.2, dt);
+
+          d.tX += dt * d.speedX * d.dirX;
+          d.tY += dt * d.speedY * d.dirY;
+          d.tW += dt * d.speedW;
+
+          const maxAmpY = Math.max(60, H / 2 - 110);
+          const maxAmpX = Math.max(0, m / 2 - 62 * s);
           const head = d.segs[0];
           const px = head.x, py = head.y;
-          head.x = cx + Math.sin(d.phase * 2.3) * ampX;
-          head.y = H / 2 + Math.sin(d.phase) * ampY;
+          head.x = cx + (d.offX + Math.sin(d.tX) * d.ampX +
+            Math.sin(d.tW * 1.7 + d.tX * 0.37) * d.harmX) * maxAmpX;
+          head.y = H / 2 + d.offY * H + (Math.sin(d.tY) * d.ampY +
+            Math.sin(d.tW + d.tY * 0.43) * d.harmY) * maxAmpY;
+          // Hard clamp inside this side's empty margin / the viewport,
+          // whatever the random parameters rolled (the CSS mask still
+          // fades the inner edge). Never over text.
+          const pad = Math.min(30 * s, Math.max(4, m / 2 - 4));
+          const loX = d.side === 'left' ? pad : W - m + pad;
+          const hiX = d.side === 'left' ? m - pad : W - pad;
+          head.x = Math.min(Math.max(head.x, loX), Math.max(loX, hiX));
+          head.y = Math.min(Math.max(head.y, 64), Math.max(64, H - 64));
           if (!d.placed) {
             // Start coiled along the path so it does not streak in.
             for (let i = 1; i < SEGMENTS; i++) {
@@ -653,10 +737,10 @@ const shortcutRows: [string, string][] = [
 
         function drawDragon(d, now) {
           const s = scaleFor();
-          const flap = Math.sin(now / 240 + (d.side === 'right' ? 2 : 0));
+          const flap = Math.sin(now / 240 + d.flapPhase);
           const segs = d.segs;
           const tail = segs[SEGMENTS - 1];
-          const flick = 1 + Math.sin(now / 90) * 0.25;
+          const flick = 1 + Math.sin(now / 90 + d.flickPhase) * 0.25;
           ctx.beginPath();
           ctx.moveTo(tail.x, tail.y);
           ctx.quadraticCurveTo(
@@ -677,7 +761,7 @@ const shortcutRows: [string, string][] = [
               fin(seg.x, seg.y, seg.a, (i === 7 ? 58 : 42) * (1 - t * 0.4) * s, flap,
                 'rgba(38,90,140,.34)');
             }
-            const back = seg.a - Math.PI / 2 + Math.sin(now / 300 + i * 0.55) * 0.18;
+            const back = seg.a - Math.PI / 2 + Math.sin(now / 300 + i * 0.55 + d.flapPhase) * 0.18;
             ctx.beginPath();
             ctx.moveTo(seg.x + Math.cos(seg.a) * r * 0.7, seg.y + Math.sin(seg.a) * r * 0.7);
             ctx.lineTo(seg.x + Math.cos(back) * (r + 9 * s * (1 - t)), seg.y + Math.sin(back) * (r + 9 * s * (1 - t)));
@@ -730,7 +814,7 @@ const shortcutRows: [string, string][] = [
             ctx.stroke();
             ctx.beginPath();
             ctx.moveTo(24, side * 3);
-            ctx.quadraticCurveTo(38, side * 12, 30, side * 22 + Math.sin(now / 200) * 3);
+            ctx.quadraticCurveTo(38, side * 12, 30, side * 22 + Math.sin(now / 200 + d.flickPhase) * 3);
             ctx.strokeStyle = 'rgba(76,195,255,.55)';
             ctx.lineWidth = 1.1;
             ctx.stroke();
@@ -741,7 +825,7 @@ const shortcutRows: [string, string][] = [
           ctx.shadowColor = '#4cc3ff'; ctx.shadowBlur = 10;
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(24, -2, 1.5 + Math.sin(now / 130) * 0.5, 0, Math.PI * 2);
+          ctx.arc(24, -2, 1.5 + Math.sin(now / 130 + d.flickPhase) * 0.5, 0, Math.PI * 2);
           ctx.fillStyle = '#ff6b6f';
           ctx.shadowColor = '#e5484d';
           ctx.fill();
